@@ -8,20 +8,21 @@ criterio_de_resolucao: >-
   publicada nesta entrada. Resolve-se "sim" com a citação de um trabalho que
   faça a medida, conferida por um auditor. Sem resultado, fica "não encontrado
   até a data da busca", com estado parcial e revisável.
-estado: parcial
+estado: aberta
 nota_de_estado: >-
-  Nada encontrado na primeira rodada, mas as consultas não foram registradas.
+  Nada encontrado na primeira rodada, mas não há registro das consultas usadas.
   É preciso refazer a busca de forma pré-registrada.
 area: matemática formal
 tags: [revisão de literatura, Mathlib, ramificação]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: The Network Structure of Mathlib
     url: https://arxiv.org/abs/2604.24797
     arxiv: "2604.24797"
     hospedagem: link
-    conferida: false
+    conferida: true
 dados: []
 ambiente: null
 afirmacoes:
@@ -30,7 +31,11 @@ afirmacoes:
       Nenhuma medida de Horton–Strahler ou de lei tipo Leonardo em grafos de
       provas formais foi encontrada. O trabalho mais próximo, The Network
       Structure of Mathlib, mede graus e profundidade, não ramificação.
-    evidencia: Tentativa T1.
+    evidencia: >-
+      Tentativa T1. Uma auditoria desta entrada confirmou que o resumo do
+      arXiv 2604.24797 não menciona Horton nem Strahler, mas também não
+      menciona "graus e profundidade"; essa parte vem da primeira rodada e não
+      foi conferida.
     nivel: V0
     estado: registrada
     tentativa: T1
@@ -43,7 +48,7 @@ tentativas:
     resultado: Ver A1.
     artefatos:
       publicos: false
-      nota: As consultas não foram registradas.
+      nota: Não há registro das consultas usadas.
 becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-06, RAM-07]

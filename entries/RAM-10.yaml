@@ -9,7 +9,7 @@ criterio_de_resolucao: >-
   por ela. Se não, medir as razões de Horton numa lista de bacias fixada antes
   e comparar com redes aleatórias geradas pelo mesmo código, com recomputação
   no protocolo Faros.
-estado: parcial
+estado: aberta
 nota_de_estado: >-
   Segundo a primeira rodada, Kirchner 1993 mostra que as leis de Horton são
   quase inevitáveis em redes aleatórias. Antes de medir, é preciso ler o que já
@@ -17,6 +17,7 @@ nota_de_estado: >-
 area: geomorfologia
 tags: [ramificação, rios, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: Kirchner 1993, Statistical inevitability of Horton's laws and the apparent randomness of stream channel networks (Geology)
@@ -26,7 +27,7 @@ fontes:
 dados:
   - nome: HydroRIVERS
     url: https://www.hydrosheds.org/products/hydrorivers
-    licenca: LicenseRef-HydroSHEDS-v1
+    licenca: LicenseRef-HydroSHEDS
     hospedagem: link
     versao: null
     sha256: null

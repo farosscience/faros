@@ -10,14 +10,15 @@ criterio_de_resolucao: >-
   nulos que preservam os graus de entrada e saída. Resolve-se "sim" se o valor
   do Mathlib cair fora do intervalo de 95% do nulo e "não" se cair dentro, com
   recomputação no protocolo Faros.
-estado: parcial
+estado: aberta
 nota_de_estado: >-
-  Resposta provável: não. Com um nulo que preserva graus, a auditoria obteve a
-  mesma estrutura. Falta a recomputação no protocolo Faros, com 100 nulos, para
-  dar a pergunta como resolvida.
+  Indício de resposta "não": com um nulo que preserva também quantas vezes cada
+  arquivo é importado, uma auditoria legada obteve a mesma estrutura (A3).
+  Nada passou pelo protocolo Faros; falta a recomputação com 100 nulos.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes: []
 dados:
@@ -46,8 +47,17 @@ afirmacoes:
       de Strahler 7 contra 5.
     evidencia: Tentativa T1.
     nivel: V0
-    estado: refutada
+    estado: questionada
     tentativa: T1
+    auditorias: [AU1]
+  - id: A3
+    texto: >-
+      Com um modelo nulo que preserva também quantas vezes cada arquivo é
+      importado, obtém-se a mesma estrutura do Mathlib: ordem de Strahler 7 e
+      razão de bifurcação 3,42.
+    evidencia: Recomputação do auditor em AU1.
+    nivel: V0
+    estado: registrada
     auditorias: [AU1]
 tentativas:
   - id: T1
@@ -64,13 +74,23 @@ tentativas:
       nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
 becos_sem_saida:
   - id: B1
-    descricao: Afirmar ramificação especial e reuso no Mathlib comparando com um grafo aleatório que não preserva graus.
+    descricao: >-
+      Afirmar ramificação especial no Mathlib comparando com um grafo aleatório
+      que não preservava quantas vezes cada arquivo é importado.
     motivo: >-
-      O modelo nulo era injusto. Um nulo que preserva também quantas vezes cada
-      arquivo é importado dá a mesma estrutura (ordem 7, razão 3,42). O "α do
-      fecho" mede sobreposição, não conservação, e muda com a regra de
-      construção da árvore (5,1 a 7,2). Havia ainda exclusão silenciosa de nós
-      com α > 50.
+      O modelo nulo era injusto. Um nulo que preserva também essa contagem dá a
+      mesma estrutura (ordem 7, razão 3,42). Havia ainda exclusão silenciosa de
+      nós com α > 50.
+    tentativa: T1
+    auditoria: AU1
+  - id: B2
+    descricao: >-
+      Medir o reuso de conhecimento pelo "déficit da regra de Leonardo" (α do
+      fecho de dependências), chamado na primeira rodada de "a ideia mais forte
+      da rodada".
+    motivo: >-
+      O α do fecho mede sobreposição, não conservação, e muda com a regra de
+      construção da árvore (de 5,1 a 7,2).
     tentativa: T1
     auditoria: AU1
 auditorias:

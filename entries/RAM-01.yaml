@@ -11,14 +11,16 @@ criterio_de_resolucao: >-
   diâmetro mínimo do galho e modelo estatístico; (2) α mediano por espécie com
   intervalo de confiança por bootstrap sobre árvores; (3) recomputação
   independente aprovada no protocolo Faros (nível V2).
-estado: parcial
+estado: aberta
 nota_de_estado: >-
-  A estimativa α ≈ 2 da segunda rodada não se sustentou: depende de descartar
-  cerca de 20% das bifurcações e de como se mede o diâmetro. Com escolhas
-  razoáveis, α fica entre 2,5 e 4.
+  Nada passou ainda pelo protocolo Faros. Uma auditoria legada pôs em dúvida a
+  estimativa α ≈ 2 da segunda rodada: ela depende de descartar cerca de 20% das
+  bifurcações e de como se mede o diâmetro; com escolhas razoáveis, α fica
+  entre 2,5 e 4.
 area: biologia vegetal
 tags: [ramificação, regra de Leonardo, escaneamento a laser, TreeQSM]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: Eloy 2011, Leonardo's rule, self-similarity and wind-induced stresses in trees (PRL)
@@ -55,7 +57,7 @@ afirmacoes:
     texto: A regra de Leonardo vale com α ≈ 2 nas árvores de Wytham Woods.
     evidencia: Interpretação de A1.
     nivel: V0
-    estado: refutada
+    estado: questionada
     tentativa: T2
     auditorias: [AU1]
   - id: A3

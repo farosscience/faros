@@ -5,18 +5,19 @@ pergunta: >-
   formais cujo valor no Mathlib caia fora do intervalo de 95% de grafos nulos
   que preservam os graus de entrada e saída?
 criterio_de_resolucao: >-
-  Métricas candidatas e modelo nulo declarados antes do cálculo, com pelo menos
-  100 nulos. Resolve-se "sim" com uma métrica que passe, recomputada no
-  protocolo Faros, ou "não para esta lista" se todas as métricas da lista
-  pré-registrada falharem.
+  Lista de métricas candidatas e modelo nulo declarados antes do cálculo, com
+  pelo menos 100 nulos e correção de Holm para o número de métricas da lista.
+  Resolve-se "sim" com uma métrica que passe após a correção, recomputada no
+  protocolo Faros, ou "não para esta lista" se todas falharem.
 estado: aberta
 nota_de_estado: >-
-  Condição posta pela auditoria de 23/11/2026 para continuar a frente das
-  provas: só vale seguir se houver uma métrica que um nulo preservando os graus
-  não reproduza.
+  Condição registrada nos próximos passos revisados do Projeto Ramificação,
+  depois da auditoria de 23/11/2026: só vale continuar a frente das provas se
+  houver uma métrica que um nulo preservando os graus não reproduza.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, modelo nulo]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes: []
 dados:

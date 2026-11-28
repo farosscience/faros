@@ -7,10 +7,12 @@ pergunta: >-
 criterio_de_resolucao: >-
   Comparação pré-registrada dos dois preditores por espécie, com modelo misto
   (árvore como efeito aleatório), só galhos com 5–10 cm ou mais e sem usar
-  QSMs corrigidos pela própria regra. Resolve-se se a diferença tiver
-  intervalo de confiança que exclua zero em pelo menos uma espécie,
-  recomputada no protocolo Faros. Se os preditores forem colineares demais
-  para separar, a entrada passa a mal-posta com este desenho.
+  QSMs corrigidos pela própria regra; correção de Holm para as 4 espécies e
+  efeito mínimo de interesse fixado antes. Resolve-se "sim" para as espécies
+  cujo intervalo corrigido exclua zero, e "não" para as espécies cujo intervalo
+  fique inteiro abaixo do efeito mínimo, com recomputação no protocolo Faros.
+  Se a correlação entre os dois preditores passar de um limite fixado antes,
+  a entrada passa a mal-posta com este desenho.
 estado: aberta
 nota_de_estado: >-
   A vantagem da seiva vale no agregado, mas com 5 árvores por espécie e
@@ -18,6 +20,7 @@ nota_de_estado: >-
 area: biologia vegetal
 tags: [ramificação, biomecânica, hidráulica]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: Eloy 2011, Leonardo's rule, self-similarity and wind-induced stresses in trees (PRL)
@@ -25,10 +28,10 @@ fontes:
     arxiv: "1105.2591"
     hospedagem: link
     conferida: false
-  - titulo: Trabalho do grupo de Eloy sobre vento e competição por luz (PMC)
+  - titulo: Eloy et al. 2017 (Nature Communications), vento e competição por luz geram a regra de Leonardo
     url: https://pmc.ncbi.nlm.nih.gov/articles/5715076
     hospedagem: link
-    conferida: false
+    conferida: true
 dados:
   - nome: Wytham Woods TLS + QSMs
     url: https://zenodo.org/records/7307956
@@ -45,9 +48,11 @@ afirmacoes:
       sustentada. Por espécie: seiva vence em 4 de 5 árvores (bordo) e em 3 de
       5 (freixo); empate no carvalho; vantagem fraca e com poucos dados na
       aveleira.
-    evidencia: Tentativa T1. Usa só a forma da árvore, não os raios.
+    evidencia: >-
+      Tentativa T1. Usa só a forma da árvore, não os raios. A auditoria legada
+      AU1 discorda no carvalho: lá o momento vence.
     nivel: V0
-    estado: contestada
+    estado: questionada
     tentativa: T1
     auditorias: [AU1]
 tentativas:

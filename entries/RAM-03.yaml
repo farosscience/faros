@@ -14,6 +14,7 @@ nota_de_estado: Hipótese levantada na segunda rodada, ainda sem teste direto.
 area: biologia vegetal
 tags: [ramificação, método, TreeQSM, artefato de software]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: Lau et al. 2019, validação de raios de QSM
@@ -33,8 +34,13 @@ afirmacoes:
   - id: A1
     texto: >-
       Nos QSMs publicados, só cerca de 7% dos filhos saem mais grossos que o
-      pai, contra 55–66% numa árvore de exemplo com raios brutos.
-    evidencia: Tentativas T1 e T2 de RAM-01.
+      pai, contra 55–66% das bifurcações numa árvore de exemplo com raios
+      brutos.
+    evidencia: >-
+      Tentativas T1 e T2 de RAM-01. Atenção: os 7% contam filhos, os 55–66%
+      contam bifurcações, e a auditoria de RAM-01 fala em cerca de 20% de
+      bifurcações descartadas. As três medidas precisam ser reconciliadas na
+      mesma unidade antes de qualquer conclusão.
     nivel: V0
     estado: registrada
   - id: A2

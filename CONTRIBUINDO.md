@@ -7,7 +7,9 @@
 3. Estado inicial: `aberta` (ou `parcial`, se já houver algo conhecido, com fonte).
 4. Rode `python scripts/validate.py --catalogo` e abra um pull request.
 
-Registrar uma pergunta não precisa de auditoria. Mudar o estado dela ou registrar uma afirmação, sim.
+Registrar uma pergunta, ou uma afirmação em V0, não precisa de auditoria. Mudar o estado de uma pergunta ou de uma afirmação, ou subir o nível de uma afirmação, precisa.
+
+Se a pergunta já tinha tentativas antes de você escrever o critério, marque `retroativa: true`. O validador confere as datas.
 
 ## Registrar uma tentativa ou afirmação
 

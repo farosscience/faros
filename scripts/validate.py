@@ -24,6 +24,26 @@ CATALOGO = RAIZ / "CATALOGO.md"
 
 LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0"}
 NIVEIS = {"V0": 0, "V1": 1, "V2": 2, "V3": 3}
+HOJE = dt.date.today().isoformat()
+
+
+class LoaderSemDuplicatas(yaml.SafeLoader):
+    """SafeLoader que recusa chaves repetidas (o padrão sobrescreve em silêncio)."""
+
+
+def _mapa_sem_duplicatas(loader, node, deep=False):
+    vistos = set()
+    for chave_node, _ in node.value:
+        chave = loader.construct_object(chave_node, deep=deep)
+        if chave in vistos:
+            raise yaml.constructor.ConstructorError(
+                None, None, f"chave repetida: '{chave}'", chave_node.start_mark)
+        vistos.add(chave)
+    return loader.construct_mapping(node, deep=deep)
+
+
+LoaderSemDuplicatas.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _mapa_sem_duplicatas)
 
 
 def normalizar(obj):
@@ -37,12 +57,30 @@ def normalizar(obj):
     return obj
 
 
-def carregar() -> dict[str, tuple[Path, dict]]:
-    entradas = {}
-    for caminho in sorted(ENTRADAS.glob("*.yaml")):
-        with caminho.open(encoding="utf-8") as f:
-            entradas[caminho.stem] = (caminho, normalizar(yaml.safe_load(f)))
-    return entradas
+def votos_validos(afirmacao: dict, auds: dict) -> list[dict]:
+    """Votos que contam no protocolo: faros-v0.1, cegos, não operados pelo autor, com veredito decisivo."""
+    votos = []
+    for ref in afirmacao.get("auditorias", []):
+        a = auds.get(ref)
+        if (a and a["protocolo"] == "faros-v0.1" and a.get("cega") is True
+                and a.get("operada_pelo_autor") is False
+                and a["veredito"] in ("confirma", "refuta")):
+            votos.append(a)
+    return votos
+
+
+def decisao(votos: list[dict]) -> str | None:
+    """Aplica a regra do PROTOCOLO: 3 de 3 iguais, ou 4 de 5; com 5 sem maioria de 4, contestada."""
+    n = len(votos)
+    c = sum(v["veredito"] == "confirma" for v in votos)
+    r = n - c
+    if n >= 3 and (c == n or (n >= 5 and c >= 4)):
+        return "confirmada"
+    if n >= 3 and (r == n or (n >= 5 and r >= 4)):
+        return "refutada"
+    if n >= 5:
+        return "contestada"
+    return None
 
 
 def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
@@ -50,7 +88,6 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
     if e.get("id") != nome:
         erros.append(f"id '{e.get('id')}' diferente do nome do arquivo '{nome}'")
 
-    # ids internos únicos
     grupos = {
         "afirmacoes": [a["id"] for a in e["afirmacoes"]],
         "tentativas": [t["id"] for t in e["tentativas"]],
@@ -62,41 +99,75 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
         if repetidos:
             erros.append(f"ids repetidos em {grupo}: {sorted(repetidos)}")
 
-    t_ids = set(grupos["tentativas"])
-    au = {a["id"]: a for a in e["auditorias"]}
+    tent = {t["id"]: t for t in e["tentativas"]}
+    auds = {a["id"]: a for a in e["auditorias"]}
 
-    # referências cruzadas
+    # datas: nada no futuro; critério antes das tentativas (ou entrada marcada retroativa)
+    datas = [("registrada_em", e["registrada_em"])]
+    datas += [(t["id"], t["data"]) for t in e["tentativas"]]
+    datas += [(a["id"], a["data"]) for a in e["auditorias"]]
+    for rotulo, data in datas:
+        if data > HOJE:
+            erros.append(f"{rotulo}: data no futuro ({data})")
+    anteriores = [t["id"] for t in e["tentativas"] if t["data"] < e["registrada_em"]]
+    if anteriores and not e["retroativa"]:
+        erros.append(f"tentativas {anteriores} anteriores ao registro; marque 'retroativa: true' (o critério não foi fixado antes)")
+
     for a in e["afirmacoes"]:
-        if a.get("tentativa") and a["tentativa"] not in t_ids:
+        refs = a.get("auditorias", [])
+        if a.get("tentativa") and a["tentativa"] not in tent:
             erros.append(f"{a['id']}: tentativa {a['tentativa']} não existe")
-        for ref in a.get("auditorias", []):
-            if ref not in au:
+        for ref in refs:
+            if ref not in auds:
                 erros.append(f"{a['id']}: auditoria {ref} não existe")
-        # nível acima de V0 exige auditoria no protocolo Faros
-        if NIVEIS[a["nivel"]] > 0:
-            validas = [r for r in a.get("auditorias", []) if r in au and au[r]["protocolo"] != "legado"]
-            if not validas:
-                erros.append(f"{a['id']}: nível {a['nivel']} exige auditoria no protocolo Faros (auditoria legada não conta)")
-        if a["estado"] == "confirmada" and not a.get("auditorias"):
-            erros.append(f"{a['id']}: afirmação confirmada sem auditoria")
+            elif a.get("tentativa") in tent and auds[ref]["data"] < tent[a["tentativa"]]["data"]:
+                erros.append(f"{a['id']}: auditoria {ref} anterior à tentativa {a['tentativa']}")
+
+        votos = votos_validos(a, auds)
+        resultado = decisao(votos)
+        estado = a["estado"]
+
+        # estados decididos exigem o quórum do protocolo
+        if estado in ("confirmada", "refutada", "contestada") and resultado != estado:
+            erros.append(
+                f"{a['id']}: estado '{estado}' exige o quórum do PROTOCOLO "
+                f"(votos válidos: {len(votos)}; decisão calculada: {resultado or 'nenhuma'})")
+        if estado == "questionada" and not any(auds.get(r, {}).get("protocolo") == "legado" for r in refs):
+            erros.append(f"{a['id']}: 'questionada' exige ao menos uma auditoria legada")
+
+        # níveis
+        nivel = NIVEIS[a["nivel"]]
+        if nivel == 1 and not any(v["veredito"] == "confirma" for v in votos):
+            erros.append(f"{a['id']}: V1 exige ao menos uma recomputação confirmada no protocolo Faros")
+        if nivel >= 2 and resultado != "confirmada":
+            erros.append(f"{a['id']}: {a['nivel']} exige afirmação confirmada pelo quórum")
+        if nivel == 3 and not (e.get("enunciado_formal") or a.get("replicacao")):
+            erros.append(f"{a['id']}: V3 exige 'enunciado_formal' na entrada ou 'replicacao' na afirmação")
+
     for b in e["becos_sem_saida"]:
-        if b.get("tentativa") and b["tentativa"] not in t_ids:
+        if b.get("tentativa") and b["tentativa"] not in tent:
             erros.append(f"{b['id']}: tentativa {b['tentativa']} não existe")
-        if b.get("auditoria") and b["auditoria"] not in au:
+        if b.get("auditoria") and b["auditoria"] not in auds:
             erros.append(f"{b['id']}: auditoria {b['auditoria']} não existe")
 
     # estado da pergunta
-    if e["estado"] == "resolvida":
-        ok = any(a["estado"] == "confirmada" and NIVEIS[a["nivel"]] >= 2 for a in e["afirmacoes"])
-        if not ok:
-            erros.append("estado 'resolvida' exige uma afirmação confirmada de nível V2 ou mais")
+    est = e["estado"]
+    if est == "resolvida" and not any(
+            a["estado"] == "confirmada" and NIVEIS[a["nivel"]] >= 2 for a in e["afirmacoes"]):
+        erros.append("estado 'resolvida' exige uma afirmação confirmada de nível V2 ou mais")
+    if est == "contestada" and not any(a["estado"] == "contestada" for a in e["afirmacoes"]):
+        erros.append("estado 'contestada' exige uma afirmação contestada pelo quórum")
+    if est == "parcial" and not any(
+            a["estado"] == "confirmada" for a in e["afirmacoes"]) and not any(
+            f.get("conferida") for f in e.get("fontes", [])):
+        erros.append("estado 'parcial' exige uma afirmação confirmada ou uma fonte conferida")
 
-    # direitos autorais: só arquiva o que tem licença aberta
+    # direitos autorais
     for item in e.get("fontes", []) + e.get("dados", []):
         if item["hospedagem"] == "arquivado" and item.get("licenca") not in LICENCAS_ARQUIVAVEIS:
-            erros.append(f"'{item.get('titulo') or item.get('nome')}' arquivado com licença {item.get('licenca')}; só CC-BY-4.0 ou CC0-1.0")
+            erros.append(f"'{item.get('titulo') or item.get('nome')}' arquivado com licença "
+                         f"{item.get('licenca')}; só CC-BY-4.0 ou CC0-1.0")
 
-    # relacionadas
     for r in e.get("relacionadas", []):
         if r == nome:
             erros.append("a entrada aponta para si mesma em 'relacionadas'")
@@ -109,22 +180,24 @@ def avisos_entrada(e: dict) -> list[str]:
     avisos = []
     becos_aud = {b.get("auditoria") for b in e["becos_sem_saida"]}
     for a in e["afirmacoes"]:
-        if a["estado"] == "refutada" and not (set(a.get("auditorias", [])) & becos_aud):
-            avisos.append(f"{a['id']}: afirmação refutada sem beco sem saída correspondente")
+        if a["estado"] in ("refutada", "questionada") and not (set(a.get("auditorias", [])) & becos_aud):
+            avisos.append(f"{a['id']}: afirmação {a['estado']} sem beco sem saída correspondente")
     for t in e["tentativas"]:
         if not t["artefatos"]["publicos"]:
             avisos.append(f"{t['id']}: artefatos não públicos (não dá para reproduzir)")
+    if e["retroativa"]:
+        avisos.append("entrada retroativa: critério escrito depois das tentativas")
     return avisos
 
 
-def gerar_catalogo(entradas: dict[str, tuple[Path, dict]]) -> str:
+def gerar_catalogo(entradas: dict) -> str:
     linhas = [
         "# Catálogo Faros",
         "",
         "Gerado por `scripts/validate.py --catalogo`. Não edite à mão.",
         "",
-        "| id | Pergunta | Estado | Afirmações (nível máximo) | Becos sem saída |",
-        "| --- | --- | --- | --- | --- |",
+        "| id | Pergunta | Estado | Afirmações (nível máximo) | Becos sem saída | Retroativa |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for nome, (_, e) in entradas.items():
         niveis = [a["nivel"] for a in e["afirmacoes"]]
@@ -132,8 +205,8 @@ def gerar_catalogo(entradas: dict[str, tuple[Path, dict]]) -> str:
         titulo = e["titulo"].replace("|", "\\|")
         linhas.append(
             f"| [{nome}](entries/{nome}.yaml) | {titulo} | {e['estado']} | "
-            f"{len(e['afirmacoes'])} ({maximo}) | {len(e['becos_sem_saida'])} |"
-        )
+            f"{len(e['afirmacoes'])} ({maximo}) | {len(e['becos_sem_saida'])} | "
+            f"{'sim' if e['retroativa'] else 'não'} |")
     linhas.append("")
     return "\n".join(linhas)
 
@@ -141,12 +214,24 @@ def gerar_catalogo(entradas: dict[str, tuple[Path, dict]]) -> str:
 def main() -> int:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     validador = Draft202012Validator(schema, format_checker=FormatChecker())
-    entradas = carregar()
-    if not entradas:
-        print("Nenhuma entrada encontrada em entries/.")
-        return 1
 
     total_erros = 0
+    for caminho in sorted(ENTRADAS.glob("*.yml")):
+        print(f"ERRO  {caminho.relative_to(RAIZ)}: use a extensão .yaml")
+        total_erros += 1
+
+    entradas = {}
+    for caminho in sorted(ENTRADAS.glob("*.yaml")):
+        try:
+            with caminho.open(encoding="utf-8") as f:
+                entradas[caminho.stem] = (caminho, normalizar(yaml.load(f, Loader=LoaderSemDuplicatas)))
+        except yaml.YAMLError as err:
+            print(f"ERRO  {caminho.relative_to(RAIZ)}: YAML inválido: {err}")
+            total_erros += 1
+    if not entradas:
+        print("Nenhuma entrada válida encontrada em entries/.")
+        return 1
+
     todos_ids = set(entradas)
     for nome, (caminho, e) in entradas.items():
         erros = [
@@ -165,13 +250,13 @@ def main() -> int:
                 print(f"aviso {rel}: {msg}")
 
     if total_erros:
-        print(f"\n{total_erros} erro(s) em {len(entradas)} entrada(s).")
+        print(f"\n{total_erros} erro(s).")
         return 1
 
     print(f"\nOK: {len(entradas)} entradas válidas.")
     if "--catalogo" in sys.argv:
         CATALOGO.write_text(gerar_catalogo(entradas), encoding="utf-8")
-        print(f"CATALOGO.md atualizado.")
+        print("CATALOGO.md atualizado.")
     return 0
 
 

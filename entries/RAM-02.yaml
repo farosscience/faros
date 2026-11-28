@@ -8,14 +8,15 @@ criterio_de_resolucao: >-
   3 larguras), nas mesmas árvores e com código público. Resolve-se quando a
   curva for recomputada no protocolo Faros e indicar a faixa de janelas sem
   viés detectável.
-estado: parcial
+estado: aberta
 nota_de_estado: >-
-  A auditoria mostrou que a faixa 3,1–3,9 obtida com os raios da nuvem é
+  Segundo uma auditoria legada, a faixa 3,1–3,9 obtida com os raios da nuvem é
   sobretudo viés da janela de medição; uma janela mais apertada não mostrou
-  viés. Falta a curva completa.
+  viés. Falta a curva completa, e nada passou pelo protocolo Faros.
 area: biologia vegetal
 tags: [ramificação, método, escaneamento a laser]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes: []
 dados:
@@ -37,12 +38,11 @@ afirmacoes:
     nivel: V0
     estado: registrada
     tentativa: T1
-    auditorias: [AU1]
   - id: A2
     texto: >-
       A faixa 3,1–3,9 obtida com os raios da nuvem é sobretudo viés da janela
       de medição; uma janela mais apertada não mostra viés.
-    evidencia: Recomputação do auditor em AU1.
+    evidencia: Observação do auditor em AU1, feita ao auditar a afirmação α ≈ 2 de RAM-01.
     nivel: V0
     estado: registrada
     auditorias: [AU1]
@@ -65,9 +65,14 @@ auditorias:
     operada_pelo_autor: true
     auditor: agente sem contexto
     agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
-    veredito: com_ressalvas
+    veredito: refuta
     numeros_recomputados: []
-    resumo: A faixa 3,1–3,9 do raio da nuvem é sobretudo viés da janela de medição; uma janela mais apertada não mostrou viés.
+    resumo: >-
+      Esta é a auditoria da afirmação "regra de Leonardo com α ≈ 2" (RAM-01),
+      cujo veredito foi "não se sustenta". Ao fazê-la, o auditor observou que a
+      faixa 3,1–3,9 do raio da nuvem é sobretudo viés da janela de medição e que
+      uma janela mais apertada não mostrou viés. Não houve auditoria própria
+      desta pergunta.
     relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
 relacionadas: [RAM-01, RAM-03]
 licenca: CC-BY-4.0

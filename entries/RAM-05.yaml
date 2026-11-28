@@ -16,6 +16,7 @@ nota_de_estado: >-
 area: biologia vegetal
 tags: [ramificação, vento, biomecânica]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: Eloy 2011, Leonardo's rule, self-similarity and wind-induced stresses in trees (PRL)
@@ -37,7 +38,7 @@ afirmacoes:
     texto: Bordos expostos e abrigados não diferem de forma detectável em α (inconclusivo).
     evidencia: Tentativa T1.
     nivel: V0
-    estado: contestada
+    estado: questionada
     tentativa: T1
     auditorias: [AU1]
 tentativas:
@@ -45,7 +46,10 @@ tentativas:
     data: "2026-11-23"
     contribuidor: zuimleo
     agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
-    metodo: Comparação de α entre bordos expostos e abrigados.
+    metodo: >-
+      Comparação de α entre bordos expostos e abrigados. O teste só aparece na
+      tabela da auditoria de 23/11/2026; os detalhes do método não foram
+      registrados.
     resultado: Inconclusivo.
     artefatos:
       publicos: false
@@ -53,7 +57,9 @@ tentativas:
 becos_sem_saida:
   - id: B1
     descricao: Usar o braço de alavanca da gravidade como substituto do braço do vento.
-    motivo: Não mede a carga do vento, e o teste fica confundido com tamanho e luz.
+    motivo: >-
+      O braço da gravidade não é o braço do vento. Separadamente, o teste
+      também confunde vento com tamanho da árvore e com luz.
     tentativa: T1
     auditoria: AU1
 auditorias:

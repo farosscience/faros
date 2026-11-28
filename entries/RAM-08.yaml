@@ -7,8 +7,11 @@ pergunta: >-
 criterio_de_resolucao: >-
   Exportar o grafo de declarações do Mathlib num commit fixo; calcular ordem de
   Strahler e razões de bifurcação nos dois grafos com o mesmo código; comparar
-  cada um com seu próprio nulo que preserva graus. Resolve-se com a comparação
-  recomputada no protocolo Faros.
+  cada um com seu próprio nulo que preserva graus. "Diferente" significa: um
+  grafo cai fora do intervalo de 95% do seu nulo e o outro dentro, ou a
+  diferença entre os escores z dos dois (cada um contra o seu nulo) tem
+  intervalo bootstrap que exclui zero. Resolve-se com a comparação recomputada
+  no protocolo Faros.
 estado: aberta
 nota_de_estado: >-
   Passo sugerido na primeira rodada: arquivos são um substituto grosseiro de
@@ -17,8 +20,17 @@ nota_de_estado: >-
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, grafo de declarações]
 registrada_em: "2026-11-28"
+retroativa: true
 enunciado_formal: null
-fontes: []
+fontes:
+  - titulo: >-
+      The Network Structure of Mathlib (segundo a auditoria desta entrada, já
+      extraiu um grafo de cerca de 308 mil declarações e 7.563 módulos; a
+      conferir antes de reaproveitar)
+    url: https://arxiv.org/abs/2604.24797
+    arxiv: "2604.24797"
+    hospedagem: link
+    conferida: false
 dados:
   - nome: Mathlib
     url: https://github.com/leanprover-community/mathlib4
