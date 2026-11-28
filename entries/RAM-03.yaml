@@ -1,0 +1,51 @@
+id: RAM-03
+titulo: O TreeQSM impõe a regra de Leonardo?
+pergunta: >-
+  A correção de raios do TreeQSM v2.0 empurra o α estimado em direção a 2, ou
+  seja, parte da regra de Leonardo observada em QSMs é imposta pelo próprio
+  software?
+criterio_de_resolucao: >-
+  Comparar o α de QSMs refeitos sem correção de raios, a partir da nuvem de
+  pontos, com o α dos QSMs publicados, nas mesmas árvores e com a janela de
+  medição fixada em RAM-02. Resolve-se com a diferença e seu intervalo de
+  confiança, recomputados no protocolo Faros.
+estado: aberta
+nota_de_estado: Hipótese levantada na segunda rodada, ainda sem teste direto.
+area: biologia vegetal
+tags: [ramificação, método, TreeQSM, artefato de software]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes:
+  - titulo: Lau et al. 2019, validação de raios de QSM
+    url: https://edepot.wur.nl/472345
+    hospedagem: link
+    conferida: false
+dados:
+  - nome: Wytham Woods TLS + QSMs
+    url: https://zenodo.org/records/7307956
+    doi: 10.5281/zenodo.7307956
+    licenca: CC-BY-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      Nos QSMs publicados, só cerca de 7% dos filhos saem mais grossos que o
+      pai, contra 55–66% numa árvore de exemplo com raios brutos.
+    evidencia: Tentativas T1 e T2 de RAM-01.
+    nivel: V0
+    estado: registrada
+  - id: A2
+    texto: >-
+      O erro de raio do TreeQSM (cerca de −29%, segundo Lau et al. 2019) é do
+      tamanho do efeito procurado.
+    evidencia: Fonte Lau et al. 2019 (não conferida nesta entrada).
+    nivel: V0
+    estado: registrada
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-01, RAM-02]
+licenca: CC-BY-4.0

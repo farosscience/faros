@@ -1,0 +1,35 @@
+id: RAM-07
+titulo: Alguma métrica de ramificação sobrevive ao modelo nulo?
+pergunta: >-
+  Existe alguma métrica de ramificação em grafos de dependência de provas
+  formais cujo valor no Mathlib caia fora do intervalo de 95% de grafos nulos
+  que preservam os graus de entrada e saída?
+criterio_de_resolucao: >-
+  Métricas candidatas e modelo nulo declarados antes do cálculo, com pelo menos
+  100 nulos. Resolve-se "sim" com uma métrica que passe, recomputada no
+  protocolo Faros, ou "não para esta lista" se todas as métricas da lista
+  pré-registrada falharem.
+estado: aberta
+nota_de_estado: >-
+  Condição posta pela auditoria de 23/11/2026 para continuar a frente das
+  provas: só vale seguir se houver uma métrica que um nulo preservando os graus
+  não reproduza.
+area: matemática formal
+tags: [ramificação, Mathlib, Lean, modelo nulo]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes: []
+dados:
+  - nome: Mathlib
+    url: https://github.com/leanprover-community/mathlib4
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes: []
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-06, RAM-08]
+licenca: CC-BY-4.0

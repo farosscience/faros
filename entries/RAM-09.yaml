@@ -1,0 +1,50 @@
+id: RAM-09
+titulo: Alguém já mediu ramificação em provas formais?
+pergunta: >-
+  Existe na literatura alguma medida de leis de Horton–Strahler ou de leis do
+  tipo Leonardo ou Murray em grafos de dependência de provas formais?
+criterio_de_resolucao: >-
+  Busca pré-registrada (consultas exatas, bases OpenAlex e arXiv, data da busca)
+  publicada nesta entrada. Resolve-se "sim" com a citação de um trabalho que
+  faça a medida, conferida por um auditor. Sem resultado, fica "não encontrado
+  até a data da busca", com estado parcial e revisável.
+estado: parcial
+nota_de_estado: >-
+  Nada encontrado na primeira rodada, mas as consultas não foram registradas.
+  É preciso refazer a busca de forma pré-registrada.
+area: matemática formal
+tags: [revisão de literatura, Mathlib, ramificação]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes:
+  - titulo: The Network Structure of Mathlib
+    url: https://arxiv.org/abs/2604.24797
+    arxiv: "2604.24797"
+    hospedagem: link
+    conferida: false
+dados: []
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      Nenhuma medida de Horton–Strahler ou de lei tipo Leonardo em grafos de
+      provas formais foi encontrada. O trabalho mais próximo, The Network
+      Structure of Mathlib, mede graus e profundidade, não ramificação.
+    evidencia: Tentativa T1.
+    nivel: V0
+    estado: registrada
+    tentativa: T1
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: Busca de literatura feita pelos agentes da primeira rodada.
+    resultado: Ver A1.
+    artefatos:
+      publicos: false
+      nota: As consultas não foram registradas.
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-06, RAM-07]
+licenca: CC-BY-4.0

@@ -1,0 +1,56 @@
+id: RAM-10
+titulo: Rios reais contra redes aleatórias
+pergunta: >-
+  As razões de bifurcação de Horton em bacias do HydroRIVERS caem fora da faixa
+  produzida por redes de canais aleatórias?
+criterio_de_resolucao: >-
+  Primeiro, uma revisão da literatura (Kirchner 1993 e trabalhos seguintes)
+  publicada nesta entrada; se a literatura já responder, a entrada resolve-se
+  por ela. Se não, medir as razões de Horton numa lista de bacias fixada antes
+  e comparar com redes aleatórias geradas pelo mesmo código, com recomputação
+  no protocolo Faros.
+estado: parcial
+nota_de_estado: >-
+  Segundo a primeira rodada, Kirchner 1993 mostra que as leis de Horton são
+  quase inevitáveis em redes aleatórias. Antes de medir, é preciso ler o que já
+  foi feito: é o caso típico de pergunta "aberta" que pode estar só esquecida.
+area: geomorfologia
+tags: [ramificação, rios, Horton-Strahler, modelo nulo]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes:
+  - titulo: Kirchner 1993, Statistical inevitability of Horton's laws and the apparent randomness of stream channel networks (Geology)
+    url: https://bibbase.org/network/publication/kirchner-statisticalinevitabilityofhortonslawsandtheapparentrandomnessofstreamchannelnetworks-1993
+    hospedagem: link
+    conferida: false
+dados:
+  - nome: HydroRIVERS
+    url: https://www.hydrosheds.org/products/hydrorivers
+    licenca: LicenseRef-HydroSHEDS-v1
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      A forma de árvore e as leis de Horton surgem de quase qualquer processo
+      hierárquico sem ciclos, inclusive aleatório.
+    evidencia: Hipótese do Teórico na primeira rodada, apoiada em Kirchner 1993; confirmada no Mathlib (RAM-06).
+    nivel: V0
+    estado: registrada
+    tentativa: T1
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: Revisão teórica do agente Teórico na primeira rodada.
+    resultado: Ver A1.
+    artefatos:
+      publicos: false
+      nota: Texto da rodada registrado no documento do Projeto Ramificação.
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-06]
+licenca: CC-BY-4.0

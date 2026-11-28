@@ -1,0 +1,80 @@
+id: RAM-04
+titulo: Seiva ou vento explicam a espessura dos galhos?
+pergunta: >-
+  Nas árvores de Wytham Woods, o preditor hidráulico (número de pontas que um
+  galho alimenta) explica mais variância da espessura dos galhos que o
+  preditor mecânico (momento fletor), por espécie?
+criterio_de_resolucao: >-
+  Comparação pré-registrada dos dois preditores por espécie, com modelo misto
+  (árvore como efeito aleatório), só galhos com 5–10 cm ou mais e sem usar
+  QSMs corrigidos pela própria regra. Resolve-se se a diferença tiver
+  intervalo de confiança que exclua zero em pelo menos uma espécie,
+  recomputada no protocolo Faros. Se os preditores forem colineares demais
+  para separar, a entrada passa a mal-posta com este desenho.
+estado: aberta
+nota_de_estado: >-
+  A vantagem da seiva vale no agregado, mas com 5 árvores por espécie e
+  preditores quase colineares o teste não separa as hipóteses.
+area: biologia vegetal
+tags: [ramificação, biomecânica, hidráulica]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes:
+  - titulo: Eloy 2011, Leonardo's rule, self-similarity and wind-induced stresses in trees (PRL)
+    url: https://arxiv.org/abs/1105.2591
+    arxiv: "1105.2591"
+    hospedagem: link
+    conferida: false
+  - titulo: Trabalho do grupo de Eloy sobre vento e competição por luz (PMC)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/5715076
+    hospedagem: link
+    conferida: false
+dados:
+  - nome: Wytham Woods TLS + QSMs
+    url: https://zenodo.org/records/7307956
+    doi: 10.5281/zenodo.7307956
+    licenca: CC-BY-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      O número de pontas explica a espessura um pouco melhor que a carga
+      sustentada. Por espécie: seiva vence em 4 de 5 árvores (bordo) e em 3 de
+      5 (freixo); empate no carvalho; vantagem fraca e com poucos dados na
+      aveleira.
+    evidencia: Tentativa T1. Usa só a forma da árvore, não os raios.
+    nivel: V0
+    estado: contestada
+    tentativa: T1
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: Comparação entre o número de pontas a jusante e o momento fletor como preditores da espessura, em 20 árvores.
+    resultado: Ver A1. Nenhuma das duas teorias acerta o expoente previsto.
+    artefatos:
+      publicos: false
+      nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+becos_sem_saida: []
+auditorias:
+  - id: AU1
+    data: "2026-11-23"
+    protocolo: legado
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados: []
+    resumo: >-
+      Vale no agregado, mas são efetivamente 5 árvores por espécie, com 2 de 5
+      contrárias ou empatadas. No carvalho o momento vence. Os dois preditores
+      são quase colineares, então o teste não separa as hipóteses.
+    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+relacionadas: [RAM-01, RAM-05]
+licenca: CC-BY-4.0

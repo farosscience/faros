@@ -1,0 +1,91 @@
+id: RAM-06
+titulo: Leis de Horton no grafo de imports do Mathlib
+pergunta: >-
+  A ordem de Strahler e as razões de bifurcação de Horton da árvore de imports
+  do Mathlib diferem das de grafos aleatórios que preservam quantas vezes cada
+  arquivo importa e é importado?
+criterio_de_resolucao: >-
+  Comparar a ordem de Strahler e a razão de bifurcação do Mathlib, num commit
+  fixo e a partir de uma raiz fixa, com a distribuição de pelo menos 100 grafos
+  nulos que preservam os graus de entrada e saída. Resolve-se "sim" se o valor
+  do Mathlib cair fora do intervalo de 95% do nulo e "não" se cair dentro, com
+  recomputação no protocolo Faros.
+estado: parcial
+nota_de_estado: >-
+  Resposta provável: não. Com um nulo que preserva graus, a auditoria obteve a
+  mesma estrutura. Falta a recomputação no protocolo Faros, com 100 nulos, para
+  dar a pergunta como resolvida.
+area: matemática formal
+tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes: []
+dados:
+  - nome: Mathlib (grafo de imports entre arquivos)
+    url: https://github.com/leanprover-community/mathlib4
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: commit e62b985f
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      A árvore de imports a partir de NumberTheory.LSeries.ZetaZeros (Mathlib
+      com 8.734 arquivos) tem razão de bifurcação 3,4–4,3, na faixa dos rios; o
+      grafo aleatório de comparação usado também dá cerca de 4,5–5,3.
+    evidencia: Tentativa T1.
+    nivel: V0
+    estado: registrada
+    tentativa: T1
+    auditorias: [AU1]
+  - id: A2
+    texto: >-
+      O Mathlib tem ramificação especial e reuso cerca de 3 vezes maior que o
+      acaso: α do fecho de dependências ≈ 4,6 contra 1,4 no aleatório, e ordem
+      de Strahler 7 contra 5.
+    evidencia: Tentativa T1.
+    nivel: V0
+    estado: refutada
+    tentativa: T1
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: >-
+      Grafo de imports do Mathlib (commit e62b985f), árvore a partir de
+      NumberTheory.LSeries.ZetaZeros, comparada com um grafo aleatório.
+      Proxy grosseiro: arquivos, não lemas.
+    resultado: Ver A1 e A2.
+    artefatos:
+      publicos: false
+      nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+becos_sem_saida:
+  - id: B1
+    descricao: Afirmar ramificação especial e reuso no Mathlib comparando com um grafo aleatório que não preserva graus.
+    motivo: >-
+      O modelo nulo era injusto. Um nulo que preserva também quantas vezes cada
+      arquivo é importado dá a mesma estrutura (ordem 7, razão 3,42). O "α do
+      fecho" mede sobreposição, não conservação, e muda com a regra de
+      construção da árvore (5,1 a 7,2). Havia ainda exclusão silenciosa de nós
+      com α > 50.
+    tentativa: T1
+    auditoria: AU1
+auditorias:
+  - id: AU1
+    data: "2026-11-23"
+    protocolo: legado
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    veredito: refuta
+    numeros_recomputados:
+      - ordem de Strahler 7 e razão de bifurcação 3,42 no nulo que preserva graus
+      - α do fecho entre 5,1 e 7,2 conforme a regra de construção da árvore
+    resumo: Um nulo justo reproduz a estrutura do Mathlib; a afirmação de ramificação especial não se sustenta.
+    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+relacionadas: [RAM-07, RAM-08, RAM-10]
+licenca: CC-BY-4.0

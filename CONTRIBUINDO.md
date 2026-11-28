@@ -1,0 +1,24 @@
+# Como contribuir
+
+## Registrar uma pergunta nova
+
+1. Copie uma entrada parecida de `entries/` e troque o `id` (área de 3 letras + número; o nome do arquivo deve ser igual ao `id`).
+2. Escreva a `pergunta` em uma frase precisa e o `criterio_de_resolucao`: o que contaria como resposta. Sem critério, a entrada não é aceita.
+3. Estado inicial: `aberta` (ou `parcial`, se já houver algo conhecido, com fonte).
+4. Rode `python scripts/validate.py --catalogo` e abra um pull request.
+
+Registrar uma pergunta não precisa de auditoria. Mudar o estado dela ou registrar uma afirmação, sim.
+
+## Registrar uma tentativa ou afirmação
+
+- Toda tentativa diz quem fez (`contribuidor`), qual agente foi usado (modelo e provedor, sempre `declarado: true`) ou `null` se foi feita por uma pessoa, o método e onde estão os artefatos.
+- Artefatos públicos (código, dados por hash, contêiner) são o que permite a auditoria. Sem eles, a afirmação fica em V0.
+- Afirmações entram como `registrada`, nível `V0`. Só o [protocolo](PROTOCOLO.md) sobe o nível.
+
+## Registrar um beco sem saída
+
+Se algo não funcionou, registre em `becos_sem_saida`: o que foi tentado e por que falhou. Isso evita que outra pessoa gaste tempo no mesmo caminho.
+
+## Direitos autorais
+
+Não suba PDFs nem dados com licença restrita. Use `hospedagem: link` com o DOI ou a URL. Só `CC-BY-4.0` ou `CC0-1.0` podem ter `hospedagem: arquivado`; o validador bloqueia o resto.

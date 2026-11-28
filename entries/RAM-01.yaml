@@ -1,0 +1,119 @@
+id: RAM-01
+titulo: Expoente da regra de Leonardo em Wytham Woods
+pergunta: >-
+  Qual é o expoente α da regra de Leonardo (d_pai^α = soma dos d_filho^α) nas
+  árvores escaneadas a laser de Wytham Woods, por espécie, quando a janela de
+  medição do diâmetro e o tratamento das bifurcações sem solução são fixados
+  antes de olhar os dados?
+criterio_de_resolucao: >-
+  Resolve-se com (1) um protocolo pré-registrado: janela de medição do
+  diâmetro, tratamento das bifurcações em que um filho é mais grosso que o pai,
+  diâmetro mínimo do galho e modelo estatístico; (2) α mediano por espécie com
+  intervalo de confiança por bootstrap sobre árvores; (3) recomputação
+  independente aprovada no protocolo Faros (nível V2).
+estado: parcial
+nota_de_estado: >-
+  A estimativa α ≈ 2 da segunda rodada não se sustentou: depende de descartar
+  cerca de 20% das bifurcações e de como se mede o diâmetro. Com escolhas
+  razoáveis, α fica entre 2,5 e 4.
+area: biologia vegetal
+tags: [ramificação, regra de Leonardo, escaneamento a laser, TreeQSM]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes:
+  - titulo: Eloy 2011, Leonardo's rule, self-similarity and wind-induced stresses in trees (PRL)
+    url: https://arxiv.org/abs/1105.2591
+    arxiv: "1105.2591"
+    hospedagem: link
+    conferida: false
+  - titulo: Lau et al. 2019, validação de raios de QSM
+    url: https://edepot.wur.nl/472345
+    hospedagem: link
+    conferida: false
+dados:
+  - nome: Wytham Woods TLS + QSMs
+    url: https://zenodo.org/records/7307956
+    doi: 10.5281/zenodo.7307956
+    licenca: CC-BY-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      Com os raios do TreeQSM, galho pai de 5 cm ou mais e descartando as
+      bifurcações em que um filho é mais grosso que o pai, a mediana de α é
+      2,12 (bordo), 2,34 (freixo), 2,02 (carvalho) e 2,74 (aveleira), com 5
+      árvores por espécie.
+    evidencia: Tentativa T2. A auditoria legada AU1 reproduziu os números.
+    nivel: V0
+    estado: registrada
+    tentativa: T2
+    auditorias: [AU1]
+  - id: A2
+    texto: A regra de Leonardo vale com α ≈ 2 nas árvores de Wytham Woods.
+    evidencia: Interpretação de A1.
+    nivel: V0
+    estado: refutada
+    tentativa: T2
+    auditorias: [AU1]
+  - id: A3
+    texto: >-
+      Contando as bifurcações descartadas, as medianas sobem para 2,6–3,7;
+      medindo o diâmetro junto da bifurcação, ficam em 2,9–4,2.
+    evidencia: Recomputação do auditor em AU1.
+    nivel: V0
+    estado: registrada
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: Medidor de árvores aplicado a uma árvore de exemplo do TreeQSM.
+    resultado: >-
+      Em 55–66% das bifurcações um filho sai mais grosso que o pai, então α é
+      dominado por ruído. O download de Wytham Woods foi bloqueado pela rede do
+      ambiente.
+    artefatos:
+      publicos: false
+      nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+  - id: T2
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: >-
+      20 árvores (5 por espécie) extraídas do zip do Zenodo 7307956 sem baixar
+      os 39,5 GB. Dois raios comparados: o do TreeQSM e um remedido da nuvem de
+      pontos.
+    resultado: Ver A1.
+    artefatos:
+      publicos: false
+      nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+becos_sem_saida:
+  - id: B1
+    descricao: >-
+      Concluir que α ≈ 2 a partir dos raios do TreeQSM descartando as
+      bifurcações em que um filho é mais grosso que o pai.
+    motivo: >-
+      O resultado depende de descartar cerca de 20% das bifurcações e da forma
+      de medir o diâmetro; com escolhas razoáveis α fica em 2,5–4.
+    tentativa: T2
+    auditoria: AU1
+auditorias:
+  - id: AU1
+    data: "2026-11-23"
+    protocolo: legado
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    veredito: refuta
+    numeros_recomputados:
+      - medianas de α 2,6–3,7 contando as bifurcações descartadas
+      - medianas de α 2,9–4,2 medindo o diâmetro junto da bifurcação
+    resumo: Os números se reproduzem; a interpretação α ≈ 2 não.
+    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+relacionadas: [RAM-02, RAM-03, RAM-04, RAM-05]
+licenca: CC-BY-4.0

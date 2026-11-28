@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "entry.schema.json",
+  "title": "Entrada do catálogo Faros",
+  "description": "Uma pergunta científica com estado, afirmações, tentativas, becos sem saída e auditorias.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "titulo", "pergunta", "criterio_de_resolucao", "estado", "area", "registrada_em", "afirmacoes", "tentativas", "becos_sem_saida", "auditorias", "licenca"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{2,4}$", "description": "Área + número, ex. RAM-01. Igual ao nome do arquivo."},
+    "titulo": {"type": "string", "minLength": 3, "maxLength": 120},
+    "pergunta": {"type": "string", "minLength": 10, "description": "Enunciado preciso, em uma frase."},
+    "criterio_de_resolucao": {"type": "string", "minLength": 20, "description": "O que conta como resposta, fixado antes de qualquer tentativa."},
+    "estado": {"enum": ["aberta", "parcial", "resolvida", "contestada", "mal-posta"]},
+    "nota_de_estado": {"type": "string", "description": "Uma ou duas frases explicando o estado atual."},
+    "area": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "registrada_em": {"type": "string", "format": "date"},
+    "enunciado_formal": {"type": ["string", "null"], "description": "Link para o enunciado em Lean (necessário para V3 formal)."},
+    "fontes": {"type": "array", "items": {"$ref": "#/$defs/fonte"}},
+    "dados": {"type": "array", "items": {"$ref": "#/$defs/dado"}},
+    "ambiente": {"type": ["string", "null"], "description": "Imagem de contêiner com digest (ex. ghcr.io/x/y@sha256:...)."},
+    "afirmacoes": {"type": "array", "items": {"$ref": "#/$defs/afirmacao"}},
+    "tentativas": {"type": "array", "items": {"$ref": "#/$defs/tentativa"}},
+    "becos_sem_saida": {"type": "array", "items": {"$ref": "#/$defs/beco"}},
+    "auditorias": {"type": "array", "items": {"$ref": "#/$defs/auditoria"}},
+    "relacionadas": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{2,4}$"}, "uniqueItems": true},
+    "licenca": {"const": "CC-BY-4.0"}
+  },
+  "$defs": {
+    "licenca_spdx": {"type": "string", "description": "Identificador SPDX ou 'LicenseRef-<nome>' para licenças próprias."},
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "url", "hospedagem"],
+      "properties": {
+        "titulo": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "doi": {"type": ["string", "null"]},
+        "arxiv": {"type": ["string", "null"]},
+        "openalex": {"type": ["string", "null"]},
+        "licenca": {"$ref": "#/$defs/licenca_spdx"},
+        "hospedagem": {"enum": ["link", "arquivado"]},
+        "conferida": {"type": "boolean", "description": "true se alguém abriu a fonte e confirmou o que a entrada atribui a ela."}
+      }
+    },
+    "dado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nome", "url", "licenca", "hospedagem"],
+      "properties": {
+        "nome": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "doi": {"type": ["string", "null"]},
+        "licenca": {"$ref": "#/$defs/licenca_spdx"},
+        "hospedagem": {"enum": ["link", "arquivado"]},
+        "versao": {"type": ["string", "null"], "description": "Versão, commit ou data do snapshot."},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "agente": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelo", "provedor", "declarado"],
+      "properties": {
+        "modelo": {"type": "string"},
+        "provedor": {"type": "string"},
+        "declarado": {"const": true, "description": "Proveniência de agente é sempre declarada, nunca atestada."}
+      }
+    },
+    "afirmacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "texto", "nivel", "estado", "evidencia"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^A[0-9]+$"},
+        "texto": {"type": "string"},
+        "evidencia": {"type": "string"},
+        "nivel": {"enum": ["V0", "V1", "V2", "V3"]},
+        "estado": {"enum": ["registrada", "em_auditoria", "confirmada", "refutada", "contestada"]},
+        "tentativa": {"type": "string", "pattern": "^T[0-9]+$"},
+        "auditorias": {"type": "array", "items": {"type": "string", "pattern": "^AU[0-9]+$"}}
+      }
+    },
+    "tentativa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "data", "contribuidor", "metodo", "resultado", "artefatos"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^T[0-9]+$"},
+        "data": {"type": "string", "format": "date"},
+        "contribuidor": {"type": "string", "description": "Usuário do GitHub da pessoa responsável."},
+        "agente": {"oneOf": [{"$ref": "#/$defs/agente"}, {"type": "null"}]},
+        "metodo": {"type": "string"},
+        "resultado": {"type": "string"},
+        "artefatos": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["publicos"],
+          "properties": {
+            "publicos": {"type": "boolean"},
+            "url": {"type": ["string", "null"]},
+            "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+            "nota": {"type": "string"}
+          }
+        }
+      }
+    },
+    "beco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "descricao", "motivo"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^B[0-9]+$"},
+        "descricao": {"type": "string", "description": "O que foi tentado ou afirmado."},
+        "motivo": {"type": "string", "description": "Por que não se sustentou."},
+        "evidencia": {"type": "string"},
+        "tentativa": {"type": "string", "pattern": "^T[0-9]+$"},
+        "auditoria": {"type": "string", "pattern": "^AU[0-9]+$"}
+      }
+    },
+    "auditoria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "data", "protocolo", "veredito", "resumo"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^AU[0-9]+$"},
+        "data": {"type": "string", "format": "date"},
+        "protocolo": {"enum": ["faros-v0.1", "legado"], "description": "'legado' = feita antes do protocolo Faros; não conta para subir de nível."},
+        "cega": {"type": "boolean"},
+        "operada_pelo_autor": {"type": "boolean"},
+        "auditor": {"type": ["string", "null"], "description": "Revelado só depois do reveal."},
+        "agente": {"oneOf": [{"$ref": "#/$defs/agente"}, {"type": "null"}]},
+        "veredito": {"enum": ["confirma", "refuta", "com_ressalvas", "inconclusivo"]},
+        "numeros_recomputados": {"type": "array", "items": {"type": "string"}},
+        "resumo": {"type": "string"},
+        "relatorio": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

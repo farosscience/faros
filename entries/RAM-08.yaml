@@ -1,0 +1,35 @@
+id: RAM-08
+titulo: Lemas contra arquivos no Mathlib
+pergunta: >-
+  O grafo de dependências entre declarações (lemas e definições) do Mathlib tem
+  ordem de Strahler e razões de bifurcação diferentes das do grafo de imports
+  entre arquivos, no mesmo commit?
+criterio_de_resolucao: >-
+  Exportar o grafo de declarações do Mathlib num commit fixo; calcular ordem de
+  Strahler e razões de bifurcação nos dois grafos com o mesmo código; comparar
+  cada um com seu próprio nulo que preserva graus. Resolve-se com a comparação
+  recomputada no protocolo Faros.
+estado: aberta
+nota_de_estado: >-
+  Passo sugerido na primeira rodada: arquivos são um substituto grosseiro de
+  lemas. Antes, é preciso definir a "espessura" de um lema (linhas, número de
+  lemas abaixo dele ou número de usos).
+area: matemática formal
+tags: [ramificação, Mathlib, Lean, grafo de declarações]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes: []
+dados:
+  - nome: Mathlib
+    url: https://github.com/leanprover-community/mathlib4
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes: []
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-06, RAM-07]
+licenca: CC-BY-4.0

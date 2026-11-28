@@ -1,0 +1,78 @@
+id: RAM-05
+titulo: Árvores de borda e de interior têm α diferente?
+pergunta: >-
+  Árvores de borda (expostas ao vento) e de interior (abrigadas) em Wytham
+  Woods diferem no expoente α da regra de Leonardo?
+criterio_de_resolucao: >-
+  Classificação borda/interior pelas coordenadas do inventário, definida antes
+  de olhar α; diferença de α com intervalo de confiança, controlando tamanho
+  da árvore e luz; braço de alavanca do vento, não da gravidade; mesmo
+  tratamento de bifurcações nos dois grupos. Resolve-se com a recomputação no
+  protocolo Faros.
+estado: aberta
+nota_de_estado: >-
+  O teste em bordos foi inconclusivo e misturava vento com tamanho e luz.
+  É o teste que separaria a explicação de Eloy (vento) da hidráulica.
+area: biologia vegetal
+tags: [ramificação, vento, biomecânica]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes:
+  - titulo: Eloy 2011, Leonardo's rule, self-similarity and wind-induced stresses in trees (PRL)
+    url: https://arxiv.org/abs/1105.2591
+    arxiv: "1105.2591"
+    hospedagem: link
+    conferida: false
+dados:
+  - nome: Wytham Woods TLS + QSMs
+    url: https://zenodo.org/records/7307956
+    doi: 10.5281/zenodo.7307956
+    licenca: CC-BY-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: Bordos expostos e abrigados não diferem de forma detectável em α (inconclusivo).
+    evidencia: Tentativa T1.
+    nivel: V0
+    estado: contestada
+    tentativa: T1
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: Comparação de α entre bordos expostos e abrigados.
+    resultado: Inconclusivo.
+    artefatos:
+      publicos: false
+      nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+becos_sem_saida:
+  - id: B1
+    descricao: Usar o braço de alavanca da gravidade como substituto do braço do vento.
+    motivo: Não mede a carga do vento, e o teste fica confundido com tamanho e luz.
+    tentativa: T1
+    auditoria: AU1
+auditorias:
+  - id: AU1
+    data: "2026-11-23"
+    protocolo: legado
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - descarte de bifurcações de 23% contra 13% entre os grupos
+    resumo: >-
+      Os números conferem, mas o descarte de bifurcações difere entre os grupos
+      (23% contra 13%); incluídas as bifurcações, aparece diferença. A
+      tendência do R² muda de sinal se calculada por árvore. O teste confunde
+      vento com tamanho e luz e usa o braço da gravidade. Diferenças em α
+      maiores que cerca de 0,35 podem ser descartadas.
+    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+relacionadas: [RAM-01, RAM-04]
+licenca: CC-BY-4.0

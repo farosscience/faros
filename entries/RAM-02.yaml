@@ -1,0 +1,73 @@
+id: RAM-02
+titulo: Sensibilidade de α à janela de medição do diâmetro
+pergunta: >-
+  Quanto o α estimado muda conforme a janela ao longo do galho usada para
+  medir o diâmetro a partir da nuvem de pontos do escaneamento a laser?
+criterio_de_resolucao: >-
+  Curva do α mediano em função da largura e da posição da janela (pelo menos
+  3 larguras), nas mesmas árvores e com código público. Resolve-se quando a
+  curva for recomputada no protocolo Faros e indicar a faixa de janelas sem
+  viés detectável.
+estado: parcial
+nota_de_estado: >-
+  A auditoria mostrou que a faixa 3,1–3,9 obtida com os raios da nuvem é
+  sobretudo viés da janela de medição; uma janela mais apertada não mostrou
+  viés. Falta a curva completa.
+area: biologia vegetal
+tags: [ramificação, método, escaneamento a laser]
+registrada_em: "2026-11-28"
+enunciado_formal: null
+fontes: []
+dados:
+  - nome: Wytham Woods TLS + QSMs
+    url: https://zenodo.org/records/7307956
+    doi: 10.5281/zenodo.7307956
+    licenca: CC-BY-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      Com os raios remedidos da nuvem de pontos, o α mediano é 3,35 (bordo),
+      3,77 (freixo), 3,12 (carvalho) e 3,90 (aveleira). Os raios da nuvem e os
+      do TreeQSM só se aproximam em galhos de 10 cm ou mais.
+    evidencia: Tentativa T1.
+    nivel: V0
+    estado: registrada
+    tentativa: T1
+    auditorias: [AU1]
+  - id: A2
+    texto: >-
+      A faixa 3,1–3,9 obtida com os raios da nuvem é sobretudo viés da janela
+      de medição; uma janela mais apertada não mostra viés.
+    evidencia: Recomputação do auditor em AU1.
+    nivel: V0
+    estado: registrada
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-23"
+    contribuidor: zuimleo
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    metodo: Raio remedido diretamente da nuvem de pontos em 20 árvores (5 por espécie), comparado ao raio do TreeQSM.
+    resultado: Ver A1.
+    artefatos:
+      publicos: false
+      nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+becos_sem_saida: []
+auditorias:
+  - id: AU1
+    data: "2026-11-23"
+    protocolo: legado
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: não registrado (família Claude), provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados: []
+    resumo: A faixa 3,1–3,9 do raio da nuvem é sobretudo viés da janela de medição; uma janela mais apertada não mostrou viés.
+    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+relacionadas: [RAM-01, RAM-03]
+licenca: CC-BY-4.0
