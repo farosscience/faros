@@ -12,9 +12,10 @@ criterio_de_resolucao: >-
   recomputação no protocolo Faros.
 estado: aberta
 nota_de_estado: >-
-  Indício de resposta "não": com um nulo que preserva também quantas vezes cada
-  arquivo é importado, uma auditoria legada obteve a mesma estrutura (A3).
-  Nada passou pelo protocolo Faros; falta a recomputação com 100 nulos.
+  A tentativa T2, pré-registrada e reproduzível, dá "não" pelo critério (A4), em
+  linha com a auditoria legada (A3). Uma auditoria cega confirmou com ressalvas,
+  mas foi operada pelo autor e não conta para o quórum. Falta a auditoria
+  externa para resolver a pergunta.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -26,8 +27,14 @@ dados:
     url: https://github.com/leanprover-community/mathlib4
     licenca: Apache-2.0
     hospedagem: link
-    versao: commit e62b985f
+    versao: commit e62b985f (tentativa T1)
     sha256: null
+  - nome: Mathlib (grafo de imports entre arquivos, tentativa T2)
+    url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
+    sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
 ambiente: null
 afirmacoes:
   - id: A1
@@ -59,6 +66,19 @@ afirmacoes:
     nivel: V0
     estado: registrada
     auditorias: [AU1]
+  - id: A4
+    texto: >-
+      Com o método pré-registrado (Mathlib no commit 02a839bc, raiz
+      NumberTheory.LSeries.ZetaZeros, árvore BFS, 100 nulos que preservam os
+      graus), Ω = 7 e R_b = 3,555 ficam dentro dos intervalos de 97,5% dos nulos
+      ([7, 8] e [3,10; 3,84]). Resposta pelo critério: não. Ressalvas: Ω real
+      coincide com o mínimo da distribuição nula e o teste de Ω tem pouco poder;
+      os nulos alcançam fechos cerca de 66% maiores que o real.
+    evidencia: Tentativa T2; ver analises/RAM-06/RESULTADO.md.
+    nivel: V0
+    estado: registrada
+    tentativa: T2
+    auditorias: [AU2]
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -72,6 +92,22 @@ tentativas:
     artefatos:
       publicos: false
       nota: Scripts ficaram no workspace da conversa de 23/11/2026 e não foram publicados.
+  - id: T2
+    data: "2026-11-28"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Pré-registrada em analises/RAM-06/PREREGISTRO.md antes do cálculo. Grafo
+      de imports do Mathlib (8.742 arquivos, 23.949 arestas), árvore BFS a
+      partir de NumberTheory.LSeries.ZetaZeros, ordem de Strahler e R_b por
+      regressão, contra 100 nulos por trocas de arestas que preservam graus de
+      entrada e saída e uma ordem topológica fixa.
+    resultado: Ver A4. Um bug de leitura de cabeçalhos foi corrigido após a auditoria (desvio registrado); a resposta não mudou.
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-06
+      sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
+      nota: O hash é o do grafo.tsv; o código é medir.py na mesma pasta.
 becos_sem_saida:
   - id: B1
     descricao: >-
@@ -107,5 +143,22 @@ auditorias:
       - α do fecho entre 5,1 e 7,2 conforme a regra de construção da árvore
     resumo: Um nulo justo reproduz a estrutura do Mathlib; a afirmação de ramificação especial não se sustenta.
     relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+  - id: AU2
+    data: "2026-11-28"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - 23.949 arestas; Ω = 7; R_b = 3,555; fecho de 3.420 (regra BFS)
+      - intervalo de R_b nos nulos 3,089–3,865 (gerador numpy); resposta "não"
+    resumo: >-
+      Recomputação independente a partir só do pré-registro confirma a resposta
+      "não". Achou um bug de leitura de cabeçalhos (733 arestas perdidas),
+      corrigido sem mudar a resposta. Ressalvas: Ω no limite inferior dos nulos,
+      fechos dos nulos ~66% maiores, mistura incompleta do nulo.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AUDITORIA.md
 relacionadas: [RAM-07, RAM-08, RAM-10]
 licenca: CC-BY-4.0

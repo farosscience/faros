@@ -13,7 +13,11 @@ estado: aberta
 nota_de_estado: >-
   Condição registrada nos próximos passos revisados do Projeto Ramificação,
   depois da auditoria de 23/11/2026: só vale continuar a frente das provas se
-  houver uma métrica que um nulo preservando os graus não reproduza.
+  houver uma métrica que um nulo preservando os graus não reproduza. Candidata
+  observada em RAM-06 T2, depois do cálculo: o tamanho do fecho da raiz (3.420
+  no Mathlib contra mediana de 5.687 nos nulos). Por ter sido notada depois de
+  olhar os dados, só vale se entrar numa lista pré-registrada e for testada em
+  outras raízes.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, modelo nulo]
 registrada_em: "2026-11-28"

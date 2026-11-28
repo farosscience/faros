@@ -9,7 +9,7 @@ Gerado por `scripts/validate.py --catalogo`. Não edite à mão.
 | [RAM-03](entries/RAM-03.yaml) | O TreeQSM impõe a regra de Leonardo? | aberta | 2 (V0) | 0 | sim |
 | [RAM-04](entries/RAM-04.yaml) | Seiva ou vento explicam a espessura dos galhos? | aberta | 1 (V0) | 0 | sim |
 | [RAM-05](entries/RAM-05.yaml) | Árvores de borda e de interior têm α diferente? | aberta | 1 (V0) | 1 | sim |
-| [RAM-06](entries/RAM-06.yaml) | Leis de Horton no grafo de imports do Mathlib | aberta | 3 (V0) | 2 | sim |
+| [RAM-06](entries/RAM-06.yaml) | Leis de Horton no grafo de imports do Mathlib | aberta | 4 (V0) | 2 | sim |
 | [RAM-07](entries/RAM-07.yaml) | Alguma métrica de ramificação sobrevive ao modelo nulo? | aberta | 0 (—) | 0 | sim |
 | [RAM-08](entries/RAM-08.yaml) | Lemas contra arquivos no Mathlib | aberta | 0 (—) | 0 | sim |
 | [RAM-09](entries/RAM-09.yaml) | Alguém já mediu ramificação em provas formais? | aberta | 1 (V0) | 0 | sim |
