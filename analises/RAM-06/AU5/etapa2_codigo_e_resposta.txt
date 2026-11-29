@@ -1,0 +1,648 @@
+```python
+import os, time, random, heapq, math
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+
+print("CPU count:", os.cpu_count())
+
+# Load graph
+edges_str = []
+nodes_set = set()
+with open('2-grafo.tsv', 'r', encoding='utf-8') as f:
+    for line in f:
+        u, v = line.rstrip('\n').split('\t')
+        edges_str.append((u, v))
+        nodes_set.add(u)
+        nodes_set.add(v)
+
+nodes_sorted = sorted(nodes_set)
+N = len(nodes_sorted)
+node2id = {name: i for i, name in enumerate(nodes_sorted)}
+ROOT_ID = node2id["Mathlib.NumberTheory.LSeries.ZetaZeros"]
+edges_init = [(node2id[u], node2id[v]) for u, v in edges_str]
+E = len(edges_init)
+
+# Kahn topological order: Y before X, lex tie-break
+adj_init = [[] for _ in range(N)]
+rev_init = [[] for _ in range(N)]
+for u, v in edges_init:
+    adj_init[u].append(v)
+    rev_init[v].append(u)
+
+out_deg = [len(adj_init[u]) for u in range(N)]
+heap = [u for u in range(N) if out_deg[u] == 0]
+heapq.heapify(heap)
+topo_order = []
+while heap:
+    v = heapq.heappop(heap)
+    topo_order.append(v)
+    for u in rev_init[v]:
+        out_deg[u] -= 1
+        if out_deg[u] == 0:
+            heapq.heappush(heap, u)
+
+topo_pos = [0] * N
+for idx, u in enumerate(topo_order):
+    topo_pos[u] = idx
+
+SHIFT = 14
+ORIG_EDGE_SET = frozenset((u << SHIFT) | v for u, v in edges_init)
+
+def bfs_and_stats_int(adj_list, root_id, N):
+    parent = [-2] * N
+    parent[root_id] = -1
+    children = [[] for _ in range(N)]
+    level = [root_id]
+    order_nodes = []
+    while level:
+        level.sort()
+        next_level = []
+        for u in level:
+            order_nodes.append(u)
+            nbrs = adj_list[u]
+            if len(nbrs) > 1:
+                nbrs.sort()
+            for v in nbrs:
+                if parent[v] == -2:
+                    parent[v] = u
+                    children[u].append(v)
+                    next_level.append(v)
+        level = next_level
+
+    strahler = [0] * N
+    for u in reversed(order_nodes):
+        ch = children[u]
+        if not ch:
+            strahler[u] = 1
+        else:
+            m = 0
+            cnt = 0
+            for c in ch:
+                s = strahler[c]
+                if s > m:
+                    m = s
+                    cnt = 1
+                elif s == m:
+                    cnt += 1
+            strahler[u] = m + 1 if cnt >= 2 else m
+
+    omega = strahler[root_id]
+    Nk = [0] * (omega + 1)
+    Nk[omega] = 1
+    for u in order_nodes:
+        p = parent[u]
+        if p != -1:
+            su = strahler[u]
+            if strahler[p] > su:
+                Nk[su] += 1
+
+    ks = np.arange(1, omega + 1, dtype=float)
+    ys = np.log(Nk[1:])
+    k_mean = ks.mean()
+    y_mean = ys.mean()
+    b = np.sum((ks - k_mean) * (ys - y_mean)) / np.sum((ks - k_mean) ** 2)
+    Rb = math.exp(-b)
+    return omega, Nk[1:], Rb, len(order_nodes)
+
+def run_one_null(idx):
+    seed = 20261128 + idx
+    rng = random.Random(seed)
+    u_arr = [u for u, v in edges_init]
+    v_arr = [v for u, v in edges_init]
+    edge_set = set(ORIG_EDGE_SET)
+    n_attempts = 10 * E
+    accepted = 0
+    randrange = rng.randrange
+    tpos = topo_pos
+    shift = SHIFT
+    e_add = edge_set.add
+    e_rem = edge_set.remove
+    
+    for _ in range(n_attempts):
+        i = randrange(E)
+        j = randrange(E)
+        if i == j:
+            continue
+        a = u_arr[i]
+        d = v_arr[j]
+        if tpos[d] >= tpos[a]:
+            continue
+        b = v_arr[i]
+        c = u_arr[j]
+        if tpos[b] >= tpos[c]:
+            continue
+        if a == c or b == d:
+            continue
+        e1 = (a << shift) | d
+        if e1 in edge_set:
+            continue
+        e2 = (c << shift) | b
+        if e2 in edge_set:
+            continue
+        e_rem((a << shift) | b)
+        e_rem((c << shift) | d)
+        e_add(e1)
+        e_add(e2)
+        v_arr[i] = d
+        v_arr[j] = b
+        accepted += 1
+
+    adj = [[] for _ in range(N)]
+    for k in range(E):
+        adj[u_arr[k]].append(v_arr[k])
+    omega, Nk, Rb, fecho = bfs_and_stats_int(adj, ROOT_ID, N)
+    orig_overlap = len(edge_set & ORIG_EDGE_SET) / E
+    return idx, omega, Rb, fecho, accepted / n_attempts, orig_overlap
+
+t0 = time.time()
+n_workers = min(os.cpu_count() or 1, 8)
+if n_workers > 1:
+    with ProcessPoolExecutor(max_workers=n_workers) as ex:
+        results = list(ex.map(run_one_null, range(101)))
+else:
+    results = [run_one_null(i) for i in range(101)]
+print(f"101 nulls completed in {time.time() - t0:.2f}s using {n_workers} workers")
+
+real_omega, real_Nk, real_Rb, real_fecho = bfs_and_stats_int(adj_init, ROOT_ID, N)
+print(f"REAL: omega={real_omega}, Nk={real_Nk}, Rb={real_Rb:.6f}, fecho={real_fecho}")
+
+for label, sub in [("i=0..99", results[:100]), ("i=1..100", results[1:101])]:
+    omegas = np.array([r[1] for r in sub])
+    rbs = np.array([r[2] for r in sub])
+    fechos = np.array([r[3] for r in sub])
+    accs = np.array([r[4] for r in sub])
+    overlaps = np.array([r[5] for r in sub])
+    
+    p_om = np.percentile(omegas, [1.25, 98.75])
+    p_rb = np.percentile(rbs, [1.25, 98.75])
+    
+    print(f"\n=== {label} ===")
+    print(f"Omega dist: {dict(zip(*np.unique(omegas, return_counts=True)))}")
+    print(f"Omega 97.5% CI (linear): [{p_om[0]}, {p_om[1]}]")
+    print(f"Omega < real: {np.mean(omegas < real_omega):.4f}, == real: {np.mean(omegas == real_omega):.4f}, > real: {np.mean(omegas > real_omega):.4f}")
+    print(f"Rb 97.5% CI (linear): [{p_rb[0]:.6f}, {p_rb[1]:.6f}]")
+    print(f"Rb min={rbs.min():.6f}, max={rbs.max():.6f}, median={np.median(rbs):.6f}, mean={rbs.mean():.6f}")
+    print(f"Rb < real: {np.mean(rbs < real_Rb):.4f}, <= real: {np.mean(rbs <= real_Rb):.4f}")
+    print(f"Fecho: median={np.median(fechos):.1f}, mean={fechos.mean():.1f}, min={fechos.min()}, max={fechos.max()}")
+    print(f"Acc rate: mean={accs.mean():.4f} (min={accs.min():.4f}, max={accs.max():.4f})")
+    print(f"Orig edge overlap: mean={overlaps.mean():.4f} (min={overlaps.min():.4f}, max={overlaps.max():.4f})")
+
+
+```
+
+```text
+CPU count: 8
+
+
+```
+
+```python
+script = r'''
+import os, time, random, heapq, math, json
+import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+
+# Load graph
+edges_str = []
+nodes_set = set()
+with open('2-grafo.tsv', 'r', encoding='utf-8') as f:
+    for line in f:
+        u, v = line.rstrip('\n').split('\t')
+        edges_str.append((u, v))
+        nodes_set.add(u)
+        nodes_set.add(v)
+
+nodes_sorted = sorted(nodes_set)
+N = len(nodes_sorted)
+node2id = {name: i for i, name in enumerate(nodes_sorted)}
+ROOT_ID = node2id["Mathlib.NumberTheory.LSeries.ZetaZeros"]
+edges_init = [(node2id[u], node2id[v]) for u, v in edges_str]
+E = len(edges_init)
+
+adj_init = [[] for _ in range(N)]
+rev_init = [[] for _ in range(N)]
+for u, v in edges_init:
+    adj_init[u].append(v)
+    rev_init[v].append(u)
+
+# Kahn A: Y before X (out_deg == 0 first, lex tie-break)
+out_deg = [len(adj_init[u]) for u in range(N)]
+heap = [u for u in range(N) if out_deg[u] == 0]
+heapq.heapify(heap)
+topo_A = []
+while heap:
+    v = heapq.heappop(heap)
+    topo_A.append(v)
+    for u in rev_init[v]:
+        out_deg[u] -= 1
+        if out_deg[u] == 0:
+            heapq.heappush(heap, u)
+topo_pos_A = [0] * N
+for idx, u in enumerate(topo_A):
+    topo_pos_A[u] = idx
+
+# Kahn B: X before Y (in_deg == 0 first, lex tie-break) then reversed
+in_deg = [len(rev_init[u]) for u in range(N)]
+heap = [u for u in range(N) if in_deg[u] == 0]
+heapq.heapify(heap)
+topo_B = []
+while heap:
+    u = heapq.heappop(heap)
+    topo_B.append(u)
+    for v in adj_init[u]:
+        in_deg[v] -= 1
+        if in_deg[v] == 0:
+            heapq.heappush(heap, v)
+topo_B.reverse()
+topo_pos_B = [0] * N
+for idx, u in enumerate(topo_B):
+    topo_pos_B[u] = idx
+
+SHIFT = 14
+ORIG_EDGE_SET = frozenset((u << SHIFT) | v for u, v in edges_init)
+
+def bfs_and_stats_int(adj_list, root_id, N):
+    parent = [-2] * N
+    parent[root_id] = -1
+    children = [[] for _ in range(N)]
+    level = [root_id]
+    order_nodes = []
+    while level:
+        level.sort()
+        next_level = []
+        for u in level:
+            order_nodes.append(u)
+            nbrs = adj_list[u]
+            if len(nbrs) > 1:
+                nbrs.sort()
+            for v in nbrs:
+                if parent[v] == -2:
+                    parent[v] = u
+                    children[u].append(v)
+                    next_level.append(v)
+        level = next_level
+
+    strahler = [0] * N
+    for u in reversed(order_nodes):
+        ch = children[u]
+        if not ch:
+            strahler[u] = 1
+        else:
+            m = 0
+            cnt = 0
+            for c in ch:
+                s = strahler[c]
+                if s > m:
+                    m = s
+                    cnt = 1
+                elif s == m:
+                    cnt += 1
+            strahler[u] = m + 1 if cnt >= 2 else m
+
+    omega = strahler[root_id]
+    Nk = [0] * (omega + 1)
+    Nk[omega] = 1
+    for u in order_nodes:
+        p = parent[u]
+        if p != -1:
+            su = strahler[u]
+            if strahler[p] > su:
+                Nk[su] += 1
+
+    ks = np.arange(1, omega + 1, dtype=float)
+    ys = np.log(Nk[1:])
+    k_mean = ks.mean()
+    y_mean = ys.mean()
+    b = np.sum((ks - k_mean) * (ys - y_mean)) / np.sum((ks - k_mean) ** 2)
+    Rb = math.exp(-b)
+    return omega, Nk[1:], Rb, len(order_nodes)
+
+def run_one_null(args):
+    idx, mode = args
+    seed = 20261128 + idx
+    tpos = topo_pos_A if mode in ('py_A', 'np_A', 'py_A_sample') else topo_pos_B
+    u_arr = [u for u, v in edges_init]
+    v_arr = [v for u, v in edges_init]
+    edge_set = set(ORIG_EDGE_SET)
+    n_attempts = 10 * E
+    accepted = 0
+    shift = SHIFT
+    e_add = edge_set.add
+    e_rem = edge_set.remove
+
+    if mode == 'np_A':
+        rng = np.random.default_rng(seed)
+        pairs = rng.integers(0, E, size=(n_attempts, 2))
+        for k in range(n_attempts):
+            i = int(pairs[k, 0])
+            j = int(pairs[k, 1])
+            if i == j:
+                continue
+            a = u_arr[i]
+            d = v_arr[j]
+            if tpos[d] >= tpos[a]:
+                continue
+            b = v_arr[i]
+            c = u_arr[j]
+            if tpos[b] >= tpos[c]:
+                continue
+            if a == c or b == d:
+                continue
+            e1 = (a << shift) | d
+            if e1 in edge_set:
+                continue
+            e2 = (c << shift) | b
+            if e2 in edge_set:
+                continue
+            e_rem((a << shift) | b)
+            e_rem((c << shift) | d)
+            e_add(e1)
+            e_add(e2)
+            v_arr[i] = d
+            v_arr[j] = b
+            accepted += 1
+    else:
+        rng = random.Random(seed)
+        randrange = rng.randrange
+        for _ in range(n_attempts):
+            i = randrange(E)
+            j = randrange(E)
+            if i == j:
+                continue
+            a = u_arr[i]
+            d = v_arr[j]
+            if tpos[d] >= tpos[a]:
+                continue
+            b = v_arr[i]
+            c = u_arr[j]
+            if tpos[b] >= tpos[c]:
+                continue
+            if a == c or b == d:
+                continue
+            e1 = (a << shift) | d
+            if e1 in edge_set:
+                continue
+            e2 = (c << shift) | b
+            if e2 in edge_set:
+                continue
+            e_rem((a << shift) | b)
+            e_rem((c << shift) | d)
+            e_add(e1)
+            e_add(e2)
+            v_arr[i] = d
+            v_arr[j] = b
+            accepted += 1
+
+    adj = [[] for _ in range(N)]
+    for k in range(E):
+        adj[u_arr[k]].append(v_arr[k])
+    omega, Nk, Rb, fecho = bfs_and_stats_int(adj, ROOT_ID, N)
+    orig_overlap = len(edge_set & ORIG_EDGE_SET) / E
+    return idx, omega, Rb, fecho, accepted / n_attempts, orig_overlap
+
+if __name__ == '__main__':
+    print("CPU count:", os.cpu_count())
+    n_workers = min(os.cpu_count() or 1, 8)
+    real_omega, real_Nk, real_Rb, real_fecho = bfs_and_stats_int(adj_init, ROOT_ID, N)
+    print(f"REAL: omega={real_omega}, Nk={real_Nk}, Rb={real_Rb:.6f}, fecho={real_fecho}")
+    
+    all_out = {}
+    for mode in ['py_A', 'py_B', 'np_A']:
+        t0 = time.time()
+        with ProcessPoolExecutor(max_workers=n_workers) as ex:
+            results = list(ex.map(run_one_null, [(i, mode) for i in range(101)]))
+        dt = time.time() - t0
+        all_out[mode] = results
+        print(f"\n================ MODE: {mode} ({dt:.2f}s) ================")
+        for label, sub in [("i=0..99", results[:100]), ("i=1..100", results[1:101])]:
+            omegas = np.array([r[1] for r in sub])
+            rbs = np.array([r[2] for r in sub])
+            fechos = np.array([r[3] for r in sub])
+            accs = np.array([r[4] for r in sub])
+            overlaps = np.array([r[5] for r in sub])
+            p_om = np.percentile(omegas, [1.25, 98.75])
+            p_rb = np.percentile(rbs, [1.25, 98.75])
+            print(f"--- {label} ---")
+            print(f"  Omega dist: {dict(zip(*np.unique(omegas, return_counts=True)))}")
+            print(f"  Omega 97.5% CI: [{p_om[0]:.3f}, {p_om[1]:.3f}] | <real: {np.mean(omegas < real_omega)*100:.1f}%, ==real: {np.mean(omegas == real_omega)*100:.1f}%, >real: {np.mean(omegas > real_omega)*100:.1f}%")
+            print(f"  Rb 97.5% CI: [{p_rb[0]:.4f}, {p_rb[1]:.4f}] | <real: {np.mean(rbs < real_Rb)*100:.1f}%")
+            print(f"  Rb min={rbs.min():.4f}, median={np.median(rbs):.4f}, max={rbs.max():.4f}")
+            print(f"  Fecho: median={np.median(fechos):.1f}, mean={fechos.mean():.1f}, min={fechos.min()}, max={fechos.max()}")
+            print(f"  Acc rate: mean={accs.mean()*100:.2f}% | Orig edges overlap: mean={overlaps.mean()*100:.2f}%")
+    with open('audit_results.json', 'w') as f:
+        json.dump(all_out, f)
+'''
+
+with open('run_audit.py', 'w') as f:
+    f.write(script)
+
+import subprocess, sys
+proc = subprocess.run([sys.executable, 'run_audit.py'], capture_output=True, text=True)
+print(proc.stdout)
+if proc.stderr:
+    print("STDERR:", proc.stderr)
+
+
+```
+
+```text
+CPU count: 8
+REAL: omega=7, Nk=[1647, 372, 103, 26, 6, 2, 1], Rb=3.555083, fecho=3420
+
+================ MODE: py_A (28.54s) ================
+--- i=0..99 ---
+  Omega dist: {7: 63, 8: 37}
+  Omega 97.5% CI: [7.000, 8.000] | <real: 0.0%, ==real: 63.0%, >real: 37.0%
+  Rb 97.5% CI: [3.1003, 3.8402] | <real: 41.0%
+  Rb min=3.0810, median=3.6326, max=3.8427
+  Fecho: median=5687.0, mean=5620.3, min=2310, max=5853
+  Acc rate: mean=18.78% | Orig edges overlap: mean=12.47%
+--- i=1..100 ---
+  Omega dist: {7: 62, 8: 38}
+  Omega 97.5% CI: [7.000, 8.000] | <real: 0.0%, ==real: 62.0%, >real: 38.0%
+  Rb 97.5% CI: [3.1003, 3.8402] | <real: 42.0%
+  Rb min=3.0810, median=3.6301, max=3.8427
+  Fecho: median=5685.0, mean=5619.1, min=2310, max=5853
+  Acc rate: mean=18.78% | Orig edges overlap: mean=12.47%
+
+================ MODE: py_B (33.47s) ================
+--- i=0..99 ---
+  Omega dist: {5: 11, 6: 84, 7: 5}
+  Omega 97.5% CI: [5.000, 7.000] | <real: 95.0%, ==real: 5.0%, >real: 0.0%
+  Rb 97.5% CI: [2.9996, 4.5816] | <real: 44.0%
+  Rb min=2.9591, median=3.5919, max=4.6945
+  Fecho: median=1090.0, mean=1090.8, min=555, max=1698
+  Acc rate: mean=33.74% | Orig edges overlap: mean=6.07%
+--- i=1..100 ---
+  Omega dist: {5: 10, 6: 85, 7: 5}
+  Omega 97.5% CI: [5.000, 7.000] | <real: 95.0%, ==real: 5.0%, >real: 0.0%
+  Rb 97.5% CI: [2.9996, 4.5816] | <real: 44.0%
+  Rb min=2.9591, median=3.5919, max=4.6945
+  Fecho: median=1096.5, mean=1098.7, min=555, max=1698
+  Acc rate: mean=33.74% | Orig edges overlap: mean=6.07%
+
+================ MODE: np_A (19.59s) ================
+--- i=0..99 ---
+  Omega dist: {7: 72, 8: 28}
+  Omega 97.5% CI: [7.000, 8.000] | <real: 0.0%, ==real: 72.0%, >real: 28.0%
+  Rb 97.5% CI: [3.0977, 3.8498] | <real: 30.0%
+  Rb min=3.0697, median=3.6290, max=3.8554
+  Fecho: median=5671.0, mean=5604.7, min=2871, max=5963
+  Acc rate: mean=18.79% | Orig edges overlap: mean=12.49%
+--- i=1..100 ---
+  Omega dist: {7: 72, 8: 28}
+  Omega 97.5% CI: [7.000, 8.000] | <real: 0.0%, ==real: 72.0%, >real: 28.0%
+  Rb 97.5% CI: [3.0977, 3.8498] | <real: 30.0%
+  Rb min=3.0697, median=3.6309, max=3.8554
+  Fecho: median=5668.5, mean=5602.4, min=2871, max=5963
+  Acc rate: mean=18.79% | Orig edges overlap: mean=12.49%
+
+STDERR: OpenBLAS WARNING - could not determine the L2 cache size on this system, assuming 256k
+
+
+
+```
+
+```python
+import heapq, numpy as np
+
+edges_str = []
+nodes_set = set()
+with open('2-grafo.tsv', 'r', encoding='utf-8') as f:
+    for line in f:
+        u, v = line.rstrip('\n').split('\t')
+        edges_str.append((u, v))
+        nodes_set.add(u)
+        nodes_set.add(v)
+
+nodes_sorted = sorted(nodes_set)
+N = len(nodes_sorted)
+node2id = {name: i for i, name in enumerate(nodes_sorted)}
+ROOT_ID = node2id["Mathlib.NumberTheory.LSeries.ZetaZeros"]
+edges_init = [(node2id[u], node2id[v]) for u, v in edges_str]
+
+adj_init = [[] for _ in range(N)]
+rev_init = [[] for _ in range(N)]
+for u, v in edges_init:
+    adj_init[u].append(v)
+    rev_init[v].append(u)
+
+# Kahn A: out_deg == 0 first (Y before X)
+out_deg = [len(adj_init[u]) for u in range(N)]
+heap = [u for u in range(N) if out_deg[u] == 0]
+heapq.heapify(heap)
+topo_A = []
+while heap:
+    v = heapq.heappop(heap)
+    topo_A.append(v)
+    for u in rev_init[v]:
+        out_deg[u] -= 1
+        if out_deg[u] == 0:
+            heapq.heappush(heap, u)
+pos_A = {u: i for i, u in enumerate(topo_A)}
+
+# Kahn B: in_deg == 0 first (X before Y) then reversed
+in_deg = [len(rev_init[u]) for u in range(N)]
+heap = [u for u in range(N) if in_deg[u] == 0]
+heapq.heapify(heap)
+topo_B = []
+while heap:
+    u = heapq.heappop(heap)
+    topo_B.append(u)
+    for v in adj_init[u]:
+        in_deg[v] -= 1
+        if in_deg[v] == 0:
+            heapq.heappush(heap, v)
+topo_B.reverse()
+pos_B = {u: i for i, u in enumerate(topo_B)}
+
+print(f"Total nodes N = {N}")
+print(f"ROOT out_deg = {len(adj_init[ROOT_ID])}, in_deg = {len(rev_init[ROOT_ID])}")
+print(f"ROOT position in Kahn A (Y before X): {pos_A[ROOT_ID]} / {N} ({pos_A[ROOT_ID]/N*100:.1f}%)")
+print(f"ROOT position in Kahn B (X before Y, rev): {pos_B[ROOT_ID]} / {N} ({pos_B[ROOT_ID]/N*100:.1f}%)")
+print(f"Number of nodes before ROOT in Kahn A: {pos_A[ROOT_ID]}")
+print(f"Number of nodes before ROOT in Kahn B: {pos_B[ROOT_ID]}")
+
+# Also check: what is the MAXIMUM possible closure size in Kahn A vs Kahn B?
+# Any reachable node from ROOT must have pos < pos[ROOT]!
+print("Max possible closure in Kahn A (including root):", pos_A[ROOT_ID] + 1)
+print("Max possible closure in Kahn B (including root):", pos_B[ROOT_ID] + 1)
+
+# Also check if there's any difference in mixing / untouched edges vs overlap!
+# In 10*E attempts with acc=18.78%, each edge is touched with prob 2/E per accepted swap.
+# Expected swaps per edge = 2 * (10*E * 0.1878) / E = 3.756
+# Probability an edge is NEVER swapped: exp(-3.756) = 0.0234 (2.34%)!
+# Wait: why is orig_overlap 12.47% when exp(-3.756) is only 2.34%?!
+import math
+print("Theoretical untouched if uniform:", math.exp(-2 * 10 * 0.1878))
+# Because edges near the top/bottom of topological order have MUCH lower swap acceptance probability!
+# Let's check acceptance probability by edge!
+spans_A = [pos_A[u] - pos_A[v] for u, v in edges_init]
+spans_B = [pos_B[u] - pos_B[v] for u, v in edges_init]
+print(f"Edge spans in A: median={np.median(spans_A):.1f}, mean={np.mean(spans_A):.1f}, <100: {np.mean(np.array(spans_A)<100)*100:.1f}%")
+print(f"Edge spans in B: median={np.median(spans_B):.1f}, mean={np.mean(spans_B):.1f}, <100: {np.mean(np.array(spans_B)<100)*100:.1f}%")
+
+
+```
+
+```text
+Total nodes N = 8742
+ROOT out_deg = 2, in_deg = 0
+ROOT position in Kahn A (Y before X): 8709 / 8742 (99.6%)
+ROOT position in Kahn B (X before Y, rev): 6031 / 8742 (69.0%)
+Number of nodes before ROOT in Kahn A: 8709
+Number of nodes before ROOT in Kahn B: 6031
+Max possible closure in Kahn A (including root): 8710
+Max possible closure in Kahn B (including root): 6032
+Theoretical untouched if uniform: 0.023377061854928053
+Edge spans in A: median=160.0, mean=842.9, <100: 46.2%
+Edge spans in B: median=362.0, mean=1460.8, <100: 40.0%
+
+
+```
+
+VEREDITO: com_ressalvas
+
+DIFERENÇAS:
+Na rodada anterior o limite de execuções de código havia interrompido os nulos em 2/100; nesta rodada completei em Python os 100 grafos nulos (mais análises de sensibilidade). Sob a mesma leitura exata do pré-registro usada pelo autor (`random.Random` com sementes `20261128 + i` para `i = 0..99`, Kahn na direção `Y` antes de `X` com desempate lexicográfico e BFS com ordenação lexicográfica por nível), **não há nenhuma diferença numérica**: todos os números do autor são reproduzidos exatamente, casa por casa.
+
+| Grandeza | Autor (`RESULTADO.md`) | Auditoria (`py_A`, `i = 0..99`) | Diferença e causa |
+| --- | --- | --- | --- |
+| Nós / arestas / SHA-256 | 8.742 / 23.949 / confere | 8.742 / 23.949 / confere | Nenhuma (0) |
+| Fecho do Mathlib | 3.420 | 3.420 | Nenhuma (0) |
+| Mathlib BFS (`Ω`; `N_1..N_7`; `R_b`) | 7; 1.647, 372, 103, 26, 6, 2, 1; 3,555 | 7; 1.647, 372, 103, 26, 6, 2, 1; 3,555083 | Nenhuma (arredondamento a 3 casas) |
+| Mathlib DFS (`Ω`; `R_b`) | 7; 3,45 | 7; 3,449959 | Nenhuma (arredondamento a 2 casas) |
+| Nulos `Ω` (IC 97,5% / abaixo / iguais) | 7 a 8 / 0% / 63% | 7 a 8 / 0% / 63% (37% iguais a 8) | Nenhuma (0) |
+| Nulos `R_b` (IC 97,5% / abaixo) | 3,100 a 3,840 / 41% | 3,1003 a 3,8402 / 41% | Nenhuma (arredondamento a 3 casas) |
+| Fecho mediano dos nulos | 5.687 | 5.687,0 | Nenhuma (0) |
+| Taxa média de aceitação das trocas | ~19% | 18,78% | Nenhuma (arredondamento) |
+| Arestas originais mantidas | ~12,5% | 12,47% | Nenhuma (arredondamento) |
+| Decisão pelo critério | não | não | Nenhuma
+
+ |
+
+Quando variamos escolhas deixadas em aberto no pré-registro, surgem diferenças atribuíveis exclusivamente a **ambiguidade do pré-registro** ou **aleatoriedade**, sem alterar a decisão final ("não"):
+
+* **Indexação `i = 1..100` (ambiguidade do pré-registro):** `Ω` passa a 62% iguais a 7 (IC `[7, 8]`), `R_b` mantém IC `[3,1003; 3,8402]` com 42% abaixo do real e fecho mediano `5.685`.
+* **Gerador `numpy.random.default_rng` com `i = 0..99` (aleatoriedade / PRNG não fixado):** `Ω` passa a 72% iguais a 7 e 28% iguais a 8 (IC `[7, 8]`), `R_b` tem IC `[3,0977; 3,8498]` com 30% abaixo do real e fecho mediano `5.671` — variações compatíveis com ruído amostral de 100 realizações.
+* **Direção do algoritmo de Kahn (ambiguidade do pré-registro):** se aplicarmos Kahn no grafo direto `X → Y` (grau de entrada 0 primeiro, desempate lexicográfico) e revertermos a lista — o que também produz uma ordem topológica válida com `Y` antes de `X` — os resultados mudam drasticamente: `Ω` nos nulos vira `{5: 11, 6: 84, 7: 5}` (IC `[5, 7]`, **95% abaixo do real**), `R_b` alarga o IC para `[3,000; 4,582]` (44% abaixo), a aceitação sobe para `33,74%`, a sobreposição com arestas originais cai para `6,07%` e o fecho mediano **desaba de 5.687 para 1.090**. Ainda assim, `Ω = 7` fica na borda superior de `[5, 7]` e a resposta permanece "não".
+* **BFS com fila FIFO sem ordenar cada nível (ambiguidade do pré-registro):** no grafo real, 225 nós trocam de pai, deslocando `R_b` de `3,555` para `3,536` (`Ω = 7` inalterado), o que confirma que o autor implementou a leitura mais fiel (ordenação lexicográfica por nível).
+
+
+
+ERROS OU EXAGEROS DO AUTOR:
+
+* **Erro interpretativo sobre o tamanho do fecho como "padrão real" de localidade:** nas *Ressalvas*, o autor afirma que o fecho mediano dos nulos (5.687, 66% acima dos 3.420 do Mathlib) *"é um padrão real (o Mathlib é mais 'local' que o acaso)"*. Nossa análise de sensibilidade refuta essa interpretação: o efeito (inclusive o seu sinal) é fortemente governado pela ordem topológica fixa escolhida. Na ordem de Kahn usada pelo autor (`Y` antes de `X`), a raiz (`in_deg = 0`) é empurrada para a posição **8.709 de 8.742 (99,6%)**, deixando 8.709 nós elegíveis abaixo dela; na ordem alternativa de Kahn (`X → Y` revertida), a raiz vai para a posição **6.031 de 8.742 (69,0%)** e o fecho mediano dos nulos despenca para **1.090** (68% *menor* que o Mathlib). Logo, o contraste 5.687 vs. 3.420 não demonstra, por si só, que o Mathlib seja "mais local que o acaso".
+* **Exagero na formulação de abertura ("não se distingue de grafos aleatórios que preservam os graus"):** o teste não compara o Mathlib com o ensemble geral de DAGs aleatórios que preservam graus, mas com um subconjunto restrito condicionado a **uma única ordem topológica fixa**, com mistura incompleta e avaliado a partir de **uma única raiz**. Além disso, não rejeitar `H_0` em um teste onde `Ω` tem poder quase nulo (0% dos nulos abaixo do real; intervalo `[7, 8]`) não autoriza concluir que o grafo "não se distingue" — no máximo que o critério pré-registrado não detectou diferença (embora o autor atenue isso depois nas *Ressalvas*, a frase de abertura e a própria afirmação auditada excedem o que o teste sustenta).
+* **Explicação incompleta sobre a mistura do nulo (~12,5% das arestas originais):** com 10 × arestas tentativas e 18,78% de aceitação, cada aresta participaria em média de `3,76` trocas, o que deixaria apenas `e^{-3,76} ≈ 2,3%` das arestas intocadas se a probabilidade de troca fosse homogênea. O resíduo de `12,47%` não se deve apenas ao número de tentativas/taxa média de aceitação, mas sobretudo à **heterogeneidade imposta pela ordem topológica fixa** (46,2% das arestas originais têm vão inferior a 100 posições nessa ordem e raramente encontram pares compatíveis para troca).
+
+
+
+RESSALVAS:
+
+* **Forte dependência da ordem topológica fixa:** o modelo nulo pré-registrado não amostra uniformemente DAGs com os mesmos graus; mudar apenas a direção do algoritmo de Kahn (entre duas leituras válidas do pré-registro) inverte a posição de `Ω = 7` de **0% abaixo** (borda inferior de `[7, 8]`) para **95% abaixo** (borda superior de `[5, 7]`), além de inverter a direção da diferença no fecho. Um modelo nulo que permita reordenar a ordem topológica (verificando aciclicidade diretamente ou amostrando ordens topológicas) é necessário antes de generalizar para "grafos aleatórios que preservam graus".
+
+
+* **Baixíssimo poder estatístico para `Ω`:** por ser inteiro e altamente concentrado (`[7, 8]` na leitura do autor), `Ω = 7` fica no piso absoluto da distribuição nula (0% abaixo, 37% acima) e ainda conta como "dentro" do intervalo fechado.
+* **Escopo da auditoria:** esta auditoria verifica integralmente os cálculos a partir de `grafo.tsv`, mas **não** audita a etapa de construção do grafo a partir do código-fonte do Mathlib nem a correção do bug de `module -- ...` relatado em *Desvios*, pois apenas `PREREGISTRO.md`, `grafo.tsv` e `RESULTADO.md` foram fornecidos.
+* **Generalidade limitada:** o resultado vale estritamente para uma única raiz (`Mathlib.NumberTheory.LSeries.ZetaZeros`) e para a árvore BFS pré-registrada.

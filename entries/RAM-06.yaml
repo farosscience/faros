@@ -10,13 +10,14 @@ criterio_de_resolucao: >-
   nulos que preservam os graus de entrada e saída. Resolve-se "sim" se o valor
   do Mathlib cair fora do intervalo de 95% do nulo e "não" se cair dentro, com
   recomputação no protocolo Faros.
-estado: aberta
+estado: resolvida
 nota_de_estado: >-
-  A tentativa T2, pré-registrada e reproduzível, dá "não" pelo critério (A4), em
-  linha com a auditoria legada (A3). Duas auditorias externas (AU3 e AU4,
-  ambas com modelos OpenAI) reproduziram o resultado e confirmaram com
-  ressalvas: A4 está em V1. Para resolver a pergunta (V2) falta uma terceira
-  auditoria externa concordando, de preferência de outra família de modelos.
+  Resolvida, com resposta "não", no escopo da afirmação A4: três auditorias
+  externas (AU3 e AU4 com GPT, AU5 com Gemini) confirmaram com ressalvas.
+  Piloto com procedimento simplificado: auditores convidados pelo autor, sem
+  sorteio por drand nem commit-reveal formal. A AU5 mostrou que o resultado
+  depende da ordem topológica fixa do nulo; a generalização para nulos sem
+  ordem fixa é a pergunta RAM-11.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -75,12 +76,16 @@ afirmacoes:
       e uma ordem topológica fixa: Ω = 7 e R_b = 3,555 ficam dentro dos
       intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra
       equivalência; vale para estas duas medidas, esta raiz e esta regra de
-      árvore. Ω real coincide com o mínimo da distribuição nula.
-    evidencia: Tentativa T2; ver analises/RAM-06/RESULTADO.md. Reproduzida por AU3 (externa).
-    nivel: V1
-    estado: registrada
+      árvore. Com a outra leitura válida da ordem topológica (Kahn no grafo
+      direto, invertido), a resposta também é "não", mas Ω real passa a ficar
+      acima de 95% dos nulos.
+    evidencia: >-
+      Tentativa T2; ver analises/RAM-06/RESULTADO.md. Confirmada por três
+      auditorias externas cegas, de duas famílias de modelos (AU3, AU4, AU5).
+    nivel: V2
+    estado: confirmada
     tentativa: T2
-    auditorias: [AU2, AU3, AU4]
+    auditorias: [AU2, AU3, AU4, AU5]
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -202,5 +207,27 @@ auditorias:
       nomes diferentes nas duas etapas. Não há link da conversa; a execução foi
       verificada pela reexecução do código.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU4/MEMO.md
-relacionadas: [RAM-07, RAM-08, RAM-10]
+  - id: AU5
+    data: "2026-11-28"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: false
+    auditor: >-
+      Pessoa próxima do autor, sem conhecimento do projeto, seguindo instruções
+      de onde clicar, na conta Gemini do autor e na presença dele
+    agente: {modelo: "Gemini (modo declarado: Neon - Alto)", provedor: Google, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - 23.949 arestas; Ω = 7; N_k = 1647, 372, 103, 26, 6, 2, 1; R_b = 3,555083; fecho = 3.420
+      - "nulos (leitura A): idênticos aos do autor; intervalo de R_b 3,1003–3,8402; resposta \"não\""
+      - "nulos (leitura B de Kahn): Ω em [5, 7], 95% abaixo do real; fecho mediano 1.090; resposta \"não\""
+    resumo: >-
+      Etapa 1 cega reproduziu o grafo real e fixou as escolhas de
+      implementação, mas parou em 2 de 100 nulos por limite de execução. Na
+      etapa 2, depois de ver o resultado, completou os nulos com as escolhas
+      já fixadas e reproduziu exatamente a distribuição do autor; o voto foi
+      aceito por isso, com a ressalva registrada. Achou a ambiguidade da
+      direção de Kahn, confirmada pelo autor.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU5/AUDITORIA-AU5.md
+relacionadas: [RAM-07, RAM-08, RAM-10, RAM-11]
 licenca: CC-BY-4.0

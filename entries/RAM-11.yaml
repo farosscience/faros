@@ -1,0 +1,49 @@
+id: RAM-11
+titulo: O resultado de RAM-06 sobrevive a um nulo sem ordem topológica fixa?
+pergunta: >-
+  A ordem de Strahler e a razão de bifurcação da árvore de imports do Mathlib
+  ficam dentro da distribuição de grafos acíclicos aleatórios que preservam os
+  graus de entrada e saída, quando o modelo nulo não fixa uma ordem topológica?
+criterio_de_resolucao: >-
+  Pré-registrar um modelo nulo que preserve graus e aciclicidade sem fixar uma
+  ordem topológica (por exemplo, trocas de arestas com verificação direta de
+  ciclo, ou amostragem também da ordem topológica), com diagnóstico de mistura
+  fixado antes (número de trocas até a estatística estabilizar). Mesma raiz,
+  mesma regra BFS, mesmas estatísticas e regra de decisão de RAM-06, com todos
+  os detalhes do sorteio fixados no pré-registro. Resolve-se com recomputação
+  no protocolo Faros.
+estado: aberta
+nota_de_estado: >-
+  Nasceu da auditoria AU5 de RAM-06: com duas leituras válidas da ordem
+  topológica, o Ω do Mathlib fica abaixo de 0% ou acima de 95% dos nulos. O
+  resultado de RAM-06 vale para o nulo com ordem fixa; esta pergunta testa se
+  ele generaliza.
+area: matemática formal
+tags: [ramificação, Mathlib, modelo nulo, grafos acíclicos]
+registrada_em: "2026-11-28"
+retroativa: false
+enunciado_formal: null
+fontes: []
+dados:
+  - nome: Mathlib (grafo de imports entre arquivos, mesmo de RAM-06 T2)
+    url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
+    sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      Com a ordem topológica fixa pela leitura A de Kahn, 0% dos nulos têm Ω
+      abaixo do Mathlib e o fecho mediano dos nulos é 5.687; pela leitura B, 95%
+      dos nulos têm Ω abaixo e o fecho mediano é 1.090. A resposta de RAM-06 é
+      "não" nas duas leituras.
+    evidencia: Auditoria AU5 de RAM-06, reexecutada pelo autor (analises/RAM-06/sensibilidade/).
+    nivel: V0
+    estado: registrada
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-06, RAM-07]
+licenca: CC-BY-4.0

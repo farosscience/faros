@@ -1,0 +1,59 @@
+{
+ "mathlib_commit": "02a839bc624a28155c9f37ede1e7945c955633f4",
+ "raiz": "Mathlib.NumberTheory.LSeries.ZetaZeros",
+ "grafo": {
+  "arquivos": 8742,
+  "arestas": 23949,
+  "imports_externos_ignorados": 599,
+  "lacos_descartados": 0
+ },
+ "grafo_tsv_sha256": "2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713",
+ "parametros": {
+  "nulos": 100,
+  "fator_de_trocas": 10,
+  "semente": 20261128
+ },
+ "real_bfs": {
+  "omega": 7,
+  "N_k": {
+   "1": 1647,
+   "2": 372,
+   "3": 103,
+   "4": 26,
+   "5": 6,
+   "6": 2,
+   "7": 1
+  },
+  "R_b": 3.5550829449345085,
+  "tamanho_do_fecho": 3420,
+  "R_b_pouco_informativo": false
+ },
+ "decisao_por_estatistica": {
+  "omega": {
+   "real": 7,
+   "intervalo_97_5": [
+    5.0,
+    7.0
+   ],
+   "fora": false,
+   "fracao_nulos_abaixo": 0.95,
+   "fracao_nulos_iguais": 0.05,
+   "mediana_nulos": 6.0,
+   "n_validos": 100
+  },
+  "R_b": {
+   "real": 3.5550829449345085,
+   "intervalo_97_5": [
+    2.999643719031257,
+    4.581557666805088
+   ],
+   "fora": false,
+   "fracao_nulos_abaixo": 0.44,
+   "fracao_nulos_iguais": 0.0,
+   "mediana_nulos": 3.591935132343221,
+   "n_validos": 100
+  }
+ },
+ "resposta": "não",
+ "nota": "Sensibilidade: ordem topológica pela leitura B (Kahn no grafo direto, invertido). Não é a análise pré-registrada."
+}

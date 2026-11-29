@@ -23,9 +23,9 @@ O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma 
 
 ## Estado do piloto
 
-As 10 primeiras entradas (`RAM-01` a `RAM-10`) vêm do Projeto Ramificação: por que árvores, rios, nervos e provas formais se ramificam de forma parecida.
+As primeiras entradas (`RAM-01` a `RAM-11`) vêm do Projeto Ramificação: por que árvores, rios, nervos e provas formais se ramificam de forma parecida.
 
-**Todas as perguntas estão abertas e todas as afirmações em V0.** As auditorias de 23/11/2026 são marcadas como `legado`: foram cegas, mas operadas pelo próprio autor e feitas antes deste protocolo. Elas não sobem nível nem decidem estado; uma afirmação posta em dúvida por elas fica `questionada`, não `refutada`. As 10 entradas são `retroativas`: o critério de resolução foi escrito depois das tentativas. Os scripts dessas rodadas ainda não são públicos; publicá-los é a primeira tarefa.
+**RAM-06 é a primeira pergunta resolvida** (resposta "não", afirmação em V2, confirmada por três auditorias externas, de duas famílias de modelos). As demais estão abertas. As auditorias de 23/11/2026 são marcadas como `legado`: foram cegas, mas operadas pelo próprio autor e feitas antes deste protocolo. Elas não sobem nível nem decidem estado; uma afirmação posta em dúvida por elas fica `questionada`, não `refutada`. As 10 entradas são `retroativas`: o critério de resolução foi escrito depois das tentativas. Os scripts dessas rodadas ainda não são públicos; publicá-los é a primeira tarefa.
 
 ## Validar localmente
 

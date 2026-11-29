@@ -1,6 +1,6 @@
 # Resultado: RAM-06, tentativa T2
 
-**Resposta pelo critério pré-registrado: não.** Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib, para a raiz escolhida, e os grafos nulos que preservam os graus e uma ordem topológica fixa. Isso não demonstra equivalência entre os grafos nem ausência de organização no Mathlib: vale para estas duas medidas, esta raiz e esta regra de árvore. Afirmação em **V1** (reproduzida por uma auditoria externa); ver a seção Auditorias.
+**Resposta pelo critério pré-registrado: não.** Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib, para a raiz escolhida, e os grafos nulos que preservam os graus e uma ordem topológica fixa. Isso não demonstra equivalência entre os grafos nem ausência de organização no Mathlib: vale para estas duas medidas, esta raiz e esta regra de árvore. Afirmação em **V2**, confirmada por três auditorias externas cegas, de duas famílias de modelos; a pergunta RAM-06 está **resolvida** neste escopo. O piloto usou procedimento simplificado: auditores convidados pelo autor, sem sorteio por drand nem commit-reveal formal.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes do cálculo (commit `af7517d`).
 - Código: [medir.py](medir.py). Para reproduzir: `python medir.py CAMINHO_DO_MATHLIB4`, com o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4`.
@@ -18,10 +18,24 @@ Grafo: 8.742 arquivos e 23.949 arestas de import. Raiz `Mathlib.NumberTheory.LSe
 
 Segmentos por ordem no Mathlib (N_1 … N_7): 1.647, 372, 103, 26, 6, 2, 1. Regra de sensibilidade (árvore DFS): Ω = 7, R_b = 3,45.
 
-## Ressalvas (da auditoria)
+## Sensibilidade à ordem topológica (achado da AU5, confirmado pelo autor)
+
+O pré-registro admite duas ordens topológicas válidas. Todas as execuções acima usam a leitura A (Kahn com as dependências saindo primeiro). Pela leitura B (Kahn no grafo direto, depois invertido), reexecutada pelo autor em [sensibilidade/](sensibilidade/):
+
+| | Leitura A | Leitura B |
+| --- | --- | --- |
+| Ω nos nulos | 7 (63%) ou 8 (37%) | 5 (11%), 6 (84%) ou 7 (5%) |
+| Nulos abaixo do Ω real | 0% | 95% |
+| Intervalo de R_b | 3,100 a 3,840 | 3,000 a 4,582 |
+| Fecho mediano dos nulos | 5.687 | 1.090 |
+| Resposta pelo critério | não | não |
+
+A resposta é a mesma, mas a posição do Mathlib na distribuição nula muda de um extremo ao outro. O resultado vale para o nulo com ordem fixa; se ele generaliza para nulos sem ordem fixa é a pergunta [RAM-11](../../entries/RAM-11.yaml).
+
+## Ressalvas (das auditorias)
 
 - **Ω = 7 é o valor mais comum nos nulos.** Nenhum nulo ficou abaixo de 7, mas 63% empataram com o real (71% na AU4): 7 é a moda e a mediana da distribuição nula, então a posição na borda não indica atipicidade. Como Ω é discreto e o intervalo é [7, 8], só Ω ≤ 6 ou Ω ≥ 9 rejeitaria. Isso descreve a região de rejeição; o poder do teste não foi estimado.
-- **Os fechos têm tamanhos diferentes.** A partir da mesma raiz, os nulos alcançam em mediana 5.687 arquivos, cerca de 66% a mais que os 3.420 do Mathlib. As trocas preservam os graus, mas não o que a raiz alcança. É uma observação exploratória, feita depois de ver os dados e fora do critério pré-registrado; virou candidata a métrica em RAM-07.
+- **Os fechos têm tamanhos diferentes.** A partir da mesma raiz, os nulos alcançam em mediana 5.687 arquivos, cerca de 66% a mais que os 3.420 do Mathlib. As trocas preservam os graus, mas não o que a raiz alcança. Era uma observação exploratória, fora do critério pré-registrado. **A AU5 mostrou que ela não indica localidade**: o contraste inverte de sinal com a outra leitura da ordem topológica (abaixo). Registrada como beco sem saída em RAM-07.
 - **Mistura do nulo.** Com 10 × arestas tentativas e cerca de 19% de aceitação, ~12,5% das arestas originais continuam no lugar. Isso pode aproximar os nulos do grafo real, mas o tamanho desse efeito não foi medido (falta uma análise de convergência).
 - **O nulo tem uma restrição a mais.** Além dos graus, ele preserva uma ordem topológica fixa; a interpretação vale para esse nulo, não para qualquer grafo aleatório.
 - **100 nulos** limitam a precisão dos percentis extremos.
@@ -43,10 +57,11 @@ Trocando apenas `rng.randrange` (duas chamadas) por `rng.sample(range(m), 2)` em
 | AU2 | o autor | Claude Opus 5.5 | com ressalvas | não (operada pelo autor) |
 | AU3 | Clara Garcia, amiga do autor | GPT-6.2 (OpenAI) | com ressalvas | sim |
 | AU4 | Guilherme Cavalini, amigo do autor | GPT-6 (OpenAI) | com ressalvas | sim |
+| AU5 | pessoa próxima do autor, sem conhecimento do projeto, na conta Gemini do autor | Gemini (Google) | com ressalvas | sim, com ressalva de procedimento |
 
 Detalhes em [AUDITORIA.md](AUDITORIA.md) (AU2), [AUDITORIA-AU3.md](AUDITORIA-AU3.md) e na pasta [AU4/](AU4/) (memorando, código, os 100 nulos e as respostas). As três recomputaram tudo com código próprio, a partir só do pré-registro, antes de ver este resultado. O código da AU4 foi executado de novo pelo autor e reproduziu exatamente os números relatados.
 
-Para a afirmação chegar a V2 falta uma terceira auditoria externa concordando, de preferência de outra família de modelos (as duas externas usaram OpenAI).
+Detalhes da AU5 em [AU5/AUDITORIA-AU5.md](AU5/AUDITORIA-AU5.md). A AU5 concluiu os nulos depois de ver este resultado, mas com escolhas de implementação fixadas antes, e reproduziu exatamente a distribuição nula do autor; o voto foi aceito por isso. Com AU3, AU4 e AU5 confirmando, de duas famílias de modelos, a afirmação está em V2.
 
 ## Lições para os próximos pré-registros
 

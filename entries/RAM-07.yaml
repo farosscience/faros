@@ -13,11 +13,8 @@ estado: aberta
 nota_de_estado: >-
   Condição registrada nos próximos passos revisados do Projeto Ramificação,
   depois da auditoria de 23/11/2026: só vale continuar a frente das provas se
-  houver uma métrica que um nulo preservando os graus não reproduza. Candidata
-  observada em RAM-06 T2, depois do cálculo: o tamanho do fecho da raiz (3.420
-  no Mathlib contra mediana de 5.687 nos nulos). Por ter sido notada depois de
-  olhar os dados, só vale se entrar numa lista pré-registrada e for testada em
-  outras raízes.
+  houver uma métrica que um nulo preservando os graus não reproduza. A
+  candidata "tamanho do fecho", notada em RAM-06 T2, caiu: ver B1.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, modelo nulo]
 registrada_em: "2026-11-28"
@@ -34,7 +31,18 @@ dados:
 ambiente: null
 afirmacoes: []
 tentativas: []
-becos_sem_saida: []
+becos_sem_saida:
+  - id: B1
+    descricao: >-
+      Usar o tamanho do fecho da raiz como sinal de que o Mathlib é mais
+      "local" que o acaso (3.420 no Mathlib contra mediana de 5.687 nos nulos
+      de RAM-06 T2).
+    motivo: >-
+      O contraste inverte de sinal conforme a ordem topológica fixa do nulo:
+      com a outra leitura válida de Kahn, o fecho mediano dos nulos é 1.090,
+      menor que o real. A posição da raiz nessa ordem limita o que ela pode
+      alcançar. Achado da auditoria AU5 de RAM-06, confirmado pelo autor.
+    evidencia: analises/RAM-06/sensibilidade/
 auditorias: []
-relacionadas: [RAM-06, RAM-08]
+relacionadas: [RAM-06, RAM-08, RAM-11]
 licenca: CC-BY-4.0
