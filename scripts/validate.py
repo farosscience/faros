@@ -64,7 +64,7 @@ def votos_validos(afirmacao: dict, auds: dict) -> list[dict]:
         a = auds.get(ref)
         if (a and a["protocolo"] == "faros-v0.1" and a.get("cega") is True
                 and a.get("operada_pelo_autor") is False
-                and a["veredito"] in ("confirma", "refuta")):
+                and a["veredito"] in ("confirma", "com_ressalvas", "refuta")):
             votos.append(a)
     return votos
 
@@ -72,7 +72,7 @@ def votos_validos(afirmacao: dict, auds: dict) -> list[dict]:
 def decisao(votos: list[dict]) -> str | None:
     """Aplica a regra do PROTOCOLO: 3 de 3 iguais, ou 4 de 5; com 5 sem maioria de 4, contestada."""
     n = len(votos)
-    c = sum(v["veredito"] == "confirma" for v in votos)
+    c = sum(v["veredito"] in ("confirma", "com_ressalvas") for v in votos)  # ressalvas contam como confirma
     r = n - c
     if n >= 3 and (c == n or (n >= 5 and c >= 4)):
         return "confirmada"
@@ -137,7 +137,7 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
 
         # níveis
         nivel = NIVEIS[a["nivel"]]
-        if nivel == 1 and not any(v["veredito"] == "confirma" for v in votos):
+        if nivel == 1 and not any(v["veredito"] in ("confirma", "com_ressalvas") for v in votos):
             erros.append(f"{a['id']}: V1 exige ao menos uma recomputação confirmada no protocolo Faros")
         if nivel >= 2 and resultado != "confirmada":
             erros.append(f"{a['id']}: {a['nivel']} exige afirmação confirmada pelo quórum")

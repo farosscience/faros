@@ -18,6 +18,7 @@ Uma afirmação + um pacote congelado: dados identificados por hash, código e a
 
 ## Regras de decisão
 
+- **Vereditos** (fixado em 28/11/2026, antes das primeiras auditorias externas): "confirma" e "refuta" são votos; "com ressalvas" conta como **confirma**, e as ressalvas ficam registradas na entrada; "inconclusivo" não é voto e leva à substituição do auditor.
 - **Voto válido** = veredito + número recomputado (ou, se a afirmação não for numérica, o ponto exato que a sustenta ou derruba). Abstenção, voto sem número ou prazo perdido não contam: sorteia-se um substituto.
 - **3 de 3 iguais** → decidida.
 - **Qualquer divergência** → mais 2 auditores. Com 5 votos válidos, 4 decidem. Sem esses 4, a afirmação fica **contestada**, com todos os relatórios públicos. Nunca se tira média.
