@@ -17,7 +17,9 @@ nota_de_estado: >-
   Nasceu da auditoria AU5 de RAM-06. A tentativa T1 dá "não" pela regra
   pré-registrada (A2). O diagnóstico de mistura da T1 não media mistura; a T2,
   com partidas opostas, mostrou que 10 × m basta (A3), e a resposta fica não
-  refutada. Faltam auditorias externas para resolver.
+  refutada. Primeira auditoria externa (AU3, Clara Garcia com GPT-6.2)
+  reproduziu exatamente 3 cadeias sorteadas e a decisão. Faltam duas
+  auditorias externas para resolver.
 area: matemática formal
 tags: [ramificação, Mathlib, modelo nulo, grafos acíclicos]
 registrada_em: "2026-11-28"
@@ -54,7 +56,7 @@ afirmacoes:
     nivel: V0
     estado: registrada
     tentativa: T1
-    auditorias: [AU1]
+    auditorias: [AU1, AU3]
   - id: A3
     texto: >-
       Pelo teste de mistura pré-registrado, 10 × m tentativas são suficientes:
@@ -66,7 +68,7 @@ afirmacoes:
     nivel: V0
     estado: registrada
     tentativa: T2
-    auditorias: [AU2]
+    auditorias: [AU2, AU3]
 tentativas:
   - id: T1
     data: "2026-11-28"
@@ -142,5 +144,22 @@ auditorias:
       convergiram. Ressalvas: fecho muito disperso reduz o poder do teste; S1
       contra S2 tem os p-valores mais baixos.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/mistura/RESULTADO.md
+  - id: AU3
+    data: "2026-11-29"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: false
+    auditor: Clara Garcia (amiga do autor; nome publicado com autorização)
+    agente: {modelo: GPT-6.2, provedor: OpenAI, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - "cadeias sorteadas 93, 29, 89: 24 de 24 valores iguais aos do autor (5 × m e 10 × m)"
+      - "intervalos dos 100 nulos: Ω 5–7, R_b 3,138–4,497; resposta \"não\""
+    resumo: >-
+      Auditoria por amostra: sorteou 3 cadeias, refez do zero com verificação de
+      ciclo própria e bateu número a número; recalculou a decisão. Ressalvas:
+      "10 × m basta" é critério operacional, não prova de convergência; Ω fora
+      do critério de mistura.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU3/AUDITORIA-AU3.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
