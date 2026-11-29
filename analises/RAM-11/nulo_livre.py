@@ -114,3 +114,37 @@ def aciclico(n, arestas) -> bool:
             if entrada[w] == 0:
                 fila.append(w)
     return vistos == n
+
+
+def cadeia_com_pontos(n, arestas_iniciais, ordem_inicial, semente, pontos):
+    """Mesma cadeia de `cadeia`, devolvendo o grafo em cada ponto de `pontos` (número de tentativas)."""
+    rng = random.Random(semente)
+    lista = list(arestas_iniciais)
+    conj = set(lista)
+    od = OrdemDinamica(n, lista, ordem_inicial)
+    m = len(lista)
+    aceitas = 0
+    feitos = 0
+    saida = []
+    for alvo in sorted(pontos):
+        while feitos < alvo:
+            feitos += 1
+            i, j = rng.sample(range(m), 2)
+            (a, b), (c, d) = lista[i], lista[j]
+            if a == c or b == d or a == d or c == b:
+                continue
+            if (a, d) in conj or (c, b) in conj:
+                continue
+            od.remover(a, b)
+            od.remover(c, d)
+            if od.inserir(a, d):
+                if od.inserir(c, b):
+                    conj.difference_update(((a, b), (c, d)))
+                    conj.update(((a, d), (c, b)))
+                    lista[i], lista[j] = (a, d), (c, b)
+                    aceitas += 1
+                    continue
+                od.remover(a, d)
+            assert od.inserir(a, b) and od.inserir(c, d)
+        saida.append((alvo, list(lista), aceitas))
+    return saida

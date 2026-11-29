@@ -1,0 +1,59 @@
+name: RAM-11 teste de mistura
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        conjunto: [S1, S2, S3]
+        parte: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install scipy==1.18.1
+      - name: Rodar cadeias
+        run: python analises/RAM-11/mistura/rodar.py --conjunto ${{ matrix.conjunto }} --parte ${{ matrix.parte }} --partes 4 --processos 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.conjunto }}-${{ matrix.parte }}
+          path: analises/RAM-11/mistura/parte_${{ matrix.conjunto }}_${{ matrix.parte }}.json
+
+  agregar:
+    needs: rodar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install scipy==1.18.1
+      - uses: actions/download-artifact@v4
+        with:
+          path: analises/RAM-11/mistura
+          merge-multiple: true
+      - name: Agregar e aplicar o critério pré-registrado
+        run: python analises/RAM-11/mistura/agregar.py
+      - name: Gravar resultados no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analises/RAM-11/mistura/resultados_mistura.json analises/RAM-11/mistura/parte_*.json
+          git commit -m "RAM-11 T2: resultados do teste de mistura (gerado pelo GitHub Actions, execução ${{ github.run_id }})"
+          git pull --rebase
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-mistura
+          path: analises/RAM-11/mistura/resultados_mistura.json
