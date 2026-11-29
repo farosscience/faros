@@ -187,7 +187,7 @@ auditorias:
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
-    auditor: auditor externo, amigo do autor (nome a publicar com autorização)
+    auditor: Guilherme Cavalini (amigo do autor; nome publicado com autorização)
     agente: {modelo: "GPT-6 Astra Pro na etapa 1; GPT-6.2 declarado no memorando", provedor: OpenAI, declarado: true}
     veredito: com_ressalvas
     numeros_recomputados:

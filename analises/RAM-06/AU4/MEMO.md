@@ -2,6 +2,7 @@
 
 **Data:** 28 de novembro de 2026  
 **Objeto:** reprodução e revisão do resultado científico sobre a ordem de Strahler e a razão de bifurcação de Horton na árvore de imports do Mathlib.  
+**Operador:** Guilherme Cavalini, amigo do autor (nome publicado com autorização).  
 **Modelo responsável pela consolidação e reexecução:** ChatGPT (GPT-6.2).  
 **Veredito:** **COM RESSALVAS** — resposta operacional pré-registrada **“não”**, reproduzida.
 

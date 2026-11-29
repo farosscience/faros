@@ -42,7 +42,7 @@ Trocando apenas `rng.randrange` (duas chamadas) por `rng.sample(range(m), 2)` em
 | --- | --- | --- | --- | --- |
 | AU2 | o autor | Claude Opus 5.5 | com ressalvas | não (operada pelo autor) |
 | AU3 | Clara Garcia, amiga do autor | GPT-6.2 (OpenAI) | com ressalvas | sim |
-| AU4 | auditor externo, amigo do autor | GPT-6 (OpenAI) | com ressalvas | sim |
+| AU4 | Guilherme Cavalini, amigo do autor | GPT-6 (OpenAI) | com ressalvas | sim |
 
 Detalhes em [AUDITORIA.md](AUDITORIA.md) (AU2), [AUDITORIA-AU3.md](AUDITORIA-AU3.md) e na pasta [AU4/](AU4/) (memorando, código, os 100 nulos e as respostas). As três recomputaram tudo com código próprio, a partir só do pré-registro, antes de ver este resultado. O código da AU4 foi executado de novo pelo autor e reproduziu exatamente os números relatados.
 
