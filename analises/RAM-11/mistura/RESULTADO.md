@@ -1,0 +1,41 @@
+# Resultado: RAM-11, tentativa T2 (teste de mistura)
+
+**Pelo critério pré-registrado, 10 × m tentativas são suficientes, e a resposta "não" da T1 fica não refutada pelo teste de mistura.** "Não refutada", não "provada": o teste tem poder limitado. Afirmação em V0; ver Auditoria.
+
+- Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes da execução (commit `d07cf86`) e revisado por uma auditoria cega de desenho antes de rodar.
+- Execução: GitHub Actions, [execução 46220391684](https://github.com/zuimleo/faros/actions/runs/46220391684), 12 tarefas em paralelo, 9 min 13 s, com registro público.
+- Dados brutos: `parte_*.json`; resumo: [resultados_mistura.json](resultados_mistura.json).
+
+## Critério principal (KS de duas amostras; passa se p ≥ 0,01)
+
+| Comparação | R_b | Fecho |
+| --- | --- | --- |
+| S1 em 10 × m contra S2 em 20 × m (mais tentativas) | p = 0,111 | p = 0,078 |
+| S1 em 10 × m contra S3A em 10 × m (partida de fecho grande) | p = 0,804 | p = 0,350 |
+| S1 em 10 × m contra S3B em 10 × m (partida de fecho pequeno) | p = 0,804 | p = 0,173 |
+
+Integridade: as 100 cadeias de S1 em 10 × m reproduzem exatamente a T1.
+
+## A evidência principal: partidas opostas convergem
+
+| | Fecho mediano na partida | Fecho mediano em 10 × m |
+| --- | --- | --- |
+| S3A | 5.695 | 2.622 |
+| S3B | 1.080 | 3.200 |
+| S1 (grafo original) | 3.420 | 2.900 |
+
+Partindo de extremos opostos, as cadeias chegam à faixa de S1, e até cruzam a mediana dela para o lado oposto ao de onde partiram. Sobram cerca de 0,7% das arestas da partida. S3A contra S3B em 10 × m: p = 0,97 (R_b) e 0,11 (fecho).
+
+## Relatado sem efeito na decisão
+
+- Sensibilidade: a regra de decisão de RAM-06 aplicada a S2 em 20 × m também dá "não" (intervalo de Ω de 4 a 7, com 59% abaixo e nenhum acima do real; intervalo de R_b de 3,07 a 4,63).
+- S1 em 5 × m contra S2 em 20 × m: p = 0,37 (R_b), 0,91 (fecho).
+
+## Ressalvas (da auditoria)
+
+- O fecho tem dispersão enorme (de 350 a 5.002), o que reduz o poder do KS com 100 contra 100.
+- Os p-valores de S1 contra S2 são os mais baixos (0,078 no fecho). As medianas de S2 oscilam entre 10 × m e 20 × m (2.637 e 3.208), o que é compatível com ruído numa distribuição tão dispersa, mas é o ponto a vigiar.
+
+## Auditoria
+
+Auditoria cega enxuta, operada pelo autor (não conta para o quórum): recalculou os seis testes e a integridade a partir dos dados brutos, com código próprio. Veredito: **com ressalvas** (as acima); confirma que o critério passa e que "não refutada" é a formulação correta.

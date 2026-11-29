@@ -15,9 +15,9 @@ criterio_de_resolucao: >-
 estado: aberta
 nota_de_estado: >-
   Nasceu da auditoria AU5 de RAM-06. A tentativa T1 dá "não" pela regra
-  pré-registrada (A2), mas o diagnóstico de mistura pré-registrado se mostrou
-  incapaz de medir mistura, então a suficiência de 10 × m tentativas não foi
-  demonstrada. Faltam um diagnóstico de mistura válido e auditorias externas.
+  pré-registrada (A2). O diagnóstico de mistura da T1 não media mistura; a T2,
+  com partidas opostas, mostrou que 10 × m basta (A3), e a resposta fica não
+  refutada. Faltam auditorias externas para resolver.
 area: matemática formal
 tags: [ramificação, Mathlib, modelo nulo, grafos acíclicos]
 registrada_em: "2026-11-28"
@@ -55,6 +55,18 @@ afirmacoes:
     estado: registrada
     tentativa: T1
     auditorias: [AU1]
+  - id: A3
+    texto: >-
+      Pelo teste de mistura pré-registrado, 10 × m tentativas são suficientes:
+      cadeias que partem de grafos com fechos medianos de 5.695 e 1.080 chegam,
+      em 10 × m, à mesma distribuição das cadeias da T1 (seis testes de KS com
+      p de 0,078 a 0,804). A resposta "não" da T1 fica não refutada pelo teste
+      de mistura.
+    evidencia: Tentativa T2; ver analises/RAM-11/mistura/RESULTADO.md.
+    nivel: V0
+    estado: registrada
+    tentativa: T2
+    auditorias: [AU2]
 tentativas:
   - id: T1
     data: "2026-11-28"
@@ -70,6 +82,21 @@ tentativas:
       url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11
       sha256: null
       nota: Código em medir.py e nulo_livre.py; os 100 nulos em resultados.json.
+  - id: T2
+    data: "2026-11-29"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Teste de mistura pré-registrado em analises/RAM-11/mistura/PREREGISTRO.md
+      e revisado por auditoria cega de desenho antes de rodar: S1 (as cadeias da
+      T1), S2 (20 × m) e S3 (partidas extremas tiradas dos nulos de ordem fixa
+      de RAM-06). Executado no GitHub Actions (execução 46220391684).
+    resultado: Ver A3.
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11/mistura
+      sha256: null
+      nota: Registro público da execução em https://github.com/zuimleo/faros/actions/runs/46220391684
 becos_sem_saida:
   - id: B1
     descricao: >-
@@ -98,5 +125,22 @@ auditorias:
       cadeias idênticas às do autor. Código correto e sem desvios. Mostrou que o
       diagnóstico de mistura pré-registrado não mede mistura.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AUDITORIA.md
+  - id: AU2
+    data: "2026-11-29"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - "seis testes KS: R_b 0,111/0,804/0,804; fecho 0,078/0,350/0,173"
+      - "S1 em 10 × m idêntico à T1 nas 100 cadeias"
+    resumo: >-
+      Recalculou critério e integridade a partir dos dados brutos com código
+      próprio. Confirma que o critério passa e que as partidas extremas
+      convergiram. Ressalvas: fecho muito disperso reduz o poder do teste; S1
+      contra S2 tem os p-valores mais baixos.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/mistura/RESULTADO.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0

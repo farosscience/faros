@@ -1,6 +1,6 @@
 # Resultado: RAM-11, tentativa T1
 
-**Resposta pela regra pré-registrada: não.** Com o nulo sem ordem topológica fixa, Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% dos 100 nulos. **Mas a mistura da cadeia não foi demonstrada:** o diagnóstico pré-registrado se mostrou incapaz de medi-la (ver Desvios). A resposta vale sob a hipótese, ainda não testada, de que 10 × m tentativas bastam. Afirmação em V0; a pergunta continua aberta.
+**Resposta pela regra pré-registrada: não.** Com o nulo sem ordem topológica fixa, Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% dos 100 nulos. **Mas a mistura da cadeia não foi demonstrada:** o diagnóstico pré-registrado se mostrou incapaz de medi-la (ver Desvios). **Atualização (T2, 29/11/2026):** um teste de mistura pré-registrado, com partidas opostas, mostrou que 10 × m basta; a resposta fica não refutada. Ver [mistura/RESULTADO.md](mistura/RESULTADO.md). Afirmação em V0; a pergunta continua aberta até as auditorias externas.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes do cálculo (commit `57b421c`).
 - Código: [medir.py](medir.py) e [nulo_livre.py](nulo_livre.py). Para reproduzir: `python medir.py --processos 2` (cerca de 24 min).
