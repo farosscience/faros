@@ -1,0 +1,64 @@
+{
+  "sha256": "2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "vertices": 8742,
+  "edges": 23949,
+  "root": "Mathlib.NumberTheory.LSeries.ZetaZeros",
+  "BFS": {
+    "omega": 7,
+    "N_k": [
+      1647,
+      372,
+      103,
+      26,
+      6,
+      2,
+      1
+    ],
+    "R_b": 3.5550829449345085,
+    "closure": 3420
+  },
+  "DFS": {
+    "omega": 7,
+    "N_k": [
+      1587,
+      295,
+      79,
+      18,
+      6,
+      2,
+      1
+    ],
+    "R_b": 3.449959145732046,
+    "closure": 3420
+  },
+  "null_count": 100,
+  "attempts_total": 23949000,
+  "accepted_total": 4498696,
+  "mean_acceptance": 0.18784483694517518,
+  "mean_retention": 0.12483694517516389,
+  "closure_min": 4456,
+  "closure_median": 5667.5,
+  "closure_max": 5839,
+  "omega_null": {
+    "interval": [
+      7.0,
+      8.0
+    ],
+    "below": 0,
+    "equal": 71,
+    "above": 29,
+    "outside": false
+  },
+  "R_b_null": {
+    "interval": [
+      3.1003636011997933,
+      3.8617472410971247
+    ],
+    "below": 31,
+    "equal": 0,
+    "above": 69,
+    "outside": false
+  },
+  "decision": "não"
+}

@@ -13,10 +13,10 @@ criterio_de_resolucao: >-
 estado: aberta
 nota_de_estado: >-
   A tentativa T2, pré-registrada e reproduzível, dá "não" pelo critério (A4), em
-  linha com a auditoria legada (A3). A primeira auditoria externa (AU3, Clara
-  Garcia com GPT-6.2) reproduziu o resultado e confirmou com ressalvas: A4
-  está em V1. Para resolver a pergunta (V2) faltam mais duas auditorias
-  externas concordando.
+  linha com a auditoria legada (A3). Duas auditorias externas (AU3 e AU4,
+  ambas com modelos OpenAI) reproduziram o resultado e confirmaram com
+  ressalvas: A4 está em V1. Para resolver a pergunta (V2) falta uma terceira
+  auditoria externa concordando, de preferência de outra família de modelos.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -80,7 +80,7 @@ afirmacoes:
     nivel: V1
     estado: registrada
     tentativa: T2
-    auditorias: [AU2, AU3]
+    auditorias: [AU2, AU3, AU4]
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -182,5 +182,25 @@ auditorias:
       exata de valores que o auditor não tinha recebido (os sete N_k, R_b com
       seis casas, fecho).
     relatorio: https://chatgpt.com/share/6b0b7190-0220-83e9-a4b4-6bea08169368
+  - id: AU4
+    data: "2026-11-28"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: false
+    auditor: auditor externo, amigo do autor (nome a publicar com autorização)
+    agente: {modelo: "GPT-6 Astra Pro na etapa 1; GPT-6.2 declarado no memorando", provedor: OpenAI, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - 23.949 arestas; Ω = 7; N_k = 1647, 372, 103, 26, 6, 2, 1; R_b = 3,5550829449; fecho = 3.420
+      - "nulos: intervalo de R_b 3,1004–3,8617; fração abaixo 0,31; resposta \"não\""
+    resumo: >-
+      Recomputação independente, sem ver o resultado, bate número a número no
+      grafo real e dá a mesma resposta. Entregou código, os 100 nulos e um
+      memorando; o autor reexecutou o código e reproduziu tudo exatamente, e
+      mostrou que a diferença nos nulos vem só da função de sorteio. O operador
+      usou instruções próprias de QA no agente. O modelo foi declarado com dois
+      nomes diferentes nas duas etapas. Não há link da conversa; a execução foi
+      verificada pela reexecução do código.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU4/MEMO.md
 relacionadas: [RAM-07, RAM-08, RAM-10]
 licenca: CC-BY-4.0

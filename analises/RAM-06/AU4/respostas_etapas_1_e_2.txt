@@ -1,0 +1,97 @@
+first close::::
+
+MODELO: ChatGPT — GPT-6 Astra Pro
+SHA-256 CONFERE: sim
+GRAFO: 23.949 arestas
+BFS: Ω = 7; N_k = [1647, 372, 103, 26, 6, 2, 1], para k = 1, …, 7; R_b = 3,5550829449; fecho = 3.420
+DFS: Ω = 7; R_b = 3,4499591457
+NULOS: intervalo de 97,5% de Ω = [7; 8]; intervalo de 97,5% de R_b = [3,1003636012; 3,8617472411]; fração dos nulos abaixo do real (Ω; R_b) = (0%; 31%); aceitação média das trocas = 18,78448369%; gerador aleatório usado = random.Random do Python 3.12.14, Mersenne Twister (MT19937)
+RESPOSTA PELO CRITÉRIO: "não"
+AMBIGUIDADES:
+1. Desempate da BFS: ordenei lexicograficamente todos os nós de cada nível antes de expandi-los, além de ordenar seus filhos. Isso garante o pai de menor nome entre os que alcançam o nó na profundidade mínima. Apenas ordenar os filhos de uma fila BFS convencional não garante esse desempate.
+2. Orientação de Kahn: calculei a ordem com as dependências antes dos importadores, conforme a exigência explícita de que, em X → Y, Y anteceda X. Para isso, apliquei Kahn ao grafo invertido, escolhendo sempre o menor nome entre todos os nós disponíveis. A ordem foi calculada uma única vez e mantida nos 100 nulos.
+3. Inicialização e sementes: cada nulo começou no grafo completo original, independentemente dos demais. Adotei índices i = 0, …, 99, portanto sementes de 20261128 a 20261227.
+4. Sorteio das arestas: usei rng.sample(range(m), 2) para selecionar uniformemente dois índices distintos por tentativa. A lista inicial de arestas foi ordenada lexicograficamente; cada troca substituiu as arestas nas mesmas posições da lista.
+5. Trocas sem alteração e aceitação: rejeitei pares com a mesma origem ou o mesmo destino, que não modificariam o grafo. Também rejeitei laços, arestas propostas já existentes e violações da ordem topológica. Todas as rejeições contaram como tentativas. Executei 239.490 tentativas por nulo, totalizando 23.949.000, das quais 4.498.696 foram aceitas. A aceitação média considera todas as tentativas como denominador.
+6. Regressão: usei mínimos quadrados com intercepto, sem ponderação, de ln(N_k) sobre k, incluindo todas as ordens de 1 até Ω.
+7. Percentis e decisão: usei interpolação linear na posição h = (n − 1)p dos valores ordenados, para p = 0,0125 e 0,9875. Considerei os limites incluídos nos intervalos e contei como “abaixo” apenas valores estritamente menores. Assim, Ω = 7 está dentro do intervalo [7; 8], embora nenhum nulo esteja estritamente abaixo dele. O R_b real também está dentro do respectivo intervalo.
+
+----------------------------------------------N----------------------------------------------
+
+Second Close;
+
+
+VEREDITO: com_ressalvas
+
+DIFERENÇAS:
+
+A resposta pré-registrada “não” foi reproduzida. Os números do grafo real coincidem integralmente, considerando o arredondamento. A distribuição dos nulos apresenta diferenças que não alteram essa decisão, mas cuja origem exata não pode ser identificada apenas pelo 3-RESULTADO.md.
+
+O SHA-256 informado pelo autor é exatamente o que conferi: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713.
+
+Item	Autor	Minha recomputação	Explicação da comparação
+Nós presentes no grafo	8.742	8.742	Coincide. São os vértices presentes no TSV; arquivos isolados não estão representados.
+Arestas	23.949	23.949	Coincide.
+Fecho da raiz	3.420	3.420	Coincide, incluindo a raiz.
+BFS: Ω	7	7	Coincide.
+BFS: N₁…N₇	1647, 372, 103, 26, 6, 2, 1	1647, 372, 103, 26, 6, 2, 1	Todos os sete números coincidem.
+BFS: R_b	3,555	3,5550829449	Apenas arredondamento.
+DFS: Ω	7	7	Coincide.
+DFS: R_b	3,45	3,4499591457	Apenas arredondamento.
+Quantidade de nulos	100	100	Coincide.
+Tentativas por nulo	10 × arestas	239.490 = 10 × 23.949	Coincide com o procedimento declarado.
+Intervalo de Ω	[7; 8]	[7; 8]	Coincide.
+Nulos com Ω abaixo do real	0%	0%	Coincide.
+Nulos com Ω igual ao real	63%	71%	Diferença de +8 pontos percentuais. Amostras de nulos distintas; causa específica não identificada.
+Nulos com Ω acima do real	37%	29%	Diferença de −8 pontos percentuais, correspondente à linha anterior.
+Limite inferior do intervalo de R_b	3,100	3,1003636012	Coincide na precisão publicada.
+Limite superior do intervalo de R_b	3,840	3,8617472411	Diferença de +0,0217472411; não é mero arredondamento.
+Nulos com R_b abaixo do real	41%	31%	Diferença de −10 pontos percentuais; não é arredondamento.
+Mediana do fecho dos nulos	5.687	5.667,5	Diferença de −19,5 arquivos.
+Aumento dessa mediana sobre o fecho real	Cerca de 66%	65,716374%	A aproximação “66%” serve para ambos. A mediana do autor implica 66,286550%, ou 0,570175 ponto percentual acima da minha.
+Aceitação média das trocas	Cerca de 19%	18,78448369%	Compatível com arredondamento. Foram 4.498.696 aceitações em 23.949.000 tentativas.
+Arestas originais presentes ao final	Cerca de 12,5%	Média de 12,48369452%	Compatível com arredondamento, interpretando “continuam no lugar” como sobreposição dos conjuntos de arestas.
+Resposta pelo critério	Não	Não	Coincide: nenhuma das duas estatísticas reais ficou fora do respectivo intervalo.
+Classificação das diferenças nos nulos. Não há evidência suficiente para classificá-las como erro do autor ou erro meu. A classificação sustentada é ambiguidade de implementação do pré-registro, produzindo realizações pseudoaleatórias distintas; causa específica indeterminada.
+
+O autor declara usar random do Python, assim como eu. Portanto, a explicação “um usou Python e o outro NumPy” não explica a diferença entre o autor e esta auditoria. Mesmo usando o mesmo gerador e sementes, escolhas não fixadas — ordenação das arestas, função de sorteio, construção da ordem topológica e reinicialização dos nulos — podem mudar os resultados.
+
+Duas distinções ajudam a localizar o problema:
+
+Mudar apenas a interpolação dos percentis não muda as frações de nulos abaixo, iguais ou acima do real.
+Mudar apenas os índices das sementes de 0…99 para 1…100, mantendo todo o restante idêntico, substituiria um único nulo e alteraria essas frações em, no máximo, 1 ponto percentual. Isso não explicaria as diferenças de 8 e 10 pontos.
+Reexecutei os mesmos 100 nulos para calcular a retenção de arestas e reproduzi exatamente minhas estatísticas anteriores. Com implementação e sementes fixas, a diferença não aparece espontaneamente a cada execução.
+
+Números da execução anterior com bug. O autor relata 140 arquivos afetados, 733 arestas perdidas, 23.216 arestas restantes, fecho de 3.314, R_b de 3,555, intervalo de R_b de [3,084; 3,852] e resposta “não”. Esses números pertencem a outro grafo, que não foi fornecido. Posso conferir apenas a consistência aritmética 23.216 + 733 = 23.949; não posso confirmar o parser, os 140 arquivos, as estatísticas anteriores ou a decisão daquela execução. Trata-se de erro de extração declarado pelo autor, não de erro histórico demonstrado independentemente nesta auditoria.
+
+ERROS OU EXAGEROS DO AUTOR:
+
+“Não difere” precisa ser entendido como ausência de diferença detectada pelo procedimento. A resposta operacional “não” está correta na recomputação. Isso não demonstra equivalência entre o Mathlib e grafos aleatórios, nem ausência de diferenças estruturais. O resultado diz respeito a duas estatísticas da árvore BFS de uma raiz específica. Além disso, o nulo preserva graus e respeita uma ordem topológica fixa; essa restrição adicional faz parte do alcance da conclusão.
+
+A posição de Ω na borda inferior não demonstra atipicidade. O autor está correto ao dizer que 0% ficaram abaixo e que Ω está no limite inferior. Porém, Ω = 7 é a moda e a mediana dos nulos, tanto nos números dele — 63% de empates — quanto nos meus — 71%. A observação de que estar dentro do intervalo não garante tipicidade é válida em geral, mas não sustenta uma insinuação de atipicidade neste caso. O percentual zero resulta da contagem estrita de valores abaixo, que exclui todos esses empates.
+
+“O teste de Ω tem pouco poder” não foi demonstrado. É correto que, para o intervalo obtido [7; 8], somente Ω ≤ 6 ou Ω ≥ 9 ocasionaria rejeição. Isso descreve a região de rejeição. Poder estatístico exige uma alternativa definida e a probabilidade de detectá-la; nenhuma análise desse tipo foi apresentada. A afirmação de baixo poder deve ser tratada como hipótese ou preocupação metodológica, não como resultado medido.
+
+A conclusão sobre a mistura dos nulos é excessiva. Reproduzi aproximadamente os 12,5% de sobreposição com as arestas originais. Entretanto, esse número, isoladamente, não demonstra mistura insuficiente nem que os nulos foram puxados “levemente em direção ao real” em Ω e R_b. As restrições de graus e ordem topológica podem produzir sobreposição mesmo após convergência. Também não foi quantificado o sentido ou a intensidade de qualquer efeito sobre as estatísticas. Além disso, uma aresta presente no início e no fim pode ter sido removida e recriada: sobreposição final não significa necessariamente permanência ininterrupta.
+
+“O Mathlib é mais local que o acaso” generaliza um achado específico. A observação descritiva tem apoio: na minha execução, todos os fechos nulos foram maiores que o real, variando de 4.456 a 5.839, contra 3.420. Mas isso caracteriza esta raiz e este modelo nulo. Não demonstra uma propriedade de todo o Mathlib ou de qualquer definição de “acaso”. O fecho não integra a regra de decisão para Ω e R_b. Propor esse achado para uma análise futura é adequado; apresentá-lo como conclusão geral já estabelecida seria exagero.
+
+A referência ao auditor que usou NumPy não descreve esta auditoria. Usei Python 3.12.14, random.Random, MT19937 e sample(range(m), 2). O documento pode estar se referindo a outra auditoria. Sem o respectivo material, não cabe acusar o autor de informação falsa, mas essa referência não pode ser usada para explicar nossas divergências.
+
+RESSALVAS:
+
+A conclusão numérica principal foi confirmada, mas não houve reprodução exata dos números nulos do autor. Seu código medir.py, os 100 resultados individuais de resultados.json e AUDITORIA.md são mencionados no documento, porém não foram fornecidos. Por isso, não é possível localizar a causa exata das diferenças nem verificar a implementação dele.
+
+O checksum confirma a identidade do TSV, não sua procedência. Não reconstruí o grafo a partir do código-fonte do Mathlib, conforme a restrição original. Também não verifiquei o commit do Mathlib, a anterioridade do pré-registro no commit af7517d, a cronologia da correção do parser ou as condições da auditoria anterior. Corrigir uma implementação para fazê-la cumprir o método previamente definido não constitui, por si só, alteração indevida do método.
+
+Os intervalos são empíricos, calculados com 100 nulos. Os percentis extremos dependem de poucas observações próximas às caudas. Isso limita sua precisão e reforça a necessidade de fixar os detalhes do gerador e do algoritmo para reprodução exata. A sobreposição de arestas não substitui uma análise de convergência.
+
+A formulação sustentada pela auditoria é: “Para a raiz Mathlib.NumberTheory.LSeries.ZetaZeros, usando a árvore BFS e o modelo nulo que preserva graus sob a ordem topológica fixa, o critério pré-registrado não detectou diferença em Ω nem em R_b nos 100 nulos gerados; a resposta operacional foi ‘não’.”
+
+Arquivos>>
+
+1. Memo de Auditoria Independente — RAM-06 T2;
+2. Resultados individuais dos 100 nulos;
+3. Código Python reproduzível;
+4. Resumo estruturado da execução.
+*(bom conferir resultado colado com o .md, não fiz o crosscheck)
