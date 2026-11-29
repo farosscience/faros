@@ -20,17 +20,64 @@ nota_de_estado: >-
   Proposta em 28/11/2026. Árvores de mangue crescem em lama mole, sob maré e com
   raízes aéreas, condições diferentes das árvores temperadas de Wytham Woods; se
   α mudar, isso informa o que determina o expoente (vento, água ou
-  sustentação). Primeiro passo: a revisão de literatura.
+  sustentação). A revisão de literatura (T1) não achou α medido nas espécies
+  locais; próximo passo: pré-registrar o protocolo de campo.
 area: ciências do mar
 tags: [ramificação, regra de Leonardo, manguezal, Baixada Santista, trabalho de campo]
 registrada_em: "2026-11-29"
 retroativa: false
 enunciado_formal: null
-fontes: []
+fontes:
+  - titulo: Menezes 2006, Rhizophores in Rhizophora mangle L. (Anais da Academia Brasileira de Ciências 78(2))
+    url: https://doi.org/10.1590/s0001-37652006000200003
+    doi: 10.1590/s0001-37652006000200003
+    hospedagem: link
+    conferida: true
+  - titulo: Méndez-Alonzo et al. 2015, Root biomechanics in Rhizophora mangle (Annals of Botany 115(5))
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4373286
+    hospedagem: link
+    conferida: true
+  - titulo: Magalhães e Seifert 2015, ramificação de caule e raízes em Androstachys johnsonii (Plant and Soil 394)
+    url: https://link.springer.com/doi/10.1007/s11104-015-2527-0
+    hospedagem: link
+    conferida: true
+  - titulo: Jerez Nova 2022, Geometrical Mangrove Models (dissertação, TU Delft)
+    url: https://repository.tudelft.nl/record/uuid:7b6cb673-88e2-45b2-9a30-488575b2e6cd
+    hospedagem: link
+    conferida: true
+  - titulo: Schmiegelow e Gianesella 2014, ausência de zonação no manguezal do estuário de Santos (Brazilian Journal of Oceanography 62(2))
+    url: https://doi.org/10.1590/S1679-87592014058806202
+    doi: 10.1590/S1679-87592014058806202
+    hospedagem: link
+    conferida: true
 dados: []
 ambiente: null
-afirmacoes: []
-tentativas: []
+afirmacoes:
+  - id: A1
+    texto: >-
+      Nos trechos lidos das 9 consultas web e da única consulta que rodou no
+      Consensus (29/11/2026), nenhum trabalho mede α nem publica diâmetros por
+      bifurcação para Rhizophora mangle, Avicennia schaueriana ou Laguncularia
+      racemosa. Pela regra pré-registrada, a pergunta não se resolve pela
+      literatura e segue para o protocolo de campo.
+    evidencia: analises/MAN-01/REVISAO.md, com citações conferidas em AUDITORIA-citacoes.md.
+    nivel: V0
+    estado: registrada
+tentativas:
+  - id: T1
+    data: "2026-11-29"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Busca de literatura pré-registrada em analises/MAN-01/BUSCA-PREREGISTRO.md
+      (9 consultas, busca web e Consensus), antes de executar. Desvio: o
+      Consensus deu limite de uso em 2 consultas e só 1 rodou nessa base.
+    resultado: Ver A1. Citações conferidas por auditoria cega; dez correções aplicadas.
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/MAN-01
+      sha256: null
+      nota: Pré-registro, revisão e relatório da auditoria de citações.
 becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-01, RAM-04, RAM-05]
