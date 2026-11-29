@@ -14,10 +14,10 @@ criterio_de_resolucao: >-
   no protocolo Faros.
 estado: aberta
 nota_de_estado: >-
-  Nasceu da auditoria AU5 de RAM-06: com duas leituras válidas da ordem
-  topológica, o Ω do Mathlib fica abaixo de 0% ou acima de 95% dos nulos. O
-  resultado de RAM-06 vale para o nulo com ordem fixa; esta pergunta testa se
-  ele generaliza.
+  Nasceu da auditoria AU5 de RAM-06. A tentativa T1 dá "não" pela regra
+  pré-registrada (A2), mas o diagnóstico de mistura pré-registrado se mostrou
+  incapaz de medir mistura, então a suficiência de 10 × m tentativas não foi
+  demonstrada. Faltam um diagnóstico de mistura válido e auditorias externas.
 area: matemática formal
 tags: [ramificação, Mathlib, modelo nulo, grafos acíclicos]
 registrada_em: "2026-11-28"
@@ -42,8 +42,61 @@ afirmacoes:
     evidencia: Auditoria AU5 de RAM-06, reexecutada pelo autor (analises/RAM-06/sensibilidade/).
     nivel: V0
     estado: registrada
-tentativas: []
-becos_sem_saida: []
-auditorias: []
+  - id: A2
+    texto: >-
+      Pelo critério pré-registrado, com 100 nulos acíclicos que preservam os
+      graus sem ordem topológica fixa (10 × m tentativas), Ω = 7 e R_b = 3,555
+      do Mathlib ficam dentro dos intervalos de 97,5% ([5, 7] e [3,14; 4,50]).
+      Resposta: não. Ressalvas: a mistura da cadeia não foi demonstrada (o
+      diagnóstico pré-registrado não a mede); Ω real está na borda superior
+      (70% dos nulos abaixo, nenhum acima).
+    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md.
+    nivel: V0
+    estado: registrada
+    tentativa: T1
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-28"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Pré-registrada em analises/RAM-11/PREREGISTRO.md. Trocas de arestas que
+      preservam graus e aciclicidade, com ordem topológica dinâmica (Pearce e
+      Kelly), 10 × m tentativas por nulo, 100 nulos.
+    resultado: Ver A2. O diagnóstico de mistura pré-registrado se mostrou vazio (desvio registrado).
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11
+      sha256: null
+      nota: Código em medir.py e nulo_livre.py; os 100 nulos em resultados.json.
+becos_sem_saida:
+  - id: B1
+    descricao: >-
+      Diagnosticar a mistura comparando nulos que começam em duas ordens
+      topológicas iniciais diferentes.
+    motivo: >-
+      Neste nulo a ordem inicial não influencia a cadeia (a aceitação depende só
+      de haver ciclo), então os dois grupos são apenas sementes diferentes e o
+      teste passa de qualquer jeito.
+    tentativa: T1
+    auditoria: AU1
+auditorias:
+  - id: AU1
+    data: "2026-11-28"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - "nulo i=0: Ω = 6; R_b = 3,5878; fecho = 1.560; 161.995 aceitas (idêntico ao autor)"
+      - "nulo i=50: Ω = 6; R_b = 4,2679; fecho = 3.836; 161.008 aceitas (idêntico ao autor)"
+    resumo: >-
+      Verificação de ciclo implementada do zero por busca direta produziu
+      cadeias idênticas às do autor. Código correto e sem desvios. Mostrou que o
+      diagnóstico de mistura pré-registrado não mede mistura.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AUDITORIA.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
