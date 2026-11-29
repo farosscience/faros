@@ -1,0 +1,55 @@
+id: FAR-01
+titulo: Que tipo de erro cada forma de auditoria encontra?
+pergunta: >-
+  Os erros encontrados nas auditorias do Faros diferem em tipo conforme a forma
+  de auditoria: agente sem contexto operado pelo autor, pessoa externa operando
+  um assistente de IA, ou humano sem IA?
+criterio_de_resolucao: >-
+  Pré-registrar, antes de classificar, um esquema de tipos de achado (por
+  exemplo: bug de código, ambiguidade do método, falha de desenho estatístico,
+  exagero de redação, erro factual, problema de procedimento) e de formas de
+  auditoria. Dois classificadores independentes e cegos à forma de auditoria
+  classificam todos os achados registrados no catálogo; a concordância entre
+  eles é relatada. Resolve-se com pelo menos 30 auditorias classificadas e uma
+  tabela de tipos de achado por forma de auditoria, com intervalos de confiança,
+  recomputada no protocolo Faros.
+estado: aberta
+nota_de_estado: >-
+  Proposta em 28/11/2026. O próprio Faros é o experimento: cada auditoria
+  registrada vira um dado sobre como verificar ciência quando parte do trabalho
+  é feita por agentes de IA. A afirmação A1 é só a lista descritiva dos achados
+  das primeiras 48 horas, antes de qualquer esquema de classificação.
+area: metaciência
+tags: [auditoria, verificação, agentes de IA, metaciência]
+registrada_em: "2026-11-29"
+retroativa: true
+enunciado_formal: null
+fontes: []
+dados:
+  - nome: Registros de auditoria do catálogo Faros (campo auditorias de cada entrada)
+    url: https://github.com/zuimleo/faros/tree/main/entries
+    licenca: CC-BY-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes:
+  - id: A1
+    texto: >-
+      Achados das primeiras auditorias (28–29/11/2026), sem classificação formal:
+      agente sem contexto operado pelo autor achou o bug do leitor de imports
+      (RAM-06 AU2), o diagnóstico de mistura vazio (RAM-11 AU1) e a brecha no
+      desenho do teste de mistura (revisão de desenho da RAM-11 T2); auditor
+      externo com GPT entregou código que permitiu identificar a origem das
+      diferenças nos nulos (RAM-06 AU4); auditora externa com Gemini achou a
+      ambiguidade da direção de Kahn (RAM-06 AU5); as auditorias externas
+      (RAM-06 AU3, AU4, AU5; RAM-11 AU3, AU4) apontaram exageros de redação do
+      autor.
+    evidencia: Campos auditorias das entradas RAM-06 e RAM-11 e os relatórios ligados a eles.
+    nivel: V0
+    estado: registrada
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-06, RAM-11]
+licenca: CC-BY-4.0

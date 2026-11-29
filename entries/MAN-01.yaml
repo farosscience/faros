@@ -1,0 +1,37 @@
+id: MAN-01
+titulo: A regra de Leonardo nos manguezais da Baixada Santista
+pergunta: >-
+  O expoente α da regra de Leonardo (d_pai^α = soma dos d_filho^α) em árvores de
+  manguezal da Baixada Santista difere do de árvores de terra firme medidas com
+  o mesmo protocolo?
+criterio_de_resolucao: >-
+  Primeiro, uma busca de literatura pré-registrada (consultas, bases, data)
+  sobre arquitetura de ramificação e regra de Leonardo em espécies de mangue,
+  publicada nesta entrada; se a literatura já responder, a entrada resolve-se
+  por ela. Se não, um protocolo de campo pré-registrado: espécies (a confirmar
+  as presentes no local), número mínimo de árvores por espécie, forma e posição
+  da medida do diâmetro em cada bifurcação, tratamento das bifurcações em que um
+  filho é mais grosso que o pai, e comparação com α de árvores de terra firme
+  medido pelo mesmo protocolo (por exemplo, o de RAM-01 adaptado). Resolve-se
+  com a diferença de α e seu intervalo de confiança, recomputados no protocolo
+  Faros.
+estado: aberta
+nota_de_estado: >-
+  Proposta em 28/11/2026. Árvores de mangue crescem em lama mole, sob maré e com
+  raízes aéreas, condições diferentes das árvores temperadas de Wytham Woods; se
+  α mudar, isso informa o que determina o expoente (vento, água ou
+  sustentação). Primeiro passo: a revisão de literatura.
+area: ciências do mar
+tags: [ramificação, regra de Leonardo, manguezal, Baixada Santista, trabalho de campo]
+registrada_em: "2026-11-29"
+retroativa: false
+enunciado_formal: null
+fontes: []
+dados: []
+ambiente: null
+afirmacoes: []
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [RAM-01, RAM-04, RAM-05]
+licenca: CC-BY-4.0
