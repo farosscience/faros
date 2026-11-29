@@ -17,9 +17,9 @@ nota_de_estado: >-
   Nasceu da auditoria AU5 de RAM-06. A tentativa T1 dá "não" pela regra
   pré-registrada (A2). O diagnóstico de mistura da T1 não media mistura; a T2,
   com partidas opostas, mostrou que 10 × m basta (A3), e a resposta fica não
-  refutada. Primeira auditoria externa (AU3, Clara Garcia com GPT-6.2)
-  reproduziu exatamente 3 cadeias sorteadas e a decisão. Faltam duas
-  auditorias externas para resolver.
+  refutada. Duas auditorias externas (AU3, Clara Garcia com GPT-6.2; AU4,
+  Gemini) reproduziram exatamente 3 cadeias sorteadas cada e a decisão. Falta
+  uma terceira auditoria externa para resolver.
 area: matemática formal
 tags: [ramificação, Mathlib, modelo nulo, grafos acíclicos]
 registrada_em: "2026-11-28"
@@ -56,10 +56,10 @@ afirmacoes:
     nivel: V1
     estado: registrada
     tentativa: T1
-    auditorias: [AU1, AU3]
+    auditorias: [AU1, AU3, AU4]
   - id: A3
     texto: >-
-      Pelo teste de mistura pré-registrado, 10 × m tentativas são suficientes:
+      Pelo teste de mistura pré-registrado, não se encontrou falta de mistura em 10 × m:
       cadeias que partem de grafos com fechos medianos de 5.695 e 1.080 chegam,
       em 10 × m, à mesma distribuição das cadeias da T1 (seis testes de KS com
       p de 0,078 a 0,804). A resposta "não" da T1 fica não refutada pelo teste
@@ -68,7 +68,7 @@ afirmacoes:
     nivel: V0
     estado: registrada
     tentativa: T2
-    auditorias: [AU2, AU3]
+    auditorias: [AU2, AU3, AU4]
 tentativas:
   - id: T1
     data: "2026-11-28"
@@ -161,5 +161,25 @@ auditorias:
       "10 × m basta" é critério operacional, não prova de convergência; Ω fora
       do critério de mistura.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU3/AUDITORIA-AU3.md
+  - id: AU4
+    data: "2026-11-29"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: false
+    auditor: >-
+      Pessoa próxima do autor, sem conhecimento do projeto, seguindo instruções
+      de onde clicar, na conta Gemini do autor
+    agente: {modelo: "Gemini (modo declarado: Neon - Alto)", provedor: Google, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - "cadeias sorteadas 2, 85, 87: 24 de 24 valores iguais aos do autor (5 × m e 10 × m)"
+      - "intervalos dos 100 nulos: Ω 5–7, R_b 3,138–4,497; resposta \"não\""
+    resumo: >-
+      Auditoria por amostra com verificação de ciclo própria; bateu número a
+      número e recalculou a decisão. Uma mensagem neutra de continuação
+      ("pode rodar agora") foi enviada na etapa 1, antes do contato com o
+      resultado. Ressalvas: "10 × m basta" era forte demais; o KS com 100
+      contra 100 só reprova diferenças grandes. Redação corrigida.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU4/AUDITORIA-AU4.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0

@@ -1,6 +1,6 @@
 # Resultado: RAM-11, tentativa T1
 
-**Resposta pela regra pré-registrada: não.** Com o nulo sem ordem topológica fixa, Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% dos 100 nulos. **Mas a mistura da cadeia não foi demonstrada:** o diagnóstico pré-registrado se mostrou incapaz de medi-la (ver Desvios). **Atualização (T2, 29/11/2026):** um teste de mistura pré-registrado, com partidas opostas, mostrou que 10 × m basta; a resposta fica não refutada. Ver [mistura/RESULTADO.md](mistura/RESULTADO.md). Afirmação em V0; a pergunta continua aberta até as auditorias externas.
+**Resposta pela regra pré-registrada: não.** Com o nulo sem ordem topológica fixa, Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% dos 100 nulos. **Mas a mistura da cadeia não foi demonstrada:** o diagnóstico pré-registrado se mostrou incapaz de medi-la (ver Desvios). **Atualização (T2, 29/11/2026):** um teste de mistura pré-registrado, com partidas opostas, não encontrou falta de mistura em 10 × m (critério operacional cumprido); a resposta fica não refutada. Ver [mistura/RESULTADO.md](mistura/RESULTADO.md). Afirmação em V0; a pergunta continua aberta até as auditorias externas.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes do cálculo (commit `57b421c`).
 - Código: [medir.py](medir.py) e [nulo_livre.py](nulo_livre.py). Para reproduzir: `python medir.py --processos 2` (cerca de 24 min).
@@ -15,14 +15,14 @@
 
 - Ω nos nulos: 6 (67), 7 (30), 5 (2), 4 (1).
 - Aceitação média das trocas: 67,3%. Arestas originais que sobram no fim: 0,65% (contra 12,5% no nulo com ordem fixa de RAM-06).
-- Fecho dos nulos: de 350 a 5.002, mediana 2.900; o do Mathlib (3.420) fica acima de 70% deles. Não entra na regra de decisão.
+- Fecho dos nulos: de 350 a 5.002, mediana 2.899,5; o do Mathlib (3.420) fica acima de 70% deles. Não entra na regra de decisão.
 
 ## Comparação com RAM-06
 
 | | RAM-06, ordem fixa A | RAM-06, ordem fixa B | RAM-11, sem ordem fixa |
 | --- | --- | --- | --- |
 | Nulos abaixo do Ω real | 0% | 95% | 70% |
-| Fecho mediano dos nulos | 5.687 | 1.090 | 2.900 |
+| Fecho mediano dos nulos | 5.687 | 1.090 | 2.899,5 |
 | Resposta | não | não | não |
 
 Sem ordem fixa, o nulo fica entre os dois extremos de RAM-06. A resposta "não" se mantém nas três versões.

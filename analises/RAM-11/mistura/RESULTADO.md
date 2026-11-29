@@ -1,6 +1,8 @@
 # Resultado: RAM-11, tentativa T2 (teste de mistura)
 
-**Pelo critério pré-registrado, 10 × m tentativas são suficientes, e a resposta "não" da T1 fica não refutada pelo teste de mistura.** "Não refutada", não "provada": o teste tem poder limitado. Afirmação em V0; ver Auditoria.
+**O critério operacional pré-registrado foi cumprido: o teste não encontrou falta de mistura em 10 × m, e a resposta "não" da T1 fica não refutada.** Isso não prova que 10 × m basta: com 100 contra 100 e α = 0,01, o KS só reprova diferenças grandes (distância máxima entre as distribuições acumuladas de 0,23 ou mais).
+
+Desenho resumido: S1 = as 100 cadeias da T1 (sementes 20261128 + i); S2 = 100 cadeias novas com 20 × m (sementes 20271128 + i); S3 = 100 cadeias de 10 × m, 50 partindo de nulos de ordem fixa A (S3A) e 50 de ordem fixa B (S3B) de RAM-06. Detalhes no pré-registro. Afirmação em V0; ver Auditoria.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes da execução (commit `d07cf86`) e revisado por uma auditoria cega de desenho antes de rodar.
 - Execução: GitHub Actions, [execução 46220391684](https://github.com/zuimleo/faros/actions/runs/46220391684), 12 tarefas em paralelo, 9 min 13 s, com registro público.
@@ -22,7 +24,7 @@ Integridade: as 100 cadeias de S1 em 10 × m reproduzem exatamente a T1.
 | --- | --- | --- |
 | S3A | 5.695 | 2.622 |
 | S3B | 1.080 | 3.200 |
-| S1 (grafo original) | 3.420 | 2.900 |
+| S1 (grafo original) | 3.420 | 2.899,5 |
 
 Partindo de extremos opostos, as cadeias chegam à faixa de S1, e até cruzam a mediana dela para o lado oposto ao de onde partiram. Sobram cerca de 0,7% das arestas da partida. S3A contra S3B em 10 × m: p = 0,97 (R_b) e 0,11 (fecho).
 
@@ -34,8 +36,11 @@ Partindo de extremos opostos, as cadeias chegam à faixa de S1, e até cruzam a 
 ## Ressalvas (da auditoria)
 
 - O fecho tem dispersão enorme (de 350 a 5.002), o que reduz o poder do KS com 100 contra 100.
-- Os p-valores de S1 contra S2 são os mais baixos (0,078 no fecho). As medianas de S2 oscilam entre 10 × m e 20 × m (2.637 e 3.208), o que é compatível com ruído numa distribuição tão dispersa, mas é o ponto a vigiar.
+- Os p-valores de S1 contra S2 são os mais baixos (0,078 no fecho): sinal limítrofe, segundo a AU4. As medianas de S2 oscilam entre 10 × m e 20 × m (2.637 e 3.208), o que é compatível com ruído numa distribuição tão dispersa, mas é o ponto a vigiar.
 
-## Auditoria
+## Auditorias
+
+Auditorias externas por amostra: [AU3](../AU3/AUDITORIA-AU3.md) (Clara Garcia, GPT-6.2) e [AU4](../AU4/AUDITORIA-AU4.md) (Gemini), ambas com ressalvas, ambas com as 3 cadeias sorteadas idênticas às do autor.
+
 
 Auditoria cega enxuta, operada pelo autor (não conta para o quórum): recalculou os seis testes e a integridade a partir dos dados brutos, com código próprio. Veredito: **com ressalvas** (as acima); confirma que o critério passa e que "não refutada" é a formulação correta.
