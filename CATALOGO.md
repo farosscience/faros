@@ -14,4 +14,4 @@ Gerado por `scripts/validate.py --catalogo`. Não edite à mão.
 | [RAM-08](entries/RAM-08.yaml) | Lemas contra arquivos no Mathlib | aberta | 0 (—) | 0 | sim |
 | [RAM-09](entries/RAM-09.yaml) | Alguém já mediu ramificação em provas formais? | aberta | 1 (V0) | 0 | sim |
 | [RAM-10](entries/RAM-10.yaml) | Rios reais contra redes aleatórias | aberta | 1 (V0) | 0 | sim |
-| [RAM-11](entries/RAM-11.yaml) | O resultado de RAM-06 sobrevive a um nulo sem ordem topológica fixa? | aberta | 3 (V0) | 1 | não |
+| [RAM-11](entries/RAM-11.yaml) | O resultado de RAM-06 sobrevive a um nulo sem ordem topológica fixa? | aberta | 3 (V1) | 1 | não |

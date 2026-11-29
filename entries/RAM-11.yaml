@@ -52,8 +52,8 @@ afirmacoes:
       Resposta: não. Ressalvas: a mistura da cadeia não foi demonstrada (o
       diagnóstico pré-registrado não a mede); Ω real está na borda superior
       (70% dos nulos abaixo, nenhum acima).
-    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md.
-    nivel: V0
+    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra pela AU3 (externa).
+    nivel: V1
     estado: registrada
     tentativa: T1
     auditorias: [AU1, AU3]
