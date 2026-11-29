@@ -13,9 +13,9 @@ criterio_de_resolucao: >-
 estado: aberta
 nota_de_estado: >-
   A tentativa T2, pré-registrada e reproduzível, dá "não" pelo critério (A4), em
-  linha com a auditoria legada (A3). Uma auditoria cega confirmou com ressalvas,
-  mas foi operada pelo autor e não conta para o quórum. Falta a auditoria
-  externa para resolver a pergunta.
+  linha com a auditoria legada (A3). Primeira auditoria externa (AU3, GPT-6.2)
+  confirma com ressalvas; conta para o quórum assim que o link da conversa
+  confirmar a execução do código. Para resolver a pergunta faltam mais duas.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -68,17 +68,18 @@ afirmacoes:
     auditorias: [AU1]
   - id: A4
     texto: >-
-      Com o método pré-registrado (Mathlib no commit 02a839bc, raiz
-      NumberTheory.LSeries.ZetaZeros, árvore BFS, 100 nulos que preservam os
-      graus), Ω = 7 e R_b = 3,555 ficam dentro dos intervalos de 97,5% dos nulos
-      ([7, 8] e [3,10; 3,84]). Resposta pelo critério: não. Ressalvas: Ω real
-      coincide com o mínimo da distribuição nula e o teste de Ω tem pouco poder;
-      os nulos alcançam fechos cerca de 66% maiores que o real.
+      Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b
+      entre a árvore BFS do Mathlib (commit 02a839bc, raiz
+      NumberTheory.LSeries.ZetaZeros) e 100 grafos nulos que preservam os graus
+      e uma ordem topológica fixa: Ω = 7 e R_b = 3,555 ficam dentro dos
+      intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra
+      equivalência; vale para estas duas medidas, esta raiz e esta regra de
+      árvore. Ω real coincide com o mínimo da distribuição nula.
     evidencia: Tentativa T2; ver analises/RAM-06/RESULTADO.md.
     nivel: V0
     estado: registrada
     tentativa: T2
-    auditorias: [AU2]
+    auditorias: [AU2, AU3]
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -160,5 +161,22 @@ auditorias:
       corrigido sem mudar a resposta. Ressalvas: Ω no limite inferior dos nulos,
       fechos dos nulos ~66% maiores, mistura incompleta do nulo.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AUDITORIA.md
+  - id: AU3
+    data: "2026-11-28"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: false
+    auditor: operadora externa, amiga do autor (nome a publicar com autorização)
+    agente: {modelo: GPT-6.2, provedor: OpenAI, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - 23.949 arestas; Ω = 7; N_k = 1647, 372, 103, 26, 6, 2, 1; R_b = 3,555083; fecho = 3.420
+      - "nulos: intervalo de R_b 3,046–3,836; fração abaixo 0,44; resposta \"não\""
+    resumo: >-
+      Recomputação independente, sem ver o resultado, bate número a número no
+      grafo real e dá a mesma resposta. Diferenças pequenas nos nulos. Apontou
+      cinco exageros de redação, todos corrigidos. Pendente: o auditor disse
+      não ter registro verificável da execução; aguarda-se o link da conversa.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AUDITORIA-AU3.md
 relacionadas: [RAM-07, RAM-08, RAM-10]
 licenca: CC-BY-4.0
