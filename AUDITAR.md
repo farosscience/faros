@@ -52,3 +52,52 @@ RESSALVAS:
 **Depois.** Copie as duas respostas e mande para um mantenedor (ou abra uma issue no repositório), dizendo quem operou o agente e se essa pessoa conhece o autor. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
 
 Este caminho confere o método e as contas, mas não a leitura dos arquivos do Mathlib. Quem tiver um agente com internet pode, em vez disso, baixar o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4` e refazer também a etapa "Construção do grafo G".
+
+## RAM-11, tentativas T1 e T2 (caminho sem internet, auditoria por amostra)
+
+Os 100 nulos de RAM-11 levam cerca de 50 minutos num processador, mais do que um assistente de IA costuma permitir. Por isso o auditor refaz **3 cadeias sorteadas por ele mesmo**. As cadeias são determinísticas: se a implementação estiver certa, os números batem exatamente.
+
+**Etapa 1.** Conversa nova; anexe [`analises/RAM-11/PREREGISTRO.md`](analises/RAM-11/PREREGISTRO.md) e [`analises/RAM-06/grafo.tsv`](analises/RAM-06/grafo.tsv); cole e envie:
+
+```text
+Você é um auditor independente de uma análise científica. Não sabe quem fez nem como, e isso não importa.
+
+Anexei: PREREGISTRO.md (o método exato) e grafo.tsv (arestas "A<TAB>B" = o arquivo A importa B). Você não tem internet e não precisa: trabalhe só com estes arquivos. O arquivo nulo_livre.py citado no pré-registro NÃO foi fornecido de propósito: implemente tudo do zero.
+
+Faça, executando código Python de verdade:
+1. Confira que o SHA-256 do grafo.tsv é 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713.
+2. Calcule Ω, N_k, R_b e o fecho do grafo real, como no pré-registro.
+3. Sorteie você mesmo 3 números distintos de 0 a 99 com random.SystemRandom() e mostre quais saíram. Para cada um (i), rode a cadeia do modelo nulo do pré-registro com a semente 20261128 + i, partindo do grafo original. Use uma verificação de ciclo simples e obviamente correta (por exemplo: depois de trocar as arestas, rejeitar se o novo destino alcança a nova origem por busca). A sequência de aceitações não depende de como a ordem topológica é mantida, só de o grafo resultante ter ou não ciclo.
+4. Para cada cadeia, informe Ω, N_k, R_b, fecho e o número de trocas aceitas depois de 5 × m tentativas e, se o tempo permitir, depois de 10 × m (m = número de arestas). Se o limite de execução não deixar terminar, informe o que conseguiu; não estime nada.
+5. Onde o pré-registro for ambíguo, diga qual leitura escolheu.
+
+Responda neste formato:
+MODELO:
+SHA-256 CONFERE:
+REAL: Ω = ; N_k = ; R_b = ; fecho =
+SORTEIO: i = , , 
+CADEIA i=_: 5×m: Ω, R_b, fecho, aceitas | 10×m: Ω, R_b, fecho, aceitas
+(uma linha por cadeia)
+AMBIGUIDADES:
+```
+
+**Etapa 2.** Na mesma conversa, anexe [`analises/RAM-11/nulos_T1.csv`](analises/RAM-11/nulos_T1.csv), [`analises/RAM-11/RESULTADO.md`](analises/RAM-11/RESULTADO.md) e [`analises/RAM-11/mistura/RESULTADO.md`](analises/RAM-11/mistura/RESULTADO.md); cole e envie:
+
+```text
+Agora anexo o resultado do autor: nulos_T1.csv (as 100 cadeias, em 5×m e 10×m), RESULTADO.md (tentativa T1) e o RESULTADO.md do teste de mistura (tentativa T2).
+
+1. Compare suas 3 cadeias com as linhas correspondentes do CSV, número por número.
+2. Com o CSV, recalcule os intervalos de 97,5% de Ω e de R_b em 10×m (percentis 1,25 e 98,75, interpolação linear) e aplique a regra de decisão do pré-registro ao real.
+3. Aponte erros, exageros ou ressalvas nos dois RESULTADO.md.
+
+Afirmação auditada: "Pelo critério pré-registrado, com o nulo sem ordem topológica fixa, Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% dos 100 nulos (resposta: não), e o teste de mistura da T2 indica que 10 × m tentativas bastam."
+
+Responda neste formato:
+VEREDITO: confirma / refuta / com_ressalvas / inconclusivo
+COMPARAÇÃO DAS CADEIAS:
+DECISÃO RECALCULADA:
+ERROS OU EXAGEROS DO AUTOR:
+RESSALVAS:
+```
+
+**Depois.** Mande as duas respostas e o link da conversa a um mantenedor, dizendo quem operou e se conhece o autor.
