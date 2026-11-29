@@ -70,6 +70,7 @@ Faça, executando código Python de verdade:
 3. Sorteie você mesmo 3 números distintos de 0 a 99 com random.SystemRandom() e mostre quais saíram. Para cada um (i), rode a cadeia do modelo nulo do pré-registro com a semente 20261128 + i, partindo do grafo original. Use uma verificação de ciclo simples e obviamente correta (por exemplo: depois de trocar as arestas, rejeitar se o novo destino alcança a nova origem por busca). A sequência de aceitações não depende de como a ordem topológica é mantida, só de o grafo resultante ter ou não ciclo.
 4. Para cada cadeia, informe Ω, N_k, R_b, fecho e o número de trocas aceitas depois de 5 × m tentativas e, se o tempo permitir, depois de 10 × m (m = número de arestas). Se o limite de execução não deixar terminar, informe o que conseguiu; não estime nada.
 5. Onde o pré-registro for ambíguo, diga qual leitura escolheu.
+6. Ao final, gere para download dois arquivos: o código Python completo que você executou (auditoria.py) e seus resultados (resultados.json), para que qualquer pessoa possa rodar de novo e conferir.
 
 Responda neste formato:
 MODELO:
