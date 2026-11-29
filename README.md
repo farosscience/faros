@@ -19,6 +19,7 @@ O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma 
 - **Becos sem saída são conhecimento** e ficam registrados com o motivo da falha.
 - Nenhuma afirmação sobe de nível sem passar pelo [protocolo de auditoria](PROTOCOLO.md).
 - O catálogo atual está em [`CATALOGO.md`](CATALOGO.md).
+- Quer ajudar conferindo? Veja [`AUDITAR.md`](AUDITAR.md): dá para auditar com um assistente de IA, sem saber programar.
 
 ## Estado do piloto
 
