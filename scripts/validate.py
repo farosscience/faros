@@ -21,6 +21,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ENTRADAS = RAIZ / "entries"
 SCHEMA = RAIZ / "schema" / "entry.schema.json"
 CATALOGO = RAIZ / "CATALOGO.md"
+AUDITORES = RAIZ / "AUDITORES.md"
 
 LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0"}
 NIVEIS = {"V0": 0, "V1": 1, "V2": 2, "V3": 3}
@@ -196,18 +197,69 @@ def gerar_catalogo(entradas: dict) -> str:
         "",
         "Gerado por `scripts/validate.py --catalogo`. Não edite à mão.",
         "",
-        "| id | Pergunta | Estado | Afirmações (nível máximo) | Becos sem saída | Retroativa |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "A coluna **Precisa de auditor** lista as afirmações que já têm votos válidos mas",
+        "ainda não chegaram a uma decisão (regra 3 de 3, ou 4 de 5). Para auditar, veja",
+        "[AUDITAR.md](AUDITAR.md). Quem já auditou está em [AUDITORES.md](AUDITORES.md).",
+        "",
+        "| id | Pergunta | Estado | Afirmações (nível máximo) | Precisa de auditor | Becos sem saída | Retroativa |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for nome, (_, e) in entradas.items():
         niveis = [a["nivel"] for a in e["afirmacoes"]]
         maximo = max(niveis, key=NIVEIS.get) if niveis else "—"
         titulo = e["titulo"].replace("|", "\\|")
+        auds = {a["id"]: a for a in e["auditorias"]}
+        pendentes = []
+        for a in e["afirmacoes"]:
+            votos = votos_validos(a, auds)
+            if votos and decisao(votos) is None:
+                alvo = 3 if len(votos) < 3 else 5
+                pendentes.append(f"{a['id']} ({len(votos)} de {alvo} votos)")
+        precisa = ", ".join(pendentes) or "—"
         linhas.append(
             f"| [{nome}](entries/{nome}.yaml) | {titulo} | {e['estado']} | "
-            f"{len(e['afirmacoes'])} ({maximo}) | {len(e['becos_sem_saida'])} | "
+            f"{len(e['afirmacoes'])} ({maximo}) | {precisa} | {len(e['becos_sem_saida'])} | "
             f"{'sim' if e['retroativa'] else 'não'} |")
     linhas.append("")
+    return "\n".join(linhas)
+
+
+def nome_auditor(texto: str) -> str:
+    nome = texto.split(" (")[0].strip()
+    if nome == "agente sem contexto":
+        return ""
+    return nome if len(nome) <= 40 else "Auditor(a) que preferiu não ser identificado(a)"
+
+
+def gerar_auditores(entradas: dict) -> str:
+    """Lista quem auditou de fora (operada_pelo_autor false), com entrada, afirmações e modelo."""
+    por_nome: dict[str, list[str]] = {}
+    for nome, (_, e) in entradas.items():
+        for a in e["auditorias"]:
+            if a.get("operada_pelo_autor") is not False:
+                continue
+            quem = nome_auditor(a.get("auditor", ""))
+            if not quem:
+                continue
+            afs = [f["id"] for f in e["afirmacoes"] if a["id"] in f.get("auditorias", [])]
+            modelo = (a.get("agente") or {}).get("modelo", "sem IA")
+            por_nome.setdefault(quem, []).append(
+                f"{nome} {a['id']} ({', '.join(afs) or 'sem afirmação'}; {modelo}; veredito: {a['veredito']})")
+    linhas = [
+        "# Auditores do Faros",
+        "",
+        "Gerado por `scripts/validate.py --catalogo`. Não edite à mão.",
+        "",
+        "Pessoas de fora que refizeram trabalho do catálogo sem ver o resultado antes.",
+        "Auditorias feitas por agentes operados pelo autor não entram aqui.",
+        "Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).",
+        "",
+    ]
+    for quem in sorted(por_nome):
+        linhas.append(f"## {quem}")
+        linhas.append("")
+        linhas += [f"- {item}" for item in por_nome[quem]]
+        linhas.append("")
     return "\n".join(linhas)
 
 
@@ -256,7 +308,8 @@ def main() -> int:
     print(f"\nOK: {len(entradas)} entradas válidas.")
     if "--catalogo" in sys.argv:
         CATALOGO.write_text(gerar_catalogo(entradas), encoding="utf-8")
-        print("CATALOGO.md atualizado.")
+        AUDITORES.write_text(gerar_auditores(entradas), encoding="utf-8")
+        print("CATALOGO.md e AUDITORES.md atualizados.")
     return 0
 
 

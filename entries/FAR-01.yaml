@@ -19,6 +19,9 @@ nota_de_estado: >-
   registrada vira um dado sobre como verificar ciência quando parte do trabalho
   é feita por agentes de IA. A afirmação A1 é só a lista descritiva dos achados
   das primeiras 48 horas, antes de qualquer esquema de classificação.
+  O esquema de classificação está pré-registrado em
+  analises/FAR-01/PREREGISTRO.md (v0.2, revisado por uma auditoria de desenho
+  cega antes de qualquer extração).
 area: metaciência
 tags: [auditoria, verificação, agentes de IA, metaciência]
 registrada_em: "2026-11-29"
