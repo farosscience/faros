@@ -2,10 +2,11 @@
 
 - Data: 28/11/2026
 - Protocolo: faros-v0.1, caminho sem internet do [AUDITAR.md](../../AUDITAR.md)
-- **Operada por pessoa de fora**: operadora externa, amiga do autor (o nome será publicado se ela autorizar). Ela anexou os arquivos e colou os textos; o autor não interveio.
+- **Operada por pessoa de fora**: Clara Garcia, amiga do autor (nome publicado com autorização). Ela anexou os arquivos e colou os textos; o autor não interveio.
+- Conversa completa: https://chatgpt.com/share/6b0b7190-0220-83e9-a4b4-6bea08169368
 - Modelo declarado: GPT-6.2 (OpenAI). É outra família de modelos, diferente da do autor (Claude).
 - Veredito: **com ressalvas**, que conta como confirma pela regra fixada no PROTOCOLO antes desta auditoria
-- **Pendência:** na etapa 2, o próprio auditor disse não ter registro verificável da execução da etapa 1 e recomendou não contar a concordância como reprodução validada até que haja esse registro. O link de compartilhamento da conversa, que mostra o código executado, foi pedido. Até ele chegar, a afirmação A4 continua em V0.
+- **Execução do código:** na etapa 2, o próprio auditor disse não ter registro verificável da execução da etapa 1. A conversa compartilhada mostra só as duas mensagens previstas, sem tentativas refeitas, mas não exibe as células de código. A execução foi considerada verificada por outro caminho: o auditor obteve exatamente os sete N_k, o R_b com seis casas e o tamanho do fecho, valores que não estavam nos arquivos recebidos e que não há como acertar sem calcular. Com isso, A4 sobe para V1.
 
 ## Etapa 1: números do auditor (sem ver o resultado do autor)
 

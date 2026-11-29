@@ -1,6 +1,6 @@
 # Resultado: RAM-06, tentativa T2
 
-**Resposta pelo critério pré-registrado: não.** Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib, para a raiz escolhida, e os grafos nulos que preservam os graus e uma ordem topológica fixa. Isso não demonstra equivalência entre os grafos nem ausência de organização no Mathlib: vale para estas duas medidas, esta raiz e esta regra de árvore. Afirmação em V0; ver a seção Auditorias.
+**Resposta pelo critério pré-registrado: não.** Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib, para a raiz escolhida, e os grafos nulos que preservam os graus e uma ordem topológica fixa. Isso não demonstra equivalência entre os grafos nem ausência de organização no Mathlib: vale para estas duas medidas, esta raiz e esta regra de árvore. Afirmação em **V1** (reproduzida por uma auditoria externa); ver a seção Auditorias.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes do cálculo (commit `af7517d`).
 - Código: [medir.py](medir.py). Para reproduzir: `python medir.py CAMINHO_DO_MATHLIB4`, com o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4`.
@@ -37,7 +37,7 @@ Segmentos por ordem no Mathlib (N_1 … N_7): 1.647, 372, 103, 26, 6, 2, 1. Regr
 | id | Operada por | Modelo | Veredito | Conta para o quórum? |
 | --- | --- | --- | --- | --- |
 | AU2 | o autor | Claude Opus 5.5 | com ressalvas | não (operada pelo autor) |
-| AU3 | operadora externa, amiga do autor | GPT-6.2 (OpenAI) | com ressalvas | sim, assim que o link da conversa confirmar a execução do código |
+| AU3 | Clara Garcia, amiga do autor | GPT-6.2 (OpenAI) | com ressalvas | sim |
 
 Detalhes em [AUDITORIA.md](AUDITORIA.md) (AU2) e [AUDITORIA-AU3.md](AUDITORIA-AU3.md). As duas recomputaram tudo com código próprio, a partir só do pré-registro, antes de ver este resultado.
 

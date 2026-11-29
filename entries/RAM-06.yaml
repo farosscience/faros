@@ -13,9 +13,10 @@ criterio_de_resolucao: >-
 estado: aberta
 nota_de_estado: >-
   A tentativa T2, pré-registrada e reproduzível, dá "não" pelo critério (A4), em
-  linha com a auditoria legada (A3). Primeira auditoria externa (AU3, GPT-6.2)
-  confirma com ressalvas; conta para o quórum assim que o link da conversa
-  confirmar a execução do código. Para resolver a pergunta faltam mais duas.
+  linha com a auditoria legada (A3). A primeira auditoria externa (AU3, Clara
+  Garcia com GPT-6.2) reproduziu o resultado e confirmou com ressalvas: A4
+  está em V1. Para resolver a pergunta (V2) faltam mais duas auditorias
+  externas concordando.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -75,8 +76,8 @@ afirmacoes:
       intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra
       equivalência; vale para estas duas medidas, esta raiz e esta regra de
       árvore. Ω real coincide com o mínimo da distribuição nula.
-    evidencia: Tentativa T2; ver analises/RAM-06/RESULTADO.md.
-    nivel: V0
+    evidencia: Tentativa T2; ver analises/RAM-06/RESULTADO.md. Reproduzida por AU3 (externa).
+    nivel: V1
     estado: registrada
     tentativa: T2
     auditorias: [AU2, AU3]
@@ -166,7 +167,7 @@ auditorias:
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
-    auditor: operadora externa, amiga do autor (nome a publicar com autorização)
+    auditor: Clara Garcia (amiga do autor; nome publicado com autorização)
     agente: {modelo: GPT-6.2, provedor: OpenAI, declarado: true}
     veredito: com_ressalvas
     numeros_recomputados:
@@ -175,8 +176,11 @@ auditorias:
     resumo: >-
       Recomputação independente, sem ver o resultado, bate número a número no
       grafo real e dá a mesma resposta. Diferenças pequenas nos nulos. Apontou
-      cinco exageros de redação, todos corrigidos. Pendente: o auditor disse
-      não ter registro verificável da execução; aguarda-se o link da conversa.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AUDITORIA-AU3.md
+      cinco exageros de redação, todos corrigidos. A conversa compartilhada
+      mostra só as duas mensagens previstas, sem tentativas refeitas; não
+      exibe as células de código, e a execução foi inferida da concordância
+      exata de valores que o auditor não tinha recebido (os sete N_k, R_b com
+      seis casas, fecho).
+    relatorio: https://chatgpt.com/share/6b0b7190-0220-83e9-a4b4-6bea08169368
 relacionadas: [RAM-07, RAM-08, RAM-10]
 licenca: CC-BY-4.0
