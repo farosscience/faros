@@ -26,6 +26,13 @@
       "pattern": "^[A-Z]{3}-[0-9]{2,4}$",
       "description": "Área + número, ex. RAM-01. Igual ao nome do arquivo."
     },
+    "en": {
+      "type": "object",
+      "description": "Tradução para o inglês do título e da pergunta (o original em português é a referência).",
+      "required": ["titulo", "pergunta"],
+      "additionalProperties": false,
+      "properties": {"titulo": {"type": "string", "minLength": 3}, "pergunta": {"type": "string", "minLength": 3}}
+    },
     "titulo": {
       "type": "string",
       "minLength": 3,

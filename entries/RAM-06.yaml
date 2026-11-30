@@ -231,3 +231,6 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU5/AUDITORIA-AU5.md
 relacionadas: [RAM-07, RAM-08, RAM-10, RAM-11]
 licenca: CC-BY-4.0
+en:
+  titulo: "Horton's laws in Mathlib's import graph"
+  pergunta: "Do the Strahler order and Horton bifurcation ratios of Mathlib's import tree differ from those of random graphs that preserve how many times each file imports and is imported?"

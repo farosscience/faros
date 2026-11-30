@@ -56,3 +56,6 @@ becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-06, RAM-11]
 licenca: CC-BY-4.0
+en:
+  titulo: "What kind of error does each form of audit find?"
+  pergunta: "Do the errors found in Faros audits differ in type by form of audit: a context-free agent operated by the author, an external person operating an AI assistant, or a human without AI?"

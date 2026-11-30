@@ -24,7 +24,7 @@ The Pharos of Alexandria guided ships to the port where every ship left behind a
 - **Blind audits** run in two stages: the auditor first recomputes from the method and the raw data alone, and only then sees the author's result.
 - **Dead ends are knowledge**: they stay in the record, with the reason they failed.
 - Nothing moves up a level without passing the [audit protocol](PROTOCOLO.md) (in Portuguese).
-- The current catalog is in [`CATALOGO.md`](CATALOGO.md); everyone who has audited is in [`AUDITORES.md`](AUDITORES.md).
+- The current catalog is in [`CATALOG.en.md`](CATALOG.en.md) (English) and [`CATALOGO.md`](CATALOGO.md); everyone who has audited is in [`AUDITORES.md`](AUDITORES.md).
 
 ## Status (30 November 2026)
 

@@ -111,3 +111,6 @@ becos_sem_saida:
 auditorias: []
 relacionadas: [RAM-01, RAM-04, RAM-05]
 licenca: CC-BY-4.0
+en:
+  titulo: "Leonardo's rule in the mangroves of Baixada Santista"
+  pergunta: "Does the exponent α of Leonardo's rule (d_parent^α = sum of d_child^α) in mangrove trees of Baixada Santista, Brazil, differ from that of upland trees measured with the same protocol?"

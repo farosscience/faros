@@ -82,3 +82,6 @@ auditorias:
     relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
 relacionadas: [RAM-01, RAM-04]
 licenca: CC-BY-4.0
+en:
+  titulo: "Do edge and interior trees have different α?"
+  pergunta: "Do edge trees (wind-exposed) and interior trees (sheltered) in Wytham Woods differ in the exponent α of Leonardo's rule?"

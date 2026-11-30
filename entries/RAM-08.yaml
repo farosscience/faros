@@ -45,3 +45,6 @@ becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
+en:
+  titulo: "Lemmas versus files in Mathlib"
+  pergunta: "Does Mathlib's dependency graph between declarations (lemmas and definitions) have a different Strahler order and bifurcation ratios than the import graph between files, at the same commit?"

@@ -88,3 +88,6 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-07/RESULTADO.md
 relacionadas: [RAM-06, RAM-08, RAM-11]
 licenca: CC-BY-4.0
+en:
+  titulo: "Does any branching metric survive the null model?"
+  pergunta: "Is there any branching metric of formal-proof dependency graphs whose value for Mathlib falls outside the 95% range of null graphs that preserve in- and out-degrees?"

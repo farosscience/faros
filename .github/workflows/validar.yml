@@ -22,7 +22,7 @@ jobs:
         run: python scripts/validate.py --catalogo
       - name: Conferir se o CATALOGO.md está atualizado
         run: |
-          git diff --exit-code CATALOGO.md AUDITORES.md || {
+          git diff --exit-code CATALOGO.md AUDITORES.md CATALOG.en.md || {
             echo "::error::CATALOGO.md desatualizado. Rode 'python scripts/validate.py --catalogo' e faça commit."
             exit 1
           }

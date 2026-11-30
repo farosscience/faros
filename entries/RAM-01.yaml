@@ -119,3 +119,6 @@ auditorias:
     relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
 relacionadas: [RAM-02, RAM-03, RAM-04, RAM-05]
 licenca: CC-BY-4.0
+en:
+  titulo: "Leonardo's rule exponent in Wytham Woods"
+  pergunta: "What is the exponent α of Leonardo's rule (d_parent^α = sum of d_child^α) in the laser-scanned trees of Wytham Woods, by species, when the diameter measurement window and the treatment of bifurcations without a solution are fixed before looking at the data?"

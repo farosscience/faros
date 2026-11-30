@@ -83,3 +83,6 @@ auditorias:
     relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
 relacionadas: [RAM-01, RAM-05]
 licenca: CC-BY-4.0
+en:
+  titulo: "Do sap or wind explain branch thickness?"
+  pergunta: "In the trees of Wytham Woods, does the hydraulic predictor (number of tips a branch feeds) explain more variance in branch thickness than the mechanical predictor (bending moment), by species?"

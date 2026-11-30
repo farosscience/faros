@@ -55,3 +55,6 @@ becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-01, RAM-02]
 licenca: CC-BY-4.0
+en:
+  titulo: "Does TreeQSM impose Leonardo's rule?"
+  pergunta: "Does TreeQSM v2.0's radius correction push the estimated α toward 2, i.e., is part of the Leonardo's rule observed in QSMs imposed by the software itself?"

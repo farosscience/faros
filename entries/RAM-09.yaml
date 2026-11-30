@@ -53,3 +53,6 @@ becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
+en:
+  titulo: "Has anyone measured branching in formal proofs?"
+  pergunta: "Is there any measurement in the literature of Horton–Strahler laws, or of Leonardo- or Murray-type laws, in formal-proof dependency graphs?"

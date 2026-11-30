@@ -209,3 +209,6 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU5/AUDITORIA-AU5.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
+en:
+  titulo: "Does RAM-06's result survive a null without a fixed topological order?"
+  pergunta: "Do the Strahler order and bifurcation ratio of Mathlib's import tree lie within the distribution of random acyclic graphs preserving in- and out-degrees, when the null model does not fix a topological order?"

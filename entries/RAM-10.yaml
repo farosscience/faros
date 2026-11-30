@@ -55,3 +55,6 @@ becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-06]
 licenca: CC-BY-4.0
+en:
+  titulo: "Real rivers versus random networks"
+  pergunta: "Do Horton bifurcation ratios in HydroRIVERS basins fall outside the range produced by random channel networks?"
