@@ -4,7 +4,7 @@
 
 1. Copie uma entrada parecida de `entries/` e troque o `id` (área de 3 letras + número; o nome do arquivo deve ser igual ao `id`).
 2. Escreva a `pergunta` em uma frase precisa e o `criterio_de_resolucao`: o que contaria como resposta. Sem critério, a entrada não é aceita.
-3. Estado inicial: `aberta` (ou `parcial`, se já houver algo conhecido, com fonte).
+3. Estado inicial: `aberta` (ou `parcial`, se já houver algo conhecido, com fonte). `pausada` marca uma pergunta que ninguém está trabalhando agora e que precisa de algo que o projeto não tem (por exemplo, medida em campo); a nota de estado diz o quê. Qualquer pessoa pode retomá-la.
 4. Rode `python scripts/validate.py --catalogo` e abra um pull request.
 
 Registrar uma pergunta, ou uma afirmação em V0, não precisa de auditoria. Mudar o estado de uma pergunta ou de uma afirmação, ou subir o nível de uma afirmação, precisa.

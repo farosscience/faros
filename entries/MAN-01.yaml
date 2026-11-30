@@ -15,8 +15,10 @@ criterio_de_resolucao: >-
   medido pelo mesmo protocolo (por exemplo, o de RAM-01 adaptado). Resolve-se
   com a diferença de α e seu intervalo de confiança, recomputados no protocolo
   Faros.
-estado: aberta
+estado: pausada
 nota_de_estado: >-
+  Pausada em 30/11/2026, à espera de quem queira medir: avança só com medida
+  nova em campo ou por escaneamento a laser, seguindo o protocolo pré-registrado.
   Proposta em 28/11/2026. Árvores de mangue crescem em lama mole, sob maré e com
   raízes aéreas, condições diferentes das árvores temperadas de Wytham Woods; se
   α mudar, isso informa o que determina o expoente (vento, água ou

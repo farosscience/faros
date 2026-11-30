@@ -47,7 +47,8 @@
         "parcial",
         "resolvida",
         "contestada",
-        "mal-posta"
+        "mal-posta",
+        "pausada"
       ]
     },
     "nota_de_estado": {
