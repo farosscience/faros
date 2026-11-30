@@ -9,12 +9,13 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 ## Auditor(a) que preferiu não ser identificado(a)
 
 - RAM-06 AU5 (A4; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas)
-- RAM-11 AU4 (A2, A3; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas)
+- RAM-11 AU4 (A2; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas)
+- RAM-11 AU5 (A2; Claude Opus 5.5 (modo Médio); veredito: com_ressalvas)
 
 ## Clara Garcia
 
 - RAM-06 AU3 (A4; GPT-6.2; veredito: com_ressalvas)
-- RAM-11 AU3 (A2, A3; GPT-6.2; veredito: com_ressalvas)
+- RAM-11 AU3 (A2; GPT-6.2; veredito: com_ressalvas)
 
 ## Guilherme Cavalini
 

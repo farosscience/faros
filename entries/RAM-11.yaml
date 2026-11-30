@@ -12,14 +12,17 @@ criterio_de_resolucao: >-
   mesma regra BFS, mesmas estatísticas e regra de decisão de RAM-06, com todos
   os detalhes do sorteio fixados no pré-registro. Resolve-se com recomputação
   no protocolo Faros.
-estado: aberta
+estado: resolvida
 nota_de_estado: >-
-  Nasceu da auditoria AU5 de RAM-06. A tentativa T1 dá "não" pela regra
-  pré-registrada (A2). O diagnóstico de mistura da T1 não media mistura; a T2,
-  com partidas opostas, mostrou que 10 × m basta (A3), e a resposta fica não
-  refutada. Duas auditorias externas (AU3, Clara Garcia com GPT-6.2; AU4,
-  Gemini) reproduziram exatamente 3 cadeias sorteadas cada e a decisão. Falta
-  uma terceira auditoria externa para resolver.
+  Resolvida em 30/11/2026, com resposta "não", no escopo da afirmação A2: três
+  auditorias externas de três famílias de modelos (AU3 GPT, AU4 Gemini, AU5
+  Claude) refizeram do zero 3 cadeias sorteadas cada, com 24 de 24 valores
+  idênticos ao autor, e recalcularam a decisão. A mistura da cadeia segue sem
+  verificação externa (A3, V0): o teste de mistura da T2 não encontrou falta de
+  mistura, mas nenhum auditor externo recebeu os dados brutos da T2. Em 30/11,
+  por apontamento da AU5, AU3 e AU4 deixaram de contar como votos em A3 pelo
+  mesmo motivo. Piloto com procedimento simplificado: auditores convidados pelo
+  autor.
 area: matemática formal
 tags: [ramificação, Mathlib, modelo nulo, grafos acíclicos]
 registrada_em: "2026-11-28"
@@ -52,11 +55,11 @@ afirmacoes:
       Resposta: não. Ressalvas: a mistura da cadeia não foi demonstrada (o
       diagnóstico pré-registrado não a mede); Ω real está na borda superior
       (70% dos nulos abaixo, nenhum acima).
-    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra pela AU3 (externa).
-    nivel: V1
-    estado: registrada
+    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra por três auditorias externas (AU3, AU4, AU5).
+    nivel: V2
+    estado: confirmada
     tentativa: T1
-    auditorias: [AU1, AU3, AU4]
+    auditorias: [AU1, AU3, AU4, AU5]
   - id: A3
     texto: >-
       Pelo teste de mistura pré-registrado, não se encontrou falta de mistura em 10 × m:
@@ -64,11 +67,14 @@ afirmacoes:
       em 10 × m, à mesma distribuição das cadeias da T1 (seis testes de KS com
       p de 0,078 a 0,804). A resposta "não" da T1 fica não refutada pelo teste
       de mistura.
-    evidencia: Tentativa T2; ver analises/RAM-11/mistura/RESULTADO.md.
+    evidencia: >-
+      Tentativa T2; ver analises/RAM-11/mistura/RESULTADO.md. Sem recomputação
+      externa: o pacote das auditorias AU3, AU4 e AU5 não incluía os dados
+      brutos da T2 (parte_*.json).
     nivel: V0
     estado: registrada
     tentativa: T2
-    auditorias: [AU2, AU3, AU4]
+    auditorias: [AU2]
 tentativas:
   - id: T1
     data: "2026-11-28"
@@ -181,5 +187,25 @@ auditorias:
       resultado. Ressalvas: "10 × m basta" era forte demais; o KS com 100
       contra 100 só reprova diferenças grandes. Redação corrigida.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU4/AUDITORIA-AU4.md
+  - id: AU5
+    data: "2026-11-30"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: false
+    auditor: Amigo do autor, operando a própria conta Claude; publicação do nome a confirmar
+    agente: {modelo: "Claude Opus 5.5 (modo Médio)", provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - "cadeias sorteadas 28, 73, 15: 24 de 24 valores iguais aos do autor (5 × m e 10 × m)"
+      - "intervalos dos 100 nulos: Ω 5–7, R_b 3,138–4,497; resposta \"não\"; também \"não\" em 5 × m"
+      - "correlação entre 5 × m e 10 × m nas 100 cadeias: R_b −0,03; fecho 0,11; Ω 0,09"
+    resumo: >-
+      Auditoria por amostra com verificação de ciclo própria; bateu número a
+      número e recalculou a decisão. Ressalvas: manchete da T2 forte demais (já
+      corrigida após a AU4; o auditor recebeu a versão anterior); cruzamento das
+      medianas não é evidência forte; Ω entra no intervalo só por empate; a T2
+      não pôde ser verificada sem os dados brutos; o nulo não foi demonstrado
+      uniforme sobre todos os DAGs com esses graus.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU5/AUDITORIA-AU5.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
