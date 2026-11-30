@@ -1,0 +1,284 @@
+{
+  "sha256": "2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713",
+  "sha256_confere": true,
+  "nos": 8742,
+  "arestas": 23949,
+  "original_aciclico": true,
+  "raiz": "Mathlib.NumberTheory.LSeries.ZetaZeros",
+  "real": {
+    "Omega": 7,
+    "N_k": [
+      1647,
+      372,
+      103,
+      26,
+      6,
+      2,
+      1
+    ],
+    "R_b": 3.5550829449345085,
+    "fecho": 3420,
+    "fecho_sem_raiz": 3419,
+    "alt_N_k_por_nos": [
+      2355,
+      775,
+      200,
+      75,
+      11,
+      3,
+      1
+    ],
+    "alt_R_b_por_nos": 3.789399476037019
+  },
+  "sorteio": [
+    28,
+    73,
+    15
+  ],
+  "sorteio_fonte": "random.SystemRandom().sample(range(100), 3)",
+  "cadeias": [
+    {
+      "i": 15,
+      "semente": 20261143,
+      "m": 23949,
+      "checkpoints": {
+        "5xm": {
+          "Omega": 7,
+          "N_k": [
+            983,
+            234,
+            61,
+            19,
+            5,
+            2,
+            1
+          ],
+          "R_b": 3.214821476749378,
+          "fecho": 2428,
+          "fecho_sem_raiz": 2427,
+          "alt_N_k_por_nos": [
+            1677,
+            529,
+            166,
+            39,
+            13,
+            3,
+            1
+          ],
+          "alt_R_b_por_nos": 3.5111066960871455,
+          "tentativas": 119745,
+          "aceitas": 78024,
+          "aceitacao": 0.6515846173117875,
+          "rejeicoes": {
+            "mesmo_no": 117,
+            "aresta_existe": 615,
+            "ciclo": 40989
+          },
+          "fracao_arestas_originais": 0.01858115161384609,
+          "aciclico": true,
+          "graus_preservados": true,
+          "segundos": 158.0
+        },
+        "10xm": {
+          "Omega": 7,
+          "N_k": [
+            1552,
+            365,
+            100,
+            25,
+            7,
+            2,
+            1
+          ],
+          "R_b": 3.504665152249366,
+          "fecho": 3814,
+          "fecho_sem_raiz": 3813,
+          "alt_N_k_por_nos": [
+            2546,
+            902,
+            268,
+            73,
+            17,
+            6,
+            2
+          ],
+          "alt_R_b_por_nos": 3.3957728415434794,
+          "tentativas": 239490,
+          "aceitas": 161703,
+          "aceitacao": 0.6751972942502819,
+          "rejeicoes": {
+            "mesmo_no": 237,
+            "aresta_existe": 1228,
+            "ciclo": 76322
+          },
+          "fracao_arestas_originais": 0.006096287945216919,
+          "aciclico": true,
+          "graus_preservados": true,
+          "segundos": 312.0
+        }
+      }
+    },
+    {
+      "i": 28,
+      "semente": 20261156,
+      "m": 23949,
+      "checkpoints": {
+        "5xm": {
+          "Omega": 7,
+          "N_k": [
+            2130,
+            514,
+            131,
+            35,
+            8,
+            2,
+            1
+          ],
+          "R_b": 3.7334797385639327,
+          "fecho": 5140,
+          "fecho_sem_raiz": 5139,
+          "alt_N_k_por_nos": [
+            3472,
+            1190,
+            340,
+            97,
+            34,
+            4,
+            3
+          ],
+          "alt_R_b_por_nos": 3.4723190163055295,
+          "tentativas": 119745,
+          "aceitas": 77937,
+          "aceitacao": 0.6508580734059877,
+          "rejeicoes": {
+            "mesmo_no": 112,
+            "aresta_existe": 558,
+            "ciclo": 41138
+          },
+          "fracao_arestas_originais": 0.01937450415466199,
+          "aciclico": true,
+          "graus_preservados": true,
+          "segundos": 162.6
+        },
+        "10xm": {
+          "Omega": 7,
+          "N_k": [
+            1203,
+            288,
+            70,
+            20,
+            4,
+            2,
+            1
+          ],
+          "R_b": 3.3774694197882402,
+          "fecho": 2983,
+          "fecho_sem_raiz": 2982,
+          "alt_N_k_por_nos": [
+            2032,
+            662,
+            220,
+            54,
+            11,
+            3,
+            1
+          ],
+          "alt_R_b_por_nos": 3.7007991916827,
+          "tentativas": 239490,
+          "aceitas": 161093,
+          "aceitacao": 0.672650215040294,
+          "rejeicoes": {
+            "mesmo_no": 245,
+            "aresta_existe": 1253,
+            "ciclo": 76899
+          },
+          "fracao_arestas_originais": 0.006555597310952441,
+          "aciclico": true,
+          "graus_preservados": true,
+          "segundos": 319.5
+        }
+      }
+    },
+    {
+      "i": 73,
+      "semente": 20261201,
+      "m": 23949,
+      "checkpoints": {
+        "5xm": {
+          "Omega": 7,
+          "N_k": [
+            1560,
+            381,
+            91,
+            25,
+            5,
+            2,
+            1
+          ],
+          "R_b": 3.5479107283012543,
+          "fecho": 3814,
+          "fecho_sem_raiz": 3813,
+          "alt_N_k_por_nos": [
+            2602,
+            842,
+            265,
+            88,
+            10,
+            6,
+            1
+          ],
+          "alt_R_b_por_nos": 3.7164185796915064,
+          "tentativas": 119745,
+          "aceitas": 77463,
+          "aceitacao": 0.6468996617812852,
+          "rejeicoes": {
+            "mesmo_no": 117,
+            "aresta_existe": 594,
+            "ciclo": 41571
+          },
+          "fracao_arestas_originais": 0.0192074825671218,
+          "aciclico": true,
+          "graus_preservados": true,
+          "segundos": 163.6
+        },
+        "10xm": {
+          "Omega": 7,
+          "N_k": [
+            2047,
+            503,
+            129,
+            36,
+            9,
+            2,
+            1
+          ],
+          "R_b": 3.6942623985365146,
+          "fecho": 5002,
+          "fecho_sem_raiz": 5001,
+          "alt_N_k_por_nos": [
+            3425,
+            1155,
+            302,
+            90,
+            23,
+            5,
+            2
+          ],
+          "alt_R_b_por_nos": 3.5911073348073006,
+          "tentativas": 239490,
+          "aceitas": 159858,
+          "aceitacao": 0.6674934235249906,
+          "rejeicoes": {
+            "mesmo_no": 239,
+            "aresta_existe": 1221,
+            "ciclo": 78172
+          },
+          "fracao_arestas_originais": 0.006639108104722536,
+          "aciclico": true,
+          "graus_preservados": true,
+          "segundos": 322.7
+        }
+      }
+    }
+  ]
+}

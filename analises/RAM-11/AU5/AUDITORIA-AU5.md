@@ -5,7 +5,7 @@
 - Modelo: Claude Opus 5.5 (modo "Médio", visível na tela do auditor)
 - Conversa: https://claude.ai/share/8f49bf63-2e17-4547-adff-71405aea6855 (os anexos ficam ocultos no link)
 - Pacote: o mesmo de AU3 e AU4 (versão de 29/11 dos arquivos RAM11-1 a RAM11-5, antes das correções de redação pedidas pela AU4)
-- Arquivos do auditor (auditoria.py, resultados.json, recalc.py): pedidos; ainda não recebidos
+- Arquivos do auditor: [auditoria.py](auditoria.py), [resultados.json](resultados.json), [recalc.py](recalc.py), recebidos em 30/11. O autor rodou `recalc.py` sobre `nulos_T1.csv` e reproduziu todos os números da etapa 2.
 - Veredito: **com_ressalvas** (conta como confirma pela regra do PROTOCOLO)
 
 ## Etapa 1 (sem ver o resultado do autor)
