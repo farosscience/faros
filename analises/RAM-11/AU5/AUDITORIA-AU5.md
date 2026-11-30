@@ -1,7 +1,7 @@
 # RAM-11, auditoria AU5 (externa, por amostra)
 
 - Data: 30/11/2026
-- Auditor: amigo do autor, operando a própria conta Claude; publicação do nome a confirmar
+- Auditor: Pedro Lenhaioli (amigo do autor; nome publicado com autorização), na própria conta Claude
 - Modelo: Claude Opus 5.5 (modo "Médio", visível na tela do auditor)
 - Conversa: https://claude.ai/share/8f49bf63-2e17-4547-adff-71405aea6855 (os anexos ficam ocultos no link)
 - Pacote: o mesmo de AU3 e AU4 (versão de 29/11 dos arquivos RAM11-1 a RAM11-5, antes das correções de redação pedidas pela AU4)

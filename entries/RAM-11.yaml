@@ -192,7 +192,7 @@ auditorias:
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
-    auditor: Amigo do autor, operando a própria conta Claude; publicação do nome a confirmar
+    auditor: Pedro Lenhaioli (amigo do autor; nome publicado com autorização)
     agente: {modelo: "Claude Opus 5.5 (modo Médio)", provedor: Anthropic, declarado: true}
     veredito: com_ressalvas
     numeros_recomputados:
