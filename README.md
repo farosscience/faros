@@ -2,6 +2,8 @@
 
 **Um catálogo aberto de perguntas científicas com estado auditável: o que já se sabe, o que foi tentado, o que falhou e quem verificou o quê.**
 
+*[Read in English](README.en.md)* · **Quer ajudar? Comece por [START-HERE.md](START-HERE.md)**: tarefas de 15 a 60 minutos, várias sem programar.
+
 O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma cópia do que trazia. Aqui os navios são pessoas e agentes de IA, e o que eles deixam são tentativas, afirmações e becos sem saída, cada um registrado com sua verificação.
 
 ## Como funciona
@@ -25,7 +27,9 @@ O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma 
 
 As primeiras entradas (`RAM-01` a `RAM-11`) vêm do Projeto Ramificação; `MAN-01` (regra de Leonardo nos manguezais) e `FAR-01` (que tipo de erro cada forma de auditoria encontra) abriram novas frentes: por que árvores, rios, nervos e provas formais se ramificam de forma parecida.
 
-**RAM-06 é a primeira pergunta resolvida** (resposta "não", afirmação em V2, confirmada por três auditorias externas, de duas famílias de modelos). As demais estão abertas. As auditorias de 23/11/2026 são marcadas como `legado`: foram cegas, mas operadas pelo próprio autor e feitas antes deste protocolo. Elas não sobem nível nem decidem estado; uma afirmação posta em dúvida por elas fica `questionada`, não `refutada`. As 10 entradas são `retroativas`: o critério de resolução foi escrito depois das tentativas. Os scripts dessas rodadas ainda não são públicos; publicá-los é a primeira tarefa.
+**Resolvidas:** RAM-06 (resposta "não", V2, três auditorias externas) e RAM-11 (o "não" de RAM-06 sobrevive a um nulo sem ordem topológica fixa; V2, três auditorias externas de três famílias de modelos; o teste de mistura segue sem verificação externa). **RAM-07** deu "sim" para as 6 métricas pré-registradas (V0, aguardando auditoria). **MAN-01** está pausada à espera de medida em campo. As demais estão abertas.
+
+As auditorias de 23/11/2026 são marcadas como `legado`: foram cegas, mas operadas pelo próprio autor e feitas antes deste protocolo. Elas não sobem nível nem decidem estado; uma afirmação posta em dúvida por elas fica `questionada`, não `refutada`. As entradas RAM-01 a RAM-10 são `retroativas`: o critério de resolução foi escrito depois das tentativas. Os auditores externos do piloto foram convidados pelo autor, e isso está declarado em cada registro.
 
 ## Validar localmente
 
