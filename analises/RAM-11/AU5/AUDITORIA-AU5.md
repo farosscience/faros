@@ -41,3 +41,11 @@ cadeia (o beco sem saída B1, já registrado pela AU1).
 5. **A T2 não pôde ser verificada:** os arquivos `parte_*.json` não estavam no pacote. Por isso esta auditoria (e as AU3 e AU4, que receberam o mesmo pacote) não conta como recomputação da afirmação A3.
 6. **Nulo não demonstrado uniforme sobre todos os DAGs com esses graus.** A cadeia converge para a uniforme sobre a componente alcançável a partir do grafo original; não se provou que as trocas conectam todos os DAGs. Aceito como ressalva.
 7. **Evidência nova a favor da mistura:** entre 5 × m e 10 × m da mesma cadeia, a correlação entre as 100 cadeias é quase nula (R_b −0,03; fecho 0,11; Ω 0,09). O autor recomputou: −0,026; 0,110; 0,085.
+
+## Reexecução pelo autor (30/11/2026)
+
+O autor rodou o `auditoria.py` do auditor (`python3 auditoria.py grafo.tsv 28 73 15`)
+num ambiente separado. O `resultados.json` gerado é idêntico ao do auditor em
+todos os campos numéricos; só diferem os tempos de execução e o campo
+`sorteio_fonte` ("informado na linha de comando"). O código do auditor
+reproduz as próprias cadeias.
