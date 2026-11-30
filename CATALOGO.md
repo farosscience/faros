@@ -16,7 +16,7 @@ ainda não chegaram a uma decisão (regra 3 de 3, ou 4 de 5). Para auditar, veja
 | [RAM-04](entries/RAM-04.yaml) | Seiva ou vento explicam a espessura dos galhos? | aberta | 1 (V0) | — | 0 | sim |
 | [RAM-05](entries/RAM-05.yaml) | Árvores de borda e de interior têm α diferente? | aberta | 1 (V0) | — | 1 | sim |
 | [RAM-06](entries/RAM-06.yaml) | Leis de Horton no grafo de imports do Mathlib | resolvida | 4 (V2) | — | 2 | sim |
-| [RAM-07](entries/RAM-07.yaml) | Alguma métrica de ramificação sobrevive ao modelo nulo? | aberta | 0 (—) | — | 1 | sim |
+| [RAM-07](entries/RAM-07.yaml) | Alguma métrica de ramificação sobrevive ao modelo nulo? | aberta | 1 (V0) | — | 1 | sim |
 | [RAM-08](entries/RAM-08.yaml) | Lemas contra arquivos no Mathlib | aberta | 0 (—) | — | 0 | sim |
 | [RAM-09](entries/RAM-09.yaml) | Alguém já mediu ramificação em provas formais? | aberta | 1 (V0) | — | 0 | sim |
 | [RAM-10](entries/RAM-10.yaml) | Rios reais contra redes aleatórias | aberta | 1 (V0) | — | 0 | sim |

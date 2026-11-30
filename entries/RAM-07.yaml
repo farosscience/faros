@@ -14,7 +14,9 @@ nota_de_estado: >-
   Condição registrada nos próximos passos revisados do Projeto Ramificação,
   depois da auditoria de 23/11/2026: só vale continuar a frente das provas se
   houver uma métrica que um nulo preservando os graus não reproduza. A
-  candidata "tamanho do fecho", notada em RAM-06 T2, caiu: ver B1.
+  candidata "tamanho do fecho", notada em RAM-06 T2, caiu: ver B1. Em
+  30/11/2026, a T1 pré-registrada deu "sim" para as 6 métricas (A1, V0); faltam
+  auditorias externas.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, modelo nulo]
 registrada_em: "2026-11-28"
@@ -29,8 +31,33 @@ dados:
     versao: null
     sha256: null
 ambiente: null
-afirmacoes: []
-tentativas: []
+afirmacoes:
+  - id: A1
+    texto: >-
+      Pelo critério pré-registrado (6 métricas, 1000 nulos acíclicos que
+      preservam graus, esquema de Besag e Clifford, Holm), as 6 métricas do
+      Mathlib caem fora da distribuição dos nulos: resposta "sim". O Mathlib é
+      mais raso e largo, tem menos dependências transitivas e menos imports
+      redundantes, mas mais laços curtos a → b → c com a → c.
+    evidencia: Tentativa T1; ver analises/RAM-07/RESULTADO.md.
+    nivel: V0
+    estado: registrada
+    tentativa: T1
+    auditorias: [AU1]
+tentativas:
+  - id: T1
+    data: "2026-11-30"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Pré-registro v0.2 (analises/RAM-07/PREREGISTRO.md), revisado por auditoria
+      de desenho cega antes de rodar. 1000 nulos nas máquinas do GitHub Actions.
+    resultado: Ver A1.
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-07
+      sha256: null
+      nota: Código, partes, resultados e relatório.
 becos_sem_saida:
   - id: B1
     descricao: >-
@@ -43,6 +70,21 @@ becos_sem_saida:
       menor que o real. A posição da raiz nessa ordem limita o que ela pode
       alcançar. Achado da auditoria AU5 de RAM-06, confirmado pelo autor.
     evidencia: analises/RAM-06/sensibilidade/
-auditorias: []
+auditorias:
+  - id: AU1
+    data: "2026-11-30"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    veredito: confirma
+    numeros_recomputados:
+      - "M1–M6 do Mathlib real, implementação própria: 179; 193; 1072,902082; 0,079711; 1175; −0,039153 (idênticos)"
+    resumo: >-
+      Leu só o pré-registro e o grafo; recalculou as 6 métricas reais do zero.
+      Não recomputou os nulos. Apontou que M2 muda muito com a outra leitura de
+      "nível". Não conta para o quórum.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-07/RESULTADO.md
 relacionadas: [RAM-06, RAM-08, RAM-11]
 licenca: CC-BY-4.0
