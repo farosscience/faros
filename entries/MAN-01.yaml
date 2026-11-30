@@ -80,7 +80,32 @@ tentativas:
       url: https://github.com/zuimleo/faros/tree/main/analises/MAN-01
       sha256: null
       nota: Pré-registro, revisão e relatório da auditoria de citações.
-becos_sem_saida: []
+  - id: T2
+    data: "2026-11-30"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Piloto pré-registrado (analises/MAN-01/piloto/PREREGISTRO.md): α por nó
+      numa muda de R. mangle digitalizada em 3D (dados públicos de outro grupo),
+      copa contra raízes.
+    resultado: >-
+      Inconclusivo: 36 de 38 nós sem solução. Recomputado do zero por agente sem
+      contexto, com os mesmos números. Ver beco sem saída B1.
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/MAN-01/piloto
+      sha256: null
+      nota: Dados, código, resultados e relatório.
+becos_sem_saida:
+  - id: B1
+    descricao: >-
+      Calcular α nó a nó com a muda digitalizada de Rhizophora mangle publicada
+      (TF_05, Belize), usando o diâmetro no primeiro ponto de cada ramo.
+    motivo: >-
+      36 de 38 nós ficam sem solução: na digitalização, o diâmetro do ramo filho
+      na inserção costuma ser igual ou maior que o do pai. Os dados não medem o
+      segmento longe da junção.
+    tentativa: T2
 auditorias: []
 relacionadas: [RAM-01, RAM-04, RAM-05]
 licenca: CC-BY-4.0

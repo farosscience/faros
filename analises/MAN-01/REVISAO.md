@@ -103,3 +103,30 @@ medida não existe.
    árvores próximas fora do mangue.
 5. **Antes de medir:** pedir à TU Delft os dados brutos de *A. marina*. Se
    existirem, dá para calcular um primeiro α de mangue sem ir a campo.
+
+## Busca complementar (30/11/2026)
+
+O autor do projeto desconfiou da revisão ("impossível que ninguém nunca mediu
+raízes do mangue"), com razão. Três buscas web focadas (modo estendido) acharam
+o que a primeira deixou passar. **Citações abaixo ainda não conferidas por
+auditoria cega.**
+
+- **Rodtassana e Poungparn 2012, ScienceAsia 38**: escavaram o sistema de raízes
+  inteiro de três *Avicennia alba* na Tailândia e aplicaram o modelo de tubos,
+  que supõe área total de seção igual entre classes de tamanho de raiz. É um
+  teste da preservação de área em raízes de mangue, por classes de tamanho, não
+  nó a nó. https://www.scienceasia.org/2012.38.n4/scias38_414.pdf
+- **Digitalização 3D de 10 mudas de *R. mangle*** (Belize, 2016; in silico
+  Plants, doi:10.1093/insilicoplants/diac002): pontos com diâmetro ao longo de
+  galhos e raízes. Uma muda pública. Usada no piloto T2: não serve para α nó a
+  nó (beco sem saída B1).
+- **Mangrove3D** (Zenodo, CC BY 4.0): 39 escaneamentos a laser de bosques de
+  *Rhizophora* em Palau, com raízes anotadas; sem diâmetros prontos.
+  https://zenodo.org/records/18510441
+- Trabalhos de escaneamento a laser que modelam raízes de *R. mangle* como
+  "árvores invertidas" (Trinidad e Tobago; Wetlands, 2025) e estimam volume de
+  raízes (Feliciano et al. 2014): medem raízes em 3D, mas não relatam α.
+
+A frase principal da revisão continua valendo para as três espécies de Santos e
+para α nó a nó, mas a literatura sobre preservação de área em raízes de mangue
+não é vazia.
