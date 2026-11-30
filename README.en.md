@@ -30,7 +30,7 @@ The Pharos of Alexandria guided ships to the port where every ship left behind a
 
 | Question | State | In one line |
 | --- | --- | --- |
-| RAM-06 | resolved (V2) | The Horton–Strahler branching laws on Mathlib's import graph are indistinguishable from degree-preserving random graphs: answer "no". Confirmed by 3 external audits. |
+| RAM-06 | resolved (V2) | Do Mathlib's import graph's Horton–Strahler statistics fall outside the range of degree-preserving random graphs? Under the pre-registered criterion, they do not: answer "no" (not refuted, which is not the same as identical). Confirmed by 3 external audits. |
 | RAM-11 | resolved (V2) | RAM-06's answer survives a null model without a fixed topological order. 3 external audits from 3 model families (GPT, Gemini, Claude), each reproducing randomly drawn null chains digit for digit. The chain's mixing test remains unverified externally. |
 | RAM-07 | V0, awaiting audit | All 6 pre-registered branching metrics of Mathlib fall outside 1,000 null graphs: Mathlib is shallower and wider, with fewer transitive dependencies and redundant imports, but more short feed-forward loops. |
 | MAN-01 | paused | Leonardo's rule in Brazilian mangroves. Literature review and field protocol are done; a pilot with published digitized data failed (dead end). Waiting for someone who can measure. |
