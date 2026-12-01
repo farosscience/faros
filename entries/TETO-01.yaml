@@ -81,15 +81,15 @@ afirmacoes:
     estimativa − real independente dessa posição, a probabilidade de acerto da faixa é P = E[max(0, 1 − |e|/Δ)]; no caso
     gaussiano, P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df; e, em forma espectral,
     P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω.
-  evidencia: 'Coberta em parte por Lean. A forma geral, na forma P = ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ, está compilada
+  evidencia: 'Coberta em parte por Lean. A forma geral está compilada, na forma: a medida produto do conjunto de acerto vale ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ,
     em analises/TETO-01/lean/Faros/Teto01.lean (Lean v4.37.0-rc1, Mathlib cdb08df) para
-    qualquer faixa [nΔ, nΔ+Δ), qualquer Δ > 0 e qualquer lei μ do erro (medida s-finita) independente da
+    qualquer faixa [nΔ, nΔ+Δ), qualquer Δ > 0 e qualquer medida μ s-finita do erro (probabilidade só se μ for), independente da
     posição. Teoremas: forma_geral, forma_geral_faixa, forma_geral_Δ, forma_geral_Δ_faixa,
     prob_acertoΔ, prob_acertoΔ_faixa, lema_central, lema_central_Δ, lema_central_faixa,
     lema_central_Δ_faixa e acerto_qualquer_x. Não formalizados: a passagem de ∫⁻ para
-    E[·], a forma com densidade p(e) e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
-    https://github.com/zuimleo/faros/actions/runs/46549155094 (commit 3c05c7a). Fora do Lean: o caso gaussiano P*(ρ, b) e a forma espectral. Sem
-    auditoria, por isso segue em V0.'
+    E[·] (e a massa 1 da medida produto quando μ é de probabilidade), a passagem de variáveis aleatórias independentes para a medida produto, a forma com densidade p(e), faixa aleatória (no Lean n é fixo), outra convenção de fronteira e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
+    https://github.com/zuimleo/faros/actions/runs/46549155094 (commit 3c05c7a). Fora do Lean: o caso gaussiano P*(ρ, b) e a forma espectral. Uma
+    auditoria externa de leitura dos enunciados (AU1, com ressalvas) não conta como voto para a A1 inteira, porque não avalia o caso gaussiano nem a forma espectral nem recomputa nada; segue em V0.'
   nivel: V0
   estado: registrada
 - id: A2
@@ -141,7 +141,32 @@ becos_sem_saida:
   motivo: 'Busca de 23/11/2026: a matemática de base já existia em engenharia de qualidade,
     estatística clássica, meteorologia, finanças e econometria (ver fontes). Lição: buscar
     pelo mecanismo, não pelo nome.'
-auditorias: []
+auditorias:
+- id: AU1
+  data: '2026-12-01'
+  protocolo: faros-v0.1
+  cega: true
+  operada_pelo_autor: false
+  auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor)
+  agente:
+    modelo: Gemini (versão não registrada)
+    provedor: Google
+    declarado: true
+  veredito: com_ressalvas
+  resumo: 'Kit de leitura da parte em Lean da A1 (analises/TETO-01/kit-auditoria-A1, FICHA
+    no commit 90d096d): sem internet e sem rodar Lean. Etapa 1: descreveu os 24 teoremas e
+    as 6 definições; A1(a) coberta em parte, A1(b) e A1(c) não cobertas. Etapa 2: confirma
+    a classificação "coberta em parte" e acha a seção da FICHA no conjunto fiel. Ressalvas:
+    notação P e "lei" onde o Lean aceita medida s-finita; "Coberta: a forma geral" antes
+    de descontar os passos que faltam; "qualquer faixa" na última linha da tabela;
+    "literalmente" sobre grades deslocadas; tabela com 13 dos 24 teoremas sem dizer que é
+    recorte; lacunas omitidas da lista (passagem de variáveis aleatórias independentes
+    para a medida produto, faixa aleatória com n fixo no Lean, convenção de fronteira
+    [nΔ, nΔ+Δ), massa 1 não provada para a medida produto nem para a uniforme em [n, n+1));
+    comentários do .lean mais exagerados que a FICHA. É leitura de enunciados, não
+    recomputação: não entra como voto da A1 nem conta para V1. Conta do Gemini, presença
+    do autor e uso de chat temporário não registrados.'
+  relatorio: https://github.com/zuimleo/faros/tree/main/analises/TETO-01/AU1
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0

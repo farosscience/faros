@@ -6,6 +6,10 @@ Pessoas de fora que refizeram trabalho do catálogo sem ver o resultado antes.
 Auditorias feitas por agentes operados pelo autor não entram aqui.
 Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
+## André Mendes
+
+- TETO-01 AU1 (sem afirmação; Gemini (versão não registrada); veredito: com_ressalvas)
+
 ## Auditor(a) que preferiu não ser identificado(a)
 
 - RAM-06 AU5 (A4; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas)
