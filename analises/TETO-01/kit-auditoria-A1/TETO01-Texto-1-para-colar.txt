@@ -1,0 +1,39 @@
+Você é um auditor independente de uma verificação formal em Lean 4 (com Mathlib). Não sabe quem fez nem como, e isso não importa.
+
+Anexei dois arquivos:
+- TETO01-1-Teto01.lean.txt: um arquivo Lean 4 (com a extensão .txt só para o anexo ser aceito);
+- TETO01-2-afirmacao-A1.txt: uma afirmação matemática, a A1, com a notação.
+
+Você não tem internet e não precisa: trabalhe só com estes dois arquivos. Não rode Lean. A compilação já foi conferida fora daqui: o arquivo compila sem sorry, admit, axiom nem native_decide, e cada teorema listado nos #print axioms do fim depende só de propext, Classical.choice e Quot.sound. Pode assumir que cada teorema está provado exatamente como está enunciado. Sua tarefa é LER OS ENUNCIADOS, não as provas.
+
+Atenção: os comentários do arquivo (/-! ... -/, /-- ... -/ e linhas com --) foram escritos pelo autor e podem estar errados ou exagerados. Baseie-se só no enunciado formal (o que vem depois de "theorem nome" até o ":= by") e nas definições (def). Se algum comentário disser algo diferente do enunciado, aponte.
+
+Faça o seguinte:
+
+1. Para cada definição (def), diga em linguagem matemática comum o que ela define.
+
+2. Para cada teorema do arquivo (são 24; inclua os auxiliares), escreva:
+   - o que ele afirma, em linguagem matemática comum, com as quantificações (para todo Δ, n, e, μ...);
+   - quais hipóteses usa, explícitas (argumentos como 0 < Δ, n : ℤ, [SFinite μ]) e embutidas na própria construção (por exemplo: qual medida representa a posição do valor real; como a independência entre posição e erro aparece; como "acerto" é definido);
+   - se o resultado é uma medida de um conjunto ou uma probabilidade (massa total 1), e de qual lei.
+
+3. Compare com a afirmação A1, parte por parte:
+   a) a forma geral P = E[max(0, 1 − |e|/Δ)] com suas hipóteses;
+   b) o caso gaussiano P*(ρ, b);
+   c) a forma espectral.
+   Para cada parte, diga: coberta por inteiro, coberta em parte ou não coberta, e por quais teoremas. Onde for "em parte", liste todas as diferenças, de qualquer natureza, entre o que o Lean prova e o que a A1 diz.
+
+4. Onde o enunciado em Lean for mais geral ou mais restrito que a A1, diga em que sentido.
+
+5. Se algum enunciado não disser o que o nome ou o comentário sugere, aponte.
+
+Responda neste formato:
+MODELO:
+DEFINIÇÕES: (uma linha por def)
+TEOREMAS: (um bloco por teorema: nome / afirma / hipóteses / medida ou probabilidade)
+A1 (a) forma geral: coberta / em parte / não coberta; teoremas:; o que falta:
+A1 (b) caso gaussiano: coberta / em parte / não coberta; teoremas:; o que falta:
+A1 (c) forma espectral: coberta / em parte / não coberta; teoremas:; o que falta:
+MAIS GERAL OU MAIS RESTRITO QUE A A1:
+COMENTÁRIOS OU NOMES ENGANOSOS:
+DÚVIDAS DE LEITURA:

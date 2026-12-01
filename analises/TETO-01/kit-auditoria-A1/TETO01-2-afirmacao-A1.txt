@@ -1,0 +1,10 @@
+AFIRMAÇÃO A1 (texto exato, como registrado no catálogo)
+
+Com o valor real em posição uniforme dentro de uma faixa de largura Δ e erro e = estimativa − real independente dessa posição, a probabilidade de acerto da faixa é P = E[max(0, 1 − |e|/Δ)]; no caso gaussiano, P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df; e, em forma espectral, P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω.
+
+
+NOTAÇÃO (tirada da ficha da pergunta; não faz parte do texto da afirmação; a definição de f abaixo foi explicitada por quem montou este kit)
+
+- "Acerto": a estimativa cai na mesma faixa que o valor real.
+- Caso gaussiano: e ~ N(β, σ²), ρ = σ/Δ, b = β/Δ; Φ é a função de distribuição da normal padrão; f é a posição normalizada dentro da faixa, em [0, 1].
+- Forma espectral: φ é a função característica do erro; sinc(x) = sin(x)/x.

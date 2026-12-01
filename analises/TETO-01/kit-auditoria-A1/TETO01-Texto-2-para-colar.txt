@@ -1,0 +1,25 @@
+Agora anexo o que o autor escreveu sobre esse mesmo arquivo: TETO01-3-FICHA-verificacao-formal.md (a seção "Verificação formal em Lean" do documento da pergunta).
+
+Não releia as provas nem rode nada. Compare a seção com a SUA leitura da etapa anterior. Não mude sua leitura anterior para concordar com o autor; se mudar alguma coisa, diga o que e por quê.
+
+1. Tabela de teoremas: para cada linha, diga se "O que prova" corresponde ao enunciado em Lean (sim / não / em parte) e, se não, o que está errado.
+2. "Modelo formalizado": cada frase corresponde ao que está no Lean? Aponte qualquer hipótese do Lean que a seção omita ou descreva de forma diferente.
+3. "Passos que NÃO estão no Lean": a lista está certa? Está completa? Falta alguma diferença entre o Lean e a A1 que você encontrou na etapa anterior?
+4. "O que o Lean cobre em cada afirmação": a classificação da A1 como "coberta em parte" está correta? A divisão entre o que é coberto e o que não é bate com a sua?
+5. Exageros: aponte qualquer frase que diga mais do que o Lean prova (por exemplo, chamar de probabilidade algo que é só medida, chamar de esperança algo que é integral de outro tipo, falar de "qualquer faixa" ou "qualquer lei" com mais generalidade do que o enunciado tem).
+6. Frases que não são sobre o Lean: aponte as frases da seção que afirmam algo que o arquivo Lean não prova nem pretende provar (afirmações matemáticas de fora dele) e diga se a seção as apresenta como tal.
+7. A compilação NÃO é sua tarefa: o link do GitHub Actions na seção é a evidência dela. Não desconte por não poder conferi-lo.
+
+Afirmação auditada: "A seção 'Verificação formal em Lean' descreve com fidelidade, sem exagero, o que o arquivo Teto01.lean prova: a forma geral da A1, P = ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ, para qualquer faixa [nΔ, nΔ+Δ), qualquer Δ > 0 e qualquer lei do erro independente da posição; o caso gaussiano e a forma espectral não estão cobertos; logo, a A1 está coberta em parte."
+
+Responda neste formato:
+VEREDITO: confirma / refuta / com_ressalvas / inconclusivo
+TABELA: (uma linha por linha da tabela: teorema(s) / sim, não ou em parte / comentário)
+MODELO FORMALIZADO:
+LISTA DO QUE NÃO ESTÁ NO LEAN (certa? completa?):
+CLASSIFICAÇÃO DA A1:
+FRASES QUE NÃO SÃO SOBRE O LEAN:
+EXAGEROS DO AUTOR:
+OMISSÕES DO AUTOR:
+MUDANÇAS NA MINHA LEITURA DA ETAPA 1:
+RESSALVAS:
