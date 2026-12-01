@@ -109,7 +109,11 @@ Qualquer medida contínua, com erro, julgada contra faixas ou limites fixos:
    pergunta (TETO-01) é esse passo.
 
 ## Arquivos de apoio
+- `LEIA-ME_auditoria.md` — liga cada teste ao seu pré-registro e às evidências, com SHA-256.
 - `teto_discretizacao_atualizado_v3.docx` — explicação completa, resultados e referências.
 - `retrospectivo_T1_T2.py` — refaz os dois testes do zero (Python, só biblioteca padrão).
-- `Pre-registro_Teorema2_2026-10-22.pdf` — pré-registro datado.
-- `dados_retrospectivo.csv` / `resultados_retrospectivo.json` — gerados pelo script.
+- `Pre-registro_Teorema2_2026-10-22.pdf` — a última seção é o pré-registro do teste retrospectivo
+  do Teorema 2 (22/10/2026); a parte de cima é o da coleta prospectiva, que ainda não começou.
+- `Pre-registro_Teorema1_2026-10-23.pdf` — e-mail de 23/10/2026 (a exportar e incluir).
+- `relis_mortal_planilha_v13_T2.xlsx` — abas Resultados_retrospectivo e Resultados_T1 (23/10/2026).
+- `dados_retrospectivo.csv` / `resultados_retrospectivo.json` — gerados pelo script em 26/10/2026.
