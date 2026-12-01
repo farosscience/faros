@@ -1,0 +1,57 @@
+name: Lean TETO-01
+
+on:
+  push:
+    paths:
+      - "analises/TETO-01/lean/**"
+      - ".github/workflows/teto01-lean.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: analises/TETO-01/lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fixar toolchain igual à do Mathlib (só na primeira vez, sem manifest)
+        run: |
+          if [ ! -f lake-manifest.json ] || [ ! -f lean-toolchain ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
+            lake update
+          fi
+          cat lean-toolchain
+
+      - name: Baixar cache do Mathlib
+        run: lake exe cache get
+
+      - name: Compilar
+        run: lake build 2>&1 | tee build.log
+
+      - name: Conferir que não há sorry nem axioma extra
+        run: |
+          if grep -rnwE "sorry|admit|native_decide" Faros/; then echo "proibido no código"; exit 1; fi
+          if grep -nE "^\s*axiom " -r Faros/; then echo "axioma declarado"; exit 1; fi
+          grep -n "depends on axioms" build.log
+          n=$(grep -c "depends on axioms" build.log)
+          ok=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" build.log)
+          [ "$n" -eq 3 ] && [ "$ok" -eq 3 ] || { echo "axiomas fora do padrão"; exit 1; }
+
+      - name: Guardar toolchain, manifest e log (para fixar versões)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: teto01-lean
+          path: |
+            analises/TETO-01/lean/lean-toolchain
+            analises/TETO-01/lean/lake-manifest.json
+            analises/TETO-01/lean/build.log
