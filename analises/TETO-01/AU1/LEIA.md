@@ -1,7 +1,7 @@
 # TETO-01 · AU1 — auditoria externa da leitura do Lean (A1)
 
-- **Auditor:** André Mendes, pessoa próxima do autor (nome publicado com autorização), operando o Gemini (versão não registrada) no computador do autor, em 01/12/2026.
-- **Kit:** `analises/TETO-01/kit-auditoria-A1/` com a FICHA no commit `90d096d`. Sem internet e sem rodar Lean. Segundo o autor, ele não interferiu no conteúdo. Não registrados: em qual conta do Gemini, se o chat era temporário e se o autor estava presente. A FICHA do kit traz o link do repositório (identifica o autor); o agente estava sem internet.
+- **Auditor:** André Mendes, pessoa próxima do autor (nome publicado com autorização), operando o Gemini (rótulo na tela "Neon", alto esforço) na conta dele, no computador do autor, em 01/12/2026.
+- **Kit:** `analises/TETO-01/kit-auditoria-A1/` com a FICHA no commit `90d096d`. Sem internet e sem rodar Lean. Segundo o autor, ele não estava presente: o operador só anexou os arquivos e colou os textos. Uso de chat temporário não informado (a conta é do operador, sem histórico do projeto que se saiba). A FICHA do kit traz o link do repositório (identifica o autor); o agente estava sem internet.
 - **Respostas, como coladas pelo operador:** `etapa1_resposta.txt` (leitura dos 24 teoremas e 6 definições e cobertura da A1) e `etapa2_resposta.txt` (comparação com a FICHA).
   O link de compartilhamento do Gemini não abriu para terceiros, por isso o registro é o texto.
 - **Veredito:** com_ressalvas. É leitura de enunciados, não recomputação: fica registrada na entrada, mas não entra como voto da A1 (que inclui o caso gaussiano e a forma espectral, não avaliados). Resumo e ressalvas no campo `auditorias` de `entries/TETO-01.yaml`.

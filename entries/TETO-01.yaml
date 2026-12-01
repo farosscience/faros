@@ -149,7 +149,7 @@ auditorias:
   operada_pelo_autor: false
   auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor)
   agente:
-    modelo: Gemini (versão não registrada)
+    modelo: Gemini, rótulo na tela 'Neon', alto esforço
     provedor: Google
     declarado: true
   veredito: com_ressalvas
@@ -164,8 +164,8 @@ auditorias:
     para a medida produto, faixa aleatória com n fixo no Lean, convenção de fronteira
     [nΔ, nΔ+Δ), massa 1 não provada para a medida produto nem para a uniforme em [n, n+1));
     comentários do .lean mais exagerados que a FICHA. É leitura de enunciados, não
-    recomputação: não entra como voto da A1 nem conta para V1. Conta do Gemini, presença
-    do autor e uso de chat temporário não registrados.'
+    recomputação: não entra como voto da A1 nem conta para V1. Rodou na conta do próprio
+    operador, sem o autor presente; uso de chat temporário não informado.'
   relatorio: https://github.com/zuimleo/faros/tree/main/analises/TETO-01/AU1
 relacionadas:
 - FAR-01
