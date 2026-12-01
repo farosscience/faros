@@ -41,10 +41,13 @@ jobs:
         run: |
           if grep -rnwE "sorry|admit|native_decide" Faros/; then echo "proibido no código"; exit 1; fi
           if grep -nE "^\s*axiom " -r Faros/; then echo "axioma declarado"; exit 1; fi
+          if grep -rnE "skipKernelTC|implemented_by|@\[extern|\bunsafe\b" Faros/; then echo "escape do kernel proibido"; exit 1; fi
           grep -n "depends on axioms" build.log
+          esperado=$(grep -rhc "^#print axioms" Faros/ | paste -sd+ | bc)
           n=$(grep -c "depends on axioms" build.log)
           ok=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" build.log)
-          [ "$n" -eq 3 ] && [ "$ok" -eq 3 ] || { echo "axiomas fora do padrão"; exit 1; }
+          echo "esperado=$esperado n=$n ok=$ok"
+          [ "$n" -eq "$esperado" ] && [ "$ok" -eq "$esperado" ] || { echo "axiomas fora do padrão"; exit 1; }
 
       - name: Guardar toolchain, manifest e log (para fixar versões)
         if: always()
