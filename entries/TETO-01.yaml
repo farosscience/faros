@@ -16,7 +16,7 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   não está no repositório. A direção 'equação mais geral' veio de um professor de matemática
   aplicada, a ser creditado só com autorização. Em 30/11/2026 a forma geral da A1 foi
   compilada em Lean (qualquer faixa, qualquer Δ, qualquer lei do erro independente da
-  posição); o caso gaussiano e a forma espectral seguem sem prova formal.
+  posição, na forma ∫⁻); o caso gaussiano e a forma espectral seguem sem prova formal.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -81,13 +81,13 @@ afirmacoes:
     estimativa − real independente dessa posição, a probabilidade de acerto da faixa é P = E[max(0, 1 − |e|/Δ)]; no caso
     gaussiano, P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df; e, em forma espectral,
     P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω.
-  evidencia: 'Coberta em parte por Lean. A forma geral P = E[max(0, 1 − |e|/Δ)] está compilada
+  evidencia: 'Coberta em parte por Lean. A forma geral, na forma P = ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ, está compilada
     em analises/TETO-01/lean/Faros/Teto01.lean (Lean v4.37.0-rc1, Mathlib cdb08df) para
-    qualquer faixa [nΔ, nΔ+Δ), qualquer Δ > 0 e qualquer lei μ do erro independente da
+    qualquer faixa [nΔ, nΔ+Δ), qualquer Δ > 0 e qualquer lei μ do erro (medida s-finita) independente da
     posição. Teoremas: forma_geral, forma_geral_faixa, forma_geral_Δ, forma_geral_Δ_faixa,
     prob_acertoΔ, prob_acertoΔ_faixa, lema_central, lema_central_Δ, lema_central_faixa,
     lema_central_Δ_faixa e acerto_qualquer_x. Não formalizados: a passagem de ∫⁻ para
-    E[·], a forma com densidade f(e) e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
+    E[·], a forma com densidade p(e) e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
     https://github.com/zuimleo/faros/actions/runs/46549155094 (commit 3c05c7a). Fora do Lean: o caso gaussiano P*(ρ, b) e a forma espectral. Sem
     auditoria, por isso segue em V0.'
   nivel: V0

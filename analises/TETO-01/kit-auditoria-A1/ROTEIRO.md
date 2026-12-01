@@ -27,6 +27,6 @@ Quem aplica não ajuda no conteúdo: só no "onde clico".
 |---|---|---|
 | `TETO01-1-Teto01.lean.txt` | cópia exata de `analises/TETO-01/lean/Faros/Teto01.lean` (blob `1231ee2`, o mesmo compilado na execução acima) | `815d4ab7a3a5ce98ca0e2a2e25f6a4a2cc5dc2d0ce35c74c0b1ce1be01faa6b9` |
 | `TETO01-2-afirmacao-A1.txt` | texto da A1 em `entries/TETO-01.yaml` mais a notação da FICHA | — |
-| `TETO01-3-FICHA-verificacao-formal.md` | seção "Verificação formal em Lean" de `FICHA.md` (linhas 54–101) | — |
+| `TETO01-3-FICHA-verificacao-formal.md` | seção "Verificação formal em Lean" de `FICHA.md` (linhas 56–103) | — |
 
 Se a FICHA ou o .lean mudarem, refaça as cópias antes de mandar o kit.

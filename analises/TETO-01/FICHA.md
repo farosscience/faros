@@ -13,9 +13,11 @@ desiguais, várias dimensões, tolerância de ±k faixas)?
 Com o erro e = estimativa − real (viés incluído), a faixa de largura Δ e o valor real
 em posição uniforme dentro da faixa:
 
-    P = E[ max(0, 1 − |e|/Δ) ] = ∫ f(e) · max(0, 1 − |e|/Δ) de
+    P = E[ max(0, 1 − |e|/Δ) ] = ∫ p(e) · max(0, 1 − |e|/Δ) de   (p = densidade do erro, se houver)
 
 Leitura: a média de um "triângulo" aplicado ao erro.
+(Na fórmula gaussiana abaixo, f é a posição normalizada do valor real dentro da faixa, em [0, 1],
+e Φ é a função de distribuição da normal padrão.)
 - Caso gaussiano (e ~ N(β, σ²), ρ = σ/Δ, b = β/Δ):
       P*(ρ, b) = ∫₀¹ [ Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ) ] df
 - Forma espectral (φ = função característica do erro):
@@ -61,34 +63,34 @@ que cada teorema listado dependa só de `propext`, `Classical.choice` e `Quot.so
 
 Modelo formalizado: o valor real `x` está numa faixa `[nΔ, nΔ+Δ)` (`n` inteiro qualquer,
 `Δ > 0`), com posição uniforme dentro dela; a estimativa é `x + e`; acerto é
-`⌊(x+e)/Δ⌋ = ⌊x/Δ⌋`. O erro `e` tem lei `μ` qualquer (s-finita) e é **independente da
-posição** (no Lean, medida produto). Sem essa hipótese a fórmula não vale; ela agora
+`⌊(x+e)/Δ⌋ = ⌊x/Δ⌋`. O erro `e` tem lei `μ` (no Lean, qualquer medida s-finita; o resultado só é uma probabilidade quando `μ` é de probabilidade) e é **independente da
+posição** (no Lean, medida produto). Sem essa hipótese a fórmula não vale em geral (observação informal, fora do Lean); ela agora
 consta do texto da A1.
 
 | Teorema | O que prova |
 |---|---|
 | `lema_central` | Largura 1, faixa `[0,1)`, erro fixo `e`: medida do acerto = `max(0, 1−|e|)` |
 | `lema_central_Δ` | Largura `Δ`, faixa `[0,Δ)`, erro fixo: medida = `max(0, Δ−|e|)` |
-| `forma_geral` | Largura 1, faixa `[0,1)`, erro com lei `μ`: `P = ∫ max(0, 1−|e|) dμ` |
+| `forma_geral` | Largura 1, faixa `[0,1)`, erro com lei `μ`: `P = ∫⁻ ofReal(max(0, 1−|e|)) dμ` |
 | `acerto_qualquer_x` | Largura 1, redução determinística (sem medida): para todo real `x`, acertar a partir de `x` ⟺ acertar a partir de `frac(x) ∈ [0,1)` |
 | `lema_central_faixa`, `forma_geral_faixa` | Igual aos anteriores, na faixa `[n, n+1)` com `n` inteiro qualquer |
 | `lema_central_Δ_faixa` | Largura `Δ`, faixa `[nΔ, nΔ+Δ)`, erro fixo: medida = `max(0, Δ−|e|)` |
 | `unifΔ_prob`, `unifΔFaixa_prob` | A uniforme normalizada em `[0,Δ)` e em `[nΔ, nΔ+Δ)` tem massa total 1 |
 | `prob_acertoΔ`, `prob_acertoΔ_faixa` | Largura `Δ`, erro fixo: probabilidade = `max(0, 1−|e|/Δ)` |
-| `forma_geral_Δ`, `forma_geral_Δ_faixa` | Largura `Δ`, qualquer faixa, erro com lei `μ`: `P = ∫ max(0, 1−|e|/Δ) dμ` |
+| `forma_geral_Δ`, `forma_geral_Δ_faixa` | Largura `Δ`, qualquer faixa, erro com lei `μ`: `P = ∫⁻ ofReal(max(0, 1−|e|/Δ)) dμ` |
 
 Passos que NÃO estão no Lean (padrão, mas informais aqui):
 - o Lean dá o valor como `∫⁻ ofReal(max(0, 1−|e|/Δ)) dμ` (integral de Lebesgue com valores
   em [0, ∞]); a igualdade com a esperança `E[max(0, 1−|e|/Δ)]` (integral de Bochner, para
   `μ` de probabilidade e integrando entre 0 e 1) não foi formalizada;
-- a passagem de uma lei `μ` qualquer para a forma com densidade `∫ f(e)·… de` não foi
+- a passagem de uma lei `μ` qualquer para a forma com densidade `∫ p(e)·… de` não foi
   formalizada (o Lean é mais geral: não exige densidade);
 - só a grade alinhada em 0 está coberta: faixas `[nΔ, nΔ+Δ)`. Grades deslocadas (por
   exemplo `[20,5; 21,5)`) não estão formalizadas literalmente.
 
 ### O que o Lean cobre em cada afirmação
 - **A1: coberta em parte.** Coberta: a forma geral, na forma `P = ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ`, para qualquer
-  faixa `[nΔ, nΔ+Δ)`, qualquer largura `Δ > 0` e qualquer lei do erro independente da
+  faixa `[nΔ, nΔ+Δ)`, qualquer largura `Δ > 0` e qualquer lei `μ` do erro (medida s-finita) independente da
   posição. Não coberto: o caso gaussiano `P*(ρ, b)`, a forma espectral com `sinc²` e os
   três passos informais listados acima.
 - **A2: não coberta.** É empírica (dados de 9 cidades). Além disso, compara com o teto
