@@ -27,7 +27,7 @@ def acerto (e : ℝ) : Set ℝ := {u | u ∈ Ico (0 : ℝ) 1 ∧ ⌊u + e⌋ = �
 /-- O conjunto de acerto é um intervalo. -/
 theorem acerto_eq_Ico (e : ℝ) : acerto e = Ico (max 0 (-e)) (min 1 (1 - e)) := by
   ext u
-  simp only [acerto, mem_setOf_eq, mem_Ico, max_le_iff, lt_min_iff]
+  simp only [acerto, mem_ofPred_eq, mem_Ico, max_le_iff, lt_min_iff]
   constructor
   · rintro ⟨⟨h0, h1⟩, hf⟩
     rw [Int.floor_eq_zero_iff.mpr (mem_Ico.mpr ⟨h0, h1⟩), Int.floor_eq_zero_iff,
@@ -66,7 +66,7 @@ theorem prob_acerto (e : ℝ) :
   rw [Measure.restrict_apply' measurableSet_Ico]
   have hset : {u : ℝ | ⌊u + e⌋ = ⌊u⌋} ∩ Ico 0 1 = acerto e := by
     ext u
-    simp only [acerto, mem_inter_iff, mem_setOf_eq]
+    simp only [acerto, mem_inter_iff, mem_ofPred_eq]
     exact and_comm
   rw [hset, lema_central]
 
@@ -86,7 +86,7 @@ theorem floor_div_eq_zero_iff {Δ : ℝ} (hΔ : 0 < Δ) (x : ℝ) :
   · rintro ⟨h1, h2⟩
     refine ⟨?_, h2⟩
     by_contra hx
-    push_neg at hx
+    push Not at hx
     have := div_neg_of_neg_of_pos hx hΔ
     linarith
   · rintro ⟨h1, h2⟩
@@ -96,7 +96,7 @@ theorem acertoΔ_eq_Ico {Δ : ℝ} (hΔ : 0 < Δ) (e : ℝ) :
     acertoΔ Δ e = Ico (max 0 (-e)) (min Δ (Δ - e)) := by
   have key := floor_div_eq_zero_iff hΔ
   ext v
-  simp only [acertoΔ, mem_setOf_eq, mem_Ico, max_le_iff, lt_min_iff]
+  simp only [acertoΔ, mem_ofPred_eq, mem_Ico, max_le_iff, lt_min_iff]
   constructor
   · rintro ⟨⟨h0, h1⟩, hf⟩
     rw [(key v).mpr ⟨h0, h1⟩, key] at hf
@@ -131,10 +131,19 @@ theorem lema_central_Δ {Δ : ℝ} (hΔ : 0 < Δ) (e : ℝ) :
 theorem forma_geral (μ : Measure ℝ) [SFinite μ] :
     ((volume.restrict (Ico (0 : ℝ) 1)).prod μ) {p : ℝ × ℝ | ⌊p.1 + p.2⌋ = ⌊p.1⌋}
       = ∫⁻ e, ENNReal.ofReal (max 0 (1 - |e|)) ∂μ := by
-  have hS : MeasurableSet {p : ℝ × ℝ | ⌊p.1 + p.2⌋ = ⌊p.1⌋} :=
-    measurableSet_eq_fun_of_countable
-      (Int.measurable_floor.comp (measurable_fst.add measurable_snd))
-      (Int.measurable_floor.comp measurable_fst)
+  have hf : Measurable fun p : ℝ × ℝ => ⌊p.1 + p.2⌋ :=
+    Int.measurable_floor.comp (measurable_fst.add measurable_snd)
+  have hg : Measurable fun p : ℝ × ℝ => ⌊p.1⌋ := Int.measurable_floor.comp measurable_fst
+  -- O conjunto de acerto é a união enumerável, sobre as faixas n ∈ ℤ, de {faixa(u+e) = n = faixa(u)}.
+  have hS : MeasurableSet {p : ℝ × ℝ | ⌊p.1 + p.2⌋ = ⌊p.1⌋} := by
+    have h : {p : ℝ × ℝ | ⌊p.1 + p.2⌋ = ⌊p.1⌋} = ⋃ n : ℤ,
+        ((fun p : ℝ × ℝ => ⌊p.1 + p.2⌋) ⁻¹' {n} ∩ (fun p : ℝ × ℝ => ⌊p.1⌋) ⁻¹' {n}) := by
+      ext p
+      simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
+      exact ⟨fun h => ⟨⌊p.1⌋, h, rfl⟩, fun ⟨n, h1, h2⟩ => h1.trans h2.symm⟩
+    rw [h]
+    exact MeasurableSet.iUnion fun n =>
+      (hf (measurableSet_singleton n)).inter (hg (measurableSet_singleton n))
   rw [Measure.prod_apply_symm hS]
   exact lintegral_congr fun e => prob_acerto e
 
