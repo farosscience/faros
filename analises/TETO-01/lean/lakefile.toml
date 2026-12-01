@@ -4,7 +4,7 @@ defaultTargets = ["Faros"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "master"
+rev = "cdb08df4ae069b7f33b0993a5042c7fb4d32b502"  # commit verificado em 30/11/2026
 
 [[lean_lib]]
 name = "Faros"

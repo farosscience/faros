@@ -23,12 +23,12 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Fixar toolchain igual à do Mathlib (só na primeira vez, sem manifest)
+      - name: Toolchain e dependências (fixadas em lean-toolchain e lakefile.toml)
         run: |
-          if [ ! -f lake-manifest.json ] || [ ! -f lean-toolchain ]; then
+          if [ ! -f lean-toolchain ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
-            lake update
           fi
+          if [ ! -f lake-manifest.json ]; then lake update; fi
           cat lean-toolchain
 
       - name: Baixar cache do Mathlib
