@@ -1,0 +1,141 @@
+id: TETO-01
+titulo: Teto de acerto de uma estimativa contínua julgada em faixas
+pergunta: Qual é a equação mais geral para a probabilidade de uma estimativa contínua com
+  erro cair na mesma faixa discreta que o valor real, e qual família de casos ela cobre (faixas
+  desiguais, posição não uniforme, várias dimensões, tolerância de ±k faixas)?
+criterio_de_resolucao: Resolve-se com a forma geral e o caso gaussiano demonstrados formalmente
+  (prova escrita auditada no protocolo Faros, e prova em Lean para V3), com o domínio de validade
+  declarado (hipótese de posição uniforme do valor real dentro da faixa e suas generalizações).
+  As perguntas empíricas (caudas pesadas, previsão ex ante de falha da agregação) são afirmações
+  separadas, cada uma com pré-registro próprio.
+estado: aberta
+nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (Relis Mortal,
+  out/2026). A matemática de base já existia em outras áreas (beco sem saída B1). Os testes
+  empíricos retrospectivos de out/2026 entram como tentativa T1 e afirmações em V0, à espera
+  de auditoria externa. A datação dos pré-registros de 22 e 23/10/2026 é por e-mail e ainda
+  não está no repositório. A direção 'equação mais geral' veio de um professor de matemática
+  aplicada, a ser creditado só com autorização.
+area: probabilidade aplicada
+tags:
+- previsão
+- discretização
+- metrologia
+- combinação de previsões
+- temperatura
+registrada_em: '2026-11-30'
+retroativa: true
+enunciado_formal: null
+fontes:
+- titulo: Burdick, Borror e Montgomery 2003, má classificação com erro de medição (J. Quality
+    Technology 35(4))
+  url: https://doi.org/10.1080/00224065.2003.11980232
+  doi: 10.1080/00224065.2003.11980232
+  hospedagem: link
+  conferida: false
+- titulo: Sheppard 1897, correções para dados agrupados (Proc. London Math. Soc. 29)
+  url: https://doi.org/10.1112/plms/s1-29.1.353
+  doi: 10.1112/plms/s1-29.1.353
+  hospedagem: link
+  conferida: false
+- titulo: Bates e Granger 1969, combinação de previsões (J. Operational Research Society)
+  url: https://doi.org/10.1057/jors.1969.103
+  doi: 10.1057/jors.1969.103
+  hospedagem: link
+  conferida: false
+- titulo: Smith e Wallis 2009, forecast combination puzzle (Oxford Bulletin of Economics and
+    Statistics)
+  url: https://doi.org/10.1111/j.1468-0084.2008.00541.x
+  doi: 10.1111/j.1468-0084.2008.00541.x
+  hospedagem: link
+  conferida: false
+- titulo: Wang et al. 2023, revisão sobre combinação de previsões (Int. J. Forecasting)
+  url: https://doi.org/10.1016/j.ijforecast.2022.11.005
+  doi: 10.1016/j.ijforecast.2022.11.005
+  hospedagem: link
+  conferida: false
+- titulo: Welch e Goyal 2008, R² fora da amostra de previsores do retorno (Review of Financial
+    Studies)
+  url: https://doi.org/10.1093/rfs/hhm014
+  doi: 10.1093/rfs/hhm014
+  hospedagem: link
+  conferida: false
+dados:
+- nome: Open-Meteo Previous Runs API (ECMWF, GFS, ICON)
+  url: https://open-meteo.com/
+  licenca: CC-BY-4.0
+  hospedagem: link
+  versao: null
+  sha256: null
+- nome: Polymarket, mercados de temperatura máxima diária (faixas de 1 °C)
+  url: https://polymarket.com/
+  licenca: LicenseRef-termos-do-servico
+  hospedagem: link
+  versao: null
+  sha256: null
+ambiente: Python 3.8+ (biblioteca padrão) e internet; analises/TETO-01/retrospectivo_T1_T2.py
+afirmacoes:
+- id: A1
+  texto: Com o valor real em posição uniforme dentro de uma faixa de largura Δ e erro e =
+    estimativa − real, a probabilidade de acerto da faixa é P = E[max(0, 1 − |e|/Δ)]; no caso
+    gaussiano, P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df; e, em forma espectral,
+    P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω.
+  evidencia: Derivação em analises/TETO-01/FICHA.md; sem prova formal auditada.
+  nivel: V0
+  estado: registrada
+- id: A2
+  texto: Em 9 cidades (mar–out/2026), o acerto da média ECMWF+GFS+ICON foi compatível com
+    o teto gaussiano P* em 7 de 9 cidades, com Spearman 0,967 entre acerto previsto e observado.
+  evidencia: Tentativa T1; analises/TETO-01/retrospectivo_T1_T2.py.
+  nivel: V0
+  estado: registrada
+  tentativa: T1
+- id: A3
+  texto: A falha da agregação (R² negativo) foi prevista antes, pela variação natural, para
+    Singapura e Kuala Lumpur, e confirmada nas duas (IC 95% da razão RMSE²/σ²_sys acima de
+    1); a ordem entre variação e R² teve Spearman −0,967.
+  evidencia: Tentativa T1.
+  nivel: V0
+  estado: registrada
+  tentativa: T1
+- id: A4
+  texto: 'O teto gaussiano não é um teto quando o erro tem caudas pesadas: Madrid, São Paulo
+    e Tóquio o ultrapassaram depois da correção de viés (curtose de Madrid ≈ 6,8).'
+  evidencia: Tentativa T1.
+  nivel: V0
+  estado: registrada
+  tentativa: T1
+tentativas:
+- id: T1
+  data: '2026-10-26'
+  contribuidor: zuimleo
+  agente:
+    modelo: Claude (versão não registrada)
+    provedor: Anthropic
+    declarado: true
+  metodo: 'Testes retrospectivos dos Teoremas 1 e 2 com dados arquivados de mar–out/2026:
+    hipóteses H1 a H4 escritas em 22 e 23/10/2026 antes de ver os dados (datação por e-mail,
+    fora do repositório) e refeitas do zero por um segundo programa em 26/10/2026.'
+  resultado: 'Ver A2 a A4. Falhas registradas: Panamá; caudas pesadas em Madrid, São Paulo
+    e Tóquio.'
+  artefatos:
+    publicos: true
+    url: https://github.com/zuimleo/faros/tree/main/analises/TETO-01
+    sha256: null
+    nota: Script que baixa os dados públicos e refaz os testes; pré-registro do Teorema 2
+      (coleta prospectiva) em PDF.
+becos_sem_saida:
+- id: B1
+  descricao: Tratar o teto de discretização e a condição de falha da agregação como resultados
+    novos.
+  motivo: 'Busca de 23/11/2026: a matemática de base já existia em engenharia de qualidade,
+    estatística clássica, meteorologia, finanças e econometria (ver fontes). Lição: buscar
+    pelo mecanismo, não pelo nome.'
+auditorias: []
+relacionadas:
+- FAR-01
+licenca: CC-BY-4.0
+en:
+  titulo: Hit-rate ceiling of a continuous estimate judged in bins
+  pergunta: What is the most general equation for the probability that a continuous estimate
+    with error falls in the same discrete bin as the true value, and which family of cases
+    does it cover (unequal bins, non-uniform position, several dimensions, ±k-bin tolerance)?
