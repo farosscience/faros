@@ -143,8 +143,11 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
             erros.append(f"{a['id']}: V1 exige ao menos uma recomputação confirmada no protocolo Faros")
         if nivel >= 2 and resultado != "confirmada":
             erros.append(f"{a['id']}: {a['nivel']} exige afirmação confirmada pelo quórum")
-        if nivel == 3 and not (e.get("enunciado_formal") or a.get("replicacao")):
-            erros.append(f"{a['id']}: V3 exige 'enunciado_formal' na entrada ou 'replicacao' na afirmação")
+        # V3: a própria afirmação aponta para o Lean ou para uma replicação. O 'enunciado_formal'
+        # do nível da entrada não conta: senão uma afirmação empírica herdaria a prova de outra.
+        if nivel == 3 and not (a.get("enunciado_formal") or a.get("replicacao")):
+            erros.append(f"{a['id']}: V3 exige 'enunciado_formal' (Lean) ou 'replicacao' na própria "
+                         f"afirmação; o 'enunciado_formal' da entrada não basta")
 
     for b in e["becos_sem_saida"]:
         if b.get("tentativa") and b["tentativa"] not in tent:

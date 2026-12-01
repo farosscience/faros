@@ -81,7 +81,8 @@
         "string",
         "null"
       ],
-      "description": "Link para o enunciado em Lean (necessário para V3 formal)."
+      "pattern": "^https?://",
+      "description": "Link para o arquivo Lean da pergunta (informativo). Não basta para V3: cada afirmação em V3 precisa do próprio 'enunciado_formal' ou de 'replicacao'."
     },
     "fontes": {
       "type": "array",
@@ -326,6 +327,14 @@
           ],
           "pattern": "^https?://",
           "description": "Link da replicação independente (alternativa ao Lean para V3)."
+        },
+        "enunciado_formal": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https?://",
+          "description": "Link para a prova em Lean DESTA afirmação (de preferência fixado num commit). Necessário para V3 formal (alternativa: 'replicacao'). Só preencha se o Lean cobrir a afirmação inteira; prova parcial vai em 'evidencia'."
         }
       }
     },
