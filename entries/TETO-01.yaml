@@ -114,7 +114,7 @@ tentativas:
     declarado: true
   metodo: 'Testes retrospectivos dos Teoremas 1 e 2 com dados arquivados de mar–out/2026:
     hipóteses H1 a H4 escritas em 22 e 23/10/2026 antes de ver os dados (datação por e-mail,
-    fora do repositório) e refeitas do zero por um segundo programa em 26/10/2026.'
+    fora do repositório) e refeitas do zero por um segundo programa em 26/10/2026. Reexecutado nas máquinas do GitHub em 30/11/2026: dados idênticos byte a byte e mesmos resultados (analises/TETO-01/reexecucao/LEIA.md).'
   resultado: 'Ver A2 a A4. Falhas registradas: Panamá; caudas pesadas em Madrid, São Paulo
     e Tóquio.'
   artefatos:
