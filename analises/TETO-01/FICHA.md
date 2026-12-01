@@ -115,5 +115,5 @@ Qualquer medida contínua, com erro, julgada contra faixas ou limites fixos:
 - `Pre-registro_Teorema2_2026-10-22.pdf` — a última seção é o pré-registro do teste retrospectivo
   do Teorema 2 (22/10/2026); a parte de cima é o da coleta prospectiva, que ainda não começou.
 - `Pre-registro_Teorema1_2026-10-23.pdf` — e-mail de 23/10/2026 (a exportar e incluir).
-- `relis_mortal_planilha_v13_T2.xlsx` — abas Resultados_retrospectivo e Resultados_T1 (23/10/2026).
+- `celsius_resultados_retrospectivos_2026-10.xlsx` — só as abas Resultados_retrospectivo e Resultados_T1, valores idênticos aos da planilha original v13 (23/10/2026), sem fórmulas. A v13 completa fica com o autor, fora do repositório; o hash dela está no LEIA-ME.
 - `dados_retrospectivo.csv` / `resultados_retrospectivo.json` — gerados pelo script em 26/10/2026.

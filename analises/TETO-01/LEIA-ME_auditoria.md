@@ -13,7 +13,7 @@ Este arquivo liga cada teste ao seu pré-registro e às evidências. Montado em 
   O PDF foi enviado por e-mail em 22/10/2026, por volta das 18h10, como carimbo de data.
 - **Atenção:** a parte de cima do mesmo PDF é outro pré-registro: o da **coleta prospectiva**
   (Weather.com + Google + Meteoblue), que ainda não começou. Não confundir os dois.
-- **Resultados:** aba `Resultados_retrospectivo` de `relis_mortal_planilha_v13_T2.xlsx`
+- **Resultados:** aba `Resultados_retrospectivo` de `celsius_resultados_retrospectivos_2026-10.xlsx` (extraída da planilha original v13)
   (23/10/2026) e `resultados_retrospectivo.json` (reprodução de 26/10/2026).
 
 ## 2. Teste retrospectivo do Teorema 1 (teto de discretização)
@@ -46,7 +46,8 @@ Este arquivo liga cada teste ao seu pré-registro e às evidências. Montado em 
 ```
 2a4ba62f6fb642e8c0952140019288988a69ae5cc6ba59650ec6b71224c7db75  Pre-registro_Teorema2_2026-10-22.pdf
 3cb61f1f0858003fd7b7df056e9938871f7bb88ce4e154ab6f2a92856671c0e5  dados_retrospectivo.csv
-fd86125d995c6df10d935cf37778bd9e1e2dd128895053a7cd352d2c6fb2bc7e  relis_mortal_planilha_v13_T2.xlsx
+fd86125d995c6df10d935cf37778bd9e1e2dd128895053a7cd352d2c6fb2bc7e  relis_mortal_planilha_v13_T2.xlsx (original completo, guardado pelo autor fora do repositório)
+17bc52fd81fa7987891fe3d932c1ad548a7001f35e36f0d4bc6b8847d3605ed4  celsius_resultados_retrospectivos_2026-10.xlsx (publicado; só as abas de resultados)
 c20aed779d1fa41daf46720a701c49a074b73f58d051eba1258b5c233c6586a4  resultados_retrospectivo.json
 8a4a7991a38a81587e621be8e2a9afb69dae07c84ddc9bf9c1d53cc4fe0d1344  retrospectivo_T1_T2.py
 2f3c28c601e4ab5907fdedbeea895f2a8c05fb28bb8674d0f0b7c336b8bc420b  teto_discretizacao_atualizado_v3.docx
