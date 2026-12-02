@@ -26,9 +26,10 @@ feita com eles não vota na A4.
 - **Se você já fez a auditoria da RAM-06** (regra de 02/12/2026): pode fazer esta e o voto conta.
   O que decide aqui são as cadeias que o seu assistente sorteia na hora, e essas você não viu. Os
   números do grafo real que você viu na RAM-06 (Ω, R_b, N_k, fecho, número de arestas) servem só
-  de conferência. Diga no formulário que já fez a RAM-06 (há uma pergunta para isso). O inverso não vale: quem faz esta primeiro não
-  vota depois na RAM-06, porque a etapa 2 daqui mostra números do resultado dela. **Quer fazer as
-  duas e ainda não fez nenhuma? Faça a RAM-06 primeiro.** Vai fazer só esta? Não abra o kit da
+  de conferência. Diga no formulário que já fez a RAM-06 (há uma pergunta para isso). O inverso
+  não vale: quem faz esta primeiro não vota depois na RAM-06, porque a etapa 2 daqui mostra
+  números do resultado dela. **Quer fazer as duas e ainda não fez nenhuma? Faça a RAM-06
+  primeiro.** Vai fazer só esta? Não abra o kit da
   RAM-06 antes de terminar.
 
 Na etapa 1 o agente recebe os pré-registros **sem os números do autor**: os valores do grafo real
@@ -76,10 +77,11 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
    página do kit** no site (https://farosscience.github.io/faros/kit/RAM-11-A4/; não precisa de
    conta). Sem link que abra, a entrega não conta (ver "Como uma entrega é registrada" no
    AUDITAR.md). Peça ao agente os arquivos `auditoria.py` e `resultados.json`; se não aparecerem
-   na conversa compartilhada, mande o conteúdo deles por uma issue, citando o link da conversa
-   (o primeiro campo do formulário só aceita o link). O formulário pede o modelo e o modo que
-   aparecem na tela, se rodou na sua conta numa conversa nova, se você conhece o autor, como quer
-   ser creditado e se já tinha feito antes outra auditoria da RAM-06 ou da RAM-11. Quem preferir pode, em vez do formulário,
+   na conversa compartilhada, mande o conteúdo deles por uma issue (precisa de conta no GitHub),
+   citando o link da conversa (o primeiro campo do formulário só aceita o link). O formulário pede
+   o modelo e o modo que aparecem na tela, se rodou na sua conta numa conversa nova, se você
+   conhece o autor, como quer ser creditado e se já tinha feito outra auditoria da RAM-06 ou da
+   RAM-11. Quem preferir pode, em vez do formulário,
    [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as mesmas informações.
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
