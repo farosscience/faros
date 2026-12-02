@@ -9,7 +9,7 @@ A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agent
 - a etapa 1 precisa chegar ao número decisivo (por exemplo, os nulos) **antes** da etapa 2. Se o limite de execução não deixar, informe o que conseguiu e pare: o que for completado depois de ver o resultado fica registrado, mas não vota;
 - diga, ao entregar, quem operou o agente, se conhece o autor e em que conta rodou. Conhecer o autor não impede a auditoria; só precisa estar declarado.
 
-**Onde há auditoria aberta agora (01/12/2026):** RAM-06 e RAM-11 precisam de uma terceira recomputação cega cada (roteiros abaixo). RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean): o kit próprio da A5 ainda vai ser montado; o kit em `analises/TETO-01/kit-auditoria-A1/` é da A1 e uma leitura feita com ele não vota na A5.
+**Onde há auditoria aberta agora (01/12/2026):** RAM-06 e RAM-11 precisam de uma terceira recomputação cega cada (roteiros abaixo). RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
 
 **Para entregar:** [abra uma issue](https://github.com/zuimleo/faros/issues/new) com as duas respostas (ou o link da conversa) e as informações acima.
 
