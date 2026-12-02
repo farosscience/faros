@@ -7,7 +7,7 @@ Não mude os números da etapa anterior para concordar com o autor. Se encontrar
 
 Faça, executando código Python de verdade:
 
-0. Compare cada pré-registro integral com a versão que você recebeu na etapa 1 e confirme que as diferenças são só os trechos marcados [RETIRADO: ...] (e, no da T3, a nota do topo e dois links atualizados). Se algum trecho retirado mudaria o método, diga qual.
+0. Compare cada pré-registro integral com a versão que você recebeu na etapa 1 e confirme que as diferenças são só os trechos marcados [RETIRADO: ...] (e, nos dois, a nota do topo; no da T3, também dois links atualizados). Se algum trecho retirado mudaria o método, diga qual.
 
 1. Compare as suas cadeias com as linhas do CSV de conjunto L, mesmo i, ponto 5m, número por número (Ω, N_k, R_b com todos os dígitos, fecho, aceitas, retenção), e o grafo real com as linhas de ponto "partida" de L. Para cada diferença, diga se é erro do autor, erro seu, ambiguidade do pré-registro ou outra coisa.
 

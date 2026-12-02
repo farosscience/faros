@@ -19,8 +19,9 @@ AQUI = Path(__file__).resolve().parent
 CABECALHO = (
     "> **Versão da etapa 1 do kit de auditoria (gerada por `gerar_etapa1.py`).** Este é o "
     "pré-registro {qual} com trechos retirados: os números do autor que você vai calcular "
-    "às cegas (Ω e R_b do grafo real, o número de arestas m) e resultados de tentativas "
-    "anteriores. Cada trecho retirado está marcado como [RETIRADO: ...]. Nada foi "
+    "às cegas (Ω e R_b do grafo real, o número de arestas m) e os números e respostas de "
+    "tentativas anteriores. Ficam os motivos do método (por exemplo, por que o diagnóstico da T1 "
+    "não servia), os tempos de execução e o histórico de revisão do desenho. Cada trecho retirado está marcado como [RETIRADO: ...]. Nada foi "
     "acrescentado ao método; {extra}o texto integral é entregue na etapa 2. Onde aparece "
     "Ω_real ou R_b_real, leia: o valor que você calcula no grafo real.\n\n"
 )
@@ -87,6 +88,10 @@ T1 = {
             "Os valores do Mathlib real já são conhecidos de RAM-06 [RETIRADO: Ω_real e R_b_real].",
         ),
         (", 23.949 arestas)", ") [RETIRADO: o número de arestas]"),
+        (
+            " Em RAM-06 essas duas ordens fixas davam distribuições nulas opostas.",
+            " [RETIRADO: o que essas duas ordens fixas davam em RAM-06]",
+        ),
     ],
 }
 

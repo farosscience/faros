@@ -39,7 +39,7 @@ kits:
   - id: RAM-11-A4
     entrada: RAM-11
     afirmacao: A4
-    tempo: {pt: "cerca de 20 min no Claude; não medido no ChatGPT e no Gemini", en: "about 20 min on Claude; not measured on ChatGPT or Gemini"}
+    tempo: {pt: "cerca de 20 min no Claude (estimativa a partir de execuções de agentes, não medida no app); não medido no ChatGPT e no Gemini", en: "about 20 min on Claude (estimate from agent runs, not measured in the app); not measured on ChatGPT or Gemini"}
     python: true
     roteiro: analises/RAM-11/kit-auditoria-T3/ROTEIRO.md
     etapa1:
@@ -56,8 +56,11 @@ kits:
         - analises/RAM-11/kit-auditoria-T3/RAM11-T3-7-PREREGISTRO-T1-integral.md
       texto: {arquivo: analises/RAM-11/kit-auditoria-T3/RAM11-T3-Texto-2-para-colar.txt}
     voto:
-      pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 terminou pelo menos 1 cadeia. Peça ao assistente os arquivos auditoria.py e resultados.json no fim."
-      en: "The vote is the verdict of step 2 and counts only if step 1 finished at least 1 chain. Ask the assistant for the auditoria.py and resultados.json files at the end."
+      pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 terminou pelo menos 1 cadeia (a resposta da etapa 1 traz uma linha \"CADEIA i=...\" para cada cadeia que terminou; quem confere é o projeto, não você). No fim, peça ao assistente os arquivos auditoria.py e resultados.json: eles costumam ficar na conversa compartilhada; se não ficarem, ou se o link não funcionar, cole o conteúdo deles no primeiro campo do formulário."
+      en: "The vote is the verdict of step 2 and counts only if step 1 finished at least 1 chain (the step 1 answer has a \"CADEIA i=...\" line for each finished chain; the project checks this, not you). At the end, ask the assistant for the auditoria.py and resultados.json files: they usually stay in the shared chat; if they do not, or if the link does not work, paste their contents into the form's first field."
+    cego_extra:
+      pt: "Não abra a página nem os arquivos do kit da RAM-06 antes de terminar: o resultado dela inclui números que você vai calcular aqui."
+      en: "Do not open the RAM-06 kit page or files before you finish: its result includes numbers you will compute here."
     aviso:
       pt: "Na etapa 1, os pré-registros vêm sem os números do autor (os trechos tirados estão marcados [RETIRADO]). Os textos integrais entram na etapa 2, e o assistente confere que só aquilo foi tirado."
       en: "In step 1, the pre-registrations come without the author's numbers (the removed passages are marked [RETIRADO], Portuguese for 'removed'). The full texts come in step 2, and the assistant checks that only those passages were removed."

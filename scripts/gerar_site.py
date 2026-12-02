@@ -65,7 +65,7 @@ T = {
         "sobre": [
             "O Faros é um catálogo aberto de perguntas científicas, cada uma com um critério, escrito antes, do que contaria como resposta.",
             "Para cada afirmação ficam registrados a evidência, o que já foi tentado e falhou, e quem conferiu.",
-            "Uma afirmação só sobe de nível quando pessoas de fora refazem ou conferem o trabalho com o próprio assistente de IA (ChatGPT, Gemini ou Claude), sem ver o resultado antes. No piloto, os auditores são pessoas convidadas que conhecem o autor.",
+            "Uma afirmação só sobe de nível quando pessoas de fora refazem ou conferem o trabalho com o próprio assistente de IA (ChatGPT, Gemini ou Claude), sem ver o resultado antes. No piloto, os auditores até agora foram pessoas convidadas que conhecem o autor; qualquer pessoa pode auditar.",
         ],
         "voce_faz": "O que você faz: baixa alguns arquivos, cola dois textos prontos numa conversa nova do seu assistente, ele refaz o trabalho, e você manda o link da conversa. Não precisa saber programar.",
         "resolvidas": "Perguntas resolvidas até hoje: {n} de {t}.",
@@ -116,9 +116,10 @@ T = {
         "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções.",
         "r_conhece": "Conhecer o autor não impede a auditoria: só diga no formulário.",
         "textos_pt": "",
-        "roteiro": "Roteiro completo (para quem aplica)",
+        "erro_texto2": "Não foi possível carregar o Texto 2. Recarregue a página e tente de novo.",
+        "roteiro": "Roteiro completo (para quem aplica; abra só depois de entregar)",
         "pergunta": "Pergunta",
-        "ja_auditou": "Já auditaram esta pergunta",
+        "ja_auditou": "Já auditaram esta pergunta (em qualquer afirmação)",
         "ninguem": "Ninguém de fora ainda.",
         "conta": "voto conta", "nao_conta": "registrada, não vota",
         "pag_auditores": "Auditores",
@@ -135,7 +136,7 @@ T = {
         "sobre": [
             "Faros is an open catalog of scientific questions, each with a criterion, written in advance, for what would count as an answer.",
             "For each claim it records the evidence, what has been tried and failed, and who checked it.",
-            "A claim only moves up a level when outside people redo or check the work with their own AI assistant (ChatGPT, Gemini or Claude), without seeing the result first. In the pilot, auditors are invited people who know the author.",
+            "A claim only moves up a level when outside people redo or check the work with their own AI assistant (ChatGPT, Gemini or Claude), without seeing the result first. In the pilot, auditors so far have been invited people who know the author; anyone can audit.",
         ],
         "voce_faz": "What you do: download a few files, paste two ready-made texts into a new chat with your assistant, it redoes the work, and you send the chat link. No programming needed.",
         "resolvidas": "Questions resolved so far: {n} of {t}.",
@@ -185,10 +186,11 @@ T = {
         "r_py": "Keep code execution on. Turn web search off, if there is the option.",
         "r_ler": "Turn web search and code execution off, if there are those options.",
         "r_conhece": "Knowing the author does not rule you out: just say so in the form.",
+        "erro_texto2": "Could not load Text 2. Reload the page and try again.",
         "textos_pt": "The texts and files are in Portuguese. Paste them unchanged: the assistants handle them well, and the answer can come in any language.",
-        "roteiro": "Full script (for whoever runs it, in Portuguese)",
+        "roteiro": "Full script (for whoever runs it, in Portuguese; open only after you submit)",
         "pergunta": "Question",
-        "ja_auditou": "Already audited this question",
+        "ja_auditou": "Already audited this question (any claim)",
         "ninguem": "No outside auditor yet.",
         "conta": "vote counts", "nao_conta": "recorded, does not vote",
         "pag_auditores": "Auditors",
@@ -231,6 +233,7 @@ ol.passos>li::before{content:counter(p);position:absolute;left:1rem;top:1rem;wid
 ol.passos h2{margin:0 0 .5rem;font-size:1.15rem}
 textarea{width:100%;min-height:12rem;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.6rem}
 details summary{cursor:pointer;color:var(--ac);margin:.4rem 0}
+[hidden]{display:none!important}
 .aviso{border-left:4px solid #bf8700;padding:.4rem .8rem;background:var(--card)}
 ul.lim{padding-left:1.2rem}
 footer{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--mut);font-size:.85rem;border-top:1px solid var(--bd)}
@@ -246,7 +249,9 @@ function trocarTema(b){var o=["auto","claro","escuro"],t=document.documentElemen
 if(n==="auto"){delete document.documentElement.dataset.tema}else{document.documentElement.dataset.tema=n}
 try{n==="auto"?localStorage.removeItem("faros-tema"):localStorage.setItem("faros-tema",n)}catch(e){}rotTema(b)}
 document.querySelectorAll(".tema").forEach(rotTema);
-function liberar(btn){if(!confirm(btn.dataset.q))return;document.getElementById('etapa2').hidden=false;btn.hidden=true}
+function liberar(btn){if(!confirm(btn.dataset.q))return;var ta=document.getElementById('texto2');
+fetch(ta.dataset.src,{cache:'no-store'}).then(function(r){if(!r.ok)throw r;return r.text()}).then(function(x){ta.value=x;
+document.getElementById('etapa2').hidden=false;btn.hidden=true}).catch(function(){alert(btn.dataset.erro)})}
 """
 
 
@@ -345,7 +350,8 @@ def pag_inicio(lang, kits, entradas):
     t = T[lang]
     n_res = sum(e["estado"] == "resolvida" for e in entradas.values())
     corpo = f"<h1>Faros</h1>" + "".join(f"<p>{E(s)}</p>" for s in t["sobre"])
-    corpo += f'<p><b>{t["voce_faz"]}</b></p><p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
+    corpo += f'<p><b>{t["voce_faz"]}</b></p>' + (f'<p class="mut">{t["textos_pt"]}</p>' if t["textos_pt"] else '')
+    corpo += f'<p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
     top, resto = kits[0], kits[1:]
     # Opção leve: o primeiro kit marcado "leve" (sem código) que não seja o destaque.
     leve = next((k for k in resto if k.get("leve") and not k.get("sem_kit")), None)
@@ -374,8 +380,13 @@ def pag_inicio(lang, kits, entradas):
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
 
 
+def RAIZ_REL(lang):
+    """Caminho relativo de uma página de kit até a raiz do site."""
+    return "../../" + ("../" if lang == "en" else "")
+
+
 def botoes(k, etapa, lang, tudo):
-    r = "../../" + ("../" if lang == "en" else "")
+    r = RAIZ_REL(lang)
     arqs = k[etapa]["arquivos"]
     if not arqs:
         return ""
@@ -383,14 +394,17 @@ def botoes(k, etapa, lang, tudo):
     for a in arqs:
         nome = Path(a).name
         h += f'<a class="btn" href="{r}arquivos/{k["id"]}/{etapa}/{nome}" download="{nome}">↓ {E(nome)}</a>'
-    h += f'</div><a class="btn sec" href="{r}arquivos/{k["id"]}/{k["id"]}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span>'
+    h += f'</div><p><a class="btn sec" href="{r}arquivos/{k["id"]}/{k["id"]}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span></p>'
     return h
 
 
-def caixa_texto(idt, texto, rotulo, lang):
+def caixa_texto(idt, texto, rotulo, lang, src=None):
+    """Caixa com botão de copiar. Com src, o texto não vai no HTML: é carregado de src ao liberar a etapa."""
     t = T[lang]
+    corpo = "" if src else E(texto)
+    attr = f' data-src="{src}"' if src else ""
     return (f'<button class="btn" data-ok="{t["copiado"]}" onclick="copiar(\'{idt}\',this)">{rotulo}</button>'
-            f'<details><summary>{t["mostrar"]}</summary><textarea id="{idt}" readonly>{E(texto)}</textarea></details>')
+            f'<details><summary>{t["mostrar"]}</summary><textarea id="{idt}"{attr} readonly>{corpo}</textarea></details>')
 
 
 def pag_kit(lang, k, cfg):
@@ -400,18 +414,19 @@ def pag_kit(lang, k, cfg):
     corpo += f'<p><b>{t["tempo"]}:</b> {E(k["tempo"][lang])}.</p><p>{requisito(k, lang)}</p>'
     if t["textos_pt"]:
         corpo += f'<p class="mut">{t["textos_pt"]}</p>'
+    extra = f'<li>{E(k["cego_extra"][lang])}</li>' if k.get("cego_extra") else ''
     corpo += (f'<div class="card"><h2 style="margin-top:0">{t["regras"]}</h2><ul class="lim"><li>{t["r_conta"]}</li>'
-              f'<li>{t["r_antes"]}</li><li>{t["r_py"] if k["python"] else t["r_ler"]}</li><li>{t["r_conhece"]}</li></ul>'
+              f'<li>{t["r_antes"]}</li>{extra}<li>{t["r_py"] if k["python"] else t["r_ler"]}</li><li>{t["r_conhece"]}</li></ul>'
               f'<p>{E(k["voto"][lang])}</p>' + (f'<p class="aviso">{E(k["aviso"][lang])}</p>' if k.get("aviso") else '') + '</div>')
     corpo += '<ol class="passos">'
     corpo += f'<li><h2>{t["passo1"]}</h2><p>{t["passo1_txt"]}</p>{botoes(k, "etapa1", lang, t["baixar_tudo"])}</li>'
     corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</li>'
     tem2 = bool(k["etapa2"]["arquivos"])
     corpo += (f'<li><h2>{t["passo3"]}</h2><p class="aviso">{t["passo3_trava"]}</p>'
-              f'<button class="btn sec" data-q="{t['confirma']}" onclick="liberar(this)">{t["liberar"]}</button>'
+              f'<button class="btn sec" data-q="{t['confirma']}" data-erro="{t['erro_texto2']}" onclick="liberar(this)">{t["liberar"]}</button>'
               f'<div id="etapa2" hidden><p>{t["passo3_txt"] if tem2 else t["passo3_txt_sem"]}</p>'
               f'{botoes(k, "etapa2", lang, t["baixar_tudo2"])}'
-              f'{caixa_texto("texto2", ler_texto(k["etapa2"]["texto"]), t["copiar2"], lang)}'
+              f'{caixa_texto("texto2", "", t["copiar2"], lang, src=RAIZ_REL(lang) + f"arquivos/{k['id']}/texto2.txt")}'
               f'<p class="mut"><a href="{REPO}/blob/main/{k["roteiro"]}">{t["roteiro"]}</a></p></div></li>')
     f_cfg = cfg["formulario"]
     url = f_cfg.get(f"url_{lang}") or f_cfg.get("url_pt") or ""
@@ -465,6 +480,8 @@ def main() -> int:
                 for a in arqs:
                     shutil.copyfile(RAIZ / a, pasta / Path(a).name)
                     z.write(RAIZ / a, Path(a).name)
+        # O Texto 2 fica fora do HTML da página: só é carregado depois da confirmação da etapa 1.
+        escrever(f"arquivos/{k['id']}/texto2.txt", ler_texto(k["etapa2"]["texto"]))
     for lang, pre in (("pt", ""), ("en", "en/")):
         escrever(pre + "index.html", pag_inicio(lang, kits, entradas))
         escrever(pre + "auditores/index.html", pag_auditores(lang, entradas))

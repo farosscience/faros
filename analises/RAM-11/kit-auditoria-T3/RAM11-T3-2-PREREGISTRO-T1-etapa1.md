@@ -1,4 +1,4 @@
-> **Versão da etapa 1 do kit de auditoria (gerada por `gerar_etapa1.py`).** Este é o pré-registro da T1 com trechos retirados: os números do autor que você vai calcular às cegas (Ω e R_b do grafo real, o número de arestas m) e resultados de tentativas anteriores. Cada trecho retirado está marcado como [RETIRADO: ...]. Nada foi acrescentado ao método; o texto integral é entregue na etapa 2. Onde aparece Ω_real ou R_b_real, leia: o valor que você calcula no grafo real.
+> **Versão da etapa 1 do kit de auditoria (gerada por `gerar_etapa1.py`).** Este é o pré-registro da T1 com trechos retirados: os números do autor que você vai calcular às cegas (Ω e R_b do grafo real, o número de arestas m) e os números e respostas de tentativas anteriores. Ficam os motivos do método (por exemplo, por que o diagnóstico da T1 não servia), os tempos de execução e o histórico de revisão do desenho. Cada trecho retirado está marcado como [RETIRADO: ...]. Nada foi acrescentado ao método; o texto integral é entregue na etapa 2. Onde aparece Ω_real ou R_b_real, leia: o valor que você calcula no grafo real.
 
 # Pré-registro: RAM-11, tentativa T1
 
@@ -32,7 +32,7 @@ Exatamente as de RAM-06: árvore BFS a partir de `Mathlib.NumberTheory.LSeries.Z
 - Trocas aceitas atualizam a lista nas mesmas posições `i` e `j`.
 - 10 × m tentativas por nulo, todas contadas, inclusive as rejeitadas.
 - Gerador: `random.Random(20261128 + i)`, i = 0…99.
-- **Duas ordens iniciais**, para diagnosticar a mistura: os nulos i = 0…49 começam da ordem topológica A (Kahn com as dependências saindo primeiro e desempate pelo menor número); os nulos i = 50…99 começam da ordem B (Kahn no grafo direto com desempate pelo menor número, depois invertida). Em RAM-06 essas duas ordens fixas davam distribuições nulas opostas.
+- **Duas ordens iniciais**, para diagnosticar a mistura: os nulos i = 0…49 começam da ordem topológica A (Kahn com as dependências saindo primeiro e desempate pelo menor número); os nulos i = 50…99 começam da ordem B (Kahn no grafo direto com desempate pelo menor número, depois invertida). [RETIRADO: o que essas duas ordens fixas davam em RAM-06]
 
 ## Diagnóstico de mistura (fixado agora)
 
