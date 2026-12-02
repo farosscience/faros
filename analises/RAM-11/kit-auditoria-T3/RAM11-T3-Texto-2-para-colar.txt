@@ -1,0 +1,41 @@
+Agora anexo o resultado do autor:
+- RAM11-T3-4-tabela-T3.csv: as 600 cadeias da T3, uma linha por cadeia e ponto (ponto "partida" = grafo de partida; em L, o original; em XA e XB, um nulo de ordem fixa). Colunas: conjunto, i, semente_cadeia, ponto, tentativas, aceitas, omega, R_b, fecho, retencao, N_k;
+- RAM11-T3-5-RESULTADO-T3.md: o resultado e as ressalvas do autor.
+
+Não mude os números da etapa anterior para concordar com o autor. Se encontrar um erro seu, diga qual e corrija à parte, mantendo o original.
+
+Faça, executando código Python de verdade:
+
+1. Compare as suas cadeias com as linhas do CSV de conjunto L, mesmo i, ponto 5m, número por número (Ω, N_k, R_b com todos os dígitos, fecho, aceitas, retenção), e o grafo real com as linhas de ponto "partida" de L. Para cada diferença, diga se é erro do autor, erro seu, ambiguidade do pré-registro ou outra coisa.
+
+2. Com o CSV, recalcule do zero o diagnóstico do pré-registro da T3: os 12 testes de cada ponto (5, 10 e 20 × m; KS de duas amostras com scipy.stats.ks_2samp no padrão, em R_b e em fecho; teste exato de Fisher bilateral com scipy.stats.fisher_exact na tabela 2 × 2 de Ω ≥ 7 contra Ω < 7), nas quatro comparações do pré-registro; diga quais pontos passam, qual é o k* e qual o menor p. Depois aplique a regra de decisão: L com i = 0 a 99 no ponto 40m, intervalos de 97,5% de Ω e de R_b (percentis 1,25 e 98,75, interpolação linear na posição h = (n − 1)p dos valores ordenados, intervalos fechados), com Ω = 7 e R_b = 3,555 do Mathlib (use o R_b real que você calculou). Informe as frações de nulos abaixo, iguais e acima do real.
+
+3. Avalie, com números do CSV, esta limitação já conhecida: as partidas opostas (XA e XB) foram escolhidas por serem afastadas em fecho, e não eram extremas em R_b. Compare o R_b das partidas de XA e XB com a distribuição de R_b em L no ponto 40m (por exemplo, em que percentil fica a mediana de cada partida) e faça o mesmo para o fecho e para a fração com Ω ≥ 7. Responda: quanto o diagnóstico informa sobre a estabilização do R_b, que é a estatística que decide a resposta na prática? O "não" da regra continua de pé com essa limitação? O resultado do autor declara isso de forma suficiente, ou exagera em algum ponto?
+
+4. Confira no CSV quantas medições há nos pontos das cadeias (5m em diante) e qual o maior Ω entre elas, e também nas partidas. Avalie o que isso significa para o "não" em Ω (o real é 7 e o intervalo é fechado).
+
+5. Diga o que a sua amostra cobre e o que não cobre (por exemplo: você refez cadeias de L até 5 × m, mas não as de XA e XB nem os pontos de 40 × m, que decidem a regra). Diga se o determinismo das cadeias justifica, ou não, confiar nos pontos que você não refez.
+
+6. Aponte qualquer outro erro, exagero ou ressalva no RESULTADO e na afirmação abaixo.
+
+Afirmação auditada (texto da A4 em entries/RAM-11.yaml, 02/12/2026): "Com um diagnóstico de estabilização pré-registrado, em 600 cadeias de trocas sem ordem topológica fixa (200 do grafo original e 200 de cada partida oposta em fecho), R_b, fecho e a fração com Ω ≥ 7 não mostraram diferença detectável entre partidas a partir de 5 × m tentativas (k* = 5 × m, limite superior na grade 5/10/20; 36 testes, todos com p ≥ 0,022). Em 40 × m, pela regra de RAM-06 (100 cadeias pré-fixadas, intervalo de 97,5%), o Mathlib não difere do nulo: R_b = 3,555 fica no meio do intervalo [3,06; 4,43], e Ω = 7 coincide com o limite superior de [5, 7] (39% dos nulos empatados, nenhum acima). Resposta: não. Ressalvas: o “não” em Ω depende do intervalo fechado; XA era extrema em fecho e em Ω ≥ 7, e XB, em Ω ≥ 7, para baixo (fecho baixo, mas não extremo); nenhuma era extrema em R_b; passar no diagnóstico não prova mistura."
+
+Seu veredito é sobre a afirmação acima:
+- confirma = os números e a resposta conferem e a afirmação não diz mais do que os dados mostram;
+- refuta = algum número que decide a resposta está errado, ou a afirmação diz algo que os dados contradizem;
+- com_ressalvas = os números e a resposta conferem, mas algo na redação pede ajuste;
+- inconclusivo = não dá para decidir com o que você conseguiu rodar.
+
+Responda exatamente neste formato:
+
+VEREDITO: confirma / refuta / com_ressalvas / inconclusivo
+PONTO EXATO: (o que decide o veredito)
+COMPARAÇÃO DAS CADEIAS: (uma linha por cadeia: idêntica / diferente, em quê)
+DIAGNÓSTICO RECALCULADO: (pontos que passam; k*; menor p; diferença máxima para os p do autor, se ele os informa)
+DECISÃO RECALCULADA: (intervalos de Ω e de R_b; frações abaixo/iguais/acima; resposta)
+PARTIDAS E R_b (item 3):
+Ω NAS MEDIÇÕES (item 4):
+O QUE A AMOSTRA COBRE (item 5):
+ERROS OU EXAGEROS DO AUTOR:
+RESSALVAS:
+MUDANÇAS EM RELAÇÃO À ETAPA 1 (e por quê):

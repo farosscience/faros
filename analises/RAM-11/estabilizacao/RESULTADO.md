@@ -35,8 +35,8 @@ Relatado sem efeito na decisão:
 
 ## Ressalvas (da auditoria do resultado)
 
-- **Ω real é o máximo que o nulo produz.** Em 1.400 medições (600 cadeias, todos os pontos), Ω nunca passou de 7. O "não" em Ω depende do intervalo fechado. Leitura honesta: o Mathlib empata com o Ω máximo do nulo (39% dos nulos empatam); não é típico. Na prática, só R_b discrimina.
-- **As partidas eram extremas em fecho e em Ω ≥ 7, não em R_b.**
+- **Ω real é o máximo que o nulo produz.** Nas 2.000 medições das cadeias (600 cadeias, todos os pontos de 5 × m em diante), Ω nunca passou de 7. (Correção de 02/12/2026: o texto dizia 1.400 medições; a contagem certa é 200 × 4 + 400 × 3 = 2.000. Ω = 8 só aparece em 55 das 200 partidas de XA, que são nulos de ordem fixa de RAM-06, não o nulo livre.) O "não" em Ω depende do intervalo fechado. Leitura honesta: o Mathlib empata com o Ω máximo do nulo (39% dos nulos empatam); não é típico. Na prática, só R_b discrimina.
+- **XA era extrema em fecho e em Ω ≥ 7; XB, só em Ω ≥ 7, para baixo; nenhuma em R_b.** (Correção de 02/12/2026, apontada pelo auditor cego do kit da T3: o texto dizia "extremas em fecho" para as duas. O fecho mediano de XB fica no percentil 11,5 de L em 40 × m: baixo, mas não extremo. O de XA fica acima de todas as 200 cadeias de L.)
   - Fecho mediano na partida: 5.684 (XA) e 1.025 (XB), contra 2.914,5 em L a 40 × m.
   - Fração com Ω ≥ 7 na partida: 99,5% (XA) e 4% (XB); em 5 × m, cerca de 42–44% nos dois.
   - R_b mediano na partida: 3,63 (XA) e 3,60 (XB), já no meio da distribuição de L em 40 × m.

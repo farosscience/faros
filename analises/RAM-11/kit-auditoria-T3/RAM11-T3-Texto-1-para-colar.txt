@@ -1,0 +1,46 @@
+Você é um auditor independente de uma análise científica. Não sabe quem fez nem como, e isso não importa.
+
+Anexei três arquivos:
+- RAM11-T3-1-PREREGISTRO-T3.md: o método desta tentativa (T3), fixado antes de qualquer cálculo;
+- RAM11-T3-2-PREREGISTRO-T1.md: o pré-registro de uma tentativa anterior (T1). É o arquivo que o primeiro chama de "../PREREGISTRO.md": de lá vêm os dados, a representação do grafo, as estatísticas e a cadeia de trocas;
+- grafo.tsv: as arestas do grafo de imports do Mathlib, uma por linha. "A<TAB>B" significa que o arquivo A importa o arquivo B.
+
+Você não tem internet e não precisa: trabalhe só com estes arquivos. Os arquivos .py citados nos pré-registros (nulo_livre.py, medir.py, rodar.py, agregar.py) e os da pasta RAM-06 NÃO foram fornecidos, de propósito: implemente do zero o que for pedido abaixo.
+
+Esta é uma auditoria por amostra. Você NÃO vai rodar as 600 cadeias do pré-registro (levaria horas). Vai refazer o grafo real e algumas cadeias do conjunto L, sorteadas por você. As cadeias são determinísticas: se a implementação estiver certa, os números batem exatamente com os do autor, que você só verá depois.
+
+Faça, executando código Python de verdade:
+
+1. Confira que o SHA-256 do grafo.tsv é 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713.
+
+2. Monte o grafo como no pré-registro da T1 (nós em ordem lexicográfica, arestas em lista ordenada) e calcule, no grafo real: número de nós, m (número de arestas), Ω, N_k, R_b (com todos os dígitos) e o tamanho do fecho. Os pré-registros dizem "exatamente as de RAM-06"; como esse arquivo não foi fornecido, use estas definições (são as de RAM-06):
+   - Árvore BFS a partir da raiz Mathlib.NumberTheory.LSeries.ZetaZeros, seguindo as arestas no sentido "importa" (de A para B quando A importa B). Nível por nível: os pais do nível atual em ordem crescente, e os vizinhos de cada pai em ordem crescente; o primeiro pai que alcança um nó não visitado vira o pai dele.
+   - Ordem de Strahler na árvore: folha = 1; nos demais nós, se o maior valor entre os filhos aparece em dois ou mais filhos, ordem = esse valor + 1; senão, ordem = esse valor. Ω = ordem da raiz.
+   - N_k = número de segmentos de ordem k (contagem de Horton): número de nós de ordem k cujo pai tem ordem maior que k, contando a raiz. Não é o número de nós de ordem k.
+   - R_b = exp(−b), em que b é a inclinação da regressão por mínimos quadrados de ln N_k sobre k = 1…Ω.
+   - Fecho = número de nós alcançados pela BFS, contando a raiz.
+
+3. Sorteie você mesmo 3 números distintos de 0 a 199 com random.SystemRandom().sample(range(200), 3). Mostre quais saíram ANTES de rodar qualquer cadeia, e rode as cadeias nessa ordem.
+
+4. Para cada número sorteado i, rode a cadeia do conjunto L: parte do grafo original, gerador random.Random(20401201 + i), mesma regra de proposta e de rejeição do pré-registro da T1 (em cada tentativa, p, q = rng.sample(range(m), 2) sobre a lista ATUAL de arestas; trocas aceitas substituem a lista nas mesmas posições p e q; a ordem em que as condições de rejeição são testadas não muda o resultado). Pare exatamente em 5 × m tentativas, contando todas, inclusive as rejeitadas.
+   - Para a verificação de ciclo, use um método simples e obviamente correto: depois de tirar as duas arestas antigas e pôr as duas novas, rejeite se o grafo tiver ciclo (por exemplo, uma busca a partir do destino de cada aresta nova procurando a origem dela). A sequência de aceitações não depende de como a ordem topológica é mantida, só de o grafo resultante ter ou não ciclo.
+   - Depois de 5 × m tentativas, informe: Ω, N_k, R_b (todos os dígitos), fecho, número de trocas aceitas e retenção (fração das arestas do grafo original que continuam no grafo). Confira também que os graus de entrada e de saída são os do original e que o grafo é acíclico.
+   - Cada cadeia deve levar alguns minutos. Se o seu ambiente tiver limite de tempo por execução, rode em blocos (por exemplo, 1 × m tentativas por execução) e grave o estado entre os blocos: a lista de arestas, o contador de tentativas, o de aceitas e rng.getstate(). Retomar do estado gravado tem de dar exatamente o mesmo resultado que rodar de uma vez.
+   - Informe quanto tempo cada cadeia levou.
+
+5. Se o tempo ou o limite de execução acabar antes das 3 cadeias, informe só as que terminaram e pare. Não estime nem extrapole nada que não rodou.
+
+6. Onde o pré-registro for ambíguo, escolha uma leitura e diga qual.
+
+7. Ao final, gere para download dois arquivos: o código Python completo que você executou (auditoria.py) e seus resultados (resultados.json), para que qualquer pessoa possa rodar de novo e conferir.
+
+Não peça nada a mais. Responda exatamente neste formato:
+
+MODELO: (nome e versão do modelo que você é, se souber)
+SHA-256 CONFERE: sim/não
+REAL: nós = ; m = ; Ω = ; N_k = ; R_b = ; fecho =
+SORTEIO: i = , ,
+CADEIA i=_ (5×m): Ω = ; N_k = ; R_b = ; fecho = ; aceitas = ; retenção = ; graus preservados = ; acíclico = ; tempo =
+(uma linha por cadeia que terminou)
+CADEIAS QUE NÃO TERMINARAM E POR QUÊ:
+AMBIGUIDADES:

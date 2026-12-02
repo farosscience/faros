@@ -94,8 +94,10 @@ afirmacoes:
       97,5%), o Mathlib não difere do nulo: R_b = 3,555 fica no meio do
       intervalo [3,06; 4,43], e Ω = 7 coincide com o limite superior de [5, 7]
       (39% dos nulos empatados, nenhum acima). Resposta: não. Ressalvas: o "não"
-      em Ω depende do intervalo fechado; as partidas eram extremas em fecho e em
-      Ω ≥ 7, não em R_b; passar no diagnóstico não prova mistura.
+      em Ω depende do intervalo fechado; XA era extrema em fecho e em Ω ≥ 7, e
+      XB, em Ω ≥ 7, para baixo (fecho baixo, mas não extremo); nenhuma era
+      extrema em R_b;
+      passar no diagnóstico não prova mistura.
     evidencia: >-
       Tentativa T3; ver analises/RAM-11/estabilizacao/RESULTADO.md. Sem
       recomputação externa; auditoria cega operada pelo autor (AU6) recalculou
@@ -279,7 +281,8 @@ auditorias:
       integridade das 600 cadeias e sementes; recalculou diagnóstico e regra com
       código próprio. Ressalvas: Ω real é o máximo do nulo (0 de 1.400 medições
       acima de 7); partidas não extremas em R_b; k* é limite superior; poder
-      limitado do KS.
+      limitado do KS. [Nota do autor, 02/12/2026: a contagem certa é 2.000
+      medições, corrigida no RESULTADO.]
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/estabilizacao/RESULTADO.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0

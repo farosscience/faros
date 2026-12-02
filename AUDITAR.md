@@ -9,7 +9,7 @@ A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agent
 - a etapa 1 precisa chegar ao número decisivo (por exemplo, os nulos) **antes** da etapa 2. Se o limite de execução não deixar, informe o que conseguiu e pare: o que for completado depois de ver o resultado fica registrado, mas não vota;
 - diga, ao entregar, quem operou o agente, se conhece o autor e em que conta rodou. Conhecer o autor não impede a auditoria; só precisa estar declarado.
 
-**Onde há auditoria aberta agora (01/12/2026):** RAM-06 e RAM-11 precisam de uma terceira recomputação cega cada (roteiros abaixo). RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
+**Onde há auditoria aberta agora (02/12/2026):** RAM-06 precisa de uma terceira recomputação cega (roteiro abaixo). RAM-11: a resposta passou a ser a da T3 (afirmação A4, V0), que precisa de 3 recomputações cegas; kit em `analises/RAM-11/kit-auditoria-T3/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O roteiro da T1/T2 da RAM-11, mais abaixo, continua valendo para a A2, que é só apoio. RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
 
 **Para entregar:** [abra uma issue](https://github.com/zuimleo/faros/issues/new) com as duas respostas (ou o link da conversa) e as informações acima.
 
@@ -62,7 +62,18 @@ RESSALVAS:
 
 Este caminho confere o método e as contas, mas não a leitura dos arquivos do Mathlib. Quem tiver um agente com internet pode, em vez disso, baixar o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4` e refazer também a etapa "Construção do grafo G".
 
-## RAM-11, tentativas T1 e T2 (caminho sem internet, auditoria por amostra)
+## RAM-11, tentativa T3: afirmação A4 (caminho sem internet, auditoria por amostra)
+
+É a auditoria que decide a RAM-11 hoje. Kit completo em [`analises/RAM-11/kit-auditoria-T3/`](analises/RAM-11/kit-auditoria-T3/): arquivos numerados, os dois textos para colar, `ROTEIRO.md` (para quem aplica; não vai para o agente) e `SHA256SUMS`. Estimativa de cerca de 20 minutos no Claude, feita com registros de execuções anteriores (os limites do GPT e do Gemini não foram medidos; ver o `ROTEIRO.md`). Precisa de um assistente que execute Python, sem internet.
+
+- **Etapa 1 (às cegas):** anexe `RAM11-T3-1-PREREGISTRO-T3.md`, `RAM11-T3-2-PREREGISTRO-T1.md` e [`analises/RAM-06/grafo.tsv`](analises/RAM-06/grafo.tsv), e cole `RAM11-T3-Texto-1-para-colar.txt`. O agente refaz o grafo real e até 3 cadeias do conjunto L até 5 × m, sorteadas por ele com `random.SystemRandom`. Esses números são o número decisivo e saem antes de ele ver qualquer resultado do autor.
+- **Etapa 2 (mesma conversa):** anexe `RAM11-T3-4-tabela-T3.csv` (as 600 cadeias) e `RAM11-T3-5-RESULTADO-T3.md`, e cole `RAM11-T3-Texto-2-para-colar.txt`. O agente compara as cadeias, recalcula os 36 testes, o k\* e a regra a partir da tabela, avalia a limitação conhecida (as partidas opostas não eram extremas em R_b) e aponta exageros.
+
+O voto é o veredito da etapa 2. Só é cego se rodou na conta do próprio auditor, numa conversa nova, com as cadeias da etapa 1 entregues antes da etapa 2. Ao entregar, diga quem operou, se conhece o autor e em que conta rodou.
+
+Afirmação auditada: o texto da A4 que está no `RAM11-T3-Texto-2-para-colar.txt` (igual ao de `entries/RAM-11.yaml` em 02/12/2026).
+
+## RAM-11, tentativas T1 e T2 (caminho sem internet, auditoria por amostra; vota só na A2)
 
 Os 100 nulos de RAM-11 levam cerca de 50 minutos num processador, mais do que um assistente de IA costuma permitir. Por isso o auditor refaz **3 cadeias sorteadas por ele mesmo**. As cadeias são determinísticas: se a implementação estiver certa, os números batem exatamente.
 
