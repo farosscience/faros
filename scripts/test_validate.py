@@ -64,6 +64,23 @@ def main() -> int:
     if erros_v3(e):
         falhas.append(f"enunciado_formal na afirmação deveria bastar para V3: {erros_v3(e)}")
 
+    # leitura_formal: só vota em afirmação com enunciado_formal próprio; ali vale para V1
+    def com_leitura(formal: bool) -> dict:
+        e = base()
+        e["auditorias"][0]["tipo"] = "leitura_formal"
+        a2 = next(a for a in e["afirmacoes"] if a["id"] == "A2")
+        a2.update(nivel="V1", estado="em_auditoria", auditorias=["AU1"])
+        if formal:
+            a2["enunciado_formal"] = LEAN
+        return e
+    todos = lambda e: v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"})
+    if not any("leitura_formal" in m for m in todos(com_leitura(False))):
+        falhas.append("leitura_formal aceita em afirmação sem enunciado_formal")
+    if not any(m.startswith("A2: V1") for m in todos(com_leitura(False))):
+        falhas.append("V1 empírica aceita só com leitura_formal")
+    if any(m.startswith("A2:") for m in todos(com_leitura(True))):
+        falhas.append(f"V1 formal com leitura_formal deveria passar: {todos(com_leitura(True))}")
+
     # o schema aceita o campo novo na afirmação e recusa valor que não é link
     schema = json.loads(v.SCHEMA.read_text(encoding="utf-8"))
     val = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -76,6 +93,9 @@ def main() -> int:
     a2["enunciado_formal"] = "Teto01.lean"
     if not list(val.iter_errors(e)):
         falhas.append("schema aceitou 'enunciado_formal' que não é link")
+    a2["enunciado_formal"] = "https://github.com/zuimleo/faros/blob/main/x.lean"
+    if not list(val.iter_errors(e)):
+        falhas.append("schema aceitou 'enunciado_formal' sem commit fixo")
 
     for f in falhas:
         print("FALHA", f)

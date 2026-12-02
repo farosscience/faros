@@ -124,6 +124,10 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
                 erros.append(f"{a['id']}: auditoria {ref} não existe")
             elif a.get("tentativa") in tent and auds[ref]["data"] < tent[a["tentativa"]]["data"]:
                 erros.append(f"{a['id']}: auditoria {ref} anterior à tentativa {a['tentativa']}")
+            if (ref in auds and auds[ref].get("tipo") == "leitura_formal"
+                    and not a.get("enunciado_formal")):
+                erros.append(f"{a['id']}: auditoria {ref} é leitura_formal e só vota em afirmação "
+                             f"com 'enunciado_formal' próprio")
 
         votos = votos_validos(a, auds)
         resultado = decisao(votos)
@@ -139,8 +143,16 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
 
         # níveis
         nivel = NIVEIS[a["nivel"]]
-        if nivel == 1 and not any(v["veredito"] in ("confirma", "com_ressalvas") for v in votos):
-            erros.append(f"{a['id']}: V1 exige ao menos uma recomputação confirmada no protocolo Faros")
+        # V1: em afirmação empírica, uma recomputação confirmada; em afirmação provada em Lean
+        # (enunciado_formal próprio), a compilação faz esse papel e basta um voto que confirme.
+        confirmam = [v for v in votos if v["veredito"] in ("confirma", "com_ressalvas")]
+        if a.get("enunciado_formal"):
+            v1_ok = bool(confirmam)
+        else:
+            v1_ok = any(v.get("tipo", "recomputacao") == "recomputacao" for v in confirmam)
+        if nivel == 1 and not v1_ok:
+            erros.append(f"{a['id']}: V1 exige ao menos uma recomputação confirmada no protocolo Faros "
+                         f"(ou, em afirmação com 'enunciado_formal', um voto que confirme)")
         if nivel >= 2 and resultado != "confirmada":
             erros.append(f"{a['id']}: {a['nivel']} exige afirmação confirmada pelo quórum")
         # V3: a própria afirmação aponta para o Lean ou para uma replicação. O 'enunciado_formal'

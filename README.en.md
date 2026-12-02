@@ -17,9 +17,9 @@ The Pharos of Alexandria guided ships to the port where every ship left behind a
 | Level | Meaning |
 | --- | --- |
 | V0 recorded | Someone claimed it, with evidence attached |
-| V1 reproduced | A blind auditor recomputed the number from scratch |
+| V1 reproduced | A blind auditor recomputed the number from scratch (for a claim proved in Lean, the GitHub build plays that role) |
 | V2 audited | A quorum of blind external auditors (3 of 3, or 4 of 5) agrees the claim follows from the evidence |
-| V3 formal or replicated | A Lean proof, or replication with new data by an independent group (link in the claim itself) |
+| V3 formal or replicated | With quorum: a Lean proof, or replication with new data by an independent group (link in the claim itself) |
 
 - **Blind audits** run in two stages: the auditor first recomputes from the method and the raw data alone, and only then sees the author's result.
 - **Dead ends are knowledge**: they stay in the record, with the reason they failed.

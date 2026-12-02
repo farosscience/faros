@@ -333,8 +333,8 @@
             "string",
             "null"
           ],
-          "pattern": "^https?://",
-          "description": "Link para a prova em Lean DESTA afirmação (de preferência fixado num commit). Necessário para V3 formal (alternativa: 'replicacao'). Só preencha se o Lean cobrir a afirmação inteira; prova parcial vai em 'evidencia'."
+          "pattern": "^https://github\\.com/.+/blob/[0-9a-f]{7,40}/.+\\.lean$",
+          "description": "Link para a prova em Lean DESTA afirmação, fixado num commit (com Actions verde nesse commit citado na evidência). Necessário para V3 formal (alternativa: 'replicacao'). Só preencha se o Lean cobrir a afirmação inteira; prova parcial vai em 'evidencia'."
         }
       }
     },
@@ -478,6 +478,13 @@
         },
         "operada_pelo_autor": {
           "type": "boolean"
+        },
+        "tipo": {
+          "enum": [
+            "recomputacao",
+            "leitura_formal"
+          ],
+          "description": "Sem o campo = recomputacao. leitura_formal = leitura dos enunciados em Lean; só vota em afirmação com enunciado_formal (PROTOCOLO, afirmações provadas em Lean)."
         },
         "auditor": {
           "type": [

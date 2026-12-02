@@ -14,9 +14,9 @@ O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma 
 | Nível | Significa |
 | --- | --- |
 | V0 registrada | Alguém afirmou, com evidência anexada |
-| V1 reproduzida | Um auditor cego recomputou o número do zero |
+| V1 reproduzida | Um auditor cego recomputou o número do zero (em afirmação provada em Lean, a compilação no GitHub faz esse papel) |
 | V2 auditada | O quórum de auditores cegos concorda que a afirmação decorre da evidência |
-| V3 formal ou replicada | Prova em Lean, ou replicação com dados novos por um grupo independente (link na própria afirmação) |
+| V3 formal ou replicada | Com quórum: prova em Lean, ou replicação com dados novos por um grupo independente (link na própria afirmação) |
 
 - **Becos sem saída são conhecimento** e ficam registrados com o motivo da falha.
 - Nenhuma afirmação sobe de nível sem passar pelo [protocolo de auditoria](PROTOCOLO.md).

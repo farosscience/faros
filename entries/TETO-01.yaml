@@ -165,6 +165,7 @@ auditorias:
   protocolo: faros-v0.1
   cega: true
   operada_pelo_autor: false
+  tipo: leitura_formal
   auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor)
   agente:
     modelo: Gemini, rótulo na tela 'Neon', alto esforço
@@ -182,7 +183,11 @@ auditorias:
     para a medida produto, faixa aleatória com n fixo no Lean, convenção de fronteira
     [nΔ, nΔ+Δ), massa 1 não provada para a medida produto nem para a uniforme em [n, n+1));
     comentários do .lean mais exagerados que a FICHA. É leitura de enunciados, não
-    recomputação: vota na A5 (parte formal da A1), não na A1 inteira. Rodou na conta do próprio
+    recomputação: vota na A5 (parte formal da A1), não na A1 inteira. Feita com o kit da
+    A1, antes da regra para afirmações em Lean (PROTOCOLO, transição): a descrição que deu
+    de forma_geral_Δ e forma_geral_Δ_faixa (μ só s-finita, medida produto, faixa fixa
+    alinhada em 0, ∫⁻ ofReal em ENNReal) bate com o texto da A5, conferido por auditor
+    cego em 01/12/2026 (analises/TETO-01/AU1/CONFERENCIA-A5.md). Rodou na conta do próprio
     operador, sem o autor presente; uso de chat temporário não informado.'
   relatorio: https://github.com/zuimleo/faros/tree/main/analises/TETO-01/AU1
 relacionadas:
