@@ -14,7 +14,11 @@ criterio_de_resolucao: >-
   no protocolo Faros.
 estado: aberta
 nota_de_estado: >-
-  Aberta. Esteve marcada como resolvida de 30/11 a 01/12/2026. Na revisão
+  Aberta. Em 01/12/2026 (noite) entrou a T3, pré-registrada antes de qualquer
+  cálculo para cumprir o critério de resolução como está escrito (diagnóstico
+  de estabilização fixado antes): k* = 5 × m e resposta "não" (A4, V0, sem
+  recomputação externa). A resposta da pergunta passa a ser a da T3; a T1 fica
+  como apoio. Esteve marcada como resolvida de 30/11 a 01/12/2026. Na revisão
   geral de 01/12/2026: (1) o critério de resolução exige um diagnóstico de
   mistura fixado antes, e o diagnóstico pré-registrado saiu vazio (B1); o
   teste de mistura da T2 (A3) não tem verificação externa; (2) a AU4 rodou
@@ -79,6 +83,27 @@ afirmacoes:
     estado: registrada
     tentativa: T2
     auditorias: [AU2]
+  - id: A4
+    texto: >-
+      Com um diagnóstico de estabilização pré-registrado, em 600 cadeias de
+      trocas sem ordem topológica fixa (200 do grafo original e 200 de cada
+      partida oposta em fecho), R_b, fecho e a fração com Ω ≥ 7 não mostraram
+      diferença detectável entre partidas a partir de 5 × m tentativas (k* =
+      5 × m, limite superior na grade 5/10/20; 36 testes, todos com p ≥ 0,022).
+      Em 40 × m, pela regra de RAM-06 (100 cadeias pré-fixadas, intervalo de
+      97,5%), o Mathlib não difere do nulo: R_b = 3,555 fica no meio do
+      intervalo [3,06; 4,43], e Ω = 7 coincide com o limite superior de [5, 7]
+      (39% dos nulos empatados, nenhum acima). Resposta: não. Ressalvas: o "não"
+      em Ω depende do intervalo fechado; as partidas eram extremas em fecho e em
+      Ω ≥ 7, não em R_b; passar no diagnóstico não prova mistura.
+    evidencia: >-
+      Tentativa T3; ver analises/RAM-11/estabilizacao/RESULTADO.md. Sem
+      recomputação externa; auditoria cega operada pelo autor (AU6) recalculou
+      os testes e a regra a partir dos dados brutos e refez 2 cadeias até 5 × m.
+    nivel: V0
+    estado: registrada
+    tentativa: T3
+    auditorias: [AU6]
 tentativas:
   - id: T1
     data: "2026-11-28"
@@ -109,6 +134,24 @@ tentativas:
       url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11/mistura
       sha256: null
       nota: Registro público da execução em https://github.com/zuimleo/faros/actions/runs/46220391684
+  - id: T3
+    data: "2026-12-01"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Diagnóstico de estabilização pré-registrado em
+      analises/RAM-11/estabilizacao/PREREGISTRO.md (commit 7d34dcf), antes de
+      qualquer cálculo, e revisado por auditor cego em três rodadas: 600 cadeias
+      novas (L do original até 40 × m; XA e XB de nulos de ordem fixa A e B de
+      RAM-06 até 20 × m), 12 testes por ponto (KS de R_b e fecho; Fisher em
+      Ω ≥ 7), k* e regra de RAM-06 nas cadeias L i = 0…99 em 40 × m. Executado
+      no GitHub Actions (execução 46797056909), sem reexecuções.
+    resultado: Ver A4.
+    artefatos:
+      publicos: true
+      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11/estabilizacao
+      sha256: null
+      nota: Registro público da execução em https://github.com/zuimleo/faros/actions/runs/46797056909; resultados gravados pelo Actions no commit a26cb9b.
 becos_sem_saida:
   - id: B1
     descricao: >-
@@ -219,6 +262,25 @@ auditorias:
       não pôde ser verificada sem os dados brutos; o nulo não foi demonstrado
       uniforme sobre todos os DAGs com esses graus.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU5/AUDITORIA-AU5.md
+  - id: AU6
+    data: "2026-12-02"
+    protocolo: faros-v0.1
+    cega: true
+    operada_pelo_autor: true
+    auditor: agente sem contexto
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - "36 testes: todos p ≥ 0,01, menor 0,0221; k* = 5 × m (diferença máxima para o JSON: 0)"
+      - "regra em L i = 0…99, 40 × m: Ω [5, 7] (61/39/0%); R_b [3,0563; 4,4340]; resposta \"não\""
+      - "cadeias sorteadas L i = 112 e i = 1, refeitas até 5 × m: Ω, R_b, fecho e aceitas idênticos"
+    resumo: >-
+      Conferiu ordem temporal (pré-registro antes da execução, mesmo commit),
+      integridade das 600 cadeias e sementes; recalculou diagnóstico e regra com
+      código próprio. Ressalvas: Ω real é o máximo do nulo (0 de 1.400 medições
+      acima de 7); partidas não extremas em R_b; k* é limite superior; poder
+      limitado do KS.
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/estabilizacao/RESULTADO.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
 en:
