@@ -12,12 +12,16 @@ criterio_de_resolucao: >-
   mesma regra BFS, mesmas estatísticas e regra de decisão de RAM-06, com todos
   os detalhes do sorteio fixados no pré-registro. Resolve-se com recomputação
   no protocolo Faros.
-estado: resolvida
+estado: aberta
 nota_de_estado: >-
-  Resolvida em 30/11/2026, com resposta "não", no escopo da afirmação A2: três
-  auditorias externas de três famílias de modelos (AU3 GPT, AU4 Gemini, AU5
-  Claude) refizeram do zero 3 cadeias sorteadas cada, com 24 de 24 valores
-  idênticos ao autor, e recalcularam a decisão. A mistura da cadeia segue sem
+  Aberta. Esteve marcada como resolvida de 30/11 a 01/12/2026. Na revisão
+  geral de 01/12/2026: (1) o critério de resolução exige um diagnóstico de
+  mistura fixado antes, e o diagnóstico pré-registrado saiu vazio (B1); o
+  teste de mistura da T2 (A3) não tem verificação externa; (2) a AU4 rodou
+  na conta Gemini do autor e deixou de contar como cega. A A2 fica com 2 de
+  3 votos válidos (AU3 GPT, AU5 Claude). Cada auditoria refez do zero 3 das
+  100 cadeias, sorteadas, com 24 de 24 valores idênticos ao autor, e
+  recalculou a decisão a partir do CSV do autor (auditoria por amostra). A mistura da cadeia segue sem
   verificação externa (A3, V0): o teste de mistura da T2 não encontrou falta de
   mistura, mas nenhum auditor externo recebeu os dados brutos da T2. Em 30/11,
   por apontamento da AU5, AU3 e AU4 deixaram de contar como votos em A3 pelo
@@ -30,10 +34,10 @@ retroativa: false
 enunciado_formal: null
 fontes: []
 dados:
-  - nome: Mathlib (grafo de imports entre arquivos, mesmo de RAM-06 T2)
+  - nome: Mathlib (grafo de imports entre arquivos, mesmo de RAM-06 T2), cópia derivada hospedada com atribuição
     url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
     licenca: Apache-2.0
-    hospedagem: link
+    hospedagem: arquivado
     versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
     sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
 ambiente: null
@@ -55,9 +59,9 @@ afirmacoes:
       Resposta: não. Ressalvas: a mistura da cadeia não foi demonstrada (o
       diagnóstico pré-registrado não a mede); Ω real está na borda superior
       (70% dos nulos abaixo, nenhum acima).
-    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra por três auditorias externas (AU3, AU4, AU5).
-    nivel: V2
-    estado: confirmada
+    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra (3 de 100 cadeias cada) por duas auditorias externas cegas (AU3, AU5); a AU4 reproduziu os mesmos valores na conta do autor e não conta como voto cego.
+    nivel: V1
+    estado: em_auditoria
     tentativa: T1
     auditorias: [AU1, AU3, AU4, AU5]
   - id: A3
@@ -152,6 +156,7 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/mistura/RESULTADO.md
   - id: AU3
     data: "2026-11-29"
+    texto_votado: d2081d9
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
@@ -169,8 +174,10 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU3/AUDITORIA-AU3.md
   - id: AU4
     data: "2026-11-29"
+    texto_votado: 1897f1f
     protocolo: faros-v0.1
-    cega: true
+    cega: false
+    anonimo: true
     operada_pelo_autor: false
     auditor: >-
       Pessoa próxima do autor, sem conhecimento do projeto, seguindo instruções
@@ -185,10 +192,14 @@ auditorias:
       número e recalculou a decisão. Uma mensagem neutra de continuação
       ("pode rodar agora") foi enviada na etapa 1, antes do contato com o
       resultado. Ressalvas: "10 × m basta" era forte demais; o KS com 100
-      contra 100 só reprova diferenças grandes. Redação corrigida.
+      contra 100 só reprova diferenças grandes. Redação corrigida (depois do
+      voto, a A2 perdeu a frase "o teste de mistura da T2 indica que 10 × m
+      tentativas bastam"). Na revisão geral de 01/12/2026 passou a cega: false
+      (conta do autor, com histórico dele) e deixou de votar.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU4/AUDITORIA-AU4.md
   - id: AU5
     data: "2026-11-30"
+    texto_votado: 55db464
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false

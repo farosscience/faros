@@ -40,18 +40,18 @@ A matemática de base não é nova:
   doi:10.1111/j.1468-0084.2008.00541.x; Wang et al. (2023), doi:10.1016/j.ijforecast.2022.11.005;
   Welch & Goyal (2008), doi:10.1093/rfs/hhm014.
 
-## O que foi verificado (pré-registro + reprodução independente)
-Laboratório: temperatura máxima diária de 9 cidades, mar–out/2026 (~1.700 dias).
-Previsões: Open-Meteo (ECMWF, GFS, ICON). Faixa real: mercados de previsão com faixas
-de 1 °C (Polymarket). Previsões escritas e datadas antes de ver os dados (22–23/10/2026);
-os dois testes foram refeitos do zero por um segundo programa em 26/10/2026, com as
-mesmas classificações em todas as cidades.
-- Teto gaussiano: 7 de 9 cidades compatíveis; ordem entre acerto previsto e observado
-  com Spearman 0,967.
-- Falha de agregação prevista ex ante pela variação natural: Singapura e Kuala Lumpur
-  com R² negativo (IC 95% acima de 1); ordem entre variação e R² com Spearman −0,967.
-- O teto gaussiano NÃO é um teto com caudas pesadas: Madrid, São Paulo e Tóquio o
-  ultrapassaram depois da correção de viés (curtose de Madrid ≈ 6,8).
+## O que foi testado (pré-registro + reprodução independente)
+Laboratório: temperatura máxima diária de 9 cidades, fev–out/2026 (~1.700 dias).
+Previsões: Open-Meteo (ECMWF, GFS, ICON). Faixa real: mercados de previsão com faixas de 1 °C
+(Polymarket). Pré-registros por e-mail (T2: 22/10; T1: 23/10, fora do repositório, escrito já
+conhecendo viés e RMSE por cidade, não as taxas de acerto); refeitos por outro programa em 26/10.
+- Teto gaussiano: 7 de 9 cidades compatíveis; Spearman 0,967 entre acerto e P*.
+- Agregação: a ordem pré-registrada (Spearman negativo entre σ_sys e a razão RMSE²/σ²_sys)
+  saiu com −0,967 (ou seja, +0,967 entre σ_sys e R²). Singapura e Kuala Lumpur deram R²
+  negativo (IC 95% da razão acima de 1); o pré-registro esperava "perto de 1", não negativo.
+- Caudas pesadas: Madrid (curtose em excesso 6,76) ultrapassou o teto depois da correção de
+  viés; São Paulo e Tóquio o ultrapassaram por margem mínima e conforme as convenções (Tóquio
+  tem curtose em excesso 0,85, abaixo do critério H4 > 1).
 
 ## Verificação formal em Lean (30/11/2026)
 
@@ -127,8 +127,8 @@ conversam entre si:
 | Aprendizado de máquina | Decomposição de ambiguidade de ensembles | Ideia 2: o erro do conjunto é o erro médio menos a diversidade; sem diversidade, juntar não ajuda (Krogh & Vedelsby, 1995) |
 | Epistemologia social | Teoremas do júri com votantes correlacionados | Ideia 2: juntar opiniões que erram para o mesmo lado não converge para a verdade (Dietrich & Spiekermann, 2019) |
 
-### Onde mais pode se aplicar (proposto, ainda não testado)
-Qualquer medida contínua, com erro, julgada contra faixas ou limites fixos:
+### Onde mais a conta poderia valer (hipótese, nada testado)
+Casos com a mesma estrutura (medida contínua, com erro, julgada contra faixas ou limites fixos):
 - Ambiente: classes de qualidade da água, balneabilidade de praias, alertas de
   branqueamento de corais, limiares em metodologias de crédito de carbono
   (cobertura de dossel, por exemplo).
@@ -148,10 +148,10 @@ Qualquer medida contínua, com erro, julgada contra faixas ou limites fixos:
 3. **A formalização (com Claude).** Ideia 1: o teto de acerto depende só de ρ = σ/Δ
    (erro sobre largura da faixa) e do viés. Ideia 2: a média de previsões perde para
    "chutar a média" quando o erro quadrático passa da variação natural do lugar.
-4. **O teste honesto (22–26/10/2026).** Previsões escritas e datadas por e-mail antes de
-   ver os dados; teste com 7 meses de dados arquivados de 9 cidades; reprodução do zero
-   por um segundo programa. A maior parte se confirmou, e as falhas foram registradas
-   (Panamá; caudas pesadas em Madrid, São Paulo e Tóquio).
+4. **Teste retrospectivo pré-registrado (22–26/10/2026).** Pré-registros por e-mail; teste
+   com dados arquivados de 9 cidades; reprodução do zero por um segundo programa. Resultados
+   e falhas na seção "O que foi testado" (Panamá; Singapura e Kuala Lumpur fora do previsto;
+   tetos ultrapassados em Madrid e, na borda, em São Paulo e Tóquio).
 5. **A busca na literatura (23/11/2026).** Uma busca sistemática mostrou que a matemática
    de base já existia. Por que não achamos antes: procurávamos com o nosso vocabulário
    (teto, discretização, faixas), e os resultados moravam em áreas com outros nomes
@@ -163,11 +163,11 @@ Qualquer medida contínua, com erro, julgada contra faixas ou limites fixos:
 
 ## Arquivos de apoio
 - `LEIA-ME_auditoria.md` — liga cada teste ao seu pré-registro e às evidências, com SHA-256.
-- `teto_discretizacao_atualizado_v3.docx` — explicação completa, resultados e referências.
+- `teto_discretizacao_atualizado_v3.docx` — explicação completa (fica com o autor, fora do repositório; hash no LEIA-ME).
 - `retrospectivo_T1_T2.py` — refaz os dois testes do zero (Python, só biblioteca padrão).
 - `Pre-registro_Teorema2_2026-10-22.pdf` — a última seção é o pré-registro do teste retrospectivo
   do Teorema 2 (22/10/2026); a parte de cima é o da coleta prospectiva, que ainda não começou.
-- `Pre-registro_Teorema1_2026-10-23.pdf` — e-mail de 23/10/2026 (a exportar e incluir).
+- `Pre-registro_Teorema1_2026-10-23.pdf` — e-mail de 23/10/2026: AINDA NÃO ESTÁ no repositório.
 - `celsius_resultados_retrospectivos_2026-10.xlsx` — só as abas Resultados_retrospectivo e Resultados_T1, valores idênticos aos da planilha original v13 (23/10/2026), sem fórmulas. A v13 completa fica com o autor, fora do repositório; o hash dela está no LEIA-ME.
 - `lean/Faros/Teto01.lean` — prova em Lean da forma geral (ver seção "Verificação formal").
-- `dados_retrospectivo.csv` / `resultados_retrospectivo.json` — gerados pelo script em 26/10/2026.
+- `reexecucao/dados_retrospectivo.csv` / `reexecucao/resultados_retrospectivo.json` — regerados pelo script no GitHub Actions em 30/11/2026 (ver `reexecucao/LEIA.md`).

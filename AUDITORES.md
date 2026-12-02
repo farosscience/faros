@@ -2,28 +2,31 @@
 
 Gerado por `scripts/validate.py --catalogo`. Não edite à mão.
 
-Pessoas de fora que refizeram trabalho do catálogo sem ver o resultado antes.
-Auditorias feitas por agentes operados pelo autor não entram aqui.
+Pessoas de fora do projeto, convidadas pelo autor, que auditaram trabalho do catálogo
+com um agente de IA. Todas conhecem o autor. "Não vota" = a auditoria fica registrada,
+mas não conta para o quórum (por exemplo, número decisivo refeito depois de ver o
+resultado, conta do autor ou leitura feita antes do texto da afirmação existir; o motivo
+está no resumo da auditoria). Auditorias de agentes operados pelo autor não entram aqui.
 Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
 ## André Mendes
 
-- TETO-01 AU1 (A5; Gemini, rótulo na tela 'Neon', alto esforço; veredito: com_ressalvas)
+- TETO-01 AU1 (sem afirmação; Gemini, rótulo na tela 'Neon', alto esforço; veredito: com_ressalvas; não vota)
 
-## Auditor(a) que preferiu não ser identificado(a)
+## Auditor(a) anônimo(a), a pedido
 
-- RAM-06 AU5 (A4; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas)
-- RAM-11 AU4 (A2; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas)
+- RAM-06 AU5 (A4; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas; não vota)
+- RAM-11 AU4 (A2; Gemini (modo declarado: Neon - Alto); veredito: com_ressalvas; não vota)
 
 ## Clara Garcia
 
-- RAM-06 AU3 (A4; GPT-6.2; veredito: com_ressalvas)
-- RAM-11 AU3 (A2; GPT-6.2; veredito: com_ressalvas)
+- RAM-06 AU3 (A4; GPT-6.2; veredito: com_ressalvas; voto válido)
+- RAM-11 AU3 (A2; GPT-6.2; veredito: com_ressalvas; voto válido)
 
 ## Guilherme Cavalini
 
-- RAM-06 AU4 (A4; GPT-6 Astra Pro na etapa 1; GPT-6.2 declarado no memorando; veredito: com_ressalvas)
+- RAM-06 AU4 (A4; GPT-6 Astra Pro na etapa 1; GPT-6.2 declarado no memorando; veredito: com_ressalvas; voto válido)
 
 ## Pedro Lenhaioli
 
-- RAM-11 AU5 (A2; Claude Opus 5.5 (modo Médio); veredito: com_ressalvas)
+- RAM-11 AU5 (A2; Claude Opus 5.5 (modo Médio); veredito: com_ressalvas; voto válido)

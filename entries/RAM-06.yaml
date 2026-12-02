@@ -10,12 +10,17 @@ criterio_de_resolucao: >-
   nulos que preservam os graus de entrada e saída. Resolve-se "sim" se o valor
   do Mathlib cair fora do intervalo de 95% do nulo e "não" se cair dentro, com
   recomputação no protocolo Faros.
-estado: resolvida
+estado: aberta
 nota_de_estado: >-
-  Resolvida, com resposta "não", no escopo da afirmação A4: três auditorias
-  externas (AU3 e AU4 com GPT, AU5 com Gemini) confirmaram com ressalvas.
-  Piloto com procedimento simplificado: auditores convidados pelo autor, sem
-  sorteio por drand nem commit-reveal formal. A AU5 mostrou que o resultado
+  Aberta, com a afirmação A4 em auditoria (2 de 3 votos válidos: AU3 e AU4,
+  ambas com GPT, com ressalvas). Esteve marcada como resolvida de 28/11 a
+  01/12/2026; na revisão geral de 01/12/2026 a AU5 deixou de contar como
+  cega, porque completou os nulos (o número decisivo) depois de ver o
+  resultado do autor, na conta Gemini dele. Falta uma terceira recomputação
+  cega. O critério diz "intervalo de 95%"; o pré-registro aplicou Bonferroni
+  às duas medidas (intervalos de 97,5%), e a A4 usa isso. Piloto com
+  procedimento simplificado: auditores convidados pelo autor, sem sorteio
+  por drand nem commit-reveal. A AU5 mostrou que o resultado
   depende da ordem topológica fixa do nulo; a generalização para nulos sem
   ordem fixa é a pergunta RAM-11.
 area: matemática formal
@@ -31,10 +36,10 @@ dados:
     hospedagem: link
     versao: commit e62b985f (tentativa T1)
     sha256: null
-  - nome: Mathlib (grafo de imports entre arquivos, tentativa T2)
+  - nome: Mathlib (grafo de imports entre arquivos, tentativa T2), cópia derivada hospedada com atribuição (analises/RAM-06/LEIA-grafo.md)
     url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
     licenca: Apache-2.0
-    hospedagem: link
+    hospedagem: arquivado
     versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
     sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
 ambiente: null
@@ -80,10 +85,12 @@ afirmacoes:
       direto, invertido), a resposta também é "não", mas Ω real passa a ficar
       acima de 95% dos nulos.
     evidencia: >-
-      Tentativa T2; ver analises/RAM-06/RESULTADO.md. Confirmada por três
-      auditorias externas cegas, de duas famílias de modelos (AU3, AU4, AU5).
-    nivel: V2
-    estado: confirmada
+      Tentativa T2; ver analises/RAM-06/RESULTADO.md. Reproduzida por duas
+      auditorias externas cegas (AU3, AU4, ambas GPT). A AU5 (Gemini)
+      reproduziu os mesmos números, mas completou os nulos depois de ver o
+      resultado e não conta como voto cego.
+    nivel: V1
+    estado: em_auditoria
     tentativa: T2
     auditorias: [AU2, AU3, AU4, AU5]
 tentativas:
@@ -169,6 +176,7 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AUDITORIA.md
   - id: AU3
     data: "2026-11-28"
+    texto_votado: 89eebb2
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
@@ -189,6 +197,7 @@ auditorias:
     relatorio: https://chatgpt.com/share/6b0b7190-0220-83e9-a4b4-6bea08169368
   - id: AU4
     data: "2026-11-28"
+    texto_votado: 78cc6bb
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
@@ -209,8 +218,10 @@ auditorias:
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU4/MEMO.md
   - id: AU5
     data: "2026-11-28"
+    texto_votado: 7ef555b
     protocolo: faros-v0.1
-    cega: true
+    cega: false
+    anonimo: true
     operada_pelo_autor: false
     auditor: >-
       Pessoa próxima do autor, sem conhecimento do projeto, seguindo instruções
@@ -225,9 +236,11 @@ auditorias:
       Etapa 1 cega reproduziu o grafo real e fixou as escolhas de
       implementação, mas parou em 2 de 100 nulos por limite de execução. Na
       etapa 2, depois de ver o resultado, completou os nulos com as escolhas
-      já fixadas e reproduziu exatamente a distribuição do autor; o voto foi
-      aceito por isso, com a ressalva registrada. Achou a ambiguidade da
-      direção de Kahn, confirmada pelo autor.
+      já fixadas e reproduziu exatamente a distribuição do autor. Contou como
+      voto de 28/11 a 01/12/2026; na revisão geral de 01/12/2026 passou a
+      cega: false (nulos refeitos depois de ver o resultado, conta do autor)
+      e deixou de votar. Achou a ambiguidade da direção de Kahn, confirmada
+      pelo autor.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU5/AUDITORIA-AU5.md
 relacionadas: [RAM-07, RAM-08, RAM-10, RAM-11]
 licenca: CC-BY-4.0

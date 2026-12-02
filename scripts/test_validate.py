@@ -97,6 +97,30 @@ def main() -> int:
     if not list(val.iter_errors(e)):
         falhas.append("schema aceitou 'enunciado_formal' sem commit fixo")
 
+    # anonimato só por pedido explícito, não pelo tamanho do texto (revisão geral 01/12/2026)
+    longo = "Fulana de Tal da Silva Souza Pereira Lima Costa (amiga do autor)"
+    if v.nome_auditor({"auditor": longo}) != "Fulana de Tal da Silva Souza Pereira Lima Costa":
+        falhas.append("nome longo foi anonimizado sem pedido")
+    if v.nome_auditor({"auditor": "Ana", "anonimo": True}) != v.ANONIMO:
+        falhas.append("anonimo: true não anonimizou")
+
+    # dado arquivado: licença aberta permitida passa; licença sem permissão falha
+    e = base()
+    e["dados"] = [{"nome": "x", "url": "https://example.org", "licenca": "Apache-2.0",
+                   "hospedagem": "arquivado", "versao": None, "sha256": None}]
+    if any("arquivado" in m for m in v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"})):
+        falhas.append("Apache-2.0 arquivado deveria passar")
+    e["dados"][0]["licenca"] = "LicenseRef-termos-do-servico"
+    if not any("arquivado" in m for m in v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"})):
+        falhas.append("termos de serviço arquivado deveria falhar")
+
+    # auditoria com cega: false não vota (caso AU5 da RAM-06)
+    e = base()
+    e["auditorias"][2]["cega"] = False
+    if not any(m.startswith("A2:") and "quórum" in m
+               for m in v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"})):
+        falhas.append("voto com cega: false ainda conta para o quórum")
+
     for f in falhas:
         print("FALHA", f)
     print("OK: testes do validate.py passaram." if not falhas else f"{len(falhas)} falha(s).")

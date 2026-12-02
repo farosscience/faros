@@ -54,7 +54,13 @@ fontes:
     doi: 10.1590/S1679-87592014058806202
     hospedagem: link
     conferida: true
-dados: []
+dados:
+  - nome: TF_05_Adjusted.csv, muda de Rhizophora mangle digitalizada em 3D (Turneffe Atoll, Belize, 2016), do repositório Mangrove-Phyllotaxis (artigo doi:10.1093/insilicoplants/diac002); licença não declarada pelos autores, por isso não é hospedado aqui
+    url: https://github.com/tinochi22/Mangrove-Phyllotaxis
+    licenca: LicenseRef-nao-declarada
+    hospedagem: link
+    versao: commit fe5b8259a7675f15e8915e4e47c706f4cb5f7d2b
+    sha256: 2560f34b23eaf9865d3edb4b097f6ad608b1d32e68aa60578755d8b53369876c
 ambiente: null
 afirmacoes:
   - id: A1

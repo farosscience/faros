@@ -474,7 +474,17 @@
           "description": "'legado' = feita antes do protocolo Faros; não conta para subir de nível."
         },
         "cega": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "true só se o agente rodou sem contexto, numa conta que não é do autor, e o número decisivo foi recomputado antes de ver o resultado do autor (PROTOCOLO, o que 'cega' quer dizer)."
+        },
+        "anonimo": {
+          "type": "boolean",
+          "description": "true = o auditor pediu para não ser identificado; AUDITORES.md mostra só 'Auditor(a) anônimo(a)'."
+        },
+        "texto_votado": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$",
+          "description": "Commit em que a afirmação tinha o texto que o auditor recebeu (salvo indicação no resumo, o commit anterior ao registro da auditoria)."
         },
         "operada_pelo_autor": {
           "type": "boolean"

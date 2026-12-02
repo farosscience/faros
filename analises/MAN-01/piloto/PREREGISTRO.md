@@ -13,8 +13,8 @@ os números.
   (Turneffe Atoll, Belize, 2016; paper doi:10.1093/insilicoplants/diac002).
   Cada linha é um ponto com X, Y, Z, diâmetro (unidade não declarada no
   arquivo; presume-se cm) e tipo (mainst, br, rt, apbud).
-- Licença do repositório não declarada: os dados são usados para pesquisa,
-  com citação, e a cópia aqui serve só à reprodução.
+- Licença do repositório não declarada (por isso o arquivo não é hospedado no Faros desde 01/12/2026; baixe-o do link acima, no commit indicado, e confira o SHA-256): os dados são usados para pesquisa,
+  com citação. (Texto original deste pré-registro: "a cópia aqui serve só à reprodução"; a cópia foi retirada.)
 
 ## Método
 

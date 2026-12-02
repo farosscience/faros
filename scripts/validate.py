@@ -24,7 +24,8 @@ CATALOGO = RAIZ / "CATALOGO.md"
 CATALOGO_EN = RAIZ / "CATALOG.en.md"
 AUDITORES = RAIZ / "AUDITORES.md"
 
-LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0"}
+# Licenças abertas que permitem hospedar uma cópia com atribuição (README, regra 5).
+LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0", "Apache-2.0", "MIT"}
 NIVEIS = {"V0": 0, "V1": 1, "V2": 2, "V3": 3}
 HOJE = dt.date.today().isoformat()
 
@@ -183,7 +184,7 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
     for item in e.get("fontes", []) + e.get("dados", []):
         if item["hospedagem"] == "arquivado" and item.get("licenca") not in LICENCAS_ARQUIVAVEIS:
             erros.append(f"'{item.get('titulo') or item.get('nome')}' arquivado com licença "
-                         f"{item.get('licenca')}; só CC-BY-4.0 ou CC0-1.0")
+                         f"{item.get('licenca')}; só {', '.join(sorted(LICENCAS_ARQUIVAVEIS))}")
 
     for r in e.get("relacionadas", []):
         if r == nome:
@@ -265,11 +266,27 @@ def gerar_catalogo_en(entradas: dict) -> str:
     return "\n".join(linhas) + "\n"
 
 
-def nome_auditor(texto: str) -> str:
-    nome = texto.split(" (")[0].strip()
+ANONIMO = "Auditor(a) anônimo(a), a pedido"
+
+
+def nome_auditor(aud: dict) -> str:
+    """Nome publicado em AUDITORES.md. Anonimato só por pedido explícito (campo 'anonimo')."""
+    if aud.get("anonimo") is True:
+        return ANONIMO
+    nome = (aud.get("auditor") or "").split(" (")[0].strip()
     if nome == "agente sem contexto":
         return ""
-    return nome if len(nome) <= 40 else "Auditor(a) que preferiu não ser identificado(a)"
+    return nome
+
+
+def votos_validos_da_entrada(e: dict) -> list[dict]:
+    auds = {a["id"]: a for a in e["auditorias"]}
+    vistos = []
+    for f in e["afirmacoes"]:
+        for v in votos_validos(f, auds):
+            if v not in vistos:
+                vistos.append(v)
+    return vistos
 
 
 def gerar_auditores(entradas: dict) -> str:
@@ -279,20 +296,25 @@ def gerar_auditores(entradas: dict) -> str:
         for a in e["auditorias"]:
             if a.get("operada_pelo_autor") is not False:
                 continue
-            quem = nome_auditor(a.get("auditor", ""))
+            quem = nome_auditor(a)
             if not quem:
                 continue
             afs = [f["id"] for f in e["afirmacoes"] if a["id"] in f.get("auditorias", [])]
             modelo = (a.get("agente") or {}).get("modelo", "sem IA")
+            conta = "voto válido" if (a in votos_validos_da_entrada(e)) else "não vota"
             por_nome.setdefault(quem, []).append(
-                f"{nome} {a['id']} ({', '.join(afs) or 'sem afirmação'}; {modelo}; veredito: {a['veredito']})")
+                f"{nome} {a['id']} ({', '.join(afs) or 'sem afirmação'}; {modelo}; "
+                f"veredito: {a['veredito']}; {conta})")
     linhas = [
         "# Auditores do Faros",
         "",
         "Gerado por `scripts/validate.py --catalogo`. Não edite à mão.",
         "",
-        "Pessoas de fora que refizeram trabalho do catálogo sem ver o resultado antes.",
-        "Auditorias feitas por agentes operados pelo autor não entram aqui.",
+        "Pessoas de fora do projeto, convidadas pelo autor, que auditaram trabalho do catálogo",
+        "com um agente de IA. Todas conhecem o autor. \"Não vota\" = a auditoria fica registrada,",
+        "mas não conta para o quórum (por exemplo, número decisivo refeito depois de ver o",
+        "resultado, conta do autor ou leitura feita antes do texto da afirmação existir; o motivo",
+        "está no resumo da auditoria). Auditorias de agentes operados pelo autor não entram aqui.",
         "Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).",
         "",
     ]
@@ -351,7 +373,7 @@ def main() -> int:
         CATALOGO.write_text(gerar_catalogo(entradas), encoding="utf-8")
         AUDITORES.write_text(gerar_auditores(entradas), encoding="utf-8")
         CATALOGO_EN.write_text(gerar_catalogo_en(entradas), encoding="utf-8")
-        print("CATALOGO.md e AUDITORES.md atualizados.")
+        print("CATALOGO.md, CATALOG.en.md e AUDITORES.md atualizados; faça commit dos três.")
     return 0
 
 

@@ -12,8 +12,8 @@ estado: aberta
 nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (Relis Mortal,
   out/2026). A matemática de base já existia em outras áreas (beco sem saída B1). Os testes
   empíricos retrospectivos de out/2026 entram como tentativa T1 e afirmações em V0, à espera
-  de auditoria externa. A datação dos pré-registros de 22 e 23/10/2026 é por e-mail e ainda
-  não está no repositório. A direção 'equação mais geral' veio de um professor de matemática
+  de auditoria externa. A datação dos pré-registros é por e-mail; o de 22/10/2026 (Teorema 2)
+  está em PDF na pasta; o de 23/10/2026 (Teorema 1) ainda não está no repositório. A direção 'equação mais geral' veio de um professor de matemática
   aplicada, a ser creditado só com autorização. Em 30/11/2026 a forma geral da A1 foi
   compilada em Lean (qualquer faixa, qualquer Δ, qualquer lei do erro independente da
   posição, na forma ∫⁻); o caso gaussiano e a forma espectral seguem sem prova formal.
@@ -68,12 +68,14 @@ dados:
   hospedagem: link
   versao: null
   sha256: null
-- nome: Polymarket, mercados de temperatura máxima diária (faixas de 1 °C)
+- nome: Polymarket, mercados de temperatura máxima diária (faixas de 1 °C); o CSV combinado
+    com as previsões (reexecucao/dados_retrospectivo.csv) não é hospedado, por causa dos termos
+    de serviço; o script o regera e o hash dele está aqui
   url: https://polymarket.com/
   licenca: LicenseRef-termos-do-servico
   hospedagem: link
-  versao: null
-  sha256: null
+  versao: resultados até 21/10/2026
+  sha256: 3cb61f1f0858003fd7b7df056e9938871f7bb88ce4e154ab6f2a92856671c0e5
 ambiente: Python 3.8+ (biblioteca padrão) e internet; analises/TETO-01/retrospectivo_T1_T2.py
 afirmacoes:
 - id: A1
@@ -89,30 +91,43 @@ afirmacoes:
     lema_central_Δ_faixa e acerto_qualquer_x. Não formalizados: a passagem de ∫⁻ para
     E[·] (e a massa 1 da medida produto quando μ é de probabilidade), a passagem de variáveis aleatórias independentes para a medida produto, a forma com densidade p(e), faixa aleatória (no Lean n é fixo), outra convenção de fronteira e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
     https://github.com/zuimleo/faros/actions/runs/46549155094 (commit 3c05c7a). Fora do Lean: o caso gaussiano P*(ρ, b) e a forma espectral. A parte
-    formal foi separada na A5, que recebe as auditorias de leitura do Lean; a A1 inteira só
-    sobe com verificação do caso gaussiano e da forma espectral. Segue em V0.'
+    formal foi separada na A5. A leitura AU1 (01/12/2026), feita sobre o texto da A1, achou a
+    A1 coberta só em parte pelo Lean, o que concorda com esta evidência. A A1 inteira só sobe
+    com verificação do caso gaussiano e da forma espectral. Segue em V0.'
   nivel: V0
   estado: registrada
 - id: A2
-  texto: Em 9 cidades (mar–out/2026), o acerto da média ECMWF+GFS+ICON foi compatível com
+  texto: Em 9 cidades (fev–out/2026), o acerto da média ECMWF+GFS+ICON foi compatível com
     o teto gaussiano P* em 7 de 9 cidades, com Spearman 0,967 entre acerto previsto e observado.
   evidencia: Tentativa T1; analises/TETO-01/retrospectivo_T1_T2.py. Afirmação empírica, não
-    coberta pelo Lean (e o teto gaussiano P* também não está formalizado).
+    coberta pelo Lean (e o teto gaussiano P* também não está formalizado). Pré-registro do
+    Teorema 1 por e-mail em 23/10/2026, 12h21, ainda fora do repositório; o próprio e-mail
+    declara que viés e RMSE por cidade (os parâmetros de P*) já tinham sido calculados no teste
+    do Teorema 2 com os mesmos dados, e que nenhuma taxa de acerto tinha sido calculada.
   nivel: V0
   estado: registrada
   tentativa: T1
 - id: A3
-  texto: A falha da agregação (R² negativo) foi prevista antes, pela variação natural, para
-    Singapura e Kuala Lumpur, e confirmada nas duas (IC 95% da razão RMSE²/σ²_sys acima de
-    1); a ordem entre variação e R² teve Spearman −0,967.
-  evidencia: Tentativa T1. Afirmação empírica, não coberta pelo Lean.
+  texto: A ordem pré-registrada em 22/10/2026 se confirmou nas 9 cidades (Spearman entre σ_sys e
+    a razão RMSE²/σ²_sys = −0,967; ou seja, +0,967 entre σ_sys e R²). Singapura e Kuala Lumpur
+    deram R² negativo (IC 95% da razão acima de 1), o que o pré-registro não previu (esperava
+    razão perto de 1).
+  evidencia: 'Tentativa T1; pré-registro em analises/TETO-01/Pre-registro_Teorema2_2026-10-22.pdf
+    (última seção); números em analises/TETO-01/reexecucao/saida.txt. Afirmação empírica, não
+    coberta pelo Lean. Corrigida na revisão geral de 01/12/2026: o texto anterior dizia que o R²
+    negativo tinha sido previsto e trazia o sinal do Spearman trocado.'
   nivel: V0
   estado: registrada
   tentativa: T1
 - id: A4
-  texto: 'O teto gaussiano não é um teto quando o erro tem caudas pesadas: Madrid, São Paulo
-    e Tóquio o ultrapassaram depois da correção de viés (curtose de Madrid ≈ 6,8).'
-  evidencia: Tentativa T1. Afirmação empírica, não coberta pelo Lean.
+  texto: 'Depois da correção de viés, Madrid (curtose em excesso 6,76) ultrapassou o teto
+    gaussiano; São Paulo (1,8) e Tóquio (0,85, abaixo do critério H4 de curtose em excesso > 1)
+    o ultrapassaram por margem mínima e conforme as convenções de arredondamento e janela.
+    Compatível com a hipótese de que caudas pesadas quebram o teto, sem demonstrá-la.'
+  evidencia: 'Tentativa T1; analises/TETO-01/reexecucao/saida.txt (linhas H3 e H4) e
+    LEIA-ME_auditoria.md, seção 4. Afirmação empírica, não coberta pelo Lean. O pré-registro do
+    Teorema 1 ainda não está no repositório (ver A2). Texto restringido na revisão geral de
+    01/12/2026.'
   nivel: V0
   estado: registrada
   tentativa: T1
@@ -127,11 +142,12 @@ afirmacoes:
     axiomas padrão; Actions verde em https://github.com/zuimleo/faros/actions/runs/46549155094.
     Fora da A5 e não formalizado: ler esse valor como a probabilidade de acerto da A1
     (massa 1 da medida produto quando μ é de probabilidade, passagem de ∫⁻ para E real e
-    passagem de variáveis aleatórias independentes para a medida produto). Separada da A1 em 01/12/2026 para que auditorias de leitura do Lean
-    possam votar só no que leram.'
+    passagem de variáveis aleatórias independentes para a medida produto). Separada da A1 em
+    01/12/2026. Só votam aqui leituras feitas com o texto da A5 em mãos (PROTOCOLO, "Afirmações
+    provadas em Lean"); a AU1 foi feita antes da A5 existir e não vota (ver AU1). Ainda sem
+    nenhum voto.'
   nivel: V0
-  estado: em_auditoria
-  auditorias: [AU1]
+  estado: registrada
   enunciado_formal: https://github.com/zuimleo/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
 tentativas:
 - id: T1
@@ -142,10 +158,10 @@ tentativas:
     provedor: Anthropic
     declarado: true
   metodo: 'Testes retrospectivos dos Teoremas 1 e 2 com dados arquivados de mar–out/2026:
-    hipóteses H1 a H4 escritas em 22 e 23/10/2026 antes de ver os dados (datação por e-mail,
-    fora do repositório) e refeitas do zero por um segundo programa em 26/10/2026. Reexecutado nas máquinas do GitHub em 30/11/2026: dados idênticos byte a byte e mesmos resultados (analises/TETO-01/reexecucao/LEIA.md).'
-  resultado: 'Ver A2 a A4. Falhas registradas: Panamá; caudas pesadas em Madrid, São Paulo
-    e Tóquio.'
+    hipóteses escritas em 22/10/2026 (Teorema 2, PDF na pasta) e 23/10/2026 (Teorema 1, H1 a
+    H4; e-mail ainda fora do repositório), datadas por e-mail e refeitas do zero por um segundo programa em 26/10/2026. Reexecutado nas máquinas do GitHub em 30/11/2026: dados idênticos byte a byte e mesmos resultados (analises/TETO-01/reexecucao/LEIA.md).'
+  resultado: 'Ver A2 a A4. Falhas registradas: Panamá; Singapura e Kuala Lumpur com R²
+    negativo fora do previsto; tetos ultrapassados em Madrid e, na borda, em São Paulo e Tóquio.'
   artefatos:
     publicos: true
     url: https://github.com/zuimleo/faros/tree/main/analises/TETO-01
@@ -166,7 +182,7 @@ auditorias:
   cega: true
   operada_pelo_autor: false
   tipo: leitura_formal
-  auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor)
+  auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor, na conta dele)
   agente:
     modelo: Gemini, rótulo na tela 'Neon', alto esforço
     provedor: Google
@@ -182,13 +198,16 @@ auditorias:
     recorte; lacunas omitidas da lista (passagem de variáveis aleatórias independentes
     para a medida produto, faixa aleatória com n fixo no Lean, convenção de fronteira
     [nΔ, nΔ+Δ), massa 1 não provada para a medida produto nem para a uniforme em [n, n+1));
-    comentários do .lean mais exagerados que a FICHA. É leitura de enunciados, não
-    recomputação: vota na A5 (parte formal da A1), não na A1 inteira. Feita com o kit da
-    A1, antes da regra para afirmações em Lean (PROTOCOLO, transição): a descrição que deu
-    de forma_geral_Δ e forma_geral_Δ_faixa (μ só s-finita, medida produto, faixa fixa
-    alinhada em 0, ∫⁻ ofReal em ENNReal) bate com o texto da A5, conferido por auditor
-    cego em 01/12/2026 (analises/TETO-01/AU1/CONFERENCIA-A5.md). Rodou na conta do próprio
-    operador, sem o autor presente; uso de chat temporário não informado.'
+    comentários do .lean mais exagerados que a FICHA. Não vota em nenhuma afirmação: leu o
+    texto da A1, e a regra só deixa leitura do Lean votar em afirmação com enunciado_formal
+    próprio, o que a A1 não tem. O achado entra como evidência da A1 (o Lean cobre a A1 só em
+    parte). Sequência registrada na revisão geral de 01/12/2026: a AU1 foi registrada às 18h25;
+    a A5, que enuncia só o que a AU1 achou coberto, foi criada às 21h22; a regra para afirmações
+    em Lean, com uma cláusula de transição que fazia a AU1 contar para a A5, às 21h29. A
+    cláusula foi revogada na mesma noite, porque o texto da A5 foi escrito depois desta
+    leitura e a partir dela (analises/TETO-01/AU1/CONFERENCIA-A5.md fica como registro).
+    Rodou na conta do próprio operador, sem o autor presente; uso de chat temporário não
+    informado.'
   relatorio: https://github.com/zuimleo/faros/tree/main/analises/TETO-01/AU1
 relacionadas:
 - FAR-01
