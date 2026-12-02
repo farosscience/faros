@@ -19,16 +19,18 @@ feita com eles não vota na A4.
   De preferência, com a memória e a personalização desligadas.
 - Não fale do projeto com o agente antes. Desligue a busca na web, se houver a opção; a execução
   de código precisa ficar **ligada**.
-- O **número decisivo sai na etapa 1**: o grafo real e as cadeias sorteadas, com todos os dígitos,
+- O **número decisivo sai na etapa 1**: as cadeias sorteadas (o grafo real, calculado junto, serve de conferência), com todos os dígitos,
   **antes** de o agente ver qualquer resultado do autor. Não mande a etapa 2 antes de a etapa 1
   terminar. O que for completado depois de ver o resultado fica registrado, mas não vota.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
 - **Se você já fez a auditoria da RAM-06** (regra de 02/12/2026): pode fazer esta e o voto conta.
   O que decide aqui são as cadeias que o seu assistente sorteia na hora, e essas você não viu. Os
   números do grafo real que você viu na RAM-06 (Ω, R_b, N_k, fecho, número de arestas) servem só
-  de conferência. Diga no formulário que já fez a RAM-06. O inverso não vale: quem faz esta
-  primeiro não vota depois na RAM-06, porque a etapa 2 daqui mostra números do resultado dela.
-  Se ainda não fez nenhuma das duas, **não abra o kit da RAM-06 antes de terminar esta**.
+  de conferência. Diga no formulário que já fez a RAM-06 (se ainda não houver uma pergunta
+  própria, no primeiro campo, junto com o link). O inverso não vale: quem faz esta primeiro não
+  vota depois na RAM-06, porque a etapa 2 daqui mostra números do resultado dela. **Quer fazer as
+  duas e ainda não fez nenhuma? Faça a RAM-06 primeiro.** Vai fazer só esta? Não abra o kit da
+  RAM-06 antes de terminar.
 
 Na etapa 1 o agente recebe os pré-registros **sem os números do autor**: os valores do grafo real
 (Ω, R_b, m) e os resultados de tentativas anteriores foram retirados e marcados [RETIRADO: ...]
