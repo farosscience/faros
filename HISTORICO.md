@@ -1,0 +1,58 @@
+# Histórico do git reescrito em 01/12/2026
+
+Em 01/12/2026 o histórico deste repositório foi reescrito (`git filter-repo` + force push), antes da divulgação. Nenhum resultado, voto ou texto da versão atual mudou: a árvore da `main` é idêntica à de antes (tree `2ac6387d`).
+
+## O que saiu dos commits antigos
+
+- `analises/MAN-01/piloto/TF_05_Adjusted.csv` e `analises/TETO-01/reexecucao/dados_retrospectivo.csv`: dados de terceiros sem licença que permita hospedar. Já tinham saído da `main` na revisão geral; seguem descritos por link e SHA-256 nas entradas.
+- Detalhes pessoais de um auditor externo e os provedores de e-mail do autor, em quatro arquivos (`AUDITORES.md`, `entries/TETO-01.yaml`, `analises/TETO-01/AU1/LEIA.md`, `analises/TETO-01/LEIA-ME_auditoria.md`). Nas versões antigas, o texto foi trocado pela redação que já estava na `main`.
+
+## O que não mudou
+
+Os 30 primeiros commits, até `80f4bbf` (28–30/11/2026), mantêm o hash e a assinatura; entre eles o pré-registro da RAM-06 T2 (`af7517d`) e a mudança de protocolo `89eebb2`.
+
+## Hashes que mudaram
+
+Os 37 commits a partir de `169c07a` ganharam hash novo. Os textos do repositório, os kits já entregues e os registros de auditoria continuam citando os hashes antigos, porque foi isso que os auditores receberam; use a tabela para achar o commit equivalente. O conteúdo de cada commit novo é o do antigo com as remoções acima; os blobs dos arquivos não afetados (por exemplo o `.lean` da TETO-01, blob `1231ee2`) são os mesmos. As execuções antigas do GitHub Actions continuam apontando para os hashes antigos.
+
+| Data (BRT) | Hash antigo | Hash novo | Assunto |
+|---|---|---|---|
+| 30/11 11:15 | `169c07a151` | `b09feefc55` | MAN-01: pré-registro do piloto com muda digitalizada de R. mangle |
+| 30/11 11:17 | `1d890a1480` | `b9430ff411` | MAN-01: piloto com muda digitalizada (inconclusivo, beco sem saída B1) e busca complementar |
+| 30/11 11:18 | `99ff7e167f` | `c8724956a2` | Novo estado 'pausada'; MAN-01 pausada à espera de medida em campo |
+| 30/11 17:26 | `c361fc6a4e` | `06de9a8455` | RAM-07: pré-registro v0.2 (após revisão de desenho cega) |
+| 30/11 17:29 | `cb41aa29ea` | `a9d09fccfb` | RAM-07: código (métricas, nulos Besag-Clifford, agregação) e workflow |
+| 30/11 20:35 | `dcf60dfe2b` | `851262772d` | RAM-07: nulos e agregação (Actions) |
+| 30/11 17:37 | `397f30fed6` | `61ed9d189e` | RAM-07 T1: as 6 métricas pré-registradas caem fora dos 1000 nulos (V0, aguardando auditoria externa) |
+| 30/11 17:41 | `f522992d94` | `ca766f31f9` | RAM-07: tabela dos nulos (nulos_T1.csv) para auditoria externa |
+| 30/11 18:17 | `9dc6002ec0` | `4f1cc84ad6` | README em inglês, START-HERE com tarefas abertas, README atualizado |
+| 30/11 18:17 | `eb059269c6` | `90cb813cf9` | README.en: redação calibrada para RAM-06 (não refutado, não idêntico) |
+| 30/11 18:36 | `a4821f6591` | `79c4a65d0c` | Títulos e perguntas em inglês nas entradas (campo en) e CATALOG.en.md gerado automaticamente |
+| 30/11 21:13 | `2f9b0f7571` | `4243e1bfdf` | TETO-01: nova entrada (teto de acerto em faixas), vinda do Projeto Celsius; ids de 3 ou 4 letras; workflow de reexecução |
+| 01/12 00:14 | `61a34fb989` | `761862aad5` | TETO-01: reexecução do script retrospectivo (Actions) |
+| 30/11 21:15 | `2fd03dbd52` | `d2cd59ad24` | TETO-01: reexecução no GitHub reproduz dados e resultados do autor byte a byte |
+| 30/11 21:23 | `33830399cd` | `cb718c3fb0` | TETO-01: LEIA-ME de auditoria e ficha atualizada (distinção entre pré-registro retrospectivo e prospectivo) |
+| 30/11 21:26 | `15064fb1b4` | `52102eaf78` | TETO-01: planilha só com as abas de resultados; original v13 fica com o autor (hash registrado) |
+| 30/11 21:35 | `4bc4c33393` | `37426add29` | TETO-01: formalização em Lean (lema central, faixa Δ, forma geral) + workflow |
+| 30/11 21:37 | `e68a32d02f` | `9af62ee605` | TETO-01 Lean: mensurabilidade via união enumerável; nomes atualizados |
+| 30/11 21:40 | `c1e27a99cd` | `aa86eeac12` | TETO-01 Lean: fixa toolchain v4.37.0-rc1 e o commit do Mathlib verificado |
+| 30/11 21:47 | `be764c9cb5` | `7e12df96ad` | wip: TETO-01 Lean qualquer faixa + prob Δ |
+| 30/11 21:55 | `3c05c7a72a` | `d4ada2644e` | TETO-01 Lean: qualquer faixa (deslocamento inteiro) e versão em probabilidade da largura Δ |
+| 30/11 21:50 | `930e887772` | `d9988fe1e6` | wip: forma geral Δ em qualquer faixa |
+| 30/11 21:58 | `3f1aacd952` | `9a5c38cf13` | TETO-01: FICHA e YAML citam o Lean (A1 coberta em parte; A2–A4 não cobertas; todas em V0) |
+| 01/12 17:50 | `79aefc748b` | `a06288dd32` | validate.py: V3 exige Lean ou replicação na própria afirmação |
+| 01/12 17:50 | `305dc13997` | `4b905c9743` | TETO-01: kit de auditoria da A1 (leitura dos enunciados em Lean) |
+| 01/12 17:57 | `90d096d456` | `c2b5d5c724` | TETO-01: FICHA e YAML sem exagero sobre o Lean; kit atualizado |
+| 01/12 18:25 | `8275321539` | `927746b3c4` | TETO-01: registra AU1 (André Mendes, Gemini), leitura do Lean da A1, com ressalvas |
+| 01/12 18:37 | `4eff6fc0ae` | `5174787bb8` | TETO-01 AU1: conta, modelo e ausência do autor informados |
+| 01/12 21:22 | `d34cc69e02` | `607f6de14d` | TETO-01: separa a parte formal da A1 na A5; AU1 vota na A5 |
+| 01/12 21:29 | `97c54df78e` | `99ceabbe63` | PROTOCOLO: regra para afirmações provadas em Lean; validador e testes |
+| 01/12 22:05 | `0c61aafc6e` | `2682c4fca0` | Revisão geral (1): cegueira definida, RAM-06/RAM-11 voltam a abertas, A5 sem voto da AU1, TETO-01 corrigida, dados de terceiros |
+| 01/12 22:06 | `da10841919` | `9104d29502` | Revisão geral (2): RAM-07 com contas corretas e deriva declarada; fontes e evidências do catálogo |
+| 01/12 22:08 | `8a48099a1d` | `c439c537b1` | Revisão geral (3): README pt/en, AUDITAR, START-HERE e CONTRIBUINDO atualizados; LICENSE |
+| 01/12 22:08 | `09eabd71ca` | `7faffaca07` | Revisão geral (4): relatório da auditoria legada público; detalhes de FAR-01 e MAN-01 |
+| 01/12 22:18 | `ed7148a988` | `ac12f30d48` | Revisão geral (5): correções do auditor cego do diff |
+| 01/12 22:50 | `7928cf7536` | `01796c9808` | TETO-01: kit de auditoria da A5 (leitura do Lean que vota na A5) |
+| 01/12 22:52 | `f2a1767cda` | `f67832b84e` | AUDITAR: aponta o kit da A5 |
+
+A correspondência completa (40 caracteres) está em `HISTORICO-mapa.tsv`.
