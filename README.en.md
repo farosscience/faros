@@ -59,4 +59,5 @@ GitHub Actions runs the same validation on every push and pull request. Heavy co
 
 - Text (`entries/`, catalogs, documentation and texts in `analises/`): [CC BY 4.0](LICENSE-docs).
 - Code and schema (`scripts/`, `schema/`, `.github/` and code in `analises/`): [Apache-2.0](LICENSE).
+- Brand (symbol, logo and images in `marca/`): CC BY 4.0, with no trademark license; see [marca/README.md](marca/README.md).
 - Exceptions: `analises/RAM-06/grafo.tsv` is derived from Mathlib (Apache-2.0, see `analises/RAM-06/LEIA-grafo.md`); code written by auditors is under whatever license each declares in the file, or, absent a declaration, published only as the audit record.

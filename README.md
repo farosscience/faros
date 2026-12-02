@@ -59,4 +59,5 @@ O GitHub Actions roda a mesma validação em cada push e pull request. Contas pe
 
 - Texto (`entries/`, catálogos, documentação e textos em `analises/`): [CC BY 4.0](LICENSE-docs) ([texto oficial](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - Código e schema (`scripts/`, `schema/`, `.github/` e código em `analises/`): [Apache-2.0](LICENSE).
+- Marca (símbolo, logo e imagens em `marca/`): CC BY 4.0, sem licença de uso como marca; ver [marca/README.md](marca/README.md).
 - Exceções: `analises/RAM-06/grafo.tsv` é derivado do Mathlib (Apache-2.0, ver `analises/RAM-06/LEIA-grafo.md`); código escrito por auditores fica sob a licença que cada um declarar no próprio arquivo, ou, sem declaração, é publicado só como registro da auditoria.
