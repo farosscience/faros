@@ -80,6 +80,8 @@ T = {
         "familia_nenhuma": "Ainda não há voto que conte. Qualquer um dos três assistentes vale.",
         "comecar": "Começar",
         "outras": "Outras auditorias abertas",
+        "leve": "Opção leve: sem rodar código",
+        "precisa": "Do que precisa",
         "sem_kit": "Kit ainda não pronto.",
         "auditores": "Quem já auditou",
         "como_funciona": "Como funciona, em detalhe",
@@ -148,6 +150,8 @@ T = {
         "familia_nenhuma": "No vote counts yet. Any of the three assistants counts.",
         "comecar": "Start",
         "outras": "Other open audits",
+        "leve": "Light option: no code to run",
+        "precisa": "What it needs",
         "sem_kit": "Kit not ready yet.",
         "auditores": "Who has audited",
         "como_funciona": "How it works, in detail",
@@ -329,16 +333,34 @@ def creditos(e: dict, lang: str) -> str:
 
 # ---------------------------------------------------------------- páginas
 
+def requisito(k, lang):
+    """Texto do que a auditoria exige: o campo requisito do kits.yaml, se houver; senão o genérico."""
+    t = T[lang]
+    if k.get("requisito"):
+        return f'<b>{t["precisa"]}:</b> {E(k["requisito"][lang])}'
+    return t["precisa_py"] if k["python"] else t["precisa_ler"]
+
+
 def pag_inicio(lang, kits, entradas):
     t = T[lang]
     n_res = sum(e["estado"] == "resolvida" for e in entradas.values())
     corpo = f"<h1>Faros</h1>" + "".join(f"<p>{E(s)}</p>" for s in t["sobre"])
     corpo += f'<p><b>{t["voce_faz"]}</b></p><p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
     top, resto = kits[0], kits[1:]
-    corpo += f'<h2>{t["acao"]}</h2><div class="card destaque"><h3>{E(nome_kit(top, lang))}</h3>{barra(top, lang)}'
-    corpo += f'<p>{texto_falta(top, lang)}</p><p><b>{t["tempo"]}:</b> {E(top["tempo"][lang])}. '
-    corpo += f'{t["precisa_py"] if top["python"] else t["precisa_ler"]}</p><p>{texto_familia(top, lang)}</p>'
+    # Opção leve: o primeiro kit marcado "leve" (sem código) que não seja o destaque.
+    leve = next((k for k in resto if k.get("leve") and not k.get("sem_kit")), None)
+    if leve:
+        resto = [k for k in resto if k is not leve]
+    corpo += f'<h2>{t["acao"]}</h2><div class="grade"><div class="card destaque"><h3>{E(nome_kit(top, lang))}</h3>{barra(top, lang)}'
+    corpo += f'<p>{texto_falta(top, lang)}</p><p><b>{t["tempo"]}:</b> {E(top["tempo"][lang])}.</p>'
+    corpo += f'<p>{requisito(top, lang)}</p><p>{texto_familia(top, lang)}</p>'
     corpo += f'<a class="btn" href="kit/{top["id"]}/index.html">{t["comecar"]}</a></div>'
+    if leve:
+        corpo += (f'<div class="card"><p class="prog">{t["leve"]}</p><h3>{E(nome_kit(leve, lang))}</h3>{barra(leve, lang)}'
+                  f'<p>{texto_falta(leve, lang)}</p><p><b>{t["tempo"]}:</b> {E(leve["tempo"][lang])}.</p>'
+                  f'<p>{requisito(leve, lang)}</p>'
+                  f'<a class="btn sec" href="kit/{leve["id"]}/index.html">{t["comecar"]}</a></div>')
+    corpo += '</div>'
     corpo += f'<h2>{t["outras"]}</h2><div class="grade">'
     for k in resto:
         corpo += f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>{barra(k, lang)}<p>{texto_falta(k, lang)}</p>'
@@ -346,7 +368,7 @@ def pag_inicio(lang, kits, entradas):
             corpo += f'<p class="mut">{t["sem_kit"]}</p></div>'
         else:
             corpo += (f'<p class="mut">{t["tempo"]}: {E(k["tempo"][lang])}. '
-                      f'{t["precisa_py"] if k["python"] else t["precisa_ler"]}</p>'
+                      f'{requisito(k, lang)}</p>'
                       f'<a class="btn sec" href="kit/{k["id"]}/index.html">{t["comecar"]}</a></div>')
     corpo += f'</div><p><a href="auditores/index.html">{t["auditores"]}</a> · <a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a> <span class="mut">{t["spoiler"]}</span></p>'
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
@@ -375,7 +397,7 @@ def pag_kit(lang, k, cfg):
     t = T[lang]
     e = k["e"]
     corpo = f'<h1>{E(nome_kit(k, lang))}</h1>{barra(k, lang)}<p>{texto_falta(k, lang)} {texto_familia(k, lang)}</p>'
-    corpo += f'<p><b>{t["tempo"]}:</b> {E(k["tempo"][lang])}. {t["precisa_py"] if k["python"] else t["precisa_ler"]}</p>'
+    corpo += f'<p><b>{t["tempo"]}:</b> {E(k["tempo"][lang])}.</p><p>{requisito(k, lang)}</p>'
     if t["textos_pt"]:
         corpo += f'<p class="mut">{t["textos_pt"]}</p>'
     corpo += (f'<div class="card"><h2 style="margin-top:0">{t["regras"]}</h2><ul class="lim"><li>{t["r_conta"]}</li>'

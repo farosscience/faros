@@ -23,8 +23,12 @@ feita com eles não vota na A4.
   terminar. O que for completado depois de ver o resultado fica registrado, mas não vota.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
 
-Os pré-registros já citam os valores reais do Mathlib (Ω = 7, R_b = 3,555), porque eles entram na
-regra. O que o agente não conhece na etapa 1 são as cadeias: por isso elas são o número decisivo.
+Na etapa 1 o agente recebe os pré-registros **sem os números do autor**: os valores do grafo real
+(Ω, R_b, m) e os resultados de tentativas anteriores foram retirados e marcados [RETIRADO: ...]
+por `gerar_etapa1.py` (cada trecho tirado está listado no script). Nada do método foi retirado. Os
+pré-registros integrais vão na etapa 2, e o agente confere que a diferença é só essa. Assim ele
+calcula às cegas tanto o grafo real quanto as cadeias. (Até 02/12/2026 o kit entregava os
+integrais na etapa 1; nenhuma auditoria da T3 tinha sido feita com essa versão.)
 
 ## Tempo (cerca de 20 minutos)
 
@@ -54,11 +58,12 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
 
 ## Passos
 
-1. **Etapa 1:** anexe `RAM11-T3-1-PREREGISTRO-T3.md`, `RAM11-T3-2-PREREGISTRO-T1.md` e
+1. **Etapa 1:** anexe `RAM11-T3-1-PREREGISTRO-T3-etapa1.md`, `RAM11-T3-2-PREREGISTRO-T1-etapa1.md` e
    `grafo.tsv`, e cole o conteúdo de `RAM11-T3-Texto-1-para-colar.txt`. Espere a resposta
    inteira, com o sorteio e as cadeias.
-2. **Etapa 2, na mesma conversa:** anexe `RAM11-T3-4-tabela-T3.csv` e
-   `RAM11-T3-5-RESULTADO-T3.md`, e cole o conteúdo de `RAM11-T3-Texto-2-para-colar.txt`.
+2. **Etapa 2, na mesma conversa:** anexe `RAM11-T3-4-tabela-T3.csv`,
+   `RAM11-T3-5-RESULTADO-T3.md`, `RAM11-T3-6-PREREGISTRO-T3-integral.md` e
+   `RAM11-T3-7-PREREGISTRO-T1-integral.md`, e cole o conteúdo de `RAM11-T3-Texto-2-para-colar.txt`.
 3. **No fim:** mande ao autor as duas respostas copiadas (ou o link da conversa), os
    arquivos `auditoria.py` e `resultados.json` gerados pelo agente, o nome do modelo e do modo que
    aparecem na tela, em que conta rodou, se usou chat temporário, se você conhece o autor e se
@@ -77,11 +82,14 @@ campos, e a diferença fica registrada como achado sobre o texto, não como refu
 
 | Nº | Arquivo | Etapa | Origem |
 |---|---|---|---|
-| 1 | `RAM11-T3-1-PREREGISTRO-T3.md` | 1 | cópia de `analises/RAM-11/estabilizacao/PREREGISTRO.md` (registrado no commit `7d34dcf`) |
-| 2 | `RAM11-T3-2-PREREGISTRO-T1.md` | 1 | cópia de `analises/RAM-11/PREREGISTRO.md` (o "../PREREGISTRO.md" citado no arquivo 1) |
+| 1 | `RAM11-T3-1-PREREGISTRO-T3-etapa1.md` | 1 | gerado do arquivo 6 por `gerar_etapa1.py`: trechos com números do autor retirados e marcados; links do Actions atualizados |
+| 2 | `RAM11-T3-2-PREREGISTRO-T1-etapa1.md` | 1 | gerado do arquivo 7 por `gerar_etapa1.py`, do mesmo jeito |
 | 3 | `grafo.tsv` | 1 | **não copiado para o kit** (1,9 MB): use `analises/RAM-06/grafo.tsv` com o mesmo nome |
 | 4 | `RAM11-T3-4-tabela-T3.csv` | 2 | gerado dos `parte_*.json` da execução 46797056909 (commit `a26cb9b`) por `../estabilizacao/exportar_tabela.py`, sem cálculo |
 | 5 | `RAM11-T3-5-RESULTADO-T3.md` | 2 | cópia de `analises/RAM-11/estabilizacao/RESULTADO.md` (02/12/2026) |
+| 6 | `RAM11-T3-6-PREREGISTRO-T3-integral.md` | 2 | cópia byte a byte de `analises/RAM-11/estabilizacao/PREREGISTRO.md` (registrado no commit `7d34dcf`; registro congelado, mantém os links antigos `zuimleo/faros`, que redirecionam) |
+| 7 | `RAM11-T3-7-PREREGISTRO-T1-integral.md` | 2 | cópia byte a byte de `analises/RAM-11/PREREGISTRO.md` (o "../PREREGISTRO.md" citado no arquivo 6) |
+| — | `gerar_etapa1.py` | — | gera 1 e 2 a partir de 6 e 7; não vai para o agente |
 | — | `RAM11-T3-Texto-1-para-colar.txt` / `-2-` | 1 / 2 | instruções das duas etapas |
 
 SHA-256 de todos em `SHA256SUMS` (o do grafo é
@@ -90,6 +98,6 @@ pasta, no repositório: `sha256sum -c SHA256SUMS` (a linha do grafo aponta para
 `../../RAM-06/grafo.tsv`; quem recebeu só os arquivos confere o grafo pelo hash acima). Se algum arquivo de origem mudar, refaça o kit antes de mandar.
 
 Ao registrar a auditoria: `tipo: recomputacao`, ligada à **A4**, com `texto_votado` = o commit em
-que este kit entrou no repositório (afirmação auditada no `RAM11-T3-Texto-2-para-colar.txt`,
+que esta versão do kit entrou no repositório (02/12/2026; ver `HISTORICO.md`, "Kit da T3 refeito") (afirmação auditada no `RAM11-T3-Texto-2-para-colar.txt`,
 indicado no resumo); `cega: true` só se rodou na conta do próprio auditor, em conversa nova, com
 as cadeias da etapa 1 entregues antes da etapa 2.

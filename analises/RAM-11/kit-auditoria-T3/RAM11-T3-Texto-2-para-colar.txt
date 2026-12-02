@@ -1,10 +1,13 @@
 Agora anexo o resultado do autor:
 - RAM11-T3-4-tabela-T3.csv: as 600 cadeias da T3, uma linha por cadeia e ponto (ponto "partida" = grafo de partida; em L, o original; em XA e XB, um nulo de ordem fixa). Colunas: conjunto, i, semente_cadeia, ponto, tentativas, aceitas, omega, R_b, fecho, retencao, N_k;
-- RAM11-T3-5-RESULTADO-T3.md: o resultado e as ressalvas do autor.
+- RAM11-T3-5-RESULTADO-T3.md: o resultado e as ressalvas do autor;
+- RAM11-T3-6-PREREGISTRO-T3-integral.md e RAM11-T3-7-PREREGISTRO-T1-integral.md: os dois pré-registros integrais, com os trechos que tinham sido retirados na etapa anterior.
 
 Não mude os números da etapa anterior para concordar com o autor. Se encontrar um erro seu, diga qual e corrija à parte, mantendo o original.
 
 Faça, executando código Python de verdade:
+
+0. Compare cada pré-registro integral com a versão que você recebeu na etapa 1 e confirme que as diferenças são só os trechos marcados [RETIRADO: ...] (e, no da T3, a nota do topo e dois links atualizados). Se algum trecho retirado mudaria o método, diga qual.
 
 1. Compare as suas cadeias com as linhas do CSV de conjunto L, mesmo i, ponto 5m, número por número (Ω, N_k, R_b com todos os dígitos, fecho, aceitas, retenção), e o grafo real com as linhas de ponto "partida" de L. Para cada diferença, diga se é erro do autor, erro seu, ambiguidade do pré-registro ou outra coisa.
 
@@ -38,4 +41,5 @@ PARTIDAS E R_b (item 3):
 O QUE A AMOSTRA COBRE (item 5):
 ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
+PRÉ-REGISTROS DA ETAPA 1 (item 0):
 MUDANÇAS EM RELAÇÃO À ETAPA 1 (e por quê):

@@ -1,9 +1,11 @@
 Você é um auditor independente de uma análise científica. Não sabe quem fez nem como, e isso não importa.
 
 Anexei três arquivos:
-- RAM11-T3-1-PREREGISTRO-T3.md: o método desta tentativa (T3), fixado antes de qualquer cálculo;
-- RAM11-T3-2-PREREGISTRO-T1.md: o pré-registro de uma tentativa anterior (T1). É o arquivo que o primeiro chama de "../PREREGISTRO.md": de lá vêm os dados, a representação do grafo, as estatísticas e a cadeia de trocas;
+- RAM11-T3-1-PREREGISTRO-T3-etapa1.md: o método desta tentativa (T3), fixado antes de qualquer cálculo;
+- RAM11-T3-2-PREREGISTRO-T1-etapa1.md: o pré-registro de uma tentativa anterior (T1). É o arquivo que o primeiro chama de "../PREREGISTRO.md": de lá vêm os dados, a representação do grafo, as estatísticas e a cadeia de trocas;
 - grafo.tsv: as arestas do grafo de imports do Mathlib, uma por linha. "A<TAB>B" significa que o arquivo A importa o arquivo B.
+
+Os dois pré-registros vêm com trechos retirados, marcados [RETIRADO: ...]: são números que você vai calcular (Ω e R_b do grafo real, o número de arestas) e resultados de tentativas anteriores. Nada do método foi retirado. Não tente adivinhar os valores; onde o texto diz Ω_real ou R_b_real, use os que você calcular no item 2. Os textos integrais vêm depois.
 
 Você não tem internet e não precisa: trabalhe só com estes arquivos. Os arquivos .py citados nos pré-registros (nulo_livre.py, medir.py, rodar.py, agregar.py) e os da pasta RAM-06 NÃO foram fornecidos, de propósito: implemente do zero o que for pedido abaixo.
 

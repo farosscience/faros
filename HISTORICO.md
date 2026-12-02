@@ -61,8 +61,18 @@ A correspondência completa (40 caracteres) está em `HISTORICO-mapa.tsv`.
 
 O repositório passou de `zuimleo/faros` para `farosscience/faros` (transferência pelo GitHub, que redireciona os endereços antigos). Os links foram trocados em todos os arquivos, exceto em cinco que são registros congelados, cujo conteúdo (e, nos kits, o SHA-256) não deve mudar:
 
-- `analises/RAM-11/estabilizacao/PREREGISTRO.md` (pré-registro da T3) e a cópia `analises/RAM-11/kit-auditoria-T3/RAM11-T3-1-PREREGISTRO-T3.md`;
+- `analises/RAM-11/estabilizacao/PREREGISTRO.md` (pré-registro da T3) e a cópia `analises/RAM-11/kit-auditoria-T3/RAM11-T3-6-PREREGISTRO-T3-integral.md` (antes `RAM11-T3-1-PREREGISTRO-T3.md`; renomeada sem mudar o conteúdo em 02/12/2026, quando passou para a etapa 2 do kit);
 - `analises/RAM-11/estabilizacao/RESULTADO.md` e a cópia `analises/RAM-11/kit-auditoria-T3/RAM11-T3-5-RESULTADO-T3.md` (idênticas byte a byte, como o kit afirma);
 - `analises/TETO-01/kit-auditoria-A1/TETO01-3-FICHA-verificacao-formal.md` (kit já entregue a auditores).
 
 Neles, `github.com/zuimleo/faros/...` continua levando ao mesmo lugar pelo redirecionamento.
+
+## Kit da T3 refeito (02/12/2026)
+
+O kit `analises/RAM-11/kit-auditoria-T3/` entregava na etapa 1 os pré-registros integrais, que citam números do autor: Ω e R_b do grafo real, o número de arestas, e resultados da T1, da T2 e da RAM-07. O Texto 1 dizia que o auditor só veria os números do autor depois, o que não era verdade. Nenhuma auditoria da T3 tinha sido feita com a versão anterior (0 votos), então o kit foi refeito:
+
+- **Etapa 1:** `RAM11-T3-1-PREREGISTRO-T3-etapa1.md` e `RAM11-T3-2-PREREGISTRO-T1-etapa1.md`, gerados por `gerar_etapa1.py` a partir dos integrais. Cada trecho retirado está listado no script e marcado no texto como [RETIRADO: ...]; nada do método foi retirado. O script falha se algum trecho não aparecer exatamente uma vez e confere que nenhum dos números proibidos sobrou.
+- **Etapa 2:** os integrais, renomeados para `RAM11-T3-6-PREREGISTRO-T3-integral.md` e `RAM11-T3-7-PREREGISTRO-T1-integral.md`, sem mudar o conteúdo (continuam idênticos byte a byte a `estabilizacao/PREREGISTRO.md` e a `../PREREGISTRO.md`, com os links antigos). O Texto 2 pede ao agente que confira que a diferença é só a dos trechos marcados.
+- Textos 1 e 2, `ROTEIRO.md`, `SHA256SUMS`, `AUDITAR.md` e `site/kits.yaml` atualizados. Nas versões da etapa 1, os dois links do Actions apontam para `farosscience/faros`. Os registros congelados (`estabilizacao/PREREGISTRO.md`, `RESULTADO.md` e as cópias no kit) não mudaram.
+- O `texto_votado` das auditorias da A4 passa a ser o commit desta versão do kit. Os resultados e a afirmação A4 não mudaram.
+

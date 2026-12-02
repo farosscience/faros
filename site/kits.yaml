@@ -16,6 +16,9 @@ kits:
     afirmacao: A4
     tempo: {pt: "30 a 60 min (estimativa, não medida)", en: "30 to 60 min (estimate, not measured)"}
     python: true
+    requisito:
+      pt: "um assistente que execute código Python e aguente a tarefa inteira na mesma conversa: ele escreve o código, monta o grafo e gera 100 grafos aleatórios. Já completaram esta etapa: ChatGPT (GPT-6.2 e GPT-6 Astra Pro, em 2 auditorias). Já travou: Gemini (parou em 2 dos 100 por limite de execução). No app do Claude, ainda não foi testada."
+      en: "an assistant that runs Python code and can carry the whole task in one conversation: it writes the code, builds the graph and generates 100 random graphs. Completed this step so far: ChatGPT (GPT-6.2 and GPT-6 Astra Pro, in 2 audits). Got stuck: Gemini (stopped at 2 of the 100 because of an execution limit). Not yet tested in the Claude app."
     roteiro: AUDITAR.md#ram-06-tentativa-t2-caminho-sem-internet
     etapa1:
       arquivos:
@@ -41,27 +44,33 @@ kits:
     roteiro: analises/RAM-11/kit-auditoria-T3/ROTEIRO.md
     etapa1:
       arquivos:
-        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-1-PREREGISTRO-T3.md
-        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-2-PREREGISTRO-T1.md
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-1-PREREGISTRO-T3-etapa1.md
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-2-PREREGISTRO-T1-etapa1.md
         - analises/RAM-06/grafo.tsv
       texto: {arquivo: analises/RAM-11/kit-auditoria-T3/RAM11-T3-Texto-1-para-colar.txt}
     etapa2:
       arquivos:
         - analises/RAM-11/kit-auditoria-T3/RAM11-T3-4-tabela-T3.csv
         - analises/RAM-11/kit-auditoria-T3/RAM11-T3-5-RESULTADO-T3.md
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-6-PREREGISTRO-T3-integral.md
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-7-PREREGISTRO-T1-integral.md
       texto: {arquivo: analises/RAM-11/kit-auditoria-T3/RAM11-T3-Texto-2-para-colar.txt}
     voto:
       pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 terminou pelo menos 1 cadeia. Peça ao assistente os arquivos auditoria.py e resultados.json no fim."
       en: "The vote is the verdict of step 2 and counts only if step 1 finished at least 1 chain. Ask the assistant for the auditoria.py and resultados.json files at the end."
     aviso:
-      pt: "Os arquivos da etapa 1 já citam os valores do grafo real (Ω = 7, R_b = 3,555) e a resposta de uma tentativa anterior, porque eles entram na regra. O que é cego são as cadeias sorteadas pelo assistente: elas são o número decisivo."
-      en: "The step 1 files already cite the real graph's values (Ω = 7, R_b = 3.555) and an earlier attempt's answer, because they enter the rule. What is blind is the chains drawn by the assistant: they are the decisive number."
+      pt: "Na etapa 1, os pré-registros vêm sem os números do autor (os trechos tirados estão marcados [RETIRADO]). Os textos integrais entram na etapa 2, e o assistente confere que só aquilo foi tirado."
+      en: "In step 1, the pre-registrations come without the author's numbers (the removed passages are marked [RETIRADO], Portuguese for 'removed'). The full texts come in step 2, and the assistant checks that only those passages were removed."
 
   - id: TETO-01-A5
     entrada: TETO-01
     afirmacao: A5
     tempo: {pt: "não medido", en: "not measured"}
     python: false
+    leve: true  # aparece ao lado do destaque, como opção sem código
+    requisito:
+      pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só baixa, cola e entrega: não precisa saber Lean."
+      en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only download, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A5/ROTEIRO.md
     etapa1:
       arquivos:
