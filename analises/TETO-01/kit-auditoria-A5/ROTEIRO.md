@@ -13,7 +13,13 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
 
 - Use a **sua própria conta** (não a do autor), numa **conversa nova, não temporária**: chat
   temporário costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.
-  De preferência, com a memória e a personalização desligadas.
+- **Desligue a memória antes de começar, sem apagar conversas.** No Claude, nas configurações,
+  desligue "Gerar memória a partir dos chats" e "Buscar e consultar chats". No ChatGPT, desligue
+  "Memória" e "Consultar histórico de chats". Em outro assistente, desligue as opções
+  equivalentes, se houver. Use uma conversa normal (não temporária, para ter o link de
+  compartilhamento), fora de qualquer Projeto do assistente e sem instruções personalizadas que
+  falem do Faros. Religue as opções depois de terminar e compartilhar. Se a memória ou o
+  histórico estavam ligados, ou se isso não for declarado na entrega, o voto não conta como cego.
 - Não fale do projeto com o agente antes. Desligue busca na web, ferramentas e execução de
   código, se houver essas opções.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
@@ -28,7 +34,8 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
    página do kit** no site (https://farosscience.github.io/faros/kit/TETO-01-A5/; não precisa de
    conta). Sem link que abra, a entrega não conta (ver "Como uma entrega é registrada" no
    AUDITAR.md). O formulário pede o modelo e o modo que aparecem na tela, se rodou na sua conta
-   numa conversa nova, se você conhece o autor e como quer ser creditado. Quem preferir pode, em
+   numa conversa nova, se a memória e o histórico de chats estavam desligados, se você conhece
+   o autor e como quer ser creditado. Quem preferir pode, em
    vez do formulário, [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as
    mesmas informações.
 

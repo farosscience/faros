@@ -10,7 +10,7 @@ Uma afirmação + um pacote congelado: dados identificados por hash, código e a
 
 Uma auditoria é marcada como cega quando as duas condições valem:
 
-1. **O agente roda sem contexto:** conversa nova, sem o histórico do autor, numa conta que não é do autor, recebendo só o pacote e o roteiro.
+1. **O agente roda sem contexto:** conversa nova, sem o histórico do autor, numa conta que não é do autor, recebendo só o pacote e o roteiro. Isso inclui a memória e o histórico de chats do assistente desligados, fora de Projetos e sem instruções personalizadas sobre o Faros. Desde 02/12/2026 isso é perguntado na entrega: memória ou histórico ligados, ou não declarados, tornam a auditoria não cega. Auditorias registradas antes não foram perguntadas e ficam como estão; quando se souber que uma delas rodou com contexto, ela é revista.
 2. **O número decisivo é recomputado antes de ver o resultado do autor** (etapa 1). O que for completado depois de ver o resultado (etapa 2) não conta como recomputação cega.
 
 "Cega" não quer dizer que a **pessoa** que opera o agente desconheça o autor. No piloto, todos os operadores conhecem o autor, e isso está declarado em cada registro.

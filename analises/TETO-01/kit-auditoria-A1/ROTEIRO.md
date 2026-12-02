@@ -4,8 +4,9 @@ Este arquivo é para quem aplica a auditoria. **Não anexe este roteiro ao agent
 
 > **Histórico, fora de uso (02/12/2026).** Este kit é da A1 e foi usado antes da regra de registro.
 > Os passos 1 e 4 abaixo (chat temporário, respostas copiadas ou prints) não valem mais: uma
-> auditoria nova precisa de conversa normal, compartilhável por link, e só conta com o link
-> conferido (ver "Como uma entrega é registrada" no [AUDITAR.md](../../../AUDITAR.md)).
+> auditoria nova precisa de conversa normal, compartilhável por link, com a memória e o histórico
+> de chats desligados (como desligar: "Para o voto contar como cego" no AUDITAR.md), e só conta
+> com o link conferido (ver "Como uma entrega é registrada" no [AUDITAR.md](../../../AUDITAR.md)).
 
 O que se audita: a leitura dos enunciados. A compilação já está provada pelo GitHub Actions
 (execução 46549155094, commit 3c05c7a) e não é tarefa do auditor. Funciona com GPT, Gemini
