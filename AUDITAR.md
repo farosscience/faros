@@ -10,7 +10,7 @@ A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agent
 - diga, ao entregar, quem operou o agente, se conhece o autor e em que conta rodou. Conhecer o autor não impede a auditoria; só precisa estar declarado.
 
 **RAM-06 e RAM-11: em que ordem** (regra de 02/12/2026). As duas usam o mesmo grafo, e cada uma mostra, na etapa 2, números que a outra calcula às cegas na etapa 1.
-- **Já fez a RAM-06? Pode fazer a RAM-11 (kit da T3), e o voto conta.** O que decide a T3 são as cadeias que o seu assistente sorteia na hora, e essas você não viu. Os números do grafo real que você já viu na RAM-06 (Ω, R_b, N_k, fecho, número de arestas) servem só de conferência. Diga ao entregar que já fez a RAM-06 (no formulário; se ainda não houver uma pergunta própria, no primeiro campo, junto com o link); o registro anota isso.
+- **Já fez a RAM-06? Pode fazer a RAM-11 (kit da T3), e o voto conta.** O que decide a T3 são as cadeias que o seu assistente sorteia na hora, e essas você não viu. Os números do grafo real que você já viu na RAM-06 (Ω, R_b, N_k, fecho, número de arestas) servem só de conferência. Diga ao entregar que já fez a RAM-06 (o formulário tem uma pergunta para isso); o registro anota isso.
 - **Já fez a RAM-11 (ou abriu a etapa 2 dela)? Então não vota na RAM-06.** A etapa 2 da RAM-11 mostra números do resultado da RAM-06, e na RAM-06 esses números são justamente o que decide. Você pode rodar o kit da RAM-06, e a auditoria fica registrada, mas não conta como voto.
 - Se ainda não fez nenhuma das duas e quer fazer as duas, comece pela RAM-06.
 

@@ -229,7 +229,7 @@ T = {
         "passo4": "Submit",
         "passo4_txt": "Use the chat's share button and copy the link. Then fill in the short form (no GitHub account needed).",
         "form": "Open the submission form",
-        "form_so_pt": "The form is in Portuguese for now: the first box is the shared chat link (required), then the kit, how to credit you, the model, two yes/no questions (Sim = yes, Não = no) and the consent box (Autorizo = I authorize).",
+        "form_so_pt": "The form is in Portuguese for now: the first box is the shared chat link (required; it only accepts the link), then the kit, how to credit you, the model, two yes/no questions (Sim = yes, Não = no), whether you had already done another Faros audit of RAM-06 or RAM-11 (Não = no; Sim, a RAM-06 = yes, RAM-06; Sim, a RAM-11 = yes, RAM-11; Sim, as duas = yes, both) and the consent box (Autorizo = I authorize).",
         "form_prov": "The no-account form is being set up. Meanwhile, submit through a GitHub issue (needs an account): paste the shared chat link (without a link that opens, the submission does not count) and say the model and mode shown on screen, whether you ran it in your own account in a new chat, whether you know the author, and how you want to be credited (name, nickname or anonymous).",
         "issue": "Open an issue",
         "regras": "For the vote to count as blind",
