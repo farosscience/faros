@@ -1,0 +1,43 @@
+Você é um auditor independente de uma verificação formal em Lean 4 (com Mathlib). Não sabe quem fez nem como, e isso não importa.
+
+Anexei dois arquivos:
+- TETO01-A5-1-Teto01.lean.txt: um arquivo Lean 4 (com a extensão .txt só para o anexo ser aceito);
+- TETO01-A5-2-afirmacao-A5.txt: uma afirmação matemática, a A5, e os teoremas que ela cita.
+
+Você não tem internet e não precisa: trabalhe só com estes dois arquivos. Não rode Lean. A compilação já foi conferida fora daqui: o arquivo compila sem sorry, admit, axiom nem native_decide, e cada teorema listado nos #print axioms do fim depende só de propext, Classical.choice e Quot.sound. Pode assumir que cada teorema está provado exatamente como está enunciado. Sua tarefa é LER OS ENUNCIADOS, não as provas.
+
+Atenção: os comentários do arquivo (/-! ... -/, /-- ... -/ e linhas com --) foram escritos por quem fez o arquivo e podem estar errados ou exagerados. Baseie-se só no enunciado formal (o que vem depois de "theorem nome" até o ":= by") e nas definições (def). Se algum comentário disser algo diferente do enunciado, aponte.
+
+Faça o seguinte:
+
+1. Para cada definição (def) que os quatro teoremas citados usam, direta ou indiretamente, diga em linguagem matemática comum o que ela define.
+
+2. Para cada um dos quatro teoremas citados (forma_geral_Δ_faixa, forma_geral_Δ, forma_geral, forma_geral_faixa), escreva:
+   - o que ele afirma, em linguagem matemática comum, com todas as quantificações;
+   - as hipóteses explícitas (argumentos) e as embutidas na construção: qual medida representa a posição do valor real e em que intervalo; como posição e erro são combinados; como "acerto" é definido; que condição se exige da medida do erro;
+   - se o resultado é uma medida de um conjunto ou uma probabilidade (massa total 1).
+
+3. Compare a afirmação A5 com esses enunciados, trecho por trecho. Para cada trecho da A5 (Δ > 0 e n inteiro; posição uniforme na faixa fixa [nΔ, nΔ+Δ) com grade alinhada em 0; erro com medida μ s-finita; combinação pela medida produto; definição de acerto; o valor ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ), diga se o Lean afirma exatamente isso, mais, ou menos, e por quais teoremas.
+
+4. A pergunta central: os teoremas citados provam a A5 INTEIRA, exatamente como está escrita, sem que a A5 diga mais do que eles? Responda "inteira", "em parte" ou "não". Se "em parte" ou "não", liste cada ponto em que a A5 diz mais do que o Lean. Se o Lean for mais geral que a A5 em algum ponto, diga também (isso não é defeito da A5).
+
+5. Se algum enunciado não disser o que o nome ou o comentário sugere, aponte.
+
+6. Dê o seu veredito sobre a A5, lida como afirmação sobre o que os teoremas citados enunciam:
+   - confirma = os teoremas provam a A5 inteira, como está escrita;
+   - refuta = a A5 diz mais do que eles em algum ponto (aponte qual);
+   - com_ressalvas = provam a A5 inteira, mas algo na redação pede ajuste;
+   - inconclusivo = não dá para decidir com estes arquivos.
+
+Responda neste formato:
+VEREDITO: confirma / refuta / com_ressalvas / inconclusivo
+PONTO EXATO: (a correspondência, ou a diferença, que decide o veredito)
+MODELO: (nome e modo que você é, se souber)
+DEFINIÇÕES: (uma linha por def)
+TEOREMAS: (um bloco por teorema: nome / afirma / hipóteses / medida ou probabilidade)
+A5 TRECHO A TRECHO: (uma linha por trecho: exato / A5 diz mais / A5 diz menos; teoremas)
+A5 INTEIRA, EM PARTE OU NÃO:
+ONDE A A5 DIZ MAIS QUE O LEAN:
+ONDE O LEAN É MAIS GERAL QUE A A5:
+COMENTÁRIOS OU NOMES ENGANOSOS:
+DÚVIDAS DE LEITURA:

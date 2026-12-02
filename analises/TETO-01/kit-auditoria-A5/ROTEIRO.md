@@ -1,0 +1,46 @@
+# Kit de auditoria da TETO-01, afirmação A5 (leitura do Lean)
+
+Este arquivo é para quem aplica a auditoria. **Não anexe este roteiro ao agente.**
+
+O que se audita: se os teoremas em Lean que a A5 cita enunciam exatamente o que a A5 diz. A
+compilação já está provada pelo GitHub Actions (execução 46549155094, commit 3c05c7a) e não é
+tarefa do auditor. Funciona com GPT, Gemini ou Claude, sem internet e sem rodar Lean nem código.
+
+Este é o kit que **vota na A5**. O kit da A1 (`../kit-auditoria-A1/`) é outro: leitura feita com
+ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em Lean").
+
+## Para o voto contar como cego
+
+- Use a **sua própria conta** (não a do autor), numa **conversa nova**; de preferência chat
+  temporário ou anônimo, sem memória nem personalização.
+- Não fale do projeto com o agente antes. Desligue busca na web, ferramentas e execução de
+  código, se houver essas opções.
+- Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
+
+## Passos
+
+1. **Etapa 1:** anexe `TETO01-A5-1-Teto01.lean.txt` e `TETO01-A5-2-afirmacao-A5.txt` e cole o
+   conteúdo de `TETO01-A5-Texto-1-para-colar.txt`. Espere a resposta inteira. Se o agente
+   parar no meio, mande só "continue".
+2. **Etapa 2, na mesma conversa:** cole o conteúdo de `TETO01-A5-Texto-2-para-colar.txt`.
+3. **No fim:** mande ao autor (Leonardo) as duas respostas copiadas (ou prints), o nome do modelo
+   e do modo que aparecem na tela, em que conta rodou, se usou chat temporário, e se quer ser
+   creditado com nome ou anônimo.
+
+Quem aplica não ajuda no conteúdo: só no "onde clico".
+
+**O voto é o VEREDITO da etapa 1** (dado antes de o agente ver qualquer texto do autor). A
+etapa 2 só acrescenta ressalvas; se o agente mudar o veredito na etapa 2, a mudança fica
+registrada, mas o que conta como voto cego é o da etapa 1.
+
+## Arquivos
+
+| Arquivo | Origem | SHA-256 |
+|---|---|---|
+| `TETO01-A5-1-Teto01.lean.txt` | cópia exata de `analises/TETO-01/lean/Faros/Teto01.lean` (commit 3c05c7a, o mesmo compilado na execução acima) | `815d4ab7a3a5ce98ca0e2a2e25f6a4a2cc5dc2d0ce35c74c0b1ce1be01faa6b9` |
+| `TETO01-A5-2-afirmacao-A5.txt` | texto da A5 em `entries/TETO-01.yaml` (01/12/2026) mais notação | ver `SHA256SUMS` |
+| `TETO01-A5-Texto-1-para-colar.txt` / `-2-` | instruções das duas etapas | ver `SHA256SUMS` |
+
+Se o .lean ou o texto da A5 mudarem, refaça o kit antes de mandar. Ao registrar a auditoria:
+`tipo: leitura_formal`, ligada à A5, com `texto_votado` = o commit em que este kit entrou no
+repositório (arquivo `TETO01-A5-2-afirmacao-A5.txt`, indicado no resumo).

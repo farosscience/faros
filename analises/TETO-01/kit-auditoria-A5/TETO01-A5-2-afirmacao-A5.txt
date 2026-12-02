@@ -1,0 +1,14 @@
+AFIRMAÇÃO A5 (texto exato, como registrado no catálogo)
+
+Parte formal da A1. Para Δ > 0 e n inteiro, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e com medida μ s-finita, combinados pela medida produto (modelo da independência) e com acerto definido por ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋: a medida produto do conjunto de acerto vale ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ.
+
+(A primeira frase só diz de onde a A5 veio; a A1 é outra afirmação e não faz parte desta auditoria.)
+
+
+TEOREMAS CITADOS COMO PROVA (da evidência registrada, não do texto da afirmação): forma_geral_Δ_faixa e forma_geral_Δ (e o caso Δ = 1: forma_geral e forma_geral_faixa).
+
+
+NOTAÇÃO (não faz parte do texto da afirmação)
+
+- Nos enunciados, x corresponde a p.1 e e a p.2. "Valor real", "estimativa" (x + e) e "erro" são a interpretação de quem escreveu a A5; essas palavras não aparecem no Lean.
+- ∫⁻ é a integral de Lebesgue inferior da Mathlib (valores em [0, ∞]); ofReal leva um real para [0, ∞], com negativos indo para 0.

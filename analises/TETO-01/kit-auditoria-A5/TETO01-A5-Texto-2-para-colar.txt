@@ -1,0 +1,16 @@
+Agora colo, logo abaixo, um trecho adaptado do que está registrado junto da A5 como evidência e como limite dela (referências a outra afirmação, caminho de arquivo e links foram tirados).
+
+Não releia as provas nem rode nada. Compare com a SUA leitura da etapa anterior. Não mude seu veredito para concordar com o texto; se mudar alguma coisa, diga o que e por quê.
+
+TRECHO ADAPTADO:
+"Teoremas forma_geral_Δ_faixa e forma_geral_Δ (e o caso Δ = 1: forma_geral, forma_geral_faixa), só axiomas padrão. Fora da A5 e não formalizado: ler esse valor como uma probabilidade de acerto (massa 1 da medida produto quando μ é de probabilidade, passagem de ∫⁻ para esperança real e passagem de variáveis aleatórias independentes para a medida produto)."
+
+1. A lista do que fica "fora da A5" está certa? Está completa? Falta alguma diferença entre o Lean e uma leitura probabilística ("a probabilidade de acerto é E[max(0, 1 − |e|/Δ)]") que você encontrou?
+2. Alguma palavra ou símbolo da A5 sugere mais do que o Lean prova? Se sim, isso a torna falsa, ou só pede uma ressalva?
+3. A compilação NÃO é sua tarefa: não desconte por não poder conferi-la.
+
+Responda neste formato:
+LISTA DO QUE FICA FORA (certa? completa?):
+PALAVRAS QUE SUGEREM MAIS DO QUE O LEAN:
+MUDANÇAS NA MINHA LEITURA OU NO MEU VEREDITO DA ETAPA 1 (e por quê):
+RESSALVAS:
