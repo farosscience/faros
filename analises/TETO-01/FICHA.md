@@ -1,7 +1,7 @@
 # TETO-01 — Teto de acerto de uma estimativa contínua julgada em faixas
 
 **Status:** aberta · **Área:** probabilidade aplicada / previsão / metrologia
-**Autor:** Leonardo Zuim Cantero · **Agente:** Claude (Anthropic) · **Desde:** out/2026
+**Autor:** L. Z. C. · **Agente:** Claude (Anthropic) · **Desde:** out/2026
 **Origem:** Projeto Celsius
 
 ## A pergunta
@@ -153,7 +153,7 @@ Casos com a mesma estrutura (medida contínua, com erro, julgada contra faixas o
    e falhas na seção "O que foi testado" (Panamá; Singapura e Kuala Lumpur fora do previsto;
    tetos ultrapassados em Madrid e, na borda, em São Paulo e Tóquio).
 5. **A busca na literatura (23/11/2026).** Uma busca sistemática mostrou que a matemática
-   de base já existia. Por que não achamos antes: procurávamos com o nosso vocabulário
+   de base já existia. Por que não foi achada antes: a busca usava o vocabulário do projeto
    (teto, discretização, faixas), e os resultados moravam em áreas com outros nomes
    (Gage R&R, combinação de previsões, skill score). Lição registrada: buscar pelo
    mecanismo ("quem mais mede com erro e classifica em categorias?"), não pelo nome.

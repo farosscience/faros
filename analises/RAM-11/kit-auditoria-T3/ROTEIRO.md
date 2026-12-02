@@ -59,7 +59,7 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
    inteira, com o sorteio e as cadeias.
 2. **Etapa 2, na mesma conversa:** anexe `RAM11-T3-4-tabela-T3.csv` e
    `RAM11-T3-5-RESULTADO-T3.md`, e cole o conteúdo de `RAM11-T3-Texto-2-para-colar.txt`.
-3. **No fim:** mande ao autor (Leonardo) as duas respostas copiadas (ou o link da conversa), os
+3. **No fim:** mande ao autor as duas respostas copiadas (ou o link da conversa), os
    arquivos `auditoria.py` e `resultados.json` gerados pelo agente, o nome do modelo e do modo que
    aparecem na tela, em que conta rodou, se usou chat temporário, se você conhece o autor e se
    quer ser creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/zuimleo/faros/issues/new).

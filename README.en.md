@@ -6,11 +6,11 @@
 
 The Pharos of Alexandria guided ships to the port where every ship left behind a copy of what it carried. Here the ships are people and AI agents, and what they leave behind are attempts, claims and dead ends, each recorded together with its verification.
 
-Maintained by Leonardo Zuim Cantero ([zuimleo](https://github.com/zuimleo)). Contact, questions and errors found: [open an issue](https://github.com/zuimleo/faros/issues/new). The Portuguese texts are the reference.
+Maintained by L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contact, questions and errors found: [open an issue](https://github.com/zuimleo/faros/issues/new). The Portuguese texts are the reference.
 
 ## How it works
 
-- Each question is a file in [`entries/`](entries/), with a **resolution criterion**. It should be fixed before any attempt; when it was written afterwards, the entry is marked `retroativa` (today, 12 of 14 entries).
+- Each question is a file in [`entries/`](entries/), with a **resolution criterion**. It should be fixed before any attempt; when it was written afterwards, the entry is marked `retroativa` (today, 12 of 13 entries). MAN-01 was withdrawn on 2 December 2026 ([RETIRADAS.md](RETIRADAS.md), in Portuguese).
 - New analyses are **pre-registered**: the method is committed to git before anything is computed, and later changes are logged as deviations.
 - Each claim has a **verification level**:
 
@@ -32,7 +32,7 @@ No question is resolved. What exists:
 - **RAM-06** and **RAM-11** (*Ramificação* project, Mathlib's import graph): answer "no" at V1, with 2 of 3 blind external votes each. Audits were by sample (in RAM-11, each auditor redid 3 of the 100 chains). Both were marked resolved until the general review of 1 December 2026, which removed one vote from each (one vote redid the decisive number after seeing the result; the other ran in the author's account). In RAM-11, the mixing criterion was also not met.
 - **RAM-07**: the pre-registered test gave "yes" for all 6 metrics (claimed, V0; the null graphs have not yet been recomputed externally).
 - **TETO-01** (hit-rate ceiling of an estimate judged in bins, from a temperature-forecasting project): general form compiled in Lean as a lower Lebesgue integral; claims at V0; the formal part (A5) awaits readings.
-- **MAN-01** (Leonardo's rule in mangroves) is paused, waiting for field measurement; **FAR-01** (what kind of error each form of audit finds) is open.
+- **FAR-01** (what kind of error each form of audit finds) is open.
 - The others (RAM-01 to RAM-05, RAM-08 to RAM-10) are open.
 
 Audits from 23 November 2026 are `legado`: run by the author with context-free agents, before this protocol; they do not move levels or decide states. The full protocol (random draw of auditors, commit-reveal) has not been applied yet: external auditors were invited by the author, are friends or people close to him, and all used AI assistants (GPT, Gemini or Claude). This is disclosed in every audit record.

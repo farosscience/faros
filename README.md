@@ -6,11 +6,11 @@
 
 O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma cópia do que trazia. Aqui os navios são pessoas e agentes de IA, e o que eles deixam são tentativas, afirmações e becos sem saída, cada um registrado com sua verificação.
 
-Mantido por Leonardo Zuim Cantero ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas e erros encontrados: [abra uma issue](https://github.com/zuimleo/faros/issues/new).
+Mantido por L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas e erros encontrados: [abra uma issue](https://github.com/zuimleo/faros/issues/new).
 
 ## Como funciona
 
-- Cada pergunta é um arquivo em [`entries/`](entries/), com um **critério de resolução**. O certo é fixá-lo antes de qualquer tentativa; quando foi escrito depois, a entrada é marcada `retroativa` (hoje, 12 de 14 entradas).
+- Cada pergunta é um arquivo em [`entries/`](entries/), com um **critério de resolução**. O certo é fixá-lo antes de qualquer tentativa; quando foi escrito depois, a entrada é marcada `retroativa` (hoje, 12 de 13 entradas). A MAN-01 foi retirada em 02/12/2026 ([RETIRADAS.md](RETIRADAS.md)).
 - As análises novas são **pré-registradas**: o método entra no git antes de qualquer cálculo, e mudanças posteriores ficam registradas como desvios.
 - Cada afirmação tem um **nível de verificação**:
 
@@ -32,7 +32,7 @@ Nenhuma pergunta está resolvida. O que existe:
 - **RAM-06** e **RAM-11** (Projeto Ramificação, grafo de imports do Mathlib): resposta "não" em V1, com 2 de 3 votos externos cegos cada. As auditorias foram feitas por amostra (na RAM-11, cada auditor refez 3 das 100 cadeias). As duas estiveram marcadas como resolvidas até a revisão geral de 01/12/2026, que tirou um voto de cada (um voto refez o número decisivo depois de ver o resultado; o outro rodou na conta do autor). Na RAM-11, o critério de mistura também não foi cumprido.
 - **RAM-07**: o pré-registro deu "sim" para as 6 métricas (V0, ainda sem auditoria externa dos nulos).
 - **TETO-01** (teto de acerto de uma estimativa julgada em faixas, vinda de um projeto de previsão de temperatura): forma geral compilada em Lean na forma ∫⁻; afirmações em V0; a parte formal (A5) espera leituras.
-- **MAN-01** (regra de Leonardo nos manguezais) está pausada à espera de medida em campo; **FAR-01** (que tipo de erro cada forma de auditoria encontra) está aberta.
+- **FAR-01** (que tipo de erro cada forma de auditoria encontra) está aberta.
 - As demais (RAM-01 a RAM-05, RAM-08 a RAM-10) estão abertas.
 
 As auditorias de 23/11/2026 são `legado`: feitas pelo próprio autor com agentes sem contexto, antes deste protocolo; não sobem nível nem decidem estado. O protocolo completo (sorteio de auditores, commit-reveal) ainda não foi aplicado: os auditores externos foram convidados pelo autor, são amigos ou pessoas próximas dele e usaram IA (GPT, Gemini ou Claude), e isso está declarado em cada registro.

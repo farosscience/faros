@@ -23,7 +23,7 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
    conteúdo de `TETO01-A5-Texto-1-para-colar.txt`. Espere a resposta inteira. Se o agente
    parar no meio, mande só "continue".
 2. **Etapa 2, na mesma conversa:** cole o conteúdo de `TETO01-A5-Texto-2-para-colar.txt`.
-3. **No fim:** mande ao autor (Leonardo) as duas respostas copiadas (ou prints), o nome do modelo
+3. **No fim:** mande ao autor as duas respostas copiadas (ou prints), o nome do modelo
    e do modo que aparecem na tela, em que conta rodou, se usou chat temporário, e se quer ser
    creditado com nome ou anônimo.
 

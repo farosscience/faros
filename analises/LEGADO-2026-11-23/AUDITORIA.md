@@ -2,7 +2,7 @@
 
 Cópia da seção "Auditoria independente (23/11/2026)" do documento de trabalho do Projeto
 Ramificação, exportada em 01/12/2026 porque o documento original não é público. Texto
-copiado sem mudanças, exceto "pedida pelo Leo" → "pedida pelo autor". É a auditoria `AU1`
+copiado sem mudanças, exceto uma menção ao autor pelo nome, trocada por "o autor". É a auditoria `AU1`
 (protocolo `legado`) das entradas RAM-01, RAM-02, RAM-04, RAM-05 e RAM-06: feita por um agente
 sem contexto operado pelo próprio autor, antes do protocolo Faros. Não sobe nível nem decide
 estado. Algumas conclusões abaixo foram revistas depois (por exemplo, a frase sobre a

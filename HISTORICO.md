@@ -4,7 +4,7 @@ Em 01/12/2026 o histórico deste repositório foi reescrito (`git filter-repo` +
 
 ## O que saiu dos commits antigos
 
-- `analises/MAN-01/piloto/TF_05_Adjusted.csv` e `analises/TETO-01/reexecucao/dados_retrospectivo.csv`: dados de terceiros sem licença que permita hospedar. Já tinham saído da `main` na revisão geral; seguem descritos por link e SHA-256 nas entradas.
+- `analises/MAN-01/piloto/TF_05_Adjusted.csv` e `analises/TETO-01/reexecucao/dados_retrospectivo.csv`: dados de terceiros sem licença que permita hospedar. Já tinham saído da `main` na revisão geral; seguem descritos por link e SHA-256 nas entradas (o da MAN-01, retirada em 02/12/2026, no commit `c64cdb6`; ver [RETIRADAS.md](RETIRADAS.md)).
 - Detalhes pessoais de um auditor externo e os provedores de e-mail do autor, em quatro arquivos (`AUDITORES.md`, `entries/TETO-01.yaml`, `analises/TETO-01/AU1/LEIA.md`, `analises/TETO-01/LEIA-ME_auditoria.md`). Nas versões antigas, o texto foi trocado pela redação que já estava na `main`.
 
 ## O que não mudou
