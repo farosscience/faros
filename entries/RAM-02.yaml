@@ -73,7 +73,7 @@ auditorias:
       faixa 3,1–3,9 do raio da nuvem é sobretudo viés da janela de medição e que
       uma janela mais apertada não mostrou viés. Não houve auditoria própria
       desta pergunta.
-    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
 relacionadas: [RAM-01, RAM-03]
 licenca: CC-BY-4.0
 en:

@@ -80,7 +80,7 @@ auditorias:
       Vale no agregado, mas são efetivamente 5 árvores por espécie, com 2 de 5
       contrárias ou empatadas. No carvalho o momento vence. Os dois preditores
       são quase colineares, então o teste não separa as hipóteses.
-    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
 relacionadas: [RAM-01, RAM-05]
 licenca: CC-BY-4.0
 en:

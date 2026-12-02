@@ -156,7 +156,7 @@ auditorias:
       - ordem de Strahler 7 e razão de bifurcação 3,42 no nulo que preserva graus
       - α do fecho entre 5,1 e 7,2 conforme a regra de construção da árvore
     resumo: Um nulo justo reproduz a estrutura do Mathlib; a afirmação de ramificação especial não se sustenta.
-    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
   - id: AU2
     data: "2026-11-28"
     protocolo: faros-v0.1

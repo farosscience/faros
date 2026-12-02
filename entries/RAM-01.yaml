@@ -116,7 +116,7 @@ auditorias:
       - medianas de α 2,6–3,7 contando as bifurcações descartadas
       - medianas de α 2,9–4,2 medindo o diâmetro junto da bifurcação
     resumo: Os números se reproduzem; a interpretação α ≈ 2 não.
-    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
 relacionadas: [RAM-02, RAM-03, RAM-04, RAM-05]
 licenca: CC-BY-4.0
 en:

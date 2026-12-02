@@ -79,7 +79,7 @@ auditorias:
       tendência do R² muda de sinal se calculada por árvore. O teste confunde
       vento com tamanho e luz e usa o braço da gravidade. Diferenças em α
       maiores que cerca de 0,35 podem ser descartadas.
-    relatorio: https://claude.ai/artifact/7c5zPxjF2wj4g7Mf94hx2L
+    relatorio: https://github.com/zuimleo/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
 relacionadas: [RAM-01, RAM-04]
 licenca: CC-BY-4.0
 en:
