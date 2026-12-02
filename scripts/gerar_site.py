@@ -64,13 +64,14 @@ T = {
         "sobre": [
             "O Faros é um catálogo aberto de perguntas científicas, cada uma com um critério, escrito antes, do que contaria como resposta.",
             "Para cada afirmação ficam registrados a evidência, o que já foi tentado e falhou, e quem conferiu.",
-            "Uma afirmação só sobe de nível quando pessoas de fora refazem o trabalho com o próprio assistente de IA (ChatGPT, Gemini ou Claude), sem ver o resultado antes.",
+            "Uma afirmação só sobe de nível quando pessoas de fora refazem ou conferem o trabalho com o próprio assistente de IA (ChatGPT, Gemini ou Claude), sem ver o resultado antes. No piloto, os auditores são pessoas convidadas que conhecem o autor.",
         ],
+        "voce_faz": "O que você faz: baixa alguns arquivos, cola dois textos prontos numa conversa nova do seu assistente, ele refaz o trabalho, e você manda o link da conversa. Não precisa saber programar.",
         "resolvidas": "Perguntas resolvidas até hoje: {n} de {t}.",
-        "acao": "A auditoria mais perto de fechar",
+        "acao": "A auditoria com mais votos até agora",
         "votos": "{n} de {q} votos cegos",
-        "falta": "Falta {k} voto cego para a afirmação ter quórum ({q} de {q}).",
-        "faltam": "Faltam {k} votos cegos para a afirmação ter quórum ({q} de {q}).",
+        "falta": "Falta {k} voto cego para completar {q}. Três votos iguais decidem; se houver divergência, são precisos mais 2 auditores.",
+        "faltam": "Faltam {k} votos cegos para completar {q}. Três votos iguais decidem; se houver divergência, são precisos mais 2 auditores.",
         "tempo": "Tempo estimado",
         "precisa_py": "Precisa de um assistente que execute código Python (ChatGPT, Claude ou Gemini; os limites de cada um variam).",
         "precisa_ler": "Não precisa programar nem executar código: o assistente só lê.",
@@ -81,12 +82,14 @@ T = {
         "sem_kit": "Kit ainda não pronto.",
         "auditores": "Quem já auditou",
         "como_funciona": "Como funciona, em detalhe",
+        "spoiler": "(O repositório mostra resultados e vereditos: se for auditar, abra só depois de terminar.)",
         "fonte": "O repositório no GitHub é a fonte da verdade; esta página é gerada a partir dele a cada mudança.",
         "voltar": "Início",
         "passo1": "Baixe os arquivos",
         "passo1_txt": "Baixe cada arquivo abaixo (ou todos de uma vez, em .zip). Não abra nada do repositório.",
         "baixar_tudo": "Baixar tudo da etapa 1 (.zip)",
         "baixar_tudo2": "Baixar tudo da etapa 2 (.zip)",
+        "zip": "Se baixar o .zip, descompacte antes de anexar.",
         "passo2": "Copie o Texto 1 e cole numa conversa nova",
         "passo2_txt": "Abra uma conversa nova, anexe os arquivos que você baixou, cole o Texto 1 e envie. Espere a resposta inteira. Se o assistente parar no meio, mande só \"continue\".",
         "copiar": "Copiar o Texto 1", "copiar2": "Copiar o Texto 2", "copiado": "Copiado",
@@ -94,14 +97,16 @@ T = {
         "passo3": "Depois, copie o Texto 2",
         "passo3_trava": "Só abra esta etapa depois que a resposta da etapa 1 estiver completa: aqui aparece o resultado do autor.",
         "liberar": "A etapa 1 terminou: mostrar a etapa 2",
+        "confirma": "A resposta da etapa 1 já está completa? Depois disso você verá o resultado do autor.",
         "passo3_txt": "Na mesma conversa, anexe os arquivos desta etapa (se houver), cole o Texto 2 e envie.",
         "passo3_txt_sem": "Na mesma conversa, cole o Texto 2 e envie.",
         "passo4": "Entregue",
         "passo4_txt": "Use o botão de compartilhar da conversa e copie o link. Depois preencha o formulário curto (não precisa de conta no GitHub).",
         "form": "Abrir o formulário de entrega",
-        "form_prov": "O formulário de entrega ainda está sendo configurado. Guarde o link da conversa; ele aparece aqui em breve.",
+        "form_prov": "O formulário sem conta está sendo configurado. Enquanto isso, a entrega é por uma issue no GitHub (precisa de conta): cole o link da conversa ou as duas respostas e diga o modelo e o modo que aparecem na tela, se rodou na sua própria conta numa conversa nova, se conhece o autor e como quer ser creditado (nome, apelido ou anônimo).",
+        "issue": "Abrir uma issue",
         "regras": "Para o voto contar como cego",
-        "r_conta": "Use a sua própria conta do assistente, numa conversa nova. Se houver, use chat temporário, sem memória nem personalização.",
+        "r_conta": "Use a sua própria conta do assistente, numa conversa nova, de preferência com a memória e a personalização desligadas. O chat temporário às vezes não permite compartilhar o link; se for o caso, copie as duas respostas inteiras para entregar.",
         "r_antes": "Não fale do Faros com o assistente antes, não abra o repositório e não leia o resultado de outras auditorias antes de terminar.",
         "r_py": "Deixe a execução de código ligada. Desligue a busca na web, se houver a opção.",
         "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções.",
@@ -125,13 +130,14 @@ T = {
         "sobre": [
             "Faros is an open catalog of scientific questions, each with a criterion, written in advance, for what would count as an answer.",
             "For each claim it records the evidence, what has been tried and failed, and who checked it.",
-            "A claim only moves up a level when outside people redo the work with their own AI assistant (ChatGPT, Gemini or Claude), without seeing the result first.",
+            "A claim only moves up a level when outside people redo or check the work with their own AI assistant (ChatGPT, Gemini or Claude), without seeing the result first. In the pilot, auditors are invited people who know the author.",
         ],
+        "voce_faz": "What you do: download a few files, paste two ready-made texts into a new chat with your assistant, it redoes the work, and you send the chat link. No programming needed.",
         "resolvidas": "Questions resolved so far: {n} of {t}.",
-        "acao": "The audit closest to closing",
+        "acao": "The audit with the most votes so far",
         "votos": "{n} of {q} blind votes",
-        "falta": "{k} more blind vote is needed for the claim to reach quorum ({q} of {q}).",
-        "faltam": "{k} more blind votes are needed for the claim to reach quorum ({q} of {q}).",
+        "falta": "{k} more blind vote is needed to reach {q}. Three matching votes decide; if they disagree, 2 more auditors are needed.",
+        "faltam": "{k} more blind votes are needed to reach {q}. Three matching votes decide; if they disagree, 2 more auditors are needed.",
         "tempo": "Estimated time",
         "precisa_py": "Needs an assistant that runs Python code (ChatGPT, Claude or Gemini; each has different limits).",
         "precisa_ler": "No programming or code execution: the assistant only reads.",
@@ -142,12 +148,14 @@ T = {
         "sem_kit": "Kit not ready yet.",
         "auditores": "Who has audited",
         "como_funciona": "How it works, in detail",
+        "spoiler": "(The repository shows results and verdicts: if you will audit, open it only after you finish.)",
         "fonte": "The GitHub repository is the source of truth; this page is generated from it on every change.",
         "voltar": "Home",
         "passo1": "Download the files",
         "passo1_txt": "Download each file below (or all at once, as .zip). Do not open anything in the repository.",
         "baixar_tudo": "Download all of step 1 (.zip)",
         "baixar_tudo2": "Download all of step 2 (.zip)",
+        "zip": "If you download the .zip, unzip it before attaching.",
         "passo2": "Copy Text 1 and paste it into a new chat",
         "passo2_txt": "Open a new chat, attach the files you downloaded, paste Text 1 and send. Wait for the full answer. If the assistant stops halfway, just send \"continue\".",
         "copiar": "Copy Text 1", "copiar2": "Copy Text 2", "copiado": "Copied",
@@ -155,14 +163,16 @@ T = {
         "passo3": "Then copy Text 2",
         "passo3_trava": "Open this step only after the step 1 answer is complete: this is where the author's result appears.",
         "liberar": "Step 1 is done: show step 2",
+        "confirma": "Is the step 1 answer complete? After this you will see the author\u0027s result.",
         "passo3_txt": "In the same chat, attach this step's files (if any), paste Text 2 and send.",
         "passo3_txt_sem": "In the same chat, paste Text 2 and send.",
         "passo4": "Submit",
         "passo4_txt": "Use the chat's share button and copy the link. Then fill in the short form (no GitHub account needed).",
         "form": "Open the submission form",
-        "form_prov": "The submission form is still being set up. Keep the chat link; the form will appear here soon.",
+        "form_prov": "The no-account form is being set up. Meanwhile, submit through a GitHub issue (needs an account): paste the chat link or both answers and say the model and mode shown on screen, whether you ran it in your own account in a new chat, whether you know the author, and how you want to be credited (name, nickname or anonymous).",
+        "issue": "Open an issue",
         "regras": "For the vote to count as blind",
-        "r_conta": "Use your own assistant account, in a new chat. If available, use a temporary chat, without memory or personalization.",
+        "r_conta": "Use your own assistant account, in a new chat, preferably with memory and personalization off. A temporary chat sometimes cannot be shared as a link; if so, copy both full answers to submit.",
         "r_antes": "Do not tell the assistant about Faros beforehand, do not open the repository, and do not read other audits' results before you finish.",
         "r_py": "Keep code execution on. Turn web search off, if there is the option.",
         "r_ler": "Turn web search and code execution off, if there are those options.",
@@ -190,7 +200,7 @@ body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 main{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 3rem}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;max-width:52rem;margin:0 auto;padding:.75rem 1.25rem;border-bottom:1px solid var(--bd)}
 header a{color:var(--fg);text-decoration:none}.marca{font-weight:700;font-size:1.15rem}
-nav{display:flex;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+nav{display:flex;gap:.25rem 1rem;flex-wrap:wrap;font-size:.95rem}nav a{display:inline-block;padding:.6rem .2rem}
 a{color:var(--ac)}h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2rem}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
 .destaque{border:2px solid var(--ac)}
@@ -219,11 +229,11 @@ JS = """
 function copiar(id,btn){var t=document.getElementById(id);var ok=function(){var o=btn.textContent;btn.textContent=btn.dataset.ok;setTimeout(function(){btn.textContent=o},2000)};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(ok,function(){t.closest('details').open=true;t.select();document.execCommand('copy');ok()})}
 else{t.closest('details').open=true;t.select();document.execCommand('copy');ok()}}
-function liberar(btn){document.getElementById('etapa2').hidden=false;btn.hidden=true}
+function liberar(btn){if(!confirm(btn.dataset.q))return;document.getElementById('etapa2').hidden=false;btn.hidden=true}
 """
 
 
-def pagina(lang: str, prof: int, titulo: str, corpo: str, alt: str) -> str:
+def pagina(lang: str, prof: int, titulo: str, corpo: str, alt: str, github: bool = True) -> str:
     """prof = quantos níveis abaixo da raiz da língua; alt = caminho da mesma página na outra língua."""
     t = T[lang]
     base = "../" * prof + ("../" if lang == "en" else "")  # raiz do site
@@ -231,12 +241,12 @@ def pagina(lang: str, prof: int, titulo: str, corpo: str, alt: str) -> str:
     outro = base + ("en/" if t["outro"] == "en" else "") + alt
     return f"""<!doctype html>
 <html lang="{t['lang']}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="{E(t['sobre'][0])}">
 <style>{CSS}</style></head><body>
 <header><a class="marca" href="{raiz_lang}index.html">Faros</a>
 <nav><a href="{raiz_lang}index.html">{t['voltar']}</a><a href="{raiz_lang}auditores/index.html">{t['pag_auditores']}</a>
-<a href="{REPO}">GitHub</a><a href="{outro}" hreflang="{t['outro']}">{t['outro_nome']}</a></nav></header>
+{f'<a href="{REPO}">GitHub</a>' if github else ''}<a href="{outro}" hreflang="{t['outro']}">{t['outro_nome']}</a></nav></header>
 <main>{corpo}</main>
 <footer>{t['fonte']} {t['rodape']}</footer>
 <script>{JS}</script></body></html>
@@ -253,8 +263,8 @@ def montar(entradas: dict, cfg: dict) -> list[dict]:
         af = next(a for a in e["afirmacoes"] if a["id"] == k["afirmacao"])
         votos = v.votos_validos(af, auds)
         fams = sorted({FAMILIA.get((a.get("agente") or {}).get("provedor"), "?") for a in votos})
-        kits.append({**k, "ordem": i, "e": e, "votos": len(votos), "fams": fams})
-    abertos = [k for k in kits if k["votos"] < QUORUM]
+        kits.append({**k, "ordem": i, "e": e, "votos": len(votos), "lista_votos": votos, "fams": fams})
+    abertos = [k for k in kits if k.get("sem_kit") or v.decisao(k["lista_votos"]) is None]
     return sorted(abertos, key=lambda k: (k.get("sem_kit", False), -k["votos"], k["ordem"]))
 
 
@@ -277,12 +287,12 @@ def texto_familia(k: dict, lang: str) -> str:
 
 def texto_falta(k: dict, lang: str) -> str:
     t = T[lang]
-    falta = QUORUM - k["votos"]
+    falta = max(QUORUM - k["votos"], 1)
     return (t["falta"] if falta == 1 else t["faltam"]).format(k=falta, q=QUORUM)
 
 
 def barra(k: dict, lang: str) -> str:
-    pct = int(100 * k["votos"] / QUORUM)
+    pct = min(100, int(100 * k["votos"] / QUORUM))
     return (f'<div class="prog">{T[lang]["votos"].format(n=k["votos"], q=QUORUM)}</div>'
             f'<div class="barra" role="img" aria-label="{k["votos"]}/{QUORUM}"><span style="width:{pct}%"></span></div>')
 
@@ -308,7 +318,7 @@ def pag_inicio(lang, kits, entradas):
     t = T[lang]
     n_res = sum(e["estado"] == "resolvida" for e in entradas.values())
     corpo = f"<h1>Faros</h1>" + "".join(f"<p>{E(s)}</p>" for s in t["sobre"])
-    corpo += f'<p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
+    corpo += f'<p><b>{t["voce_faz"]}</b></p><p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
     top, resto = kits[0], kits[1:]
     corpo += f'<h2>{t["acao"]}</h2><div class="card destaque"><h3>{E(nome_kit(top, lang))}</h3>{barra(top, lang)}'
     corpo += f'<p>{texto_falta(top, lang)}</p><p><b>{t["tempo"]}:</b> {E(top["tempo"][lang])}. '
@@ -323,7 +333,7 @@ def pag_inicio(lang, kits, entradas):
             corpo += (f'<p class="mut">{t["tempo"]}: {E(k["tempo"][lang])}. '
                       f'{t["precisa_py"] if k["python"] else t["precisa_ler"]}</p>'
                       f'<a class="btn sec" href="kit/{k["id"]}/index.html">{t["comecar"]}</a></div>')
-    corpo += f'</div><p><a href="auditores/index.html">{t["auditores"]}</a> · <a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a></p>'
+    corpo += f'</div><p><a href="auditores/index.html">{t["auditores"]}</a> · <a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a> <span class="mut">{t["spoiler"]}</span></p>'
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
 
 
@@ -335,8 +345,8 @@ def botoes(k, etapa, lang, tudo):
     h = '<div class="arquivos">'
     for a in arqs:
         nome = Path(a).name
-        h += f'<a class="btn sec" href="{r}arquivos/{k["id"]}/{etapa}/{nome}" download="{nome}">↓ {E(nome)}</a>'
-    h += f'</div><a class="btn" href="{r}arquivos/{k["id"]}/{k["id"]}-{etapa}.zip" download>{tudo}</a>'
+        h += f'<a class="btn" href="{r}arquivos/{k["id"]}/{etapa}/{nome}" download="{nome}">↓ {E(nome)}</a>'
+    h += f'</div><a class="btn sec" href="{r}arquivos/{k["id"]}/{k["id"]}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span>'
     return h
 
 
@@ -355,24 +365,24 @@ def pag_kit(lang, k, cfg):
         corpo += f'<p class="mut">{t["textos_pt"]}</p>'
     corpo += (f'<div class="card"><h2 style="margin-top:0">{t["regras"]}</h2><ul class="lim"><li>{t["r_conta"]}</li>'
               f'<li>{t["r_antes"]}</li><li>{t["r_py"] if k["python"] else t["r_ler"]}</li><li>{t["r_conhece"]}</li></ul>'
-              f'<p>{E(k["voto"][lang])}</p></div>')
+              f'<p>{E(k["voto"][lang])}</p>' + (f'<p class="aviso">{E(k["aviso"][lang])}</p>' if k.get("aviso") else '') + '</div>')
     corpo += '<ol class="passos">'
     corpo += f'<li><h2>{t["passo1"]}</h2><p>{t["passo1_txt"]}</p>{botoes(k, "etapa1", lang, t["baixar_tudo"])}</li>'
     corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</li>'
     tem2 = bool(k["etapa2"]["arquivos"])
     corpo += (f'<li><h2>{t["passo3"]}</h2><p class="aviso">{t["passo3_trava"]}</p>'
-              f'<button class="btn sec" onclick="liberar(this)">{t["liberar"]}</button>'
+              f'<button class="btn sec" data-q="{t['confirma']}" onclick="liberar(this)">{t["liberar"]}</button>'
               f'<div id="etapa2" hidden><p>{t["passo3_txt"] if tem2 else t["passo3_txt_sem"]}</p>'
               f'{botoes(k, "etapa2", lang, t["baixar_tudo2"])}'
-              f'{caixa_texto("texto2", ler_texto(k["etapa2"]["texto"]), t["copiar2"], lang)}</div></li>')
+              f'{caixa_texto("texto2", ler_texto(k["etapa2"]["texto"]), t["copiar2"], lang)}'
+              f'<p class="mut"><a href="{REPO}/blob/main/{k["roteiro"]}">{t["roteiro"]}</a></p></div></li>')
     url = cfg["formulario"].get("url") or ""
     form = (f'<a class="btn" href="{E(url)}" target="_blank" rel="noopener">{t["form"]}</a>' if url
-            else f'<p class="aviso">{t["form_prov"]}</p>')
+            else f'<p class="aviso">{t["form_prov"]}</p><a class="btn sec" href="{REPO}/issues/new?title=Auditoria%20{k["id"]}" target="_blank" rel="noopener">{t["issue"]}</a>')
     corpo += (f'<li><h2>{t["passo4"]}</h2><p>{t["passo4_txt"]}</p><p class="mut">Kit: <b>{k["id"]}</b></p>{form}'
               f'<p class="mut">{t["entrega_txt"]}</p></li></ol>')
     corpo += f'<h2>{t["ja_auditou"]} ({e["id"]})</h2>{creditos(e, lang)}'
-    corpo += f'<p class="mut"><a href="{REPO}/blob/main/{k["roteiro"]}">{t["roteiro"]}</a></p>'
-    return pagina(lang, 2, nome_kit(k, lang), corpo, f'kit/{k["id"]}/index.html')
+    return pagina(lang, 2, nome_kit(k, lang), corpo, f'kit/{k["id"]}/index.html', github=False)
 
 
 def pag_auditores(lang, entradas):
@@ -383,7 +393,7 @@ def pag_auditores(lang, entradas):
             continue
         tit = e["en"]["titulo"] if lang == "en" else e["titulo"]
         corpo += f'<h2>{E(nome)}: {E(tit)}</h2>{creditos(e, lang)}'
-    corpo += f'<p class="mut">{t["aud_lista"]} <a href="{REPO}/blob/main/AUDITORES.md">AUDITORES.md</a> / entries/*.yaml.</p>'
+    corpo += f'<p class="mut">{t["aud_lista"]} <a href="{REPO}/blob/main/AUDITORES.md">AUDITORES.md</a> / entries/*.yaml. {t["spoiler"]}</p>'
     return pagina(lang, 1, t["pag_auditores"], corpo, "auditores/index.html")
 
 

@@ -12,7 +12,7 @@ kits:
   - id: RAM-06-A4
     entrada: RAM-06
     afirmacao: A4
-    tempo: {pt: "30 a 60 min", en: "30 to 60 min"}
+    tempo: {pt: "30 a 60 min (estimativa, não medida)", en: "30 to 60 min (estimate, not measured)"}
     python: true
     roteiro: AUDITAR.md#ram-06-tentativa-t2-caminho-sem-internet
     etapa1:
@@ -24,12 +24,17 @@ kits:
       arquivos:
         - analises/RAM-06/RESULTADO.md
       texto: {auditar_md: "## RAM-06, tentativa T2", bloco: 2}
-    voto: {pt: "O voto é o veredito da etapa 2.", en: "The vote is the verdict of step 2."}
+    voto:
+      pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 chegou aos 100 nulos antes de você colar o Texto 2."
+      en: "The vote is the verdict of step 2 and counts only if step 1 reached the 100 nulls before you pasted Text 2."
+    aviso:
+      pt: "Os 100 nulos podem não caber no limite de execução de alguns assistentes (numa auditoria anterior, o Gemini parou em 2). Se a etapa 1 não terminar, a auditoria fica registrada, mas não vota."
+      en: "The 100 nulls may not fit the execution limit of some assistants (in an earlier audit, Gemini stopped at 2). If step 1 does not finish, the audit is recorded but does not vote."
 
   - id: RAM-11-A4
     entrada: RAM-11
     afirmacao: A4
-    tempo: {pt: "cerca de 20 min", en: "about 20 min"}
+    tempo: {pt: "cerca de 20 min no Claude; não medido no ChatGPT e no Gemini", en: "about 20 min on Claude; not measured on ChatGPT or Gemini"}
     python: true
     roteiro: analises/RAM-11/kit-auditoria-T3/ROTEIRO.md
     etapa1:
@@ -46,6 +51,9 @@ kits:
     voto:
       pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 terminou pelo menos 1 cadeia. Peça ao assistente os arquivos auditoria.py e resultados.json no fim."
       en: "The vote is the verdict of step 2 and counts only if step 1 finished at least 1 chain. Ask the assistant for the auditoria.py and resultados.json files at the end."
+    aviso:
+      pt: "Os arquivos da etapa 1 já citam os valores do grafo real (Ω = 7, R_b = 3,555) e a resposta de uma tentativa anterior, porque eles entram na regra. O que é cego são as cadeias sorteadas pelo assistente: elas são o número decisivo."
+      en: "The step 1 files already cite the real graph's values (Ω = 7, R_b = 3.555) and an earlier attempt's answer, because they enter the rule. What is blind is the chains drawn by the assistant: they are the decisive number."
 
   - id: TETO-01-A5
     entrada: TETO-01
