@@ -60,6 +60,7 @@ def externas(e: dict) -> list[dict]:
 T = {
     "pt": {
         "lang": "pt-BR", "outro": "en", "outro_nome": "English",
+        "tema": "Tema", "tema_r": "◐ Tema auto|☀ Claro|☾ Escuro",
         "titulo": "Faros: auditar com um assistente de IA",
         "sobre": [
             "O Faros é um catálogo aberto de perguntas científicas, cada uma com um critério, escrito antes, do que contaria como resposta.",
@@ -127,6 +128,7 @@ T = {
     },
     "en": {
         "lang": "en", "outro": "pt", "outro_nome": "Português",
+        "tema": "Theme", "tema_r": "◐ Theme auto|☀ Light|☾ Dark",
         "titulo": "Faros: audit with an AI assistant",
         "sobre": [
             "Faros is an open catalog of scientific questions, each with a criterion, written in advance, for what would count as an answer.",
@@ -195,8 +197,12 @@ T = {
 }
 
 CSS = """
-:root{--fg:#1b1f24;--mut:#57606a;--bg:#fff;--card:#f6f8fa;--bd:#d0d7de;--ac:#0b5cad;--ok:#1a7f37}
-@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--mut:#9da7b3;--bg:#0d1117;--card:#161b22;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950}}
+:root{--fg:#1b1f24;--mut:#57606a;--bg:#fff;--card:#f6f8fa;--bd:#d0d7de;--ac:#0b5cad;--ok:#1a7f37;color-scheme:light}
+:root[data-tema=escuro]{--fg:#e6edf3;--mut:#9da7b3;--bg:#0d1117;--card:#161b22;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fg:#e6edf3;--mut:#9da7b3;--bg:#0d1117;--card:#161b22;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950;color-scheme:dark}}
+.tema{font:inherit;font-size:.9rem;margin-left:auto;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:.45rem .7rem;cursor:pointer}
+.btn{color:#fff}:root[data-tema=escuro] .btn:not(.sec){color:#0d1117}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]) .btn:not(.sec){color:#0d1117}}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
 main{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 3rem}
@@ -231,6 +237,11 @@ JS = """
 function copiar(id,btn){var t=document.getElementById(id);var ok=function(){var o=btn.textContent;btn.textContent=btn.dataset.ok;setTimeout(function(){btn.textContent=o},2000)};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(ok,function(){t.closest('details').open=true;t.select();document.execCommand('copy');ok()})}
 else{t.closest('details').open=true;t.select();document.execCommand('copy');ok()}}
+function rotTema(b){var r=b.dataset.r.split("|"),t=document.documentElement.dataset.tema||"auto";b.textContent=r[["auto","claro","escuro"].indexOf(t)]}
+function trocarTema(b){var o=["auto","claro","escuro"],t=document.documentElement.dataset.tema||"auto",n=o[(o.indexOf(t)+1)%3];
+if(n==="auto"){delete document.documentElement.dataset.tema}else{document.documentElement.dataset.tema=n}
+try{n==="auto"?localStorage.removeItem("faros-tema"):localStorage.setItem("faros-tema",n)}catch(e){}rotTema(b)}
+document.querySelectorAll(".tema").forEach(rotTema);
 function liberar(btn){if(!confirm(btn.dataset.q))return;document.getElementById('etapa2').hidden=false;btn.hidden=true}
 """
 
@@ -245,10 +256,12 @@ def pagina(lang: str, prof: int, titulo: str, corpo: str, alt: str, github: bool
 <html lang="{t['lang']}"><head><meta charset="utf-8">
 <link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="{E(t['sobre'][0])}">
+<script>try{{var t=localStorage.getItem("faros-tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
 <style>{CSS}</style></head><body>
 <header><a class="marca" href="{raiz_lang}index.html">Faros</a>
 <nav><a href="{raiz_lang}index.html">{t['voltar']}</a><a href="{raiz_lang}auditores/index.html">{t['pag_auditores']}</a>
-{f'<a href="{REPO}">GitHub</a>' if github else ''}<a href="{outro}" hreflang="{t['outro']}">{t['outro_nome']}</a></nav></header>
+{f'<a href="{REPO}">GitHub</a>' if github else ''}<a href="{outro}" hreflang="{t['outro']}">{t['outro_nome']}</a>
+<button class="tema" type="button" onclick="trocarTema(this)" data-r="{t['tema_r']}" aria-label="{t['tema']}">{t['tema']}</button></nav></header>
 <main>{corpo}</main>
 <footer>{t['fonte']} {t['rodape']}</footer>
 <script>{JS}</script></body></html>
