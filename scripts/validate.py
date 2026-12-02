@@ -253,16 +253,23 @@ def gerar_catalogo_en(entradas: dict) -> str:
         "and questions; the Portuguese entries in `entries/` are the reference. Full table:",
         "[CATALOGO.md](CATALOGO.md). To help: [START-HERE.md](START-HERE.md).",
         "",
-        "| id | Title | Question | State | Highest level |",
-        "| --- | --- | --- | --- | --- |",
+        "| id | Title | Question | State | Highest level | Needs auditor | Retroactive |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for nome, (_, e) in sorted(entradas.items()):
         en = e.get("en") or {}
         niveis = [a.get("nivel", "V0") for a in e["afirmacoes"]]
         maximo = max(niveis) if niveis else "—"
         esc = lambda t: " ".join(str(t).split()).replace("|", "\\|")
+        auds = {a["id"]: a for a in e["auditorias"]}
+        pend = []
+        for a in e["afirmacoes"]:
+            votos = votos_validos(a, auds)
+            if votos and decisao(votos) is None:
+                pend.append(f"{a['id']} ({len(votos)} of {3 if len(votos) < 3 else 5} votes)")
         linhas.append(f"| [{nome}](entries/{nome}.yaml) | {esc(en.get('titulo', e['titulo']))} | "
-                      f"{esc(en.get('pergunta', e['pergunta']))} | {ESTADO_EN.get(e['estado'], e['estado'])} | {maximo} |")
+                      f"{esc(en.get('pergunta', e['pergunta']))} | {ESTADO_EN.get(e['estado'], e['estado'])} | {maximo} | "
+                      f"{', '.join(pend) or '—'} | {'yes' if e['retroativa'] else 'no'} |")
     return "\n".join(linhas) + "\n"
 
 

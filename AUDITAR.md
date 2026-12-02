@@ -4,6 +4,15 @@ Qualquer pessoa pode auditar, mesmo sem saber programar: basta ter um assistente
 
 A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agente refaz o trabalho sem ver o resultado do autor; só na segunda ele compara.
 
+**Para o voto contar como cego** (ver [PROTOCOLO](PROTOCOLO.md)):
+- use uma conversa nova, na **sua** conta (não na do autor), sem falar do projeto antes;
+- a etapa 1 precisa chegar ao número decisivo (por exemplo, os nulos) **antes** da etapa 2. Se o limite de execução não deixar, informe o que conseguiu e pare: o que for completado depois de ver o resultado fica registrado, mas não vota;
+- diga, ao entregar, quem operou o agente, se conhece o autor e em que conta rodou. Conhecer o autor não impede a auditoria; só precisa estar declarado.
+
+**Onde há auditoria aberta agora (01/12/2026):** RAM-06 e RAM-11 precisam de uma terceira recomputação cega cada (roteiros abaixo). RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean): o kit próprio da A5 ainda vai ser montado; o kit em `analises/TETO-01/kit-auditoria-A1/` é da A1 e uma leitura feita com ele não vota na A5.
+
+**Para entregar:** [abra uma issue](https://github.com/zuimleo/faros/issues/new) com as duas respostas (ou o link da conversa) e as informações acima.
+
 ## RAM-06, tentativa T2 (caminho sem internet)
 
 **Etapa 1.** Abra uma conversa nova, anexe [`analises/RAM-06/PREREGISTRO.md`](analises/RAM-06/PREREGISTRO.md) e [`analises/RAM-06/grafo.tsv`](analises/RAM-06/grafo.tsv), cole o texto abaixo e envie:
@@ -39,7 +48,7 @@ AMBIGUIDADES:
 ```text
 Agora anexo o resultado do autor (RESULTADO.md). Compare número por número com os seus, explique cada diferença (erro do autor, erro seu, ambiguidade do pré-registro ou aleatoriedade) e aponte qualquer erro ou exagero do autor.
 
-Afirmação auditada: "Com o método pré-registrado, o Mathlib não difere dos nulos que preservam graus em Ω nem em R_b (resposta: não)."
+Afirmação auditada (texto da A4 em entries/RAM-06.yaml): "Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib (commit 02a839bc, raiz NumberTheory.LSeries.ZetaZeros) e 100 grafos nulos que preservam os graus e uma ordem topológica fixa: Ω = 7 e R_b = 3,555 ficam dentro dos intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra equivalência; vale para estas duas medidas, esta raiz e esta regra de árvore."
 
 Responda exatamente neste formato:
 
@@ -49,7 +58,7 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** Copie as duas respostas e mande para um mantenedor (ou abra uma issue no repositório), dizendo quem operou o agente e se essa pessoa conhece o autor. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
+**Depois.** Copie as duas respostas e [abra uma issue](https://github.com/zuimleo/faros/issues/new), dizendo quem operou o agente, se essa pessoa conhece o autor e em que conta rodou. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
 
 Este caminho confere o método e as contas, mas não a leitura dos arquivos do Mathlib. Quem tiver um agente com internet pode, em vez disso, baixar o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4` e refazer também a etapa "Construção do grafo G".
 
@@ -91,7 +100,7 @@ Agora anexo o resultado do autor: nulos_T1.csv (as 100 cadeias, em 5×m e 10×m)
 2. Com o CSV, recalcule os intervalos de 97,5% de Ω e de R_b em 10×m (percentis 1,25 e 98,75, interpolação linear) e aplique a regra de decisão do pré-registro ao real.
 3. Aponte erros, exageros ou ressalvas nos dois RESULTADO.md.
 
-Afirmação auditada: "Pelo critério pré-registrado, com o nulo sem ordem topológica fixa, Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% dos 100 nulos (resposta: não), e o teste de mistura da T2 indica que 10 × m tentativas bastam."
+Afirmação auditada (texto da A2 em entries/RAM-11.yaml): "Pelo critério pré-registrado, com 100 nulos acíclicos que preservam os graus sem ordem topológica fixa (10 × m tentativas), Ω = 7 e R_b = 3,555 do Mathlib ficam dentro dos intervalos de 97,5% ([5, 7] e [3,14; 4,50]). Resposta: não. Ressalvas: a mistura da cadeia não foi demonstrada; Ω real está na borda superior." (Até 01/12/2026 o texto votado incluía "o teste de mistura da T2 indica que 10 × m tentativas bastam", retirado por ser forte demais.)
 
 Responda neste formato:
 VEREDITO: confirma / refuta / com_ressalvas / inconclusivo
@@ -101,4 +110,4 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** Mande as duas respostas e o link da conversa a um mantenedor, dizendo quem operou e se conhece o autor.
+**Depois.** [Abra uma issue](https://github.com/zuimleo/faros/issues/new) com as duas respostas e o link da conversa, dizendo quem operou, se conhece o autor e em que conta rodou.

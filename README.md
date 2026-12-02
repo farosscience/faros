@@ -6,39 +6,46 @@
 
 O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma cópia do que trazia. Aqui os navios são pessoas e agentes de IA, e o que eles deixam são tentativas, afirmações e becos sem saída, cada um registrado com sua verificação.
 
+Mantido por Leonardo Zuim Cantero ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas e erros encontrados: [abra uma issue](https://github.com/zuimleo/faros/issues/new).
+
 ## Como funciona
 
-- Cada pergunta é um arquivo em [`entries/`](entries/), com um **critério de resolução fixado antes** de qualquer tentativa.
+- Cada pergunta é um arquivo em [`entries/`](entries/), com um **critério de resolução**. O certo é fixá-lo antes de qualquer tentativa; quando foi escrito depois, a entrada é marcada `retroativa` (hoje, 12 de 14 entradas).
+- As análises novas são **pré-registradas**: o método entra no git antes de qualquer cálculo, e mudanças posteriores ficam registradas como desvios.
 - Cada afirmação tem um **nível de verificação**:
 
 | Nível | Significa |
 | --- | --- |
 | V0 registrada | Alguém afirmou, com evidência anexada |
-| V1 reproduzida | Um auditor cego recomputou o número do zero (em afirmação provada em Lean, a compilação no GitHub faz esse papel) |
-| V2 auditada | O quórum de auditores cegos concorda que a afirmação decorre da evidência |
+| V1 reproduzida | Um auditor cego recomputou o número do zero (em afirmação provada em Lean: a compilação verde no GitHub mais um voto de leitura que confirme) |
+| V2 auditada | Quórum de auditores cegos (3 de 3, ou 4 de 5) concorda que a afirmação decorre da evidência |
 | V3 formal ou replicada | Com quórum: prova em Lean, ou replicação com dados novos por um grupo independente (link na própria afirmação) |
 
+- **"Cego"** quer dizer: o agente de IA do auditor roda sem contexto, numa conta que não é do autor, e recomputa o número decisivo antes de ver o resultado do autor. Não quer dizer que a pessoa que opera o agente desconheça o autor: no piloto, todos os auditores conhecem o autor. Detalhes no [protocolo](PROTOCOLO.md).
 - **Becos sem saída são conhecimento** e ficam registrados com o motivo da falha.
-- Nenhuma afirmação sobe de nível sem passar pelo [protocolo de auditoria](PROTOCOLO.md).
-- O catálogo atual está em [`CATALOGO.md`](CATALOGO.md).
-- Quer ajudar conferindo? Veja [`AUDITAR.md`](AUDITAR.md): dá para auditar com um assistente de IA, sem saber programar.
+- O catálogo atual está em [`CATALOGO.md`](CATALOGO.md); quem auditou está em [`AUDITORES.md`](AUDITORES.md). Para auditar, veja [`AUDITAR.md`](AUDITAR.md): dá para fazer com um assistente de IA, sem saber programar.
 
-## Estado do piloto
+## Estado do piloto (01/12/2026)
 
-As primeiras entradas (`RAM-01` a `RAM-11`) vêm do Projeto Ramificação; `MAN-01` (regra de Leonardo nos manguezais) e `FAR-01` (que tipo de erro cada forma de auditoria encontra) abriram novas frentes: por que árvores, rios, nervos e provas formais se ramificam de forma parecida.
+Nenhuma pergunta está resolvida. O que existe:
 
-**Resolvidas:** RAM-06 (resposta "não", V2, três auditorias externas) e RAM-11 (o "não" de RAM-06 sobrevive a um nulo sem ordem topológica fixa; V2, três auditorias externas de três famílias de modelos; o teste de mistura segue sem verificação externa). **RAM-07** deu "sim" para as 6 métricas pré-registradas (V0, aguardando auditoria). **MAN-01** está pausada à espera de medida em campo. As demais estão abertas.
+- **RAM-06** e **RAM-11** (Projeto Ramificação, grafo de imports do Mathlib): resposta "não" em V1, com 2 de 3 votos externos cegos cada. As auditorias foram feitas por amostra (na RAM-11, cada auditor refez 3 das 100 cadeias). As duas estiveram marcadas como resolvidas até a revisão geral de 01/12/2026, que tirou um voto de cada (um voto refez o número decisivo depois de ver o resultado; o outro rodou na conta do autor). Na RAM-11, o critério de mistura também não foi cumprido.
+- **RAM-07**: o pré-registro deu "sim" para as 6 métricas (V0, ainda sem auditoria externa dos nulos).
+- **TETO-01** (teto de acerto de uma estimativa julgada em faixas, vinda de um projeto de previsão de temperatura): forma geral compilada em Lean na forma ∫⁻; afirmações em V0; a parte formal (A5) espera leituras.
+- **MAN-01** (regra de Leonardo nos manguezais) está pausada à espera de medida em campo; **FAR-01** (que tipo de erro cada forma de auditoria encontra) está aberta.
+- As demais (RAM-01 a RAM-05, RAM-08 a RAM-10) estão abertas.
 
-As auditorias de 23/11/2026 são marcadas como `legado`: foram cegas, mas operadas pelo próprio autor e feitas antes deste protocolo. Elas não sobem nível nem decidem estado; uma afirmação posta em dúvida por elas fica `questionada`, não `refutada`. As entradas RAM-01 a RAM-10 são `retroativas`: o critério de resolução foi escrito depois das tentativas. Os auditores externos do piloto foram convidados pelo autor, e isso está declarado em cada registro.
+As auditorias de 23/11/2026 são `legado`: feitas pelo próprio autor com agentes sem contexto, antes deste protocolo; não sobem nível nem decidem estado. O protocolo completo (sorteio de auditores, commit-reveal) ainda não foi aplicado: os auditores externos foram convidados pelo autor, são amigos ou pessoas próximas dele e usaram IA (GPT, Gemini ou Claude), e isso está declarado em cada registro.
 
 ## Validar localmente
 
 ```bash
 pip install -r requirements.txt
-python scripts/validate.py --catalogo
+python scripts/validate.py --catalogo   # depois, faça commit de CATALOGO.md, CATALOG.en.md e AUDITORES.md
+python scripts/test_validate.py
 ```
 
-O GitHub Actions roda a mesma validação em cada push e pull request.
+O GitHub Actions roda a mesma validação em cada push e pull request. Contas pesadas (por exemplo, os 1000 nulos da RAM-07) também rodam no GitHub Actions, com código e saídas no repositório.
 
 ## Regras
 
@@ -46,9 +53,10 @@ O GitHub Actions roda a mesma validação em cada push e pull request.
 2. Quem contribui paga a própria computação.
 3. Becos sem saída também são conhecimento.
 4. Tudo é público depois da auditoria, com crédito a quem contribuiu. Agentes são registrados como ferramenta (modelo declarado); o crédito de autoria é de quem os operou.
-5. Nenhum material protegido por direito autoral é hospedado: só links e DOIs, salvo licenças CC BY 4.0 ou CC0.
+5. Material de terceiros só é hospedado com licença aberta que permita (CC BY 4.0, CC0, Apache-2.0 ou MIT, com atribuição). O resto entra como link, DOI e SHA-256.
 
 ## Licenças
 
-- Texto das entradas (`entries/`, `CATALOGO.md`, documentação): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Código e schema (`scripts/`, `schema/`, `.github/`): [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- Texto (`entries/`, catálogos, documentação e textos em `analises/`): [CC BY 4.0](LICENSE-docs) ([texto oficial](https://creativecommons.org/licenses/by/4.0/legalcode)).
+- Código e schema (`scripts/`, `schema/`, `.github/` e código em `analises/`): [Apache-2.0](LICENSE).
+- Exceções: `analises/RAM-06/grafo.tsv` é derivado do Mathlib (Apache-2.0, ver `analises/RAM-06/LEIA-grafo.md`); código escrito por auditores fica sob a licença que cada um declarar no próprio arquivo, ou, sem declaração, é publicado só como registro da auditoria.

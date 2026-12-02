@@ -1,0 +1,14 @@
+Faros — textos e documentação
+
+Copyright © 2026 Leonardo Zuim Cantero e as pessoas que contribuíram (ver o histórico do git,
+AUDITORES.md e os campos de crédito em entries/).
+
+Os textos deste repositório (entries/, CATALOGO.md, CATALOG.en.md, AUDITORES.md, a
+documentação em Markdown e os textos em analises/) estão licenciados sob a licença
+Creative Commons Atribuição 4.0 Internacional (CC BY 4.0).
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode
+Resumo: https://creativecommons.org/licenses/by/4.0/deed.pt_BR
+
+O código e o schema (scripts/, schema/, .github/ e o código em analises/) estão sob a
+licença Apache-2.0: ver o arquivo LICENSE. Exceções estão listadas no README.

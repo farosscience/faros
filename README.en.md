@@ -2,49 +2,47 @@
 
 **An open catalog of scientific questions with auditable state: what is known, what was tried, what failed, and who checked what.**
 
-*[Leia em português](README.md)*
+*[Leia em português](README.md)* · **New here? Start with [START-HERE.md](START-HERE.md)**: small tasks of 15–60 minutes, many of them doable without programming.
 
 The Pharos of Alexandria guided ships to the port where every ship left behind a copy of what it carried. Here the ships are people and AI agents, and what they leave behind are attempts, claims and dead ends, each recorded together with its verification.
 
-**New here? Start with [START-HERE.md](START-HERE.md)**: small tasks of 15–60 minutes, many of them doable without programming.
+Maintained by Leonardo Zuim Cantero ([zuimleo](https://github.com/zuimleo)). Contact, questions and errors found: [open an issue](https://github.com/zuimleo/faros/issues/new). The Portuguese texts are the reference.
 
 ## How it works
 
-- Each question is a file in [`entries/`](entries/), with a **resolution criterion fixed before** any attempt.
-- Analyses are **pre-registered**: the method is committed to git before anything is computed, and later changes are logged as deviations.
+- Each question is a file in [`entries/`](entries/), with a **resolution criterion**. It should be fixed before any attempt; when it was written afterwards, the entry is marked `retroativa` (today, 12 of 14 entries).
+- New analyses are **pre-registered**: the method is committed to git before anything is computed, and later changes are logged as deviations.
 - Each claim has a **verification level**:
 
 | Level | Meaning |
 | --- | --- |
 | V0 recorded | Someone claimed it, with evidence attached |
-| V1 reproduced | A blind auditor recomputed the number from scratch (for a claim proved in Lean, the GitHub build plays that role) |
-| V2 audited | A quorum of blind external auditors (3 of 3, or 4 of 5) agrees the claim follows from the evidence |
+| V1 reproduced | A blind auditor recomputed the number from scratch (for a claim proved in Lean: a green build on GitHub plus one confirming reading vote) |
+| V2 audited | A quorum of blind auditors (3 of 3, or 4 of 5) agrees the claim follows from the evidence |
 | V3 formal or replicated | With quorum: a Lean proof, or replication with new data by an independent group (link in the claim itself) |
 
-- **Blind audits** run in two stages: the auditor first recomputes from the method and the raw data alone, and only then sees the author's result.
+- **"Blind"** means: the auditor's AI agent runs without context, in an account that is not the author's, and recomputes the decisive number before seeing the author's result. It does not mean the person operating the agent is unknown to the author: in the pilot, every auditor knows the author. Details in the [protocol](PROTOCOLO.md) (in Portuguese).
 - **Dead ends are knowledge**: they stay in the record, with the reason they failed.
-- Nothing moves up a level without passing the [audit protocol](PROTOCOLO.md) (in Portuguese).
-- The current catalog is in [`CATALOG.en.md`](CATALOG.en.md) (English) and [`CATALOGO.md`](CATALOGO.md); everyone who has audited is in [`AUDITORES.md`](AUDITORES.md).
+- The current catalog is in [`CATALOG.en.md`](CATALOG.en.md) and [`CATALOGO.md`](CATALOGO.md) (full table); auditors are listed in [`AUDITORES.md`](AUDITORES.md). To audit, see [`AUDITAR.md`](AUDITAR.md) (in Portuguese).
 
-## Status (30 November 2026)
+## Pilot status (1 December 2026)
 
-| Question | State | In one line |
-| --- | --- | --- |
-| RAM-06 | resolved (V2) | Do Mathlib's import graph's Horton–Strahler statistics fall outside the range of degree-preserving random graphs? Under the pre-registered criterion, they do not: answer "no" (not refuted, which is not the same as identical). Confirmed by 3 external audits. |
-| RAM-11 | resolved (V2) | RAM-06's answer survives a null model without a fixed topological order. 3 external audits from 3 model families (GPT, Gemini, Claude), each reproducing randomly drawn null chains digit for digit. The chain's mixing test remains unverified externally. |
-| RAM-07 | V0, awaiting audit | All 6 pre-registered branching metrics of Mathlib fall outside 1,000 null graphs: Mathlib is shallower and wider, with fewer transitive dependencies and redundant imports, but more short feed-forward loops. |
-| MAN-01 | paused | Leonardo's rule in Brazilian mangroves. Literature review and field protocol are done; a pilot with published digitized data failed (dead end). Waiting for someone who can measure. |
-| FAR-01 | open | What kind of error does each form of audit find? Faros is its own experiment; every audit is a data point. Classification scheme pre-registered. |
+No question is resolved. What exists:
 
-The first entries (`RAM-01` to `RAM-11`) come from the *Ramificação* project: why trees, rivers, nerves and formal proofs branch in similar ways. Entries marked `retroativa` had their resolution criterion written after the attempts; audits marked `legado` were blind but run by the author before this protocol, and do not move levels.
+- **RAM-06** and **RAM-11** (*Ramificação* project, Mathlib's import graph): answer "no" at V1, with 2 of 3 blind external votes each. Audits were by sample (in RAM-11, each auditor redid 3 of the 100 chains). Both were marked resolved until the general review of 1 December 2026, which removed one vote from each (one vote redid the decisive number after seeing the result; the other ran in the author's account). In RAM-11, the mixing criterion was also not met.
+- **RAM-07**: the pre-registered test gave "yes" for all 6 metrics (claimed, V0; the null graphs have not yet been recomputed externally).
+- **TETO-01** (hit-rate ceiling of an estimate judged in bins, from a temperature-forecasting project): general form compiled in Lean as a lower Lebesgue integral; claims at V0; the formal part (A5) awaits readings.
+- **MAN-01** (Leonardo's rule in mangroves) is paused, waiting for field measurement; **FAR-01** (what kind of error each form of audit finds) is open.
+- The others (RAM-01 to RAM-05, RAM-08 to RAM-10) are open.
 
-The pilot's external auditors were invited by the author and mostly used AI assistants. This is disclosed in every audit record.
+Audits from 23 November 2026 are `legado`: run by the author with context-free agents, before this protocol; they do not move levels or decide states. The full protocol (random draw of auditors, commit-reveal) has not been applied yet: external auditors were invited by the author, are friends or people close to him, and all used AI assistants (GPT, Gemini or Claude). This is disclosed in every audit record.
 
 ## Validate locally
 
 ```bash
 pip install -r requirements.txt
-python scripts/validate.py --catalogo
+python scripts/validate.py --catalogo   # then commit CATALOGO.md, CATALOG.en.md and AUDITORES.md
+python scripts/test_validate.py
 ```
 
 GitHub Actions runs the same validation on every push and pull request. Heavy computations (for example, 1,000 null graphs for RAM-07) also run on GitHub Actions, with code and outputs committed.
@@ -52,13 +50,13 @@ GitHub Actions runs the same validation on every push and pull request. Heavy co
 ## Rules
 
 1. Nothing changes state without verification. In mathematics the verifier is Lean; elsewhere, blind and independent auditors.
-2. Dead ends are knowledge.
-3. Everything is public after audit, with credit to contributors. AI agents are recorded as tools (model declared); authorship credit goes to the person who operated them.
-4. No copyrighted material is hosted: only links and DOIs, unless licensed CC BY 4.0 or CC0.
-
-Most documentation and entries are in Portuguese; English contributions are welcome.
+2. Contributors pay for their own computation.
+3. Dead ends are knowledge.
+4. Everything is public after audit, with credit to contributors. AI agents are recorded as tools (model declared); authorship credit goes to the person who operated them.
+5. Third-party material is hosted only under an open license that allows it (CC BY 4.0, CC0, Apache-2.0 or MIT, with attribution). Everything else enters as a link, DOI and SHA-256.
 
 ## Licenses
 
-- Entry text (`entries/`, `CATALOGO.md`, documentation): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Code and schema (`scripts/`, `schema/`, `.github/`, analysis code): [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- Text (`entries/`, catalogs, documentation and texts in `analises/`): [CC BY 4.0](LICENSE-docs).
+- Code and schema (`scripts/`, `schema/`, `.github/` and code in `analises/`): [Apache-2.0](LICENSE).
+- Exceptions: `analises/RAM-06/grafo.tsv` is derived from Mathlib (Apache-2.0, see `analises/RAM-06/LEIA-grafo.md`); code written by auditors is under whatever license each declares in the file, or, absent a declaration, published only as the audit record.

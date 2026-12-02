@@ -3,11 +3,12 @@
 Faros moves forward one small, checkable task at a time. Pick one below.
 *O Faros anda uma tarefa pequena e conferível por vez. Escolha uma abaixo.*
 
-To take a task, [open an issue](../../issues/new) with its code (for example `T1`). For audits, **do not browse the analysis folder first**: the author's results are there, and the point is to check without knowing them. We send you exactly the files you need.
+To take a task, [open an issue](https://github.com/zuimleo/faros/issues/new) with its code (for example `T1`). For audits, **do not browse the analysis folder first**: the author's results are there, and the point is to check without knowing them. We send you exactly the files you need.
 *Para pegar uma tarefa, abra uma issue com o código dela. Em auditorias, não abra a pasta da análise antes: os resultados do autor estão lá. Mandamos exatamente os arquivos de que você precisa.*
 
 | Code | Task | Needs | Time |
 | --- | --- | --- | --- |
+| T0 | **Third blind audit of RAM-06 or RAM-11.** Both are at 2 of 3 blind votes. Recompute from scratch in a new chat, in *your own* account, following [`AUDITAR.md`](AUDITAR.md). | An AI assistant that runs Python | 30–60 min |
 | T1 | **Audit RAM-07.** Recompute Mathlib's 6 branching metrics and 3 randomly drawn null graphs from scratch, then compare with the author's table. | An AI assistant that runs Python (ChatGPT, Claude, Gemini), or Python yourself | 20–30 min |
 | T2 | **Check citations** in the complementary literature search of MAN-01 (5 sources): does each exist, and does it say what the text claims? | Reading; no code | 30 min |
 | T3 | **Review the FAR-01 classification scheme** *without using any AI*: are the error categories well defined, do they overlap, where could classifiers be biased? | Careful reading; philosophy or psychology background helps | 30–60 min |
