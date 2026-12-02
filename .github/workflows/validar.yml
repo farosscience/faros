@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -20,6 +22,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Testes do validador
         run: python scripts/test_validate.py
+      - name: Testes de segurança do site (texto de fora sai como texto)
+        run: python scripts/test_site_seguranca.py
       - name: Validar entradas
         run: python scripts/validate.py --catalogo
       - name: Conferir se o CATALOGO.md está atualizado

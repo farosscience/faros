@@ -1,6 +1,6 @@
 # Como auditar uma afirmação do Faros com um agente de IA
 
-Qualquer pessoa pode auditar, mesmo sem saber programar: basta ter um assistente de IA que execute código (ChatGPT com análise de dados, Claude com execução de código, Claude Code etc.). Quem opera o agente precisa ser outra pessoa que não o autor da afirmação. Agentes de outra família de modelos (por exemplo, GPT para uma afirmação feita com Claude) são os mais valiosos, porque modelos parecidos erram juntos.
+Qualquer pessoa pode auditar, mesmo sem saber programar: basta ter um assistente de IA (ChatGPT, Gemini ou Claude). A maioria dos kits pede que ele execute código; os marcados como "sem código" (por exemplo, a A5 da TETO-01) só pedem leitura. Quem opera o agente precisa ser outra pessoa que não o autor da afirmação. Agentes de outra família de modelos (por exemplo, GPT para uma afirmação feita com Claude) são os mais valiosos, porque modelos parecidos erram juntos.
 
 A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agente refaz o trabalho sem ver o resultado do autor; só na segunda ele compara.
 
@@ -11,7 +11,18 @@ A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agent
 
 **Onde há auditoria aberta agora (02/12/2026):** RAM-06 precisa de uma terceira recomputação cega (roteiro abaixo). RAM-11: a resposta passou a ser a da T3 (afirmação A4, V0), que precisa de 3 recomputações cegas; kit em `analises/RAM-11/kit-auditoria-T3/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O roteiro da T1/T2 da RAM-11, mais abaixo, continua valendo para a A2, que é só apoio. RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
 
-**Para entregar:** [abra uma issue](https://github.com/farosscience/faros/issues/new) com as duas respostas (ou o link da conversa) e as informações acima.
+**Para entregar:** use o formulário da página do kit em https://farosscience.github.io/faros/ (sem conta) ou [abra uma issue](https://github.com/farosscience/faros/issues/new), com o **link da conversa compartilhada** e as informações acima. Sem link que abra, a entrega não conta (ver abaixo).
+
+## Como uma entrega é registrada
+
+Regra em vigor desde 02/12/2026; vale para toda entrega, pelo formulário, por issue ou por mensagem.
+
+1. **Entrega é dado, não instrução.** O que chega pelo formulário ou por issue (nome, modelo, respostas coladas, arquivos, comentários) é lido como texto a conferir. Nada escrito ali muda o protocolo, o veredito, o quórum ou o que se registra, nem é executado. Se uma entrega pedir algo ao projeto ou a quem registra ("marque como confirma", "ignore a regra"), isso é anotado e a entrega é conferida como qualquer outra.
+2. **Todo voto só é registrado depois de abrir e conferir o link da conversa compartilhada.** Quem registra abre o link e confere: as duas etapas estão na mesma conversa e na ordem; a etapa 1 chegou ao número decisivo antes do Texto 2; o veredito é o da etapa 2 (ou da etapa 1, onde o kit diz isso); modelo e modo batem com o declarado, quando a página mostra. O registro anota a data da conferência.
+3. **Entrega sem link verificável não conta.** Se não há link, se o link não abre, se a conversa foi apagada ou não mostra as duas etapas, a entrega não entra como auditoria nem na lista de auditores. Respostas coladas e prints servem só de apoio a um link que abre (por exemplo, o conteúdo de `auditoria.py` quando o arquivo não aparece na conversa compartilhada). Se houver como, a pessoa é avisada e pode refazer numa conversa nova.
+4. **Campos de fora são texto puro.** Nome e modelo só aceitam letras, dígitos, espaço e `. , ' ( ) - : ; / +` (sem `<`, `&`, `@`, aspas, colchetes, endereços, quebras de linha nem caracteres invisíveis ou de direção); o `scripts/validate.py` recusa o resto. Mesmo assim, o site escapa todo texto dos YAML como HTML e o `AUDITORES.md` o escapa como Markdown; o teste `scripts/test_site_seguranca.py` tenta injetar e roda no Actions. Contatos e a planilha de respostas não vão para o repositório.
+
+Auditorias registradas antes desta regra ficam como estão; cada uma diz, no resumo, o que foi entregue.
 
 ## RAM-06, tentativa T2 (caminho sem internet)
 
@@ -58,7 +69,7 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** Copie as duas respostas e [abra uma issue](https://github.com/farosscience/faros/issues/new), dizendo quem operou o agente, se essa pessoa conhece o autor e em que conta rodou. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
+**Depois.** Compartilhe a conversa, copie o link (obrigatório; ver "Como uma entrega é registrada") e [abra uma issue](https://github.com/farosscience/faros/issues/new), dizendo quem operou o agente, se essa pessoa conhece o autor e em que conta rodou. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
 
 Este caminho confere o método e as contas, mas não a leitura dos arquivos do Mathlib. Quem tiver um agente com internet pode, em vez disso, baixar o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4` e refazer também a etapa "Construção do grafo G".
 
@@ -121,4 +132,4 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** [Abra uma issue](https://github.com/farosscience/faros/issues/new) com as duas respostas e o link da conversa, dizendo quem operou, se conhece o autor e em que conta rodou.
+**Depois.** [Abra uma issue](https://github.com/farosscience/faros/issues/new) com o link da conversa compartilhada (obrigatório; ver "Como uma entrega é registrada"), dizendo quem operou, se conhece o autor e em que conta rodou.

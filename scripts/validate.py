@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -28,6 +30,50 @@ AUDITORES = RAIZ / "AUDITORES.md"
 LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0", "Apache-2.0", "MIT"}
 NIVEIS = {"V0": 0, "V1": 1, "V2": 2, "V3": 3}
 HOJE = dt.date.today().isoformat()
+
+# Campos que vêm de fora (formulário de entrega): nome do auditor e modelo/provedor declarados.
+# São texto puro, por lista de permitidos: letras e marcas de acento (Unicode), dígitos, espaço
+# comum e  . , ' ( ) - : ; / +  — nada de <, &, @, aspas, colchetes, links, quebras de linha,
+# caracteres invisíveis ou de direção (U+202E etc.), para que nada colado no formulário vire
+# HTML, link, cabeçalho ou texto falsificado no site ou no AUDITORES.md.
+TEXTO_EXTERNO_MAX = 200
+PONTUACAO_OK = set(" .,'()-:;/+")
+PROIBIDO_SEQ = re.compile(r"://|\w:(?=\S)|www\.|^\s*[-+#]|\s$", re.I)
+
+
+def problema_texto_externo(valor) -> str | None:
+    """None se o valor é texto puro aceitável; senão, o motivo."""
+    if valor is None:
+        return None
+    if not isinstance(valor, str):
+        return "não é texto"
+    if not valor.strip() or len(valor) > TEXTO_EXTERNO_MAX:
+        return f"vazio ou com mais de {TEXTO_EXTERNO_MAX} caracteres"
+    if unicodedata.normalize("NFKC", valor) != valor:
+        return "contém letras de largura total, matemáticas ou outras formas que imitam letras comuns"
+    marcas = 0
+    for c in valor:
+        cat = unicodedata.category(c)
+        if cat == "Mn":
+            marcas += 1
+            if marcas > 2:
+                return "acentos combinantes demais"
+            continue
+        marcas = 0
+        if not (cat[0] in "LN" or c in PONTUACAO_OK):
+            return f"contém {c!r} (U+{ord(c):04X}; fora da lista de permitidos)"
+    m = PROIBIDO_SEQ.search(valor)
+    if m:
+        return f"contém {m.group(0)!r} (link ou início de marcação)"
+    return None
+
+
+def md_seguro(texto) -> str:
+    """Texto de fora para Markdown: uma linha só, caracteres de marcação escapados."""
+    t = "".join(c for c in str(texto) if unicodedata.category(c)[0] != "C")  # controle, formato, bidi
+    t = " ".join(t.split())
+    t = re.sub(r"([\\`*_{}\[\]<>#|~!&:@()])", r"\\\1", t)
+    return re.sub(r"(?i)(www)\.", r"\1\\.", t)
 
 
 class LoaderSemDuplicatas(yaml.SafeLoader):
@@ -115,6 +161,14 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
     anteriores = [t["id"] for t in e["tentativas"] if t["data"] < e["registrada_em"]]
     if anteriores and not e["retroativa"]:
         erros.append(f"tentativas {anteriores} anteriores ao registro; marque 'retroativa: true' (o critério não foi fixado antes)")
+
+    for a in e["auditorias"]:
+        campos = [("auditor", a.get("auditor"))]
+        campos += [(f"agente.{c}", (a.get("agente") or {}).get(c)) for c in ("modelo", "provedor")]
+        for campo, valor in campos:
+            motivo = problema_texto_externo(valor)
+            if motivo:
+                erros.append(f"{a['id']}: {campo} {motivo}; campos de fora são texto puro")
 
     for a in e["afirmacoes"]:
         refs = a.get("auditorias", [])
@@ -224,7 +278,7 @@ def gerar_catalogo(entradas: dict) -> str:
     for nome, (_, e) in entradas.items():
         niveis = [a["nivel"] for a in e["afirmacoes"]]
         maximo = max(niveis, key=NIVEIS.get) if niveis else "—"
-        titulo = e["titulo"].replace("|", "\\|")
+        titulo = md_seguro(e["titulo"])
         auds = {a["id"]: a for a in e["auditorias"]}
         pendentes = []
         for a in e["afirmacoes"]:
@@ -260,7 +314,7 @@ def gerar_catalogo_en(entradas: dict) -> str:
         en = e.get("en") or {}
         niveis = [a.get("nivel", "V0") for a in e["afirmacoes"]]
         maximo = max(niveis) if niveis else "—"
-        esc = lambda t: " ".join(str(t).split()).replace("|", "\\|")
+        esc = md_seguro
         auds = {a["id"]: a for a in e["auditorias"]}
         pend = []
         for a in e["afirmacoes"]:
@@ -326,9 +380,9 @@ def gerar_auditores(entradas: dict) -> str:
         "",
     ]
     for quem in sorted(por_nome):
-        linhas.append(f"## {quem}")
+        linhas.append(f"## {md_seguro(quem)}")
         linhas.append("")
-        linhas += [f"- {item}" for item in por_nome[quem]]
+        linhas += [f"- {md_seguro(item)}" for item in por_nome[quem]]
         linhas.append("")
     return "\n".join(linhas)
 

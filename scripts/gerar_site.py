@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import re
 import shutil
+import unicodedata
 import sys
 import zipfile
 from pathlib import Path
@@ -25,7 +26,58 @@ RAIZ = v.RAIZ
 REPO = "https://github.com/farosscience/faros"
 QUORUM = 3
 FAMILIA = {"OpenAI": "ChatGPT", "Google": "Gemini", "Anthropic": "Claude"}
-E = html.escape
+
+
+def E(texto) -> str:
+    """Escapa para HTML (inclusive aspas) e tira caracteres de controle, formato e direção."""
+    t = "".join(c for c in str(texto) if c in "\n\t" or unicodedata.category(c)[0] != "C")
+    return html.escape(t, quote=True)
+
+
+ID_KIT = re.compile(r"[A-Z]{3,4}-[0-9]{2,4}-A[1-9][0-9]*")
+NOME_ARQUIVO = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+FORM_OK = "https://docs.google.com/forms/"
+
+
+def caminho_seguro(rel: str, onde: str) -> Path:
+    """Arquivo do repositório que pode ir para o site público.
+
+    Recusa caminho absoluto, '..', pastas ocultas (.git, .github) e nomes com caracteres fora
+    de [A-Za-z0-9._-]: um erro no kits.yaml não pode publicar a configuração do git (que no
+    Actions guarda o token) nem gerar um nome de arquivo que quebre o HTML.
+    """
+    partes = Path(rel).parts
+    if (not rel or Path(rel).is_absolute() or any(x in ("..", "") or x.startswith(".") for x in partes)
+            or not NOME_ARQUIVO.fullmatch(Path(rel).name)):
+        raise SystemExit(f"kits.yaml: caminho recusado em {onde}: {rel!r}")
+    bruto = RAIZ / rel
+    if any(q.is_symlink() for q in (bruto, *bruto.parents) if q != RAIZ and RAIZ in q.parents):
+        raise SystemExit(f"kits.yaml: link simbólico recusado em {onde}: {rel!r}")
+    p = bruto.resolve()
+    raiz = RAIZ.resolve()
+    if (raiz not in p.parents or not p.is_file()
+            or any(x.startswith(".") for x in p.relative_to(raiz).parts)):
+        raise SystemExit(f"kits.yaml: arquivo fora do repositório, oculto ou inexistente em {onde}: {rel!r}")
+    return p
+
+
+def checar_cfg(cfg: dict) -> None:
+    """Confere o kits.yaml antes de gerar qualquer página."""
+    for lang in ("pt", "en"):
+        url = (cfg.get("formulario") or {}).get(f"url_{lang}") or ""
+        if url and not url.startswith(FORM_OK):
+            raise SystemExit(f"kits.yaml: url_{lang} precisa começar com {FORM_OK}")
+    for k in cfg["kits"]:
+        if not ID_KIT.fullmatch(str(k.get("id", ""))):
+            raise SystemExit(f"kits.yaml: id de kit inválido: {k.get('id')!r}")
+        if k.get("sem_kit"):
+            continue
+        for etapa in ("etapa1", "etapa2"):
+            for a in k[etapa]["arquivos"]:
+                caminho_seguro(a, f"{k['id']}/{etapa}")
+            if "arquivo" in k[etapa]["texto"]:
+                caminho_seguro(k[etapa]["texto"]["arquivo"], f"{k['id']}/{etapa}/texto")
+        caminho_seguro(k["roteiro"].split("#")[0], f"{k['id']}/roteiro")
 
 
 def carregar_entradas() -> dict:
@@ -107,10 +159,10 @@ T = {
         "passo4_txt": "Use o botão de compartilhar da conversa e copie o link. Depois preencha o formulário curto (não precisa de conta no GitHub).",
         "form": "Abrir o formulário de entrega",
         "form_so_pt": "",
-        "form_prov": "O formulário sem conta está sendo configurado. Enquanto isso, a entrega é por uma issue no GitHub (precisa de conta): cole o link da conversa ou as duas respostas e diga o modelo e o modo que aparecem na tela, se rodou na sua própria conta numa conversa nova, se conhece o autor e como quer ser creditado (nome, apelido ou anônimo).",
+        "form_prov": "O formulário sem conta está sendo configurado. Enquanto isso, a entrega é por uma issue no GitHub (precisa de conta): cole o link da conversa compartilhada (sem link que abra, a entrega não conta) e diga o modelo e o modo que aparecem na tela, se rodou na sua própria conta numa conversa nova, se conhece o autor e como quer ser creditado (nome, apelido ou anônimo).",
         "issue": "Abrir uma issue",
         "regras": "Para o voto contar como cego",
-        "r_conta": "Use a sua própria conta do assistente, numa conversa nova, de preferência com a memória e a personalização desligadas. O chat temporário às vezes não permite compartilhar o link; se for o caso, copie as duas respostas inteiras para entregar.",
+        "r_conta": "Use a sua própria conta do assistente, numa conversa nova, de preferência com a memória e a personalização desligadas. Não use chat temporário: ele costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.",
         "r_antes": "Não fale do Faros com o assistente antes, não abra o repositório e não leia o resultado de outras auditorias antes de terminar.",
         "r_py": "Deixe a execução de código ligada. Desligue a busca na web, se houver a opção.",
         "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções.",
@@ -126,7 +178,7 @@ T = {
         "aud_intro": "Pessoas de fora do projeto que auditaram trabalho do catálogo com um assistente de IA. Todas foram convidadas e conhecem o autor. \"Registrada, não vota\": a auditoria fica no registro, mas não conta para o quórum (o motivo está na entrada). O nome entra aqui depois que a entrega é conferida.",
         "aud_lista": "Lista gerada de",
         "entrega_titulo": "Entregar uma auditoria",
-        "entrega_txt": "Depois do envio, a entrega é conferida (link aberto, as duas etapas na ordem, condições do voto cego). Conferida, ela entra no registro da pergunta e o seu nome, apelido ou \"anônimo\" entra na lista de auditores. Nenhum dado de contato é publicado.",
+        "entrega_txt": "Depois do envio, a entrega é conferida (o link da conversa é aberto: sem link que abra, não conta; as duas etapas na ordem, condições do voto cego). Conferida, ela entra no registro da pergunta e o seu nome, apelido ou \"anônimo\" entra na lista de auditores. Nenhum dado de contato é publicado.",
         "rodape": "Textos: CC BY 4.0. Código: Apache-2.0.",
     },
     "en": {
@@ -177,11 +229,11 @@ T = {
         "passo4": "Submit",
         "passo4_txt": "Use the chat's share button and copy the link. Then fill in the short form (no GitHub account needed).",
         "form": "Open the submission form",
-        "form_so_pt": "The form is in Portuguese for now: the first box is the chat link (or both answers), then the kit, how to credit you, the model, two yes/no questions (Sim = yes, Não = no) and the consent box (Autorizo = I authorize).",
-        "form_prov": "The no-account form is being set up. Meanwhile, submit through a GitHub issue (needs an account): paste the chat link or both answers and say the model and mode shown on screen, whether you ran it in your own account in a new chat, whether you know the author, and how you want to be credited (name, nickname or anonymous).",
+        "form_so_pt": "The form is in Portuguese for now: the first box is the shared chat link (required), then the kit, how to credit you, the model, two yes/no questions (Sim = yes, Não = no) and the consent box (Autorizo = I authorize).",
+        "form_prov": "The no-account form is being set up. Meanwhile, submit through a GitHub issue (needs an account): paste the shared chat link (without a link that opens, the submission does not count) and say the model and mode shown on screen, whether you ran it in your own account in a new chat, whether you know the author, and how you want to be credited (name, nickname or anonymous).",
         "issue": "Open an issue",
         "regras": "For the vote to count as blind",
-        "r_conta": "Use your own assistant account, in a new chat, preferably with memory and personalization off. A temporary chat sometimes cannot be shared as a link; if so, copy both full answers to submit.",
+        "r_conta": "Use your own assistant account, in a new chat, preferably with memory and personalization off. Do not use a temporary chat: it usually cannot be shared as a link, and without the shared chat link the submission does not count.",
         "r_antes": "Do not tell the assistant about Faros beforehand, do not open the repository, and do not read other audits' results before you finish.",
         "r_py": "Keep code execution on. Turn web search off, if there is the option.",
         "r_ler": "Turn web search and code execution off, if there are those options.",
@@ -197,7 +249,7 @@ T = {
         "aud_intro": "People outside the project who audited catalog work with an AI assistant. All were invited and know the author. \"Recorded, does not vote\": the audit stays in the record but does not count toward quorum (the reason is in the entry). A name is added here after the submission is checked.",
         "aud_lista": "List generated from",
         "entrega_titulo": "Submit an audit",
-        "entrega_txt": "After you submit, the audit is checked (link opens, both steps in order, blind-vote conditions). Once checked, it goes into the question's record and your name, nickname or \"anonymous\" goes into the auditors list. No contact data is published.",
+        "entrega_txt": "After you submit, the audit is checked (the chat link is opened: no working link, no count; both steps in order, blind-vote conditions). Once checked, it goes into the question's record and your name, nickname or \"anonymous\" goes into the auditors list. No contact data is published.",
         "rodape": "Texts: CC BY 4.0. Code: Apache-2.0.",
     },
 }
@@ -360,12 +412,12 @@ def pag_inicio(lang, kits, entradas):
     corpo += f'<h2>{t["acao"]}</h2><div class="grade"><div class="card destaque"><h3>{E(nome_kit(top, lang))}</h3>{barra(top, lang)}'
     corpo += f'<p>{texto_falta(top, lang)}</p><p><b>{t["tempo"]}:</b> {E(top["tempo"][lang])}.</p>'
     corpo += f'<p>{requisito(top, lang)}</p><p>{texto_familia(top, lang)}</p>'
-    corpo += f'<a class="btn" href="kit/{top["id"]}/index.html">{t["comecar"]}</a></div>'
+    corpo += f'<a class="btn" href="kit/{E(top["id"])}/index.html">{t["comecar"]}</a></div>'
     if leve:
         corpo += (f'<div class="card"><p class="prog">{t["leve"]}</p><h3>{E(nome_kit(leve, lang))}</h3>{barra(leve, lang)}'
                   f'<p>{texto_falta(leve, lang)}</p><p><b>{t["tempo"]}:</b> {E(leve["tempo"][lang])}.</p>'
                   f'<p>{requisito(leve, lang)}</p>'
-                  f'<a class="btn sec" href="kit/{leve["id"]}/index.html">{t["comecar"]}</a></div>')
+                  f'<a class="btn sec" href="kit/{E(leve["id"])}/index.html">{t["comecar"]}</a></div>')
     corpo += '</div>'
     corpo += f'<h2>{t["outras"]}</h2><div class="grade">'
     for k in resto:
@@ -375,7 +427,7 @@ def pag_inicio(lang, kits, entradas):
         else:
             corpo += (f'<p class="mut">{t["tempo"]}: {E(k["tempo"][lang])}. '
                       f'{requisito(k, lang)}</p>'
-                      f'<a class="btn sec" href="kit/{k["id"]}/index.html">{t["comecar"]}</a></div>')
+                      f'<a class="btn sec" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
     corpo += f'</div><p><a href="auditores/index.html">{t["auditores"]}</a> · <a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a> <span class="mut">{t["spoiler"]}</span></p>'
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
 
@@ -393,8 +445,8 @@ def botoes(k, etapa, lang, tudo):
     h = '<div class="arquivos">'
     for a in arqs:
         nome = Path(a).name
-        h += f'<a class="btn" href="{r}arquivos/{k["id"]}/{etapa}/{nome}" download="{nome}">↓ {E(nome)}</a>'
-    h += f'</div><p><a class="btn sec" href="{r}arquivos/{k["id"]}/{k["id"]}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span></p>'
+        h += f'<a class="btn" href="{r}arquivos/{E(k["id"])}/{etapa}/{E(nome)}" download="{E(nome)}">↓ {E(nome)}</a>'
+    h += f'</div><p><a class="btn sec" href="{r}arquivos/{E(k["id"])}/{E(k["id"])}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span></p>'
     return h
 
 
@@ -402,7 +454,7 @@ def caixa_texto(idt, texto, rotulo, lang, src=None):
     """Caixa com botão de copiar. Com src, o texto não vai no HTML: é carregado de src ao liberar a etapa."""
     t = T[lang]
     corpo = "" if src else E(texto)
-    attr = f' data-src="{src}"' if src else ""
+    attr = f' data-src="{E(src)}"' if src else ""
     return (f'<button class="btn" data-ok="{t["copiado"]}" onclick="copiar(\'{idt}\',this)">{rotulo}</button>'
             f'<details><summary>{t["mostrar"]}</summary><textarea id="{idt}"{attr} readonly>{corpo}</textarea></details>')
 
@@ -427,16 +479,16 @@ def pag_kit(lang, k, cfg):
               f'<div id="etapa2" hidden><p>{t["passo3_txt"] if tem2 else t["passo3_txt_sem"]}</p>'
               f'{botoes(k, "etapa2", lang, t["baixar_tudo2"])}'
               f'{caixa_texto("texto2", "", t["copiar2"], lang, src=RAIZ_REL(lang) + f"arquivos/{k['id']}/texto2.txt")}'
-              f'<p class="mut"><a href="{REPO}/blob/main/{k["roteiro"]}">{t["roteiro"]}</a></p></div></li>')
+              f'<p class="mut"><a href="{REPO}/blob/main/{E(k["roteiro"])}">{t["roteiro"]}</a></p></div></li>')
     f_cfg = cfg["formulario"]
     url = f_cfg.get(f"url_{lang}") or f_cfg.get("url_pt") or ""
     nota_form = t["form_so_pt"] if (lang == "en" and url and not f_cfg.get("url_en")) else ""
     form = (f'<a class="btn" href="{E(url)}" target="_blank" rel="noopener">{t["form"]}</a>'
             + (f'<p class="mut">{nota_form}</p>' if nota_form else '') if url
-            else f'<p class="aviso">{t["form_prov"]}</p><a class="btn sec" href="{REPO}/issues/new?title=Auditoria%20{k["id"]}" target="_blank" rel="noopener">{t["issue"]}</a>')
-    corpo += (f'<li><h2>{t["passo4"]}</h2><p>{t["passo4_txt"]}</p><p class="mut">Kit: <b>{k["id"]}</b></p>{form}'
+            else f'<p class="aviso">{t["form_prov"]}</p><a class="btn sec" href="{REPO}/issues/new?title=Auditoria%20{E(k["id"])}" target="_blank" rel="noopener">{t["issue"]}</a>')
+    corpo += (f'<li><h2>{t["passo4"]}</h2><p>{t["passo4_txt"]}</p><p class="mut">Kit: <b>{E(k["id"])}</b></p>{form}'
               f'<p class="mut">{t["entrega_txt"]}</p></li></ol>')
-    corpo += f'<h2>{t["ja_auditou"]} ({e["id"]})</h2>{creditos(e, lang)}'
+    corpo += f'<h2>{t["ja_auditou"]} ({E(e["id"])})</h2>{creditos(e, lang)}'
     return pagina(lang, 2, nome_kit(k, lang), corpo, f'kit/{k["id"]}/index.html', github=False)
 
 
@@ -459,6 +511,7 @@ def main() -> int:
     if saida.exists():
         shutil.rmtree(saida)
     cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
+    checar_cfg(cfg)
     entradas = carregar_entradas()
     kits = montar(entradas, cfg)
 
@@ -478,8 +531,9 @@ def main() -> int:
             pasta.mkdir(parents=True, exist_ok=True)
             with zipfile.ZipFile(saida / "arquivos" / k["id"] / f"{k['id']}-{etapa}.zip", "w", zipfile.ZIP_DEFLATED) as z:
                 for a in arqs:
-                    shutil.copyfile(RAIZ / a, pasta / Path(a).name)
-                    z.write(RAIZ / a, Path(a).name)
+                    real = caminho_seguro(a, f"{k['id']}/{etapa}")  # confere de novo na hora de copiar
+                    shutil.copyfile(real, pasta / Path(a).name)
+                    z.write(real, Path(a).name)
         # O Texto 2 fica fora do HTML da página: só é carregado depois da confirmação da etapa 1.
         escrever(f"arquivos/{k['id']}/texto2.txt", ler_texto(k["etapa2"]["texto"]))
     for lang, pre in (("pt", ""), ("en", "en/")):

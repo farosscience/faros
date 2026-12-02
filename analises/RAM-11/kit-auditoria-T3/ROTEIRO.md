@@ -64,7 +64,8 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
 2. **Etapa 2, na mesma conversa:** anexe `RAM11-T3-4-tabela-T3.csv`,
    `RAM11-T3-5-RESULTADO-T3.md`, `RAM11-T3-6-PREREGISTRO-T3-integral.md` e
    `RAM11-T3-7-PREREGISTRO-T1-integral.md`, e cole o conteúdo de `RAM11-T3-Texto-2-para-colar.txt`.
-3. **No fim:** mande ao autor as duas respostas copiadas (ou o link da conversa), os
+3. **No fim:** compartilhe a conversa e entregue o link (sem link que abra, a entrega não conta;
+   ver "Como uma entrega é registrada" no AUDITAR.md), junto com os
    arquivos `auditoria.py` e `resultados.json` gerados pelo agente, o nome do modelo e do modo que
    aparecem na tela, em que conta rodou, se usou chat temporário, se você conhece o autor e se
    quer ser creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/farosscience/faros/issues/new).
