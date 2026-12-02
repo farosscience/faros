@@ -8,7 +8,7 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
 ## André Mendes
 
-- TETO-01 AU1 (sem afirmação; Gemini, rótulo na tela 'Neon', alto esforço; veredito: com_ressalvas)
+- TETO-01 AU1 (A5; Gemini, rótulo na tela 'Neon', alto esforço; veredito: com_ressalvas)
 
 ## Auditor(a) que preferiu não ser identificado(a)
 
