@@ -5,3 +5,6 @@ __pycache__/
 
 # Dados de terceiros sem licença que permita hospedar (README, regra 5): o script regera, o hash fica na entrada
 analises/TETO-01/reexecucao/dados_retrospectivo.csv
+
+# Site gerado (scripts/gerar_site.py)
+_site/

@@ -1,0 +1,72 @@
+# Auditorias abertas mostradas no site (scripts/gerar_site.py).
+# O progresso ("x de 3") e quem auditou vêm sempre de entries/*.yaml; aqui fica só
+# o que não está nos YAML: quais arquivos vão em cada etapa e o tempo estimado.
+# Regra: nenhum arquivo com resultado do autor na etapa 1.
+# Ordem = desempate quando duas auditorias têm o mesmo progresso.
+
+formulario:
+  # Link do formulário de entrega. Vazio = o site mostra o caminho provisório.
+  url: ""
+
+kits:
+  - id: RAM-06-A4
+    entrada: RAM-06
+    afirmacao: A4
+    tempo: {pt: "30 a 60 min", en: "30 to 60 min"}
+    python: true
+    roteiro: AUDITAR.md#ram-06-tentativa-t2-caminho-sem-internet
+    etapa1:
+      arquivos:
+        - analises/RAM-06/PREREGISTRO.md
+        - analises/RAM-06/grafo.tsv
+      texto: {auditar_md: "## RAM-06, tentativa T2", bloco: 1}
+    etapa2:
+      arquivos:
+        - analises/RAM-06/RESULTADO.md
+      texto: {auditar_md: "## RAM-06, tentativa T2", bloco: 2}
+    voto: {pt: "O voto é o veredito da etapa 2.", en: "The vote is the verdict of step 2."}
+
+  - id: RAM-11-A4
+    entrada: RAM-11
+    afirmacao: A4
+    tempo: {pt: "cerca de 20 min", en: "about 20 min"}
+    python: true
+    roteiro: analises/RAM-11/kit-auditoria-T3/ROTEIRO.md
+    etapa1:
+      arquivos:
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-1-PREREGISTRO-T3.md
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-2-PREREGISTRO-T1.md
+        - analises/RAM-06/grafo.tsv
+      texto: {arquivo: analises/RAM-11/kit-auditoria-T3/RAM11-T3-Texto-1-para-colar.txt}
+    etapa2:
+      arquivos:
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-4-tabela-T3.csv
+        - analises/RAM-11/kit-auditoria-T3/RAM11-T3-5-RESULTADO-T3.md
+      texto: {arquivo: analises/RAM-11/kit-auditoria-T3/RAM11-T3-Texto-2-para-colar.txt}
+    voto:
+      pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 terminou pelo menos 1 cadeia. Peça ao assistente os arquivos auditoria.py e resultados.json no fim."
+      en: "The vote is the verdict of step 2 and counts only if step 1 finished at least 1 chain. Ask the assistant for the auditoria.py and resultados.json files at the end."
+
+  - id: TETO-01-A5
+    entrada: TETO-01
+    afirmacao: A5
+    tempo: {pt: "não medido", en: "not measured"}
+    python: false
+    roteiro: analises/TETO-01/kit-auditoria-A5/ROTEIRO.md
+    etapa1:
+      arquivos:
+        - analises/TETO-01/kit-auditoria-A5/TETO01-A5-1-Teto01.lean.txt
+        - analises/TETO-01/kit-auditoria-A5/TETO01-A5-2-afirmacao-A5.txt
+      texto: {arquivo: analises/TETO-01/kit-auditoria-A5/TETO01-A5-Texto-1-para-colar.txt}
+    etapa2:
+      arquivos: []
+      texto: {arquivo: analises/TETO-01/kit-auditoria-A5/TETO01-A5-Texto-2-para-colar.txt}
+    voto:
+      pt: "O voto é o veredito da etapa 1. A etapa 2 só acrescenta ressalvas."
+      en: "The vote is the verdict of step 1. Step 2 only adds caveats."
+
+  # Sem kit pronto: aparece na lista, sem página de kit.
+  - id: RAM-07-A1
+    entrada: RAM-07
+    afirmacao: A1
+    sem_kit: true
