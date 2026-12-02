@@ -27,7 +27,7 @@ enunciado_formal: null
 fontes: []
 dados:
   - nome: Mathlib (grafo de imports entre arquivos, o mesmo de RAM-06 T2), cópia derivada hospedada com atribuição (analises/RAM-06/LEIA-grafo.md)
-    url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
+    url: https://github.com/farosscience/faros/blob/main/analises/RAM-06/grafo.tsv
     licenca: Apache-2.0
     hospedagem: arquivado
     versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
@@ -57,7 +57,7 @@ tentativas:
     resultado: Ver A1.
     artefatos:
       publicos: true
-      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-07
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-07
       sha256: null
       nota: Código, partes, resultados e relatório.
 becos_sem_saida:
@@ -88,7 +88,7 @@ auditorias:
       Não recomputou os nulos. Apontou que M2 muda muito com a outra leitura de
       "nível". Não conta para o quórum. A saída do agente não foi arquivada à
       parte; o relato está na seção "Auditoria" do RESULTADO.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-07/RESULTADO.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-07/RESULTADO.md
 relacionadas: [RAM-06, RAM-08, RAM-11]
 licenca: CC-BY-4.0
 en:

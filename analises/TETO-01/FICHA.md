@@ -57,7 +57,7 @@ conhecendo viés e RMSE por cidade, não as taxas de acerto); refeitos por outro
 
 Arquivo: `analises/TETO-01/lean/Faros/Teto01.lean` (Lean v4.37.0-rc1, Mathlib
 `cdb08df4ae069b7f33b0993a5042c7fb4d32b502`). Compilação verde no GitHub Actions:
-https://github.com/zuimleo/faros/actions/runs/46549155094 (commit `3c05c7a`). O workflow recusa `sorry`, `admit`, `native_decide`, `axiom`, `skipKernelTC`,
+https://github.com/farosscience/faros/actions/runs/46549155094 (commit `3c05c7a`). O workflow recusa `sorry`, `admit`, `native_decide`, `axiom`, `skipKernelTC`,
 `implemented_by`, `extern` e `unsafe`, e exige
 que cada teorema listado dependa só de `propext`, `Classical.choice` e `Quot.sound`.
 

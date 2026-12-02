@@ -26,7 +26,7 @@ externa dos nulos.
 
 - [PREREGISTRO.md](PREREGISTRO.md) v0.2 (commit `c361fc6`), código
   [metricas.py](metricas.py), [rodar.py](rodar.py), [agregar.py](agregar.py);
-  workflow `ram07.yml`, rodada https://github.com/zuimleo/faros/actions/runs/46506665821
+  workflow `ram07.yml`, rodada https://github.com/farosscience/faros/actions/runs/46506665821
   (20 máquinas, cerca de 8 minutos). Saída: [resultados.json](resultados.json) e `partes/`.
 - Cadeia até x*: 77.918 trocas aceitas em 5 × m tentativas.
 - Aceitação média dos nulos: 69,3% (mínimo pré-registrado: 50%).

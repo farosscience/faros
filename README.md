@@ -6,7 +6,7 @@
 
 O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma cópia do que trazia. Aqui os navios são pessoas e agentes de IA, e o que eles deixam são tentativas, afirmações e becos sem saída, cada um registrado com sua verificação.
 
-Mantido por L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas e erros encontrados: [abra uma issue](https://github.com/zuimleo/faros/issues/new).
+Mantido por L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas e erros encontrados: [abra uma issue](https://github.com/farosscience/faros/issues/new).
 
 ## Como funciona
 
@@ -25,7 +25,7 @@ Mantido por L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas 
 - **Becos sem saída são conhecimento** e ficam registrados com o motivo da falha.
 - O catálogo atual está em [`CATALOGO.md`](CATALOGO.md); quem auditou está em [`AUDITORES.md`](AUDITORES.md). Para auditar, veja [`AUDITAR.md`](AUDITAR.md): dá para fazer com um assistente de IA, sem saber programar.
 
-## Estado do piloto (01/12/2026)
+## Estado do piloto (02/12/2026)
 
 Nenhuma pergunta está resolvida. O que existe:
 

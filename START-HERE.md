@@ -3,7 +3,7 @@
 Faros moves forward one small, checkable task at a time. Pick one below.
 *O Faros anda uma tarefa pequena e conferível por vez. Escolha uma abaixo.*
 
-To take a task, [open an issue](https://github.com/zuimleo/faros/issues/new) with its code (for example `T1`). For audits, **do not browse the analysis folder first**: the author's results are there, and the point is to check without knowing them. We send you exactly the files you need.
+To take a task, [open an issue](https://github.com/farosscience/faros/issues/new) with its code (for example `T1`). For audits, **do not browse the analysis folder first**: the author's results are there, and the point is to check without knowing them. We send you exactly the files you need.
 *Para pegar uma tarefa, abra uma issue com o código dela. Em auditorias, não abra a pasta da análise antes: os resultados do autor estão lá. Mandamos exatamente os arquivos de que você precisa.*
 
 | Code | Task | Needs | Time |

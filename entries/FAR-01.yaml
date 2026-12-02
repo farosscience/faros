@@ -30,7 +30,7 @@ enunciado_formal: null
 fontes: []
 dados:
   - nome: Registros de auditoria do catálogo Faros (campo auditorias de cada entrada)
-    url: https://github.com/zuimleo/faros/tree/main/entries
+    url: https://github.com/farosscience/faros/tree/main/entries
     licenca: CC-BY-4.0
     hospedagem: link
     versao: null

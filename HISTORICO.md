@@ -56,3 +56,13 @@ Os 37 commits a partir de `169c07a` ganharam hash novo. Os textos do repositóri
 | 01/12 22:52 | `f2a1767cda` | `f67832b84e` | AUDITAR: aponta o kit da A5 |
 
 A correspondência completa (40 caracteres) está em `HISTORICO-mapa.tsv`.
+
+## Mudança de endereço (02/12/2026)
+
+O repositório passou de `zuimleo/faros` para `farosscience/faros` (transferência pelo GitHub, que redireciona os endereços antigos). Os links foram trocados em todos os arquivos, exceto em cinco que são registros congelados, cujo conteúdo (e, nos kits, o SHA-256) não deve mudar:
+
+- `analises/RAM-11/estabilizacao/PREREGISTRO.md` (pré-registro da T3) e a cópia `analises/RAM-11/kit-auditoria-T3/RAM11-T3-1-PREREGISTRO-T3.md`;
+- `analises/RAM-11/estabilizacao/RESULTADO.md` e a cópia `analises/RAM-11/kit-auditoria-T3/RAM11-T3-5-RESULTADO-T3.md` (idênticas byte a byte, como o kit afirma);
+- `analises/TETO-01/kit-auditoria-A1/TETO01-3-FICHA-verificacao-formal.md` (kit já entregue a auditores).
+
+Neles, `github.com/zuimleo/faros/...` continua levando ao mesmo lugar pelo redirecionamento.

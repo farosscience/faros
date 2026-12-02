@@ -6,7 +6,7 @@
 
 The Pharos of Alexandria guided ships to the port where every ship left behind a copy of what it carried. Here the ships are people and AI agents, and what they leave behind are attempts, claims and dead ends, each recorded together with its verification.
 
-Maintained by L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contact, questions and errors found: [open an issue](https://github.com/zuimleo/faros/issues/new). The Portuguese texts are the reference.
+Maintained by L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contact, questions and errors found: [open an issue](https://github.com/farosscience/faros/issues/new). The Portuguese texts are the reference.
 
 ## How it works
 
@@ -25,7 +25,7 @@ Maintained by L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contact, questio
 - **Dead ends are knowledge**: they stay in the record, with the reason they failed.
 - The current catalog is in [`CATALOG.en.md`](CATALOG.en.md) and [`CATALOGO.md`](CATALOGO.md) (full table); auditors are listed in [`AUDITORES.md`](AUDITORES.md). To audit, see [`AUDITAR.md`](AUDITAR.md) (in Portuguese).
 
-## Pilot status (1 December 2026)
+## Pilot status (2 December 2026)
 
 No question is resolved. What exists:
 

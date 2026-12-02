@@ -37,7 +37,7 @@ dados:
     versao: commit e62b985f (tentativa T1)
     sha256: null
   - nome: Mathlib (grafo de imports entre arquivos, tentativa T2), cópia derivada hospedada com atribuição (analises/RAM-06/LEIA-grafo.md)
-    url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
+    url: https://github.com/farosscience/faros/blob/main/analises/RAM-06/grafo.tsv
     licenca: Apache-2.0
     hospedagem: arquivado
     versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
@@ -121,7 +121,7 @@ tentativas:
     resultado: Ver A4. Um bug de leitura de cabeçalhos foi corrigido após a auditoria (desvio registrado); a resposta não mudou.
     artefatos:
       publicos: true
-      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-06
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-06
       sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
       nota: O hash é o do grafo.tsv; o código é medir.py na mesma pasta.
 becos_sem_saida:
@@ -158,7 +158,7 @@ auditorias:
       - ordem de Strahler 7 e razão de bifurcação 3,42 no nulo que preserva graus
       - α do fecho entre 5,1 e 7,2 conforme a regra de construção da árvore
     resumo: Um nulo justo reproduz a estrutura do Mathlib; a afirmação de ramificação especial não se sustenta.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/LEGADO-2026-11-23/AUDITORIA.md
   - id: AU2
     data: "2026-11-28"
     protocolo: faros-v0.1
@@ -175,7 +175,7 @@ auditorias:
       "não". Achou um bug de leitura de cabeçalhos (733 arestas perdidas),
       corrigido sem mudar a resposta. Ressalvas: Ω no limite inferior dos nulos,
       fechos dos nulos ~66% maiores, mistura incompleta do nulo.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AUDITORIA.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-06/AUDITORIA.md
   - id: AU3
     data: "2026-11-28"
     texto_votado: 89eebb2
@@ -217,7 +217,7 @@ auditorias:
       usou instruções próprias de QA no agente. O modelo foi declarado com dois
       nomes diferentes nas duas etapas. Não há link da conversa; a execução foi
       verificada pela reexecução do código.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU4/MEMO.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-06/AU4/MEMO.md
   - id: AU5
     data: "2026-11-28"
     texto_votado: 7ef555b
@@ -243,7 +243,7 @@ auditorias:
       cega: false (nulos refeitos depois de ver o resultado, conta do autor)
       e deixou de votar. Achou a ambiguidade da direção de Kahn, confirmada
       pelo autor.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/AU5/AUDITORIA-AU5.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-06/AU5/AUDITORIA-AU5.md
 relacionadas: [RAM-07, RAM-08, RAM-10, RAM-11]
 licenca: CC-BY-4.0
 en:

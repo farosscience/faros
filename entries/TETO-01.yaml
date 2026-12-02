@@ -26,7 +26,7 @@ tags:
 - temperatura
 registrada_em: '2026-11-30'
 retroativa: true
-enunciado_formal: https://github.com/zuimleo/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
+enunciado_formal: https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
 fontes:
 - titulo: Burdick, Borror e Montgomery 2003, má classificação com erro de medição (J. Quality
     Technology 35(4))
@@ -90,7 +90,7 @@ afirmacoes:
     prob_acertoΔ, prob_acertoΔ_faixa, lema_central, lema_central_Δ, lema_central_faixa,
     lema_central_Δ_faixa e acerto_qualquer_x. Não formalizados: a passagem de ∫⁻ para
     E[·] (e a massa 1 da medida produto quando μ é de probabilidade), a passagem de variáveis aleatórias independentes para a medida produto, a forma com densidade p(e), faixa aleatória (no Lean n é fixo), outra convenção de fronteira e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
-    https://github.com/zuimleo/faros/actions/runs/46549155094 (commit 3c05c7a). Fora do Lean: o caso gaussiano P*(ρ, b) e a forma espectral. A parte
+    https://github.com/farosscience/faros/actions/runs/46549155094 (commit 3c05c7a). Fora do Lean: o caso gaussiano P*(ρ, b) e a forma espectral. A parte
     formal foi separada na A5. A leitura AU1 (01/12/2026), feita sobre o texto da A1, achou a
     A1 coberta só em parte pelo Lean, o que concorda com esta evidência. A A1 inteira só sobe
     com verificação do caso gaussiano e da forma espectral. Segue em V0.'
@@ -140,7 +140,7 @@ afirmacoes:
     ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ.'
   evidencia: 'Teoremas forma_geral_Δ_faixa e forma_geral_Δ (e o caso Δ = 1: forma_geral,
     forma_geral_faixa) em analises/TETO-01/lean/Faros/Teto01.lean, commit 3c05c7a, só
-    axiomas padrão; Actions verde em https://github.com/zuimleo/faros/actions/runs/46549155094.
+    axiomas padrão; Actions verde em https://github.com/farosscience/faros/actions/runs/46549155094.
     Fora da A5 e não formalizado: ler esse valor como a probabilidade de acerto da A1
     (massa 1 da medida produto quando μ é de probabilidade, passagem de ∫⁻ para E real e
     passagem de variáveis aleatórias independentes para a medida produto). Separada da A1 em
@@ -149,7 +149,7 @@ afirmacoes:
     nenhum voto.'
   nivel: V0
   estado: registrada
-  enunciado_formal: https://github.com/zuimleo/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
+  enunciado_formal: https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
 tentativas:
 - id: T1
   data: '2026-10-26'
@@ -165,7 +165,7 @@ tentativas:
     negativo fora do previsto; tetos ultrapassados em Madrid e, na borda, em São Paulo e Tóquio.'
   artefatos:
     publicos: true
-    url: https://github.com/zuimleo/faros/tree/main/analises/TETO-01
+    url: https://github.com/farosscience/faros/tree/main/analises/TETO-01
     sha256: null
     nota: Script que baixa os dados públicos e refaz os testes; pré-registro do Teorema 2
       (coleta prospectiva) em PDF.
@@ -209,7 +209,7 @@ auditorias:
     leitura e a partir dela (analises/TETO-01/AU1/CONFERENCIA-A5.md fica como registro).
     Rodou na conta do próprio operador, sem o autor presente; uso de chat temporário não
     informado.'
-  relatorio: https://github.com/zuimleo/faros/tree/main/analises/TETO-01/AU1
+  relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU1
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0

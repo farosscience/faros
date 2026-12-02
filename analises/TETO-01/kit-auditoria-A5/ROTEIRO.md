@@ -25,7 +25,7 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
 2. **Etapa 2, na mesma conversa:** cole o conteúdo de `TETO01-A5-Texto-2-para-colar.txt`.
 3. **No fim:** mande ao autor as duas respostas copiadas (ou prints), o nome do modelo
    e do modo que aparecem na tela, em que conta rodou, se usou chat temporário, e se quer ser
-   creditado com nome ou anônimo.
+   creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/farosscience/faros/issues/new).
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 

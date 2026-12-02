@@ -30,7 +30,7 @@ regra. O que o agente não conhece na etapa 1 são as cadeias: por isso elas sã
 
 Estimativa feita só com registros de execuções anteriores, sem rodar nada para este kit:
 
-- Na T3 ([execução 46797056909](https://github.com/zuimleo/faros/actions/runs/46797056909)),
+- Na T3 ([execução 46797056909](https://github.com/farosscience/faros/actions/runs/46797056909)),
   cada cadeia de L até 40 × m levou de 60 a 170 s (mediana 119 s; campo `segundos` dos
   `parte_L_*.json`), de 1,5 a 4,3 s por m de tentativas. Mas ali a verificação de ciclo é a
   ordem dinâmica de Pearce e Kelly.
@@ -62,7 +62,7 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
 3. **No fim:** mande ao autor as duas respostas copiadas (ou o link da conversa), os
    arquivos `auditoria.py` e `resultados.json` gerados pelo agente, o nome do modelo e do modo que
    aparecem na tela, em que conta rodou, se usou chat temporário, se você conhece o autor e se
-   quer ser creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/zuimleo/faros/issues/new).
+   quer ser creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/farosscience/faros/issues/new).
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 

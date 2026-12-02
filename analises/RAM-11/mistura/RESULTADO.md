@@ -5,7 +5,7 @@
 Desenho resumido: S1 = as 100 cadeias da T1 (sementes 20261128 + i); S2 = 100 cadeias novas com 20 × m (sementes 20271128 + i); S3 = 100 cadeias de 10 × m, 50 partindo de nulos de ordem fixa A (S3A) e 50 de ordem fixa B (S3B) de RAM-06. Detalhes no pré-registro. Afirmação em V0; ver Auditoria.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes da execução (commit `d07cf86`) e revisado por uma auditoria cega de desenho antes de rodar.
-- Execução: GitHub Actions, [execução 46220391684](https://github.com/zuimleo/faros/actions/runs/46220391684), 12 tarefas em paralelo, 9 min 13 s, com registro público.
+- Execução: GitHub Actions, [execução 46220391684](https://github.com/farosscience/faros/actions/runs/46220391684), 12 tarefas em paralelo, 9 min 13 s, com registro público.
 - Dados brutos: `parte_*.json`; resumo: [resultados_mistura.json](resultados_mistura.json).
 
 ## Critério principal (KS de duas amostras; passa se p ≥ 0,01)

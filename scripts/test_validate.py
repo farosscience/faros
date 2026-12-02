@@ -17,7 +17,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate as v  # noqa: E402
 
-LEAN = "https://github.com/zuimleo/faros/blob/0000000/x.lean"
+LEAN = "https://github.com/farosscience/faros/blob/0000000/x.lean"
 REPL = "https://example.org/replicacao"
 
 
@@ -93,7 +93,7 @@ def main() -> int:
     a2["enunciado_formal"] = "Teto01.lean"
     if not list(val.iter_errors(e)):
         falhas.append("schema aceitou 'enunciado_formal' que não é link")
-    a2["enunciado_formal"] = "https://github.com/zuimleo/faros/blob/main/x.lean"
+    a2["enunciado_formal"] = "https://github.com/farosscience/faros/blob/main/x.lean"
     if not list(val.iter_errors(e)):
         falhas.append("schema aceitou 'enunciado_formal' sem commit fixo")
 

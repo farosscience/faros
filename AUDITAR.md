@@ -11,7 +11,7 @@ A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agent
 
 **Onde há auditoria aberta agora (02/12/2026):** RAM-06 precisa de uma terceira recomputação cega (roteiro abaixo). RAM-11: a resposta passou a ser a da T3 (afirmação A4, V0), que precisa de 3 recomputações cegas; kit em `analises/RAM-11/kit-auditoria-T3/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O roteiro da T1/T2 da RAM-11, mais abaixo, continua valendo para a A2, que é só apoio. RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
 
-**Para entregar:** [abra uma issue](https://github.com/zuimleo/faros/issues/new) com as duas respostas (ou o link da conversa) e as informações acima.
+**Para entregar:** [abra uma issue](https://github.com/farosscience/faros/issues/new) com as duas respostas (ou o link da conversa) e as informações acima.
 
 ## RAM-06, tentativa T2 (caminho sem internet)
 
@@ -58,7 +58,7 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** Copie as duas respostas e [abra uma issue](https://github.com/zuimleo/faros/issues/new), dizendo quem operou o agente, se essa pessoa conhece o autor e em que conta rodou. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
+**Depois.** Copie as duas respostas e [abra uma issue](https://github.com/farosscience/faros/issues/new), dizendo quem operou o agente, se essa pessoa conhece o autor e em que conta rodou. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
 
 Este caminho confere o método e as contas, mas não a leitura dos arquivos do Mathlib. Quem tiver um agente com internet pode, em vez disso, baixar o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4` e refazer também a etapa "Construção do grafo G".
 
@@ -121,4 +121,4 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** [Abra uma issue](https://github.com/zuimleo/faros/issues/new) com as duas respostas e o link da conversa, dizendo quem operou, se conhece o autor e em que conta rodou.
+**Depois.** [Abra uma issue](https://github.com/farosscience/faros/issues/new) com as duas respostas e o link da conversa, dizendo quem operou, se conhece o autor e em que conta rodou.

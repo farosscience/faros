@@ -39,7 +39,7 @@ enunciado_formal: null
 fontes: []
 dados:
   - nome: Mathlib (grafo de imports entre arquivos, mesmo de RAM-06 T2), cópia derivada hospedada com atribuição
-    url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
+    url: https://github.com/farosscience/faros/blob/main/analises/RAM-06/grafo.tsv
     licenca: Apache-2.0
     hospedagem: arquivado
     versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
@@ -118,7 +118,7 @@ tentativas:
     resultado: Ver A2. O diagnóstico de mistura pré-registrado se mostrou vazio (desvio registrado).
     artefatos:
       publicos: true
-      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-11
       sha256: null
       nota: Código em medir.py e nulo_livre.py; os 100 nulos em resultados.json.
   - id: T2
@@ -133,9 +133,9 @@ tentativas:
     resultado: Ver A3.
     artefatos:
       publicos: true
-      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11/mistura
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-11/mistura
       sha256: null
-      nota: Registro público da execução em https://github.com/zuimleo/faros/actions/runs/46220391684
+      nota: Registro público da execução em https://github.com/farosscience/faros/actions/runs/46220391684
   - id: T3
     data: "2026-12-01"
     contribuidor: zuimleo
@@ -151,9 +151,9 @@ tentativas:
     resultado: Ver A4.
     artefatos:
       publicos: true
-      url: https://github.com/zuimleo/faros/tree/main/analises/RAM-11/estabilizacao
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-11/estabilizacao
       sha256: null
-      nota: Registro público da execução em https://github.com/zuimleo/faros/actions/runs/46797056909; resultados gravados pelo Actions no commit a26cb9b.
+      nota: Registro público da execução em https://github.com/farosscience/faros/actions/runs/46797056909; resultados gravados pelo Actions no commit a26cb9b.
 becos_sem_saida:
   - id: B1
     descricao: >-
@@ -181,7 +181,7 @@ auditorias:
       Verificação de ciclo implementada do zero por busca direta produziu
       cadeias idênticas às do autor. Código correto e sem desvios. Mostrou que o
       diagnóstico de mistura pré-registrado não mede mistura.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AUDITORIA.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-11/AUDITORIA.md
   - id: AU2
     data: "2026-11-29"
     protocolo: faros-v0.1
@@ -198,7 +198,7 @@ auditorias:
       próprio. Confirma que o critério passa e que as partidas extremas
       convergiram. Ressalvas: fecho muito disperso reduz o poder do teste; S1
       contra S2 tem os p-valores mais baixos.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/mistura/RESULTADO.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-11/mistura/RESULTADO.md
   - id: AU3
     data: "2026-11-29"
     texto_votado: d2081d9
@@ -216,7 +216,7 @@ auditorias:
       ciclo própria e bateu número a número; recalculou a decisão. Ressalvas:
       "10 × m basta" é critério operacional, não prova de convergência; Ω fora
       do critério de mistura.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU3/AUDITORIA-AU3.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-11/AU3/AUDITORIA-AU3.md
   - id: AU4
     data: "2026-11-29"
     texto_votado: 1897f1f
@@ -242,7 +242,7 @@ auditorias:
       "o teste de mistura da T2 indica que 10 × m tentativas bastam", frase que
       a A2 do YAML já não tinha; a A2 atual diz menos que o texto votado. Na revisão geral de 01/12/2026 passou a cega: false
       (conta do autor, com histórico dele) e deixou de votar.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU4/AUDITORIA-AU4.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-11/AU4/AUDITORIA-AU4.md
   - id: AU5
     data: "2026-11-30"
     texto_votado: 55db464
@@ -263,7 +263,7 @@ auditorias:
       medianas não é evidência forte; Ω entra no intervalo só por empate; a T2
       não pôde ser verificada sem os dados brutos; o nulo não foi demonstrado
       uniforme sobre todos os DAGs com esses graus.
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU5/AUDITORIA-AU5.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-11/AU5/AUDITORIA-AU5.md
   - id: AU6
     data: "2026-12-02"
     protocolo: faros-v0.1
@@ -283,7 +283,7 @@ auditorias:
       acima de 7); partidas não extremas em R_b; k* é limite superior; poder
       limitado do KS. [Nota do autor, 02/12/2026: a contagem certa é 2.000
       medições, corrigida no RESULTADO.]
-    relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/estabilizacao/RESULTADO.md
+    relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-11/estabilizacao/RESULTADO.md
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0
 en:
