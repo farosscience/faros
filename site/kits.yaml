@@ -8,7 +8,7 @@ formulario:
   # Links dos formulários de entrega (Google Forms, conta farosscience). Vazio = caminho provisório
   # por issue. A página em inglês usa o form em português enquanto url_en estiver vazio.
   url_pt: "https://docs.google.com/forms/d/e/1FAIpQLScuZNvLfvKMv0CCQFn5MHkoXHsmAaGDPkToKBB0nac75F7h_A/viewform"
-  url_en: ""
+  url_en: "https://docs.google.com/forms/d/e/1FAIpQLSd1KlRHMFv2X0mH5H1nYX9YaOLNdpDJIucVFVTJjlHEouklpQ/viewform"
 
 kits:
   - id: RAM-06-A4
