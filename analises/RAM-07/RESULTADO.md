@@ -15,10 +15,12 @@ Afirmação em V0 até as auditorias externas.
 | M6, assortatividade | −0,039 | −0,020 | −0,024 a −0,016 | abaixo |
 
 Em palavras: comparado a grafos aleatórios com os mesmos graus, o Mathlib é
-**raso e largo** (metade da profundidade, quase quatro vezes a largura), cada
-arquivo depende transitivamente de **metade** dos arquivos, há **cinco vezes
-menos** imports redundantes no total, mas **quatro vezes mais** laços curtos
-a → b → c com a → c.
+**raso e largo** (cerca de um terço da profundidade, quase quatro vezes a
+largura), cada arquivo depende transitivamente de cerca de **metade** dos
+arquivos que dependeria nos nulos (1.073 contra 2.175, de 8.742), há **cinco
+vezes menos** imports redundantes no total, mas **quatro vezes mais** laços
+curtos a → b → c com a → c. Isso é afirmação em V0: ainda sem recomputação
+externa dos nulos.
 
 ## Execução e diagnósticos
 
@@ -31,8 +33,12 @@ a → b → c com a → c.
 - Diagnóstico de mistura: deslocamento da mediana dos 50 nulos de 10 × m, em
   desvios-padrão dos 1000: M1 0,24; M2 0,15; M3 0,46; M4 0,31; M5 0,32; M6 0,22.
   Todos abaixo do limite de 0,5, então a mistura não é declarada duvidosa.
-  **M3 ficou perto do limite.** Como as distâncias entre o real e os nulos são
-  de dezenas de desvios-padrão, isso não afeta a resposta.
+  **M3 ficou perto do limite.** Os 50 nulos de 10 × m deslocam as seis medianas
+  na mesma direção (todas para baixo), o que indica deriva; em M1, M3, M4 e M6 o
+  deslocamento vai na direção do valor real. Como o real fica a pelo menos 9
+  desvios-padrão dos nulos (M1 9,3; M2 21,9; M3 32; M4 69; M5 45; M6 9,0), isso
+  não muda a resposta. (Corrigido na revisão geral de 01/12/2026: o texto
+  anterior falava em "dezenas" de desvios-padrão para todas.)
 
 ## Antes de rodar (transparência)
 
@@ -61,5 +67,12 @@ não foram recomputados por ninguém de fora.
 - **Hipótese:** o excesso de laços curtos (M5) junto com poucos redundantes no
   total sugere que a redundância que existe é local (atalhos de um passo), não de
   longo alcance. Não foi testado.
-- A mistura em 10 × m segue sem verificação externa (RAM-11, A3); um nulo mal
-  misturado ficaria mais parecido com o real, o que tornaria o teste conservador.
+- A mistura em 10 × m segue sem verificação externa (RAM-11, A3). O diagnóstico
+  acima sugere que mais mistura aproxima os nulos do real em 4 das 6 métricas, ou
+  seja, o teste **não** é necessariamente conservador. O que sustenta o p é o
+  esquema de Besag–Clifford do pré-registro (cadeias que partem do mesmo x*),
+  válido mesmo sem mistura completa; o tamanho do efeito depende da mistura.
+- M3 é a métrica "confirmatória informada" do pré-registro (escolhida já
+  sabendo de RAM-06/RAM-11) e deve ser lida com esse peso menor.
+- `n_le` e `n_ge` em resultados.json são contagens sem o +1 do pré-registro; o
+  p já inclui o +1.

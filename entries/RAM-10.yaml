@@ -21,7 +21,8 @@ retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: Kirchner 1993, Statistical inevitability of Horton's laws and the apparent randomness of stream channel networks (Geology)
-    url: https://bibbase.org/network/publication/kirchner-statisticalinevitabilityofhortonslawsandtheapparentrandomnessofstreamchannelnetworks-1993
+    url: https://doi.org/10.1130/0091-7613(1993)021<0591:SIOHSL>2.3.CO;2
+    doi: 10.1130/0091-7613(1993)021<0591:SIOHSL>2.3.CO;2
     hospedagem: link
     conferida: false
 dados:
@@ -37,7 +38,7 @@ afirmacoes:
     texto: >-
       A forma de árvore e as leis de Horton surgem de quase qualquer processo
       hierárquico sem ciclos, inclusive aleatório.
-    evidencia: Hipótese do Teórico na primeira rodada, apoiada em Kirchner 1993; confirmada no Mathlib (RAM-06).
+    evidencia: Hipótese do Teórico na primeira rodada, apoiada em Kirchner 1993 (não conferido). Compatível com a RAM-06 A4 no escopo dela (2 medidas, 1 raiz, 1 nulo), o que não confirma a tese geral; a RAM-07 A1 achou 6 métricas em que o Mathlib difere do nulo.
     nivel: V0
     estado: registrada
     tentativa: T1

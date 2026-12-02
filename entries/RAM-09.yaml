@@ -22,7 +22,7 @@ fontes:
     url: https://arxiv.org/abs/2604.24797
     arxiv: "2604.24797"
     hospedagem: link
-    conferida: true
+    conferida: false
 dados: []
 ambiente: null
 afirmacoes:
@@ -32,7 +32,7 @@ afirmacoes:
       provas formais foi encontrada. O trabalho mais próximo, The Network
       Structure of Mathlib, mede graus e profundidade, não ramificação.
     evidencia: >-
-      Tentativa T1. Uma auditoria desta entrada confirmou que o resumo do
+      Tentativa T1. Uma auditoria desta entrada (feita pelo autor com agente na primeira rodada, não registrada como auditoria) confirmou que o resumo do
       arXiv 2604.24797 não menciona Horton nem Strahler, mas também não
       menciona "graus e profundidade"; essa parte vem da primeira rodada e não
       foi conferida.

@@ -24,7 +24,7 @@ retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: >-
-      The Network Structure of Mathlib (segundo a auditoria desta entrada, já
+      The Network Structure of Mathlib (segundo uma auditoria da primeira rodada, feita pelo autor com agente e não registrada como auditoria, já
       extraiu um grafo de cerca de 308 mil declarações e 7.563 módulos; a
       conferir antes de reaproveitar)
     url: https://arxiv.org/abs/2604.24797

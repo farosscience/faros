@@ -16,7 +16,9 @@ nota_de_estado: >-
   houver uma métrica que um nulo preservando os graus não reproduza. A
   candidata "tamanho do fecho", notada em RAM-06 T2, caiu: ver B1. Em
   30/11/2026, a T1 pré-registrada deu "sim" para as 6 métricas (A1, V0); faltam
-  auditorias externas.
+  auditorias externas. A pergunta fala em "provas formais", mas a análise usa o
+  grafo de imports entre arquivos (não entre provas), e o pré-registro usa p
+  bilateral com Holm, não o "intervalo de 95%" do texto da pergunta.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, modelo nulo]
 registrada_em: "2026-11-28"
@@ -24,12 +26,12 @@ retroativa: true
 enunciado_formal: null
 fontes: []
 dados:
-  - nome: Mathlib
-    url: https://github.com/leanprover-community/mathlib4
+  - nome: Mathlib (grafo de imports entre arquivos, o mesmo de RAM-06 T2), cópia derivada hospedada com atribuição (analises/RAM-06/LEIA-grafo.md)
+    url: https://github.com/zuimleo/faros/blob/main/analises/RAM-06/grafo.tsv
     licenca: Apache-2.0
-    hospedagem: link
-    versao: null
-    sha256: null
+    hospedagem: arquivado
+    versao: mathlib4 commit 02a839bc624a28155c9f37ede1e7945c955633f4
+    sha256: 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713
 ambiente: null
 afirmacoes:
   - id: A1
@@ -84,7 +86,8 @@ auditorias:
     resumo: >-
       Leu só o pré-registro e o grafo; recalculou as 6 métricas reais do zero.
       Não recomputou os nulos. Apontou que M2 muda muito com a outra leitura de
-      "nível". Não conta para o quórum.
+      "nível". Não conta para o quórum. A saída do agente não foi arquivada à
+      parte; o relato está na seção "Auditoria" do RESULTADO.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-07/RESULTADO.md
 relacionadas: [RAM-06, RAM-08, RAM-11]
 licenca: CC-BY-4.0
