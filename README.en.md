@@ -17,7 +17,7 @@ Maintained by Leonardo Zuim Cantero ([zuimleo](https://github.com/zuimleo)). Con
 | Level | Meaning |
 | --- | --- |
 | V0 recorded | Someone claimed it, with evidence attached |
-| V1 reproduced | A blind auditor recomputed the number from scratch (for a claim proved in Lean: a green build on GitHub plus one confirming reading vote) |
+| V1 reproduced | A blind auditor recomputed the number from scratch (for a claim proved in Lean: a green build on GitHub plus one valid confirming vote) |
 | V2 audited | A quorum of blind auditors (3 of 3, or 4 of 5) agrees the claim follows from the evidence |
 | V3 formal or replicated | With quorum: a Lean proof, or replication with new data by an independent group (link in the claim itself) |
 

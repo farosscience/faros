@@ -484,7 +484,7 @@
         "texto_votado": {
           "type": "string",
           "pattern": "^[0-9a-f]{7,40}$",
-          "description": "Commit em que a afirmação tinha o texto que o auditor recebeu (salvo indicação no resumo, o commit anterior ao registro da auditoria)."
+          "description": "Commit em que estava o texto da afirmação entregue ao auditor. No piloto, o texto entregue é a 'Afirmação auditada' do AUDITAR.md nesse commit (o anterior ao registro da auditoria), não o campo texto do YAML; outro arquivo deve ser indicado no resumo."
         },
         "operada_pelo_autor": {
           "type": "boolean"

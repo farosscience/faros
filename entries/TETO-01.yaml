@@ -122,10 +122,11 @@ afirmacoes:
 - id: A4
   texto: 'Depois da correção de viés, Madrid (curtose em excesso 6,76) ultrapassou o teto
     gaussiano; São Paulo (1,8) e Tóquio (0,85, abaixo do critério H4 de curtose em excesso > 1)
-    o ultrapassaram por margem mínima e conforme as convenções de arredondamento e janela.
+    também o ultrapassaram, mas conforme as convenções de arredondamento e janela.
     Compatível com a hipótese de que caudas pesadas quebram o teto, sem demonstrá-la.'
-  evidencia: 'Tentativa T1; analises/TETO-01/reexecucao/saida.txt (linhas H3 e H4) e
-    LEIA-ME_auditoria.md, seção 4. Afirmação empírica, não coberta pelo Lean. O pré-registro do
+  evidencia: 'Tentativa T1; analises/TETO-01/reexecucao/saida.txt (linhas H3 e H4; a H4 só
+    lista curtose em excesso > 1), reexecucao/resultados_retrospectivo.json (curtose de Tóquio)
+    e LEIA-ME_auditoria.md, seção 4. Afirmação empírica, não coberta pelo Lean. O pré-registro do
     Teorema 1 ainda não está no repositório (ver A2). Texto restringido na revisão geral de
     01/12/2026.'
   nivel: V0
@@ -157,7 +158,7 @@ tentativas:
     modelo: Claude (versão não registrada)
     provedor: Anthropic
     declarado: true
-  metodo: 'Testes retrospectivos dos Teoremas 1 e 2 com dados arquivados de mar–out/2026:
+  metodo: 'Testes retrospectivos dos Teoremas 1 e 2 com dados arquivados de fev–out/2026:
     hipóteses escritas em 22/10/2026 (Teorema 2, PDF na pasta) e 23/10/2026 (Teorema 1, H1 a
     H4; e-mail ainda fora do repositório), datadas por e-mail e refeitas do zero por um segundo programa em 26/10/2026. Reexecutado nas máquinas do GitHub em 30/11/2026: dados idênticos byte a byte e mesmos resultados (analises/TETO-01/reexecucao/LEIA.md).'
   resultado: 'Ver A2 a A4. Falhas registradas: Panamá; Singapura e Kuala Lumpur com R²
@@ -182,7 +183,7 @@ auditorias:
   cega: true
   operada_pelo_autor: false
   tipo: leitura_formal
-  auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor, na conta dele)
+  auditor: André Mendes (pessoa próxima do autor; nome publicado com autorização; operou o Gemini no computador do autor, na conta do próprio operador)
   agente:
     modelo: Gemini, rótulo na tela 'Neon', alto esforço
     provedor: Google

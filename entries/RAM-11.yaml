@@ -192,9 +192,10 @@ auditorias:
       número e recalculou a decisão. Uma mensagem neutra de continuação
       ("pode rodar agora") foi enviada na etapa 1, antes do contato com o
       resultado. Ressalvas: "10 × m basta" era forte demais; o KS com 100
-      contra 100 só reprova diferenças grandes. Redação corrigida (depois do
-      voto, a A2 perdeu a frase "o teste de mistura da T2 indica que 10 × m
-      tentativas bastam"). Na revisão geral de 01/12/2026 passou a cega: false
+      contra 100 só reprova diferenças grandes. Redação corrigida. O texto
+      entregue a AU3, AU4 e AU5 (a "Afirmação auditada" do AUDITAR.md) incluía
+      "o teste de mistura da T2 indica que 10 × m tentativas bastam", frase que
+      a A2 do YAML já não tinha; a A2 atual diz menos que o texto votado. Na revisão geral de 01/12/2026 passou a cega: false
       (conta do autor, com histórico dele) e deixou de votar.
     relatorio: https://github.com/zuimleo/faros/blob/main/analises/RAM-11/AU4/AUDITORIA-AU4.md
   - id: AU5

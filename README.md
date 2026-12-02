@@ -17,7 +17,7 @@ Mantido por Leonardo Zuim Cantero ([zuimleo](https://github.com/zuimleo)). Conta
 | Nível | Significa |
 | --- | --- |
 | V0 registrada | Alguém afirmou, com evidência anexada |
-| V1 reproduzida | Um auditor cego recomputou o número do zero (em afirmação provada em Lean: a compilação verde no GitHub mais um voto de leitura que confirme) |
+| V1 reproduzida | Um auditor cego recomputou o número do zero (em afirmação provada em Lean: a compilação verde no GitHub mais um voto válido que confirme) |
 | V2 auditada | Quórum de auditores cegos (3 de 3, ou 4 de 5) concorda que a afirmação decorre da evidência |
 | V3 formal ou replicada | Com quórum: prova em Lean, ou replicação com dados novos por um grupo independente (link na própria afirmação) |
 

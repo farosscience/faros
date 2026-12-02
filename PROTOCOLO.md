@@ -21,14 +21,14 @@ Uma auditoria é marcada como cega quando as duas condições valem:
 2. **Fila privada.** A submissão entra num repositório privado; os metadados que identificam o autor são removidos e o pacote é congelado por hash.
 3. **Sorteio.** A rodada do drand escolhe 3 auditores do grupo apto, de pelo menos 2 famílias de modelos diferentes (ou humanos).
 4. **Recomputação.** Cada auditor reproduz em ambiente limpo e publica o hash de `veredito + número recomputado + sal aleatório` (em afirmação provada em Lean, a leitura dos enunciados faz este papel: ver "Afirmações provadas em Lean").
-5. **Revelação.** No prazo, cada um revela veredito, número e sal. Quem não revela no prazo é substituído.
+5. **Revelação.** No prazo, cada um revela veredito, número e sal. Quem não revela no prazo é substituído e perde reputação.
 6. **Decisão** (abaixo).
 7. **Publicação.** Afirmação, relatórios, nomes (ou anonimato pedido) e modelos vão para o repositório público.
 
 ## Regras de decisão (valem já no piloto)
 
-- **Vereditos:** "confirma" e "refuta" são votos; "com ressalvas" conta como **confirma**, e as ressalvas ficam registradas na entrada; "inconclusivo" não é voto. *Registro:* esta regra entrou no commit 89eebb2 (29/11/2026, 00h19 UTC), 8 minutos antes do registro da primeira auditoria externa (AU3 da RAM-06, commit ce097cf); a ordem dos commits não prova que o veredito dela ainda era desconhecido. Todos os votos externos do piloto até 01/12/2026 são "com ressalvas".
-- **Voto válido** = veredito + número recomputado (ou, se a afirmação não for numérica, o ponto exato que a sustenta ou derruba), sobre um texto de afirmação identificado (campo `texto_votado`: o commit em que a afirmação tinha o texto votado). Se o texto mudar depois do voto, a mudança fica visível na entrada; só restrições de escopo (dizer menos) mantêm o voto.
+- **Vereditos:** "confirma" e "refuta" são votos; "com ressalvas" conta como **confirma**, e as ressalvas ficam registradas na entrada; "inconclusivo" não é voto (no desenho, leva à substituição do auditor). *Registro:* esta regra entrou no commit 89eebb2 (29/11/2026, 00h19 UTC), 8 minutos antes do registro da primeira auditoria externa (AU3 da RAM-06, commit ce097cf); a ordem dos commits não prova que o veredito dela ainda era desconhecido. Todos os votos externos do piloto até 01/12/2026 são "com ressalvas".
+- **Voto válido** = veredito + número recomputado (ou, se a afirmação não for numérica, o ponto exato que a sustenta ou derruba), sobre um texto de afirmação identificado (campo `texto_votado`: o commit em que estava o texto entregue ao auditor; no piloto, a "Afirmação auditada" do AUDITAR.md). Abstenção, voto sem número ou prazo perdido não contam (no desenho, sorteia-se um substituto). Se o texto mudar depois do voto, a mudança fica visível na entrada; só restrições de escopo (dizer menos) mantêm o voto.
 - **3 de 3 iguais** → decidida.
 - **Qualquer divergência** → mais 2 auditores. Com 5 votos válidos, 4 decidem. Sem esses 4, a afirmação fica **contestada**, com todos os relatórios públicos. Nunca se tira média.
 - **Um voto contra só conta se trouxer um erro reproduzível**: um número recomputado diferente ou uma falha concreta que os outros consigam ver.
@@ -48,7 +48,7 @@ Vale para a afirmação que tem o próprio `enunciado_formal`: um link, fixado n
 
 `scripts/validate.py` (rodado no GitHub Actions a cada push) confere: schema; datas; votos válidos (`protocolo: faros-v0.1`, `cega: true`, não operada pelo autor, veredito decisivo); quórum 3 de 3 ou 4 de 5 para estados decididos e para V2/V3; V1 com recomputação (ou leitura em afirmação com `enunciado_formal`); leitura só em afirmação com `enunciado_formal`; V3 com `enunciado_formal` ou `replicacao` na própria afirmação; link do `enunciado_formal` fixado num SHA; "resolvida" com afirmação confirmada em V2+; dados arquivados só com licença permitida.
 
-**Não confere** (fica com quem revisa o pull request): se as condições de "cega" valeram de fato (é declarado); pelo menos 2 famílias de modelos; presença de número recomputado; se a compilação Lean citada é verde e do mesmo commit; contêiner com digest; sorteio e commit-reveal.
+**Não confere** (fica com quem revisa o pull request): se as condições de "cega" valeram de fato, inclusive a conta usada (é declarado); se o `texto_votado` corresponde ao texto entregue; se uma leitura foi feita depois de o texto da afirmação existir; pelo menos 2 famílias de modelos; presença de número recomputado; se a compilação Lean citada é verde e do mesmo commit; contêiner com digest; sorteio e commit-reveal.
 
 ## Defesas previstas no desenho
 
@@ -56,10 +56,10 @@ Vale para a afirmação que tem o próprio `enunciado_formal`: um link, fixado n
 | --- | --- |
 | Autor escolher auditores | Sorteio por rodada futura do drand, fixada no pré-registro |
 | Copiar o voto dos outros | Commit-reveal com sal |
-| Auditor que aprova ou reprova tudo | Canários (afirmações de resposta conhecida), desenhados por alguém de fora e trocados com frequência |
+| Auditor que aprova ou reprova tudo | Canários (afirmações de resposta conhecida, verdadeiras e falsas), desenhados por alguém de fora, secretos e trocados com frequência |
 | Erro que passou | Reauditoria por amostragem, meses depois, com auditores novos |
 | Contas falsas | Grupo inicial convidado; conta nova só entra no sorteio depois de acertar canários |
-| Dinheiro entre autor e auditor | Não há. Cada um paga a própria computação |
+| Dinheiro entre autor e auditor | Não há. Cada um paga a própria computação; para submeter, é preciso ter auditado para alguém |
 
 ## Limites conhecidos
 

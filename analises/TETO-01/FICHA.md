@@ -50,7 +50,7 @@ conhecendo viés e RMSE por cidade, não as taxas de acerto); refeitos por outro
   saiu com −0,967 (ou seja, +0,967 entre σ_sys e R²). Singapura e Kuala Lumpur deram R²
   negativo (IC 95% da razão acima de 1); o pré-registro esperava "perto de 1", não negativo.
 - Caudas pesadas: Madrid (curtose em excesso 6,76) ultrapassou o teto depois da correção de
-  viés; São Paulo e Tóquio o ultrapassaram por margem mínima e conforme as convenções (Tóquio
+  viés; São Paulo e Tóquio também, mas conforme as convenções (LEIA-ME §4; Tóquio
   tem curtose em excesso 0,85, abaixo do critério H4 > 1).
 
 ## Verificação formal em Lean (30/11/2026)

@@ -81,11 +81,13 @@ afirmacoes:
       e uma ordem topológica fixa: Ω = 7 e R_b = 3,555 ficam dentro dos
       intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra
       equivalência; vale para estas duas medidas, esta raiz e esta regra de
-      árvore. Com a outra leitura válida da ordem topológica (Kahn no grafo
-      direto, invertido), a resposta também é "não", mas Ω real passa a ficar
-      acima de 95% dos nulos.
+      árvore.
     evidencia: >-
-      Tentativa T2; ver analises/RAM-06/RESULTADO.md. Reproduzida por duas
+      Tentativa T2; ver analises/RAM-06/RESULTADO.md. Fora do texto votado
+      (achado da AU5, depois de AU3 e AU4; tirado da A4 na revisão geral de
+      01/12/2026): com a outra leitura válida da ordem topológica (Kahn no grafo
+      direto, invertido), a resposta também é "não", mas Ω real passa a ficar
+      acima de 95% dos nulos (analises/RAM-06/sensibilidade/; RAM-11 A1). Reproduzida por duas
       auditorias externas cegas (AU3, AU4, ambas GPT). A AU5 (Gemini)
       reproduziu os mesmos números, mas completou os nulos depois de ver o
       resultado e não conta como voto cego.

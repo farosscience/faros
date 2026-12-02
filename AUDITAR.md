@@ -48,7 +48,7 @@ AMBIGUIDADES:
 ```text
 Agora anexo o resultado do autor (RESULTADO.md). Compare número por número com os seus, explique cada diferença (erro do autor, erro seu, ambiguidade do pré-registro ou aleatoriedade) e aponte qualquer erro ou exagero do autor.
 
-Afirmação auditada (texto da A4 em entries/RAM-06.yaml): "Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib (commit 02a839bc, raiz NumberTheory.LSeries.ZetaZeros) e 100 grafos nulos que preservam os graus e uma ordem topológica fixa: Ω = 7 e R_b = 3,555 ficam dentro dos intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra equivalência; vale para estas duas medidas, esta raiz e esta regra de árvore."
+Afirmação auditada (texto da A4 em entries/RAM-06.yaml): "Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib (commit 02a839bc, raiz NumberTheory.LSeries.ZetaZeros) e 100 grafos nulos que preservam os graus e uma ordem topológica fixa: Ω = 7 e R_b = 3,555 ficam dentro dos intervalos de 97,5% dos nulos. Resposta: não. Isso não demonstra equivalência; vale para estas duas medidas, esta raiz e esta regra de árvore." (Até 01/12/2026 este roteiro trazia uma versão mais forte: "o Mathlib não difere dos nulos que preservam graus em Ω nem em R_b".)
 
 Responda exatamente neste formato:
 
