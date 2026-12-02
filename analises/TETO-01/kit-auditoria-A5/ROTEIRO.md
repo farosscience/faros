@@ -11,8 +11,9 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
 
 ## Para o voto contar como cego
 
-- Use a **sua própria conta** (não a do autor), numa **conversa nova**; de preferência chat
-  temporário ou anônimo, sem memória nem personalização.
+- Use a **sua própria conta** (não a do autor), numa **conversa nova, não temporária**: chat
+  temporário costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.
+  De preferência, com a memória e a personalização desligadas.
 - Não fale do projeto com o agente antes. Desligue busca na web, ferramentas e execução de
   código, se houver essas opções.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
@@ -23,10 +24,13 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
    conteúdo de `TETO01-A5-Texto-1-para-colar.txt`. Espere a resposta inteira. Se o agente
    parar no meio, mande só "continue".
 2. **Etapa 2, na mesma conversa:** cole o conteúdo de `TETO01-A5-Texto-2-para-colar.txt`.
-3. **No fim:** compartilhe a conversa e entregue o link (sem link que abra, a entrega não conta;
-   ver "Como uma entrega é registrada" no AUDITAR.md), o nome do modelo
-   e do modo que aparecem na tela, em que conta rodou, se usou chat temporário, e se quer ser
-   creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/farosscience/faros/issues/new).
+3. **No fim:** use o botão de compartilhar da conversa, copie o link e preencha o **formulário da
+   página do kit** no site (https://farosscience.github.io/faros/kit/TETO-01-A5/; não precisa de
+   conta). Sem link que abra, a entrega não conta (ver "Como uma entrega é registrada" no
+   AUDITAR.md). O formulário pede o modelo e o modo que aparecem na tela, se rodou na sua conta
+   numa conversa nova, se você conhece o autor e como quer ser creditado. Quem preferir pode, em
+   vez do formulário, [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as
+   mesmas informações.
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 

@@ -17,8 +17,8 @@ kits:
     tempo: {pt: "30 a 60 min (estimativa, não medida)", en: "30 to 60 min (estimate, not measured)"}
     python: true
     requisito:
-      pt: "um assistente que execute código Python e aguente a tarefa inteira na mesma conversa: ele escreve o código, monta o grafo e gera 100 grafos aleatórios. Já completaram esta etapa: ChatGPT (GPT-6.2 e GPT-6 Astra Pro, em 2 auditorias). Já travou: Gemini (parou em 2 dos 100 por limite de execução). No app do Claude, ainda não foi testada."
-      en: "an assistant that runs Python code and can carry the whole task in one conversation: it writes the code, builds the graph and generates 100 random graphs. Completed this step so far: ChatGPT (GPT-6.2 and GPT-6 Astra Pro, in 2 audits). Got stuck: Gemini (stopped at 2 of the 100 because of an execution limit). Not yet tested in the Claude app."
+      pt: "um assistente que execute código Python e aguente a tarefa inteira na mesma conversa: ele escreve o código, monta o grafo e gera 100 grafos aleatórios. Já completaram esta etapa: ChatGPT (GPT-6.2 e GPT-6 Astra Pro, em 2 auditorias). Também foi do começo ao fim no ChatGPT gratuito (GPT-6), num iPhone com Safari e com os anexos aceitos, num ensaio do autor em 02/12/2026 (ensaio, não vota). Já travou: Gemini (parou em 2 dos 100 por limite de execução). No app do Claude, ainda não foi testada."
+      en: "an assistant that runs Python code and can carry the whole task in one conversation: it writes the code, builds the graph and generates 100 random graphs. Completed this step so far: ChatGPT (GPT-6.2 and GPT-6 Astra Pro, in 2 audits). It also ran from start to finish on free ChatGPT (GPT-6), on an iPhone with Safari, with the attachments accepted, in a rehearsal by the author on 2 Dec 2026 (a rehearsal, not a vote). Got stuck: Gemini (stopped at 2 of the 100 because of an execution limit). Not yet tested in the Claude app."
     roteiro: AUDITAR.md#ram-06-tentativa-t2-caminho-sem-internet
     etapa1:
       arquivos:
@@ -32,6 +32,9 @@ kits:
     voto:
       pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 chegou aos 100 nulos antes de você colar o Texto 2."
       en: "The vote is the verdict of step 2 and counts only if step 1 reached the 100 nulls before you pasted Text 2."
+    cego_extra:
+      pt: "Se você já fez a auditoria da RAM-11 (ou abriu a etapa 2 dela), o seu voto aqui não conta: a etapa 2 da RAM-11 mostra números do resultado desta. Pode rodar o kit e a auditoria fica registrada, mas não vota. Se quer fazer as duas, comece por esta."
+      en: "If you have already done the RAM-11 audit (or opened its step 2), your vote here does not count: RAM-11's step 2 shows numbers from this result. You can still run the kit and the audit is recorded, but it does not vote. If you want to do both, start with this one."
     aviso:
       pt: "Os 100 nulos podem não caber no limite de execução de alguns assistentes (numa auditoria anterior, o Gemini parou em 2). Se a etapa 1 não terminar, a auditoria fica registrada, mas não vota."
       en: "The 100 nulls may not fit the execution limit of some assistants (in an earlier audit, Gemini stopped at 2). If step 1 does not finish, the audit is recorded but does not vote."
@@ -59,8 +62,8 @@ kits:
       pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 terminou pelo menos 1 cadeia (a resposta da etapa 1 traz uma linha \"CADEIA i=...\" para cada cadeia que terminou; quem confere é o projeto, não você). No fim, peça ao assistente os arquivos auditoria.py e resultados.json: eles costumam ficar na conversa compartilhada; se não ficarem, cole o conteúdo deles no primeiro campo do formulário, junto com o link. Sem link da conversa que abra, a entrega não conta."
       en: "The vote is the verdict of step 2 and counts only if step 1 finished at least 1 chain (the step 1 answer has a \"CADEIA i=...\" line for each finished chain; the project checks this, not you). At the end, ask the assistant for the auditoria.py and resultados.json files: they usually stay in the shared chat; if they do not, paste their contents into the form's first field, along with the link. Without a chat link that opens, the submission does not count."
     cego_extra:
-      pt: "Não abra a página nem os arquivos do kit da RAM-06 antes de terminar: o resultado dela inclui números que você vai calcular aqui."
-      en: "Do not open the RAM-06 kit page or files before you finish: its result includes numbers you will compute here."
+      pt: "Se ainda não fez a RAM-06, não abra a página nem os arquivos do kit dela antes de terminar esta: o resultado dela traz números que você vai calcular aqui. Se já fez a RAM-06, pode fazer esta e o voto conta: o que decide aqui são as cadeias que o seu assistente sorteia na hora, e essas você não viu; os números do grafo real que você já viu servem só de conferência. Diga no formulário que já fez a RAM-06."
+      en: "If you have not done RAM-06 yet, do not open its kit page or files before you finish this one: its result has numbers you will compute here. If you have already done RAM-06, you can do this one and your vote counts: what decides here are the chains your assistant draws on the spot, which you have not seen; the real-graph numbers you already saw only serve as a cross-check. Say in the form that you already did RAM-06."
     aviso:
       pt: "Na etapa 1, os pré-registros vêm sem os números do autor (os trechos tirados estão marcados [RETIRADO]). Os textos integrais entram na etapa 2, e o assistente confere que só aquilo foi tirado."
       en: "In step 1, the pre-registrations come without the author's numbers (the removed passages are marked [RETIRADO], Portuguese for 'removed'). The full texts come in step 2, and the assistant checks that only those passages were removed."

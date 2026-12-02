@@ -14,14 +14,21 @@ feita com eles não vota na A4.
 
 ## Para o voto contar como cego
 
-- Use a **sua própria conta** (não a do autor), numa **conversa nova**; de preferência chat
-  temporário ou anônimo, sem memória nem personalização.
+- Use a **sua própria conta** (não a do autor), numa **conversa nova, não temporária**: chat
+  temporário costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.
+  De preferência, com a memória e a personalização desligadas.
 - Não fale do projeto com o agente antes. Desligue a busca na web, se houver a opção; a execução
   de código precisa ficar **ligada**.
 - O **número decisivo sai na etapa 1**: o grafo real e as cadeias sorteadas, com todos os dígitos,
   **antes** de o agente ver qualquer resultado do autor. Não mande a etapa 2 antes de a etapa 1
   terminar. O que for completado depois de ver o resultado fica registrado, mas não vota.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
+- **Se você já fez a auditoria da RAM-06** (regra de 02/12/2026): pode fazer esta e o voto conta.
+  O que decide aqui são as cadeias que o seu assistente sorteia na hora, e essas você não viu. Os
+  números do grafo real que você viu na RAM-06 (Ω, R_b, N_k, fecho, número de arestas) servem só
+  de conferência. Diga no formulário que já fez a RAM-06. O inverso não vale: quem faz esta
+  primeiro não vota depois na RAM-06, porque a etapa 2 daqui mostra números do resultado dela.
+  Se ainda não fez nenhuma das duas, **não abra o kit da RAM-06 antes de terminar esta**.
 
 Na etapa 1 o agente recebe os pré-registros **sem os números do autor**: os valores do grafo real
 (Ω, R_b, m) e os resultados de tentativas anteriores foram retirados e marcados [RETIRADO: ...]
@@ -64,11 +71,15 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
 2. **Etapa 2, na mesma conversa:** anexe `RAM11-T3-4-tabela-T3.csv`,
    `RAM11-T3-5-RESULTADO-T3.md`, `RAM11-T3-6-PREREGISTRO-T3-integral.md` e
    `RAM11-T3-7-PREREGISTRO-T1-integral.md`, e cole o conteúdo de `RAM11-T3-Texto-2-para-colar.txt`.
-3. **No fim:** compartilhe a conversa e entregue o link (sem link que abra, a entrega não conta;
-   ver "Como uma entrega é registrada" no AUDITAR.md), junto com os
-   arquivos `auditoria.py` e `resultados.json` gerados pelo agente, o nome do modelo e do modo que
-   aparecem na tela, em que conta rodou, se usou chat temporário, se você conhece o autor e se
-   quer ser creditado com nome ou anônimo. Também pode [abrir uma issue](https://github.com/farosscience/faros/issues/new).
+3. **No fim:** use o botão de compartilhar da conversa, copie o link e preencha o **formulário da
+   página do kit** no site (https://farosscience.github.io/faros/kit/RAM-11-A4/; não precisa de
+   conta). Sem link que abra, a entrega não conta (ver "Como uma entrega é registrada" no
+   AUDITAR.md). Peça ao agente os arquivos `auditoria.py` e `resultados.json`; se não aparecerem
+   na conversa compartilhada, cole o conteúdo deles no primeiro campo, junto com o link. O
+   formulário pede o modelo e o modo que aparecem na tela, se rodou na sua conta numa conversa
+   nova, se você conhece o autor e como quer ser creditado; diga também se já tinha feito a
+   auditoria da RAM-06. Quem preferir pode, em vez do formulário,
+   [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as mesmas informações.
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 

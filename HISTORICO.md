@@ -76,3 +76,10 @@ O kit `analises/RAM-11/kit-auditoria-T3/` entregava na etapa 1 os pré-registros
 - Textos 1 e 2, `ROTEIRO.md`, `SHA256SUMS`, `AUDITAR.md` e `site/kits.yaml` atualizados. Nas versões da etapa 1, os dois links do Actions apontam para `farosscience/faros`. Os registros congelados (`estabilizacao/PREREGISTRO.md`, `RESULTADO.md` e as cópias no kit) não mudaram.
 - O `texto_votado` das auditorias da A4 passa a ser o commit desta versão do kit. Os resultados e a afirmação A4 não mudaram.
 
+
+## RESULTADO da RAM-06 com nota de estado e regra entre RAM-06 e RAM-11 (02/12/2026)
+
+- **Ensaio do autor (não vota):** em 02/12/2026 o autor rodou o kit da RAM-06 no ChatGPT gratuito (GPT-6), num iPhone com Safari, do começo ao fim, com os anexos aceitos. Não é auditoria, não entra em `AUDITORES.md` nem conta como voto. O ensaio mostrou o problema abaixo.
+- **`analises/RAM-06/RESULTADO.md`** (o arquivo da etapa 2 do kit) ainda falava em "três auditorias externas cegas", "V2" e pergunta "resolvida", o que contradizia o estado desde a revisão geral de 01/12/2026 (aberta; A4 em V1, 2 de 3; AU5 não é cega). Ganhou no topo uma nota datada com o estado atual e as limitações (sensibilidade à ordem topológica, leituras A e B com 0% e 95% dos nulos abaixo do Ω real, ponteiro para a RAM-11; poder não estimado; "resolvida" = pelo critério pré-registrado). O texto antigo ficou, com os trechos superados marcados [SUPERADO]. O texto votado da A4 e os Textos 1 e 2 do kit não mudaram. Os votos AU3 e AU4 foram dados sobre a versão anterior do arquivo (o histórico do git a guarda).
+- **Regra entre RAM-06 e RAM-11:** quem já fez a RAM-06 pode auditar a RAM-11 (T3) e o voto conta, declarando isso na entrega; quem fez a RAM-11 primeiro não vota na RAM-06. Escrita no `AUDITAR.md`, nos `ROTEIRO.md`, no site e no formulário.
+- **ROTEIROs da A5 da TETO-01 e da T3 da RAM-11:** "de preferência chat temporário" trocado por "conversa nova, não temporária"; entrega pelo formulário do site, issue só como alternativa. Os `ROTEIRO.md` não estão no `SHA256SUMS`; os arquivos e textos entregues ao agente não mudaram.

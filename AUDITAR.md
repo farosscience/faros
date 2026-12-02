@@ -5,13 +5,18 @@ Qualquer pessoa pode auditar, mesmo sem saber programar: basta ter um assistente
 A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agente refaz o trabalho sem ver o resultado do autor; só na segunda ele compara.
 
 **Para o voto contar como cego** (ver [PROTOCOLO](PROTOCOLO.md)):
-- use uma conversa nova, na **sua** conta (não na do autor), sem falar do projeto antes;
+- use uma conversa nova, **não temporária** (chat temporário costuma não gerar link, e sem link a entrega não conta), na **sua** conta (não na do autor), sem falar do projeto antes;
 - a etapa 1 precisa chegar ao número decisivo (por exemplo, os nulos) **antes** da etapa 2. Se o limite de execução não deixar, informe o que conseguiu e pare: o que for completado depois de ver o resultado fica registrado, mas não vota;
 - diga, ao entregar, quem operou o agente, se conhece o autor e em que conta rodou. Conhecer o autor não impede a auditoria; só precisa estar declarado.
 
-**Onde há auditoria aberta agora (02/12/2026):** RAM-06 precisa de uma terceira recomputação cega (roteiro abaixo). RAM-11: a resposta passou a ser a da T3 (afirmação A4, V0), que precisa de 3 recomputações cegas; kit em `analises/RAM-11/kit-auditoria-T3/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O roteiro da T1/T2 da RAM-11, mais abaixo, continua valendo para a A2, que é só apoio. RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (siga o `ROTEIRO.md` de lá; peça os arquivos por issue para não abrir a pasta da análise). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
+**RAM-06 e RAM-11: em que ordem** (regra de 02/12/2026). As duas usam o mesmo grafo, e cada uma mostra, na etapa 2, números que a outra calcula às cegas na etapa 1.
+- **Já fez a RAM-06? Pode fazer a RAM-11 (kit da T3), e o voto conta.** O que decide a T3 são as cadeias que o seu assistente sorteia na hora, e essas você não viu. Os números do grafo real que você já viu na RAM-06 (Ω, R_b, N_k, fecho, número de arestas) servem só de conferência. Diga ao entregar que já fez a RAM-06; o registro anota isso.
+- **Já fez a RAM-11 (ou abriu a etapa 2 dela)? Então não vota na RAM-06.** A etapa 2 da RAM-11 mostra números do resultado da RAM-06, e na RAM-06 esses números são justamente o que decide. Você pode rodar o kit da RAM-06, e a auditoria fica registrada, mas não conta como voto.
+- Se ainda não fez nenhuma das duas e quer fazer as duas, comece pela RAM-06.
 
-**Para entregar:** use o formulário da página do kit em https://farosscience.github.io/faros/ (sem conta) ou [abra uma issue](https://github.com/farosscience/faros/issues/new), com o **link da conversa compartilhada** e as informações acima. Sem link que abra, a entrega não conta (ver abaixo).
+**Onde há auditoria aberta agora (02/12/2026):** RAM-06 precisa de uma terceira recomputação cega (roteiro abaixo). RAM-11: a resposta passou a ser a da T3 (afirmação A4, V0), que precisa de 3 recomputações cegas; kit em `analises/RAM-11/kit-auditoria-T3/` (baixe os arquivos pela página do kit no site, sem abrir a pasta da análise; o `ROTEIRO.md` de lá é para quem aplica). O roteiro da T1/T2 da RAM-11, mais abaixo, continua valendo para a A2, que é só apoio. RAM-07: tarefa T1 do [START-HERE](START-HERE.md); peça os arquivos por issue. TETO-01 A5 (parte formal, leitura do Lean, sem programar): kit em `analises/TETO-01/kit-auditoria-A5/` (baixe os arquivos pela página do kit no site, sem abrir a pasta da análise; o `ROTEIRO.md` de lá é para quem aplica). O kit em `analises/TETO-01/kit-auditoria-A1/` é da A1, e uma leitura feita com ele não vota na A5.
+
+**Para entregar:** use o formulário da página do kit em https://farosscience.github.io/faros/ (não precisa de conta), com o **link da conversa compartilhada** e as informações acima. Quem preferir pode, em vez do formulário, [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as mesmas informações. Sem link que abra, a entrega não conta (ver abaixo).
 
 ## Como uma entrega é registrada
 
@@ -25,6 +30,8 @@ Regra em vigor desde 02/12/2026; vale para toda entrega, pelo formulário, por i
 Auditorias registradas antes desta regra ficam como estão; cada uma diz, no resumo, o que foi entregue.
 
 ## RAM-06, tentativa T2 (caminho sem internet)
+
+Se você já fez a auditoria da RAM-11 (ou abriu a etapa 2 dela), o seu voto aqui não conta: ver "RAM-06 e RAM-11: em que ordem", acima.
 
 **Etapa 1.** Abra uma conversa nova, anexe [`analises/RAM-06/PREREGISTRO.md`](analises/RAM-06/PREREGISTRO.md) e [`analises/RAM-06/grafo.tsv`](analises/RAM-06/grafo.tsv), cole o texto abaixo e envie:
 
@@ -69,7 +76,7 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** Compartilhe a conversa, copie o link (obrigatório; ver "Como uma entrega é registrada") e [abra uma issue](https://github.com/farosscience/faros/issues/new), dizendo quem operou o agente, se essa pessoa conhece o autor e em que conta rodou. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
+**Depois.** Compartilhe a conversa, copie o link (obrigatório; ver "Como uma entrega é registrada") e preencha o formulário da página do kit (https://farosscience.github.io/faros/kit/RAM-06-A4/), dizendo quem operou o agente, se essa pessoa conhece o autor, em que conta rodou e se já tinha feito a RAM-11 (nesse caso o voto não conta; ver "RAM-06 e RAM-11: em que ordem"). Quem preferir pode [abrir uma issue](https://github.com/farosscience/faros/issues/new) no lugar do formulário. A auditoria entra na entrada como `protocolo: faros-v0.1`, com `operada_pelo_autor: false`.
 
 Este caminho confere o método e as contas, mas não a leitura dos arquivos do Mathlib. Quem tiver um agente com internet pode, em vez disso, baixar o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4` e refazer também a etapa "Construção do grafo G".
 
@@ -80,7 +87,7 @@ Este caminho confere o método e as contas, mas não a leitura dos arquivos do M
 - **Etapa 1 (às cegas):** anexe `RAM11-T3-1-PREREGISTRO-T3-etapa1.md`, `RAM11-T3-2-PREREGISTRO-T1-etapa1.md` (os pré-registros sem os números do autor, que o agente calcula às cegas) e [`analises/RAM-06/grafo.tsv`](analises/RAM-06/grafo.tsv), e cole `RAM11-T3-Texto-1-para-colar.txt`. O agente refaz o grafo real e até 3 cadeias do conjunto L até 5 × m, sorteadas por ele com `random.SystemRandom`. Esses números são o número decisivo e saem antes de ele ver qualquer resultado do autor.
 - **Etapa 2 (mesma conversa):** anexe `RAM11-T3-4-tabela-T3.csv` (as 600 cadeias), `RAM11-T3-5-RESULTADO-T3.md` e os dois pré-registros integrais (`-6-` e `-7-`), e cole `RAM11-T3-Texto-2-para-colar.txt`. O agente compara as cadeias, recalcula os 36 testes, o k\* e a regra a partir da tabela, avalia a limitação conhecida (as partidas opostas não eram extremas em R_b) e aponta exageros.
 
-O voto é o veredito da etapa 2. Só é cego se rodou na conta do próprio auditor, numa conversa nova, com as cadeias da etapa 1 entregues antes da etapa 2. Ao entregar, diga quem operou, se conhece o autor e em que conta rodou.
+O voto é o veredito da etapa 2. Só é cego se rodou na conta do próprio auditor, numa conversa nova (não temporária), com as cadeias da etapa 1 entregues antes da etapa 2. Quem já fez a RAM-06 pode votar aqui (ver "RAM-06 e RAM-11: em que ordem"). Entregue pelo formulário da página do kit (https://farosscience.github.io/faros/kit/RAM-11-A4/) ou, se preferir, por issue, dizendo quem operou, se conhece o autor, em que conta rodou e se já tinha feito a RAM-06.
 
 Afirmação auditada: o texto da A4 que está no `RAM11-T3-Texto-2-para-colar.txt` (igual ao de `entries/RAM-11.yaml` em 02/12/2026).
 
@@ -132,4 +139,4 @@ ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 ```
 
-**Depois.** [Abra uma issue](https://github.com/farosscience/faros/issues/new) com o link da conversa compartilhada (obrigatório; ver "Como uma entrega é registrada"), dizendo quem operou, se conhece o autor e em que conta rodou.
+**Depois.** Entregue o link da conversa compartilhada (obrigatório; ver "Como uma entrega é registrada") pelo formulário do site ou, se preferir, [por issue](https://github.com/farosscience/faros/issues/new), dizendo quem operou, se conhece o autor e em que conta rodou.

@@ -1,6 +1,20 @@
 # Resultado: RAM-06, tentativa T2
 
-**Resposta pelo critério pré-registrado: não.** Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib, para a raiz escolhida, e os grafos nulos que preservam os graus e uma ordem topológica fixa. Isso não demonstra equivalência entre os grafos nem ausência de organização no Mathlib: vale para estas duas medidas, esta raiz e esta regra de árvore. Afirmação em **V2**, confirmada por três auditorias externas cegas, de duas famílias de modelos; a pergunta RAM-06 está **resolvida** neste escopo. O piloto usou procedimento simplificado: auditores convidados pelo autor, sem sorteio por drand nem commit-reveal formal.
+> **Nota de 02/12/2026: estado atual.** O texto abaixo da linha é o registro de 28/11 a 01/12/2026 e fica como estava; os trechos superados estão marcados com [SUPERADO], sem apagar nada. Onde a nota e o texto abaixo divergirem, vale a nota.
+>
+> - **A pergunta RAM-06 está aberta**, não resolvida. A afirmação A4 está em **V1**, em auditoria, com **2 de 3 votos cegos** válidos (AU3 e AU4, ambas com GPT, ambas "com ressalvas"). Falta uma terceira recomputação cega.
+> - **A AU5 não conta como voto cego.** Ela completou os nulos (o número decisivo) depois de ver este resultado, na conta Gemini do autor; saiu do quórum na revisão geral de 01/12/2026. Por isso estão superadas, abaixo, as frases que falam em "três auditorias externas cegas", em "V2" e em pergunta "resolvida".
+> - **"Resolvida", se a A4 chegar lá, quer dizer resolvida pelo critério pré-registrado**: estas duas medidas (Ω e R_b), esta raiz, esta regra de árvore e este nulo, que preserva os graus e uma ordem topológica fixa. Não resolve a questão científica geral (se o grafo de imports do Mathlib se ramifica como rios, árvores ou outro sistema), e "não" quer dizer "não detectado", não "igual".
+>
+> Limitações que valem para qualquer voto:
+>
+> - **Sensibilidade à ordem topológica.** O pré-registro admite duas leituras válidas da ordem fixa. Na leitura A (a usada no resultado), 0% dos nulos ficam abaixo do Ω real; na leitura B, 95%. A resposta pelo critério é "não" nas duas, mas a posição do Mathlib na distribuição nula vai de um extremo ao outro (seção "Sensibilidade à ordem topológica", abaixo). Se o resultado vale para nulos sem ordem fixa é a pergunta [RAM-11](../../entries/RAM-11.yaml), criada para isso.
+> - **Poder estatístico não estimado.** Ω é discreto e o intervalo dos nulos é [7, 8]: só Ω ≤ 6 ou Ω ≥ 9 rejeitaria. Não se mediu com que probabilidade o teste detectaria uma diferença real.
+> - 100 nulos, uma raiz e uma regra de árvore (ressalvas abaixo).
+
+---
+
+**Resposta pelo critério pré-registrado: não.** Pelo critério pré-registrado, não foi detectada diferença em Ω ou em R_b entre a árvore BFS do Mathlib, para a raiz escolhida, e os grafos nulos que preservam os graus e uma ordem topológica fixa. Isso não demonstra equivalência entre os grafos nem ausência de organização no Mathlib: vale para estas duas medidas, esta raiz e esta regra de árvore. [SUPERADO em 01/12/2026; ver a nota no topo] Afirmação em **V2**, confirmada por três auditorias externas cegas, de duas famílias de modelos; a pergunta RAM-06 está **resolvida** neste escopo. O piloto usou procedimento simplificado: auditores convidados pelo autor, sem sorteio por drand nem commit-reveal formal.
 
 - Método: [PREREGISTRO.md](PREREGISTRO.md), publicado antes do cálculo (commit `af7517d`).
 - Código: [medir.py](medir.py). Para reproduzir: `python medir.py CAMINHO_DO_MATHLIB4`, com o Mathlib no commit `02a839bc624a28155c9f37ede1e7945c955633f4`.
@@ -57,11 +71,11 @@ Trocando apenas `rng.randrange` (duas chamadas) por `rng.sample(range(m), 2)` em
 | AU2 | o autor | Claude Opus 5.5 | com ressalvas | não (operada pelo autor) |
 | AU3 | Clara Garcia, amiga do autor | GPT-6.2 (OpenAI) | com ressalvas | sim |
 | AU4 | Guilherme Cavalini, amigo do autor | GPT-6 (OpenAI) | com ressalvas | sim |
-| AU5 | pessoa próxima do autor, sem conhecimento do projeto, na conta Gemini do autor | Gemini (Google) | com ressalvas | sim, com ressalva de procedimento |
+| AU5 | pessoa próxima do autor, sem conhecimento do projeto, na conta Gemini do autor | Gemini (Google) | com ressalvas | sim, com ressalva de procedimento [SUPERADO: não conta como voto cego desde 01/12/2026] |
 
 Detalhes em [AUDITORIA.md](AUDITORIA.md) (AU2), [AUDITORIA-AU3.md](AUDITORIA-AU3.md) e na pasta [AU4/](AU4/) (memorando, código, os 100 nulos e as respostas). As três recomputaram tudo com código próprio, a partir só do pré-registro, antes de ver este resultado. O código da AU4 foi executado de novo pelo autor e reproduziu exatamente os números relatados.
 
-Detalhes da AU5 em [AU5/AUDITORIA-AU5.md](AU5/AUDITORIA-AU5.md). A AU5 concluiu os nulos depois de ver este resultado, mas com escolhas de implementação fixadas antes, e reproduziu exatamente a distribuição nula do autor; o voto foi aceito por isso. Com AU3, AU4 e AU5 confirmando, de duas famílias de modelos, a afirmação está em V2.
+Detalhes da AU5 em [AU5/AUDITORIA-AU5.md](AU5/AUDITORIA-AU5.md). A AU5 concluiu os nulos depois de ver este resultado, mas com escolhas de implementação fixadas antes, e reproduziu exatamente a distribuição nula do autor; o voto foi aceito por isso [SUPERADO em 01/12/2026: não é mais aceito como cego]. [SUPERADO em 01/12/2026: a AU5 saiu do quórum e a A4 voltou a V1, com 2 de 3; ver a nota no topo] Com AU3, AU4 e AU5 confirmando, de duas famílias de modelos, a afirmação está em V2.
 
 ## Lições para os próximos pré-registros
 
