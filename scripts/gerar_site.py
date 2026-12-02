@@ -103,6 +103,7 @@ T = {
         "passo4": "Entregue",
         "passo4_txt": "Use o botão de compartilhar da conversa e copie o link. Depois preencha o formulário curto (não precisa de conta no GitHub).",
         "form": "Abrir o formulário de entrega",
+        "form_so_pt": "",
         "form_prov": "O formulário sem conta está sendo configurado. Enquanto isso, a entrega é por uma issue no GitHub (precisa de conta): cole o link da conversa ou as duas respostas e diga o modelo e o modo que aparecem na tela, se rodou na sua própria conta numa conversa nova, se conhece o autor e como quer ser creditado (nome, apelido ou anônimo).",
         "issue": "Abrir uma issue",
         "regras": "Para o voto contar como cego",
@@ -169,6 +170,7 @@ T = {
         "passo4": "Submit",
         "passo4_txt": "Use the chat's share button and copy the link. Then fill in the short form (no GitHub account needed).",
         "form": "Open the submission form",
+        "form_so_pt": "The form is in Portuguese for now: the first box is the chat link (or both answers), then the kit, how to credit you, the model, two yes/no questions (Sim = yes, Não = no) and the consent box (Autorizo = I authorize).",
         "form_prov": "The no-account form is being set up. Meanwhile, submit through a GitHub issue (needs an account): paste the chat link or both answers and say the model and mode shown on screen, whether you ran it in your own account in a new chat, whether you know the author, and how you want to be credited (name, nickname or anonymous).",
         "issue": "Open an issue",
         "regras": "For the vote to count as blind",
@@ -376,8 +378,11 @@ def pag_kit(lang, k, cfg):
               f'{botoes(k, "etapa2", lang, t["baixar_tudo2"])}'
               f'{caixa_texto("texto2", ler_texto(k["etapa2"]["texto"]), t["copiar2"], lang)}'
               f'<p class="mut"><a href="{REPO}/blob/main/{k["roteiro"]}">{t["roteiro"]}</a></p></div></li>')
-    url = cfg["formulario"].get("url") or ""
-    form = (f'<a class="btn" href="{E(url)}" target="_blank" rel="noopener">{t["form"]}</a>' if url
+    f_cfg = cfg["formulario"]
+    url = f_cfg.get(f"url_{lang}") or f_cfg.get("url_pt") or ""
+    nota_form = t["form_so_pt"] if (lang == "en" and url and not f_cfg.get("url_en")) else ""
+    form = (f'<a class="btn" href="{E(url)}" target="_blank" rel="noopener">{t["form"]}</a>'
+            + (f'<p class="mut">{nota_form}</p>' if nota_form else '') if url
             else f'<p class="aviso">{t["form_prov"]}</p><a class="btn sec" href="{REPO}/issues/new?title=Auditoria%20{k["id"]}" target="_blank" rel="noopener">{t["issue"]}</a>')
     corpo += (f'<li><h2>{t["passo4"]}</h2><p>{t["passo4_txt"]}</p><p class="mut">Kit: <b>{k["id"]}</b></p>{form}'
               f'<p class="mut">{t["entrega_txt"]}</p></li></ol>')
