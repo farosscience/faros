@@ -20,6 +20,11 @@ Afirmações formalizadas:
 4. Largura `Δ` em probabilidade (`unifΔ_prob`, `prob_acertoΔ`, `forma_geral_Δ`), com a lei
    uniforme normalizada em `[0,Δ)`, e em qualquer faixa `[nΔ, nΔ+Δ)` (`unifΔFaixa_prob`,
    `prob_acertoΔ_faixa`, `forma_geral_Δ_faixa`).
+5. Corolário gaussiano (03/12/2026): forma intermediária para qualquer lei
+   (`forma_geral_Δ_fatias`) e, com erro `gaussianReal β σ²` e `σ > 0`, o valor
+   `P*(σ/Δ, β/Δ)` (`acerto_gaussiano`, `acerto_gaussiano_real`, `acerto_gaussiano_faixa`,
+   `acerto_gaussiano_faixa_real`). Como nas formas gerais, o enunciado é sobre a medida
+   produto do conjunto de acerto.
 -/
 
 open MeasureTheory Set
