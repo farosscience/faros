@@ -90,8 +90,33 @@ kits:
       pt: "O voto é o veredito da etapa 1. A etapa 2 só acrescenta ressalvas."
       en: "The vote is the verdict of step 1. Step 2 only adds caveats."
 
-  # Sem kit pronto: aparece na lista, sem página de kit.
   - id: RAM-07-A1
     entrada: RAM-07
     afirmacao: A1
-    sem_kit: true
+    tempo: {pt: "30 a 60 min (estimativa; num ensaio com Claude, a etapa 1 levou cerca de 21 min, com execuções de até 2 min; não medido no ChatGPT)", en: "30 to 60 min (estimate; in a rehearsal with Claude, step 1 took about 21 min, with runs of up to 2 min; not measured on ChatGPT)"}
+    python: true
+    requisito:
+      pt: "um assistente que execute código Python (ChatGPT, Claude ou Gemini; no ChatGPT gratuito não foi medido e é provável que caiba só parte: x* e 1 nulo já bastam para votar). Ele calcula 6 medidas no grafo real e roda 3 cadeias de trocas de arestas (a que leva ao ponto de partida dos nulos e 2 nulos sorteados por ele), de cerca de 6 min cada no ensaio, em blocos se houver limite de execução. Ensaiado pelo projeto com Claude em 03/12/2026 (ensaio, não vota); ainda não testado por ninguém de fora."
+      en: "an assistant that runs Python code (ChatGPT, Claude or Gemini; on free ChatGPT it was not measured and probably only part fits: x* and 1 null are enough to vote). It computes 6 measures on the real graph and runs 3 edge-swap chains (the one that leads to the nulls' starting point and 2 nulls it draws itself), about 6 min each in the rehearsal, in blocks if there is an execution limit. Rehearsed by the project with Claude on 3 Dec 2026 (a rehearsal, not a vote); not yet tested by anyone outside the project."
+    roteiro: analises/RAM-07/kit-auditoria-A1/ROTEIRO.md
+    etapa1:
+      arquivos:
+        - analises/RAM-07/kit-auditoria-A1/RAM07-A1-1-PREREGISTRO-etapa1.md
+        - analises/RAM-06/grafo.tsv
+      texto: {arquivo: analises/RAM-07/kit-auditoria-A1/RAM07-A1-Texto-1-para-colar.txt}
+    etapa2:
+      arquivos:
+        - analises/RAM-07/kit-auditoria-A1/RAM07-A1-3-nulos.csv
+        - analises/RAM-07/kit-auditoria-A1/RAM07-A1-4-resultados.json
+        - analises/RAM-07/kit-auditoria-A1/RAM07-A1-5-RESULTADO.md
+        - analises/RAM-07/kit-auditoria-A1/RAM07-A1-6-PREREGISTRO-integral.md
+      texto: {arquivo: analises/RAM-07/kit-auditoria-A1/RAM07-A1-Texto-2-para-colar.txt}
+    voto:
+      pt: "O voto é o veredito da etapa 2 e só conta se a etapa 1 entregou as 6 medidas do grafo real, a cadeia até o ponto de partida (x*) e pelo menos 1 nulo completo antes de você colar o Texto 2 (quem confere é o projeto, não você). No fim, peça ao assistente os arquivos auditoria.py e resultados.json: eles costumam ficar na conversa compartilhada; se não ficarem, mande o conteúdo deles por uma issue no GitHub (precisa de conta), citando o link da conversa (o primeiro campo do formulário só aceita o link). Sem link da conversa que abra, a entrega não conta."
+      en: "The vote is the verdict of step 2 and counts only if step 1 delivered the 6 measures of the real graph, the chain to the starting point (x*) and at least 1 complete null before you pasted Text 2 (the project checks this, not you). At the end, ask the assistant for the auditoria.py and resultados.json files: they usually stay in the shared chat; if they do not, send their contents in a GitHub issue (needs an account), citing the chat link (the form's first field only accepts the link). Without a chat link that opens, the submission does not count."
+    cego_extra:
+      pt: "Já fez a RAM-06 ou a RAM-11? Pode fazer esta e o voto conta: nenhuma delas mostra as 6 medidas nem os nulos desta pergunta (a etapa 2 da RAM-11 cita só um número do diagnóstico de mistura daqui, que não decide). Responda no formulário o que já fez (há uma pergunta para isso). Vai fazer esta antes das outras? Não abra os kits da RAM-06 e da RAM-11 antes de terminar."
+      en: "Already did RAM-06 or RAM-11? You can do this one and your vote counts: neither shows the 6 measures or the nulls of this question (RAM-11's step 2 only cites one number from this question's mixing diagnostic, which does not decide). Say in the form what you already did (there is a question for it). Doing this one first? Do not open the RAM-06 and RAM-11 kits before you finish."
+    aviso:
+      pt: "Na etapa 1, o pré-registro vem sem o número de nós e de arestas (marcado [RETIRADO]), e nenhum resultado do autor vai antes do Texto 2. O texto integral entra na etapa 2, e o assistente confere que só aquilo foi tirado."
+      en: "In step 1, the pre-registration comes without the number of nodes and edges (marked [RETIRADO], Portuguese for 'removed'), and no result of the author goes before Text 2. The full text comes in step 2, and the assistant checks that only that was removed."

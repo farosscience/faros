@@ -1,0 +1,51 @@
+Você é um auditor independente de uma análise científica. Não sabe quem fez nem como, e isso não importa.
+
+Anexei dois arquivos:
+- RAM07-A1-1-PREREGISTRO-etapa1.md: o método, fixado antes de qualquer cálculo. Vem com um trecho retirado, marcado [RETIRADO: ...]: o número de nós e de arestas do grafo, que você vai calcular. Nada do método foi retirado. O texto integral vem depois;
+- grafo.tsv: as arestas do grafo de imports do Mathlib, uma por linha. "A<TAB>B" significa que o arquivo A importa o arquivo B.
+
+Você não tem internet e não precisa: trabalhe só com estes arquivos. Os arquivos citados no pré-registro com caminho (../RAM-11/nulo_livre.py e os da pasta RAM-06) NÃO foram fornecidos, de propósito: implemente do zero o que for pedido abaixo. Você não vai ver nenhum resultado do autor nesta etapa.
+
+Esta é uma auditoria por amostra. Você NÃO vai rodar os 1000 nulos do pré-registro (levaria horas). Vai calcular as 6 métricas no grafo real, refazer a cadeia que leva a x* e alguns nulos sorteados por você. As cadeias são determinísticas: se a implementação estiver certa, os números batem exatamente com os do autor, que você só verá depois.
+
+Faça, executando código Python de verdade:
+
+1. Confira que o SHA-256 do grafo.tsv é 2c32c038658e77c3eabfe48efae2c3cec2d6975277cb6806c59febc039fb4713.
+
+2. Monte o grafo: os nós são todos os nomes que aparecem no arquivo, em ordem crescente de texto (sorted() do Python), numerados a partir de 0; cada linha vira a aresta (a, b) = "a importa b", com a e b já numerados; a lista de arestas fica ordenada (sorted() dos pares de números). Informe o número de nós e de arestas (m).
+
+3. Calcule no grafo real as métricas M1 a M6 exatamente como definidas no pré-registro, com todos os dígitos. Calcule M3, M4 e M6 em ponto flutuante comum do Python (float). Para M3 e M4, use conjuntos de alcance como inteiros de Python (bitsets), processando os nós de modo que tudo o que um nó importa seja processado antes dele.
+
+4. Cadeia de trocas (é a função "cadeia" citada no pré-registro). Recebe uma lista de arestas e uma semente; usa rng = random.Random(semente) e repete, um número fixo de tentativas:
+   - p, q = rng.sample(range(m), 2), sobre a lista ATUAL; (a, b) = lista[p] e (c, d) = lista[q];
+   - rejeite se a == c, b == d, a == d ou c == b;
+   - rejeite se (a, d) ou (c, b) já é uma aresta do grafo atual;
+   - rejeite se, tirando (a, b) e (c, d) e pondo (a, d) e (c, b), o grafo passa a ter ciclo. Use um método simples e obviamente correto (por exemplo, no grafo novo, procure a a partir de d e c a partir de b). A ordem em que as rejeições são testadas não muda o resultado;
+   - se aceita: lista[p] = (a, d) e lista[q] = (c, b) (nas mesmas posições), e conta uma troca aceita.
+   Toda tentativa conta, inclusive as rejeitadas. Cada sorteio de rng.sample acontece uma vez por tentativa, aceita ou não.
+
+5. Rode a cadeia a partir da lista ordenada do grafo real, com semente 20301127, por exatamente 5 × m tentativas. O resultado é x*. Informe o número de trocas aceitas. Depois ORDENE a lista de arestas de x* (sorted()): é essa lista ordenada que serve de partida para cada nulo. (Esse detalhe está no código do autor, não no pré-registro; está dito aqui para que os números possam bater.)
+
+6. Sorteie você mesmo 2 números distintos de 0 a 999 com random.SystemRandom().sample(range(1000), 2). Mostre quais saíram ANTES de rodar qualquer nulo, e rode os nulos nessa ordem.
+
+7. Para cada número sorteado i, rode a cadeia a partir da lista ordenada de x*, com semente 20301128 + i, por exatamente 5 × m tentativas. Informe M1 a M6 (todos os dígitos) e o número de trocas aceitas. Confira também que os graus de entrada e de saída de cada nó são os do grafo real e que o grafo é acíclico.
+
+8. Cada cadeia deve levar alguns minutos. Se o seu ambiente tiver limite de tempo por execução, rode em blocos (por exemplo, m tentativas por execução) e grave o estado entre os blocos: a lista de arestas, o contador de tentativas, o de aceitas e rng.getstate(). Retomar do estado gravado tem de dar exatamente o mesmo resultado que rodar de uma vez. Grave x* (a lista ordenada) assim que terminar o item 5, para não ter de refazê-lo. Informe quanto tempo cada cadeia levou.
+
+9. Se o tempo ou o limite de execução acabar antes do fim, informe só o que terminou e pare. Não estime nem extrapole nada que não rodou.
+
+10. Onde o pré-registro for ambíguo, escolha uma leitura e diga qual.
+
+11. Ao final, gere para download dois arquivos: o código Python completo que você executou (auditoria.py) e seus resultados (resultados.json), para que qualquer pessoa possa rodar de novo e conferir.
+
+Não peça nada a mais. Responda exatamente neste formato:
+
+MODELO: (nome e versão do modelo que você é, se souber)
+SHA-256 CONFERE: sim/não
+REAL: nós = ; m = ; M1 = ; M2 = ; M3 = ; M4 = ; M5 = ; M6 =
+X*: aceitas = ; tempo =
+SORTEIO: i = ,
+NULO i=_ (5×m): M1 = ; M2 = ; M3 = ; M4 = ; M5 = ; M6 = ; aceitas = ; graus preservados = ; acíclico = ; tempo =
+(uma linha por nulo que terminou)
+O QUE NÃO TERMINOU E POR QUÊ:
+AMBIGUIDADES:

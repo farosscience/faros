@@ -99,3 +99,13 @@ O kit `analises/RAM-11/kit-auditoria-T3/` entregava na etapa 1 os pré-registros
 - Conta como "conversar sobre o Faros" qualquer auditoria anterior do Faros ou ter falado do projeto ou do autor. AUDITAR ("Como uma entrega é registrada", item 5) diz como ler as perguntas 9 e 10 juntas e o que fazer com respostas contraditórias. "Não fale do Faros antes" passa a ser "nesta conversa, antes de colar o Texto 1".
 - Texto mudado em PROTOCOLO.md, AUDITAR.md, ROTEIROs da T3 e da A5 (e aviso da A1) e site. Nada do que vai para o agente mudou.
 
+
+## Kit da RAM-07 (03/12/2026)
+
+A RAM-07 ganhou o kit de auditoria da A1, em `analises/RAM-07/kit-auditoria-A1/`, no formato dos kits da RAM-11 T3 e da TETO-01 A5 (ROTEIRO, arquivos numerados, Textos 1 e 2, SHA256SUMS), e o cartão no site com o botão "Começar" (antes: "Kit ainda não pronto").
+
+- **Etapa 1, sem números do autor:** `RAM07-A1-1-PREREGISTRO-etapa1.md`, gerado por `gerar_etapa1.py` a partir do pré-registro integral, com o número de nós e de arestas retirado e marcado [RETIRADO: ...]; o script confere que nenhum resultado sobrou. O agente calcula M1 a M6 no real, refaz a cadeia até x\* e 2 nulos sorteados por ele (`SystemRandom`).
+- **Detalhe que não está no pré-registro:** a lista de x\* é ordenada antes de cada nulo (`sorted(x)` em `rodar.py`). O Texto 1 declara isso para que as cadeias possam bater, e o Texto 2 pede que o auditor avalie.
+- **Etapa 2:** cópias byte a byte de `nulos_T1.csv`, `resultados.json`, `RESULTADO.md` e `PREREGISTRO.md`. O Texto 2 pede o teste refeito do zero, a deriva entre 5 e 10 × m e o que ela faz com o tamanho do efeito, e a distância entre o texto da pergunta e a análise.
+- **Ensaio** (agente sem contexto, operado pelo autor, não vota): etapa 1 em cerca de 21 min com execuções de até ~110 s; real, x\* e os nulos 345 e 613 idênticos ao autor (M6 do real diferiu só no último dígito de ponto flutuante). Ver `ENSAIO.md` no kit.
+- O `texto_votado` das auditorias da A1 é o commit em que este kit entrou.

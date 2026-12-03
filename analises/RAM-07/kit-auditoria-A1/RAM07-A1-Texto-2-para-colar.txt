@@ -1,0 +1,51 @@
+Agora anexo o resultado do autor:
+- RAM07-A1-3-nulos.csv: os 1000 nulos e os 50 nulos extras de diagnóstico (10 × m tentativas, sementes 20311128 + i, também a partir de x*), uma linha por cadeia. Colunas: tipo (nulo/extra), i, semente, tentativas, aceitas, M1 a M6;
+- RAM07-A1-4-resultados.json: os valores do Mathlib real, as trocas aceitas até x* (x_aceitas) e o teste. Atenção: n_le e n_ge ali são contagens SEM o +1 do pré-registro; o p já inclui o +1. O autor calculou os percentis como s[round(f × (N − 1))] sobre os valores ordenados (round do Python) e o desvio-padrão como statistics.pstdev;
+- RAM07-A1-5-RESULTADO.md: o resultado e as ressalvas do autor;
+- RAM07-A1-6-PREREGISTRO-integral.md: o pré-registro integral, com o trecho que tinha sido retirado na etapa anterior.
+
+Não mude os números da etapa anterior para concordar com o autor. Se encontrar um erro seu, diga qual e corrija à parte, mantendo o original.
+
+Faça, executando código Python de verdade:
+
+0. Compare o pré-registro integral com a versão que você recebeu na etapa 1 e confirme que as diferenças são só o trecho marcado [RETIRADO: ...] e a nota do topo.
+
+1. Compare, número por número (todos os dígitos): as suas métricas do grafo real com "real" do resultados.json; as suas trocas aceitas até x* com x_aceitas; e cada nulo seu com a linha do CSV de tipo "nulo" e mesmo i (M1 a M6 e aceitas). Inteiros têm de ser iguais; em M3, M4 e M6, uma diferença só no último dígito de ponto flutuante (da ordem de 1e-16, por ordem de soma ou arredondamento) conta como igual, mas diga se houve. Para cada diferença, diga se é erro do autor, erro seu, ambiguidade do pré-registro ou outra coisa.
+
+2. Com o CSV e os valores reais que VOCÊ calculou, refaça do zero o teste do pré-registro: para cada métrica, n_≤, n_≥ e o p bilateral (com o +1), a correção de Holm com α = 0,05 sobre as 6 métricas, a direção (real acima ou abaixo), a mediana e os percentis 2,5 e 97,5 dos 1000 nulos; a aceitação média dos nulos (média de aceitas/tentativas); e o diagnóstico de mistura (para cada métrica, |mediana dos 50 extras − mediana dos 1000| dividido pelo desvio-padrão dos 1000). Diga se a mistura é declarada duvidosa pela regra do pré-registro e qual é a resposta. Informe a diferença máxima para os números do autor.
+
+3. Para cada métrica, diga a quantos desvios-padrão dos 1000 nulos o valor real fica da mediana deles, e confira os números que o RESULTADO dá para isso.
+
+4. Avalie o que o RESULTADO diz sobre a deriva: as medianas dos 50 extras (10 × m) vão para o mesmo lado? Em quais métricas vão na direção do valor real? Com os números do CSV, quanto a mediana teria de andar, em desvios-padrão, para chegar ao real, comparado ao que andou de 5 × m para 10 × m? O "sim" depende de a cadeia estar misturada em 5 × m, ou o esquema de Besag e Clifford do pré-registro o sustenta mesmo assim? O que a deriva muda no tamanho do efeito descrito em palavras no RESULTADO ("cerca de um terço", "quase quatro vezes", "metade", "cinco vezes menos", "quatro vezes mais")?
+
+5. Diga o que a sua amostra cobre e o que não cobre (por exemplo: você refez o real, x* e alguns nulos, mas não os outros nulos nem os 50 extras). Diga se o determinismo das cadeias justifica, ou não, confiar nas linhas que você não refez.
+
+6. Compare a afirmação com o texto da pergunta da entrada, que é: "Existe alguma métrica de ramificação em grafos de dependência de provas formais cujo valor no Mathlib caia fora do intervalo de 95% de grafos nulos que preservam os graus de entrada e saída?" e com o critério: "Lista de métricas candidatas e modelo nulo declarados antes do cálculo, com pelo menos 100 nulos e correção de Holm para o número de métricas da lista." Aponte o que a análise responde de fato e onde ela se afasta do texto da pergunta.
+
+7. A afirmação omite alguma métrica que passou, ou alguma ressalva necessária (por exemplo, que as comparações em palavras valem contra este nulo, ou que M3 é confirmatória informada)? Confira também as frases do RESULTADO com números ("pelo menos 9 desvios-padrão", as razões em palavras) contra o que você calculou.
+
+8. Aponte qualquer outro erro, exagero ou ressalva no RESULTADO e na afirmação abaixo, inclusive o detalhe da etapa 1 de que a lista de x* é ordenada antes de cada nulo, que não está escrito no pré-registro.
+
+Afirmação auditada (texto da A1 em entries/RAM-07.yaml, 03/12/2026): "Pelo critério pré-registrado (6 métricas, 1000 nulos acíclicos que preservam graus, esquema de Besag e Clifford, Holm), as 6 métricas do Mathlib caem fora da distribuição dos nulos: resposta "sim". O Mathlib é mais raso e largo, tem menos dependências transitivas e menos imports redundantes, mas mais laços curtos a → b → c com a → c."
+
+Seu veredito é sobre a afirmação acima:
+- confirma = os números e a resposta conferem e a afirmação não diz mais do que os dados mostram;
+- refuta = algum número que decide a resposta está errado, ou a afirmação diz algo que os dados contradizem;
+- com_ressalvas = os números e a resposta conferem, mas algo na redação pede ajuste;
+- inconclusivo = não dá para decidir com o que você conseguiu rodar.
+
+Responda exatamente neste formato:
+
+VEREDITO: confirma / refuta / com_ressalvas / inconclusivo
+PONTO EXATO: (o que decide o veredito)
+COMPARAÇÃO: (real: idêntico / diferente, em quê; x*: idêntico / diferente; uma linha por nulo: idêntico / diferente, em quê)
+TESTE RECALCULADO: (p e Holm de cada métrica; direção; aceitação média; deslocamentos; mistura duvidosa sim/não; resposta; diferença máxima para os números do autor)
+DISTÂNCIA EM DESVIOS-PADRÃO (item 3):
+DERIVA E TAMANHO DO EFEITO (item 4):
+O QUE A AMOSTRA COBRE (item 5):
+PERGUNTA × ANÁLISE (item 6):
+OMISSÕES E FRASES COM NÚMEROS (item 7):
+ERROS OU EXAGEROS DO AUTOR:
+RESSALVAS:
+PRÉ-REGISTRO DA ETAPA 1 (item 0):
+MUDANÇAS EM RELAÇÃO À ETAPA 1 (e por quê):

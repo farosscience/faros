@@ -1,0 +1,95 @@
+{
+ "real": {
+  "M1": 179,
+  "M2": 193,
+  "M3": 1072.9020819034547,
+  "M4": 0.07971105265355548,
+  "M5": 1175,
+  "M6": -0.03915316510609724
+ },
+ "x_aceitas": 77918,
+ "N": 1000,
+ "metricas": {
+  "M1": {
+   "real": 179,
+   "mediana_nulos": 565.5,
+   "p2.5": 485,
+   "p97.5": 651,
+   "n_le": 0,
+   "n_ge": 1000,
+   "p": 0.001998001998001998,
+   "direcao": "abaixo",
+   "mediana_extra_10m": 555.5,
+   "deslocamento_em_dp": 0.24006736278101165,
+   "passa_holm": true
+  },
+  "M2": {
+   "real": 193,
+   "mediana_nulos": 50.0,
+   "p2.5": 41,
+   "p97.5": 66,
+   "n_le": 1000,
+   "n_ge": 0,
+   "p": 0.001998001998001998,
+   "direcao": "acima",
+   "mediana_extra_10m": 49.0,
+   "deslocamento_em_dp": 0.15308641153994582,
+   "passa_holm": true
+  },
+  "M3": {
+   "real": 1072.9020819034547,
+   "mediana_nulos": 2174.887096774193,
+   "p2.5": 2108.2168840082363,
+   "p97.5": 2243.2590940288264,
+   "n_le": 0,
+   "n_ge": 1000,
+   "p": 0.001998001998001998,
+   "direcao": "abaixo",
+   "mediana_extra_10m": 2159.1398421413865,
+   "deslocamento_em_dp": 0.45688319380114656,
+   "passa_holm": true
+  },
+  "M4": {
+   "real": 0.07971105265355548,
+   "mediana_nulos": 0.4043175080379139,
+   "p2.5": 0.39429621278550253,
+   "p97.5": 0.41325316297131404,
+   "n_le": 0,
+   "n_ge": 1000,
+   "p": 0.001998001998001998,
+   "direcao": "abaixo",
+   "mediana_extra_10m": 0.4028560691469373,
+   "deslocamento_em_dp": 0.3105657429813954,
+   "passa_holm": true
+  },
+  "M5": {
+   "real": 1175,
+   "mediana_nulos": 266.0,
+   "p2.5": 225,
+   "p97.5": 305,
+   "n_le": 1000,
+   "n_ge": 0,
+   "p": 0.001998001998001998,
+   "direcao": "acima",
+   "mediana_extra_10m": 259.5,
+   "deslocamento_em_dp": 0.32381664359288215,
+   "passa_holm": true
+  },
+  "M6": {
+   "real": -0.03915316510609724,
+   "mediana_nulos": -0.01945463627843987,
+   "p2.5": -0.02439629490038868,
+   "p97.5": -0.015744480968762745,
+   "n_le": 0,
+   "n_ge": 1000,
+   "p": 0.001998001998001998,
+   "direcao": "abaixo",
+   "mediana_extra_10m": -0.01993647513204145,
+   "deslocamento_em_dp": 0.21979708145032736,
+   "passa_holm": true
+  }
+ },
+ "aceitacao_media": 0.6926271493590547,
+ "mistura_duvidosa": false,
+ "resposta": "sim"
+}
