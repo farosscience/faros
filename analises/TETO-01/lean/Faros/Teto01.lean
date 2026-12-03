@@ -20,6 +20,11 @@ Afirmações formalizadas:
 4. Largura `Δ` em probabilidade (`unifΔ_prob`, `prob_acertoΔ`, `forma_geral_Δ`), com a lei
    uniforme normalizada em `[0,Δ)`, e em qualquer faixa `[nΔ, nΔ+Δ)` (`unifΔFaixa_prob`,
    `prob_acertoΔ_faixa`, `forma_geral_Δ_faixa`).
+5. Corolário gaussiano (03/12/2026): forma intermediária para qualquer lei
+   (`forma_geral_Δ_fatias`) e, com erro `gaussianReal β σ²` e `σ > 0`, o valor
+   `P*(σ/Δ, β/Δ)` (`acerto_gaussiano`, `acerto_gaussiano_real`, `acerto_gaussiano_faixa`,
+   `acerto_gaussiano_faixa_real`). Como nas formas gerais, o enunciado é sobre a medida
+   produto do conjunto de acerto.
 -/
 
 open MeasureTheory Set
@@ -348,6 +353,214 @@ theorem forma_geral_Δ_faixa {Δ : ℝ} (hΔ : 0 < Δ) (n : ℤ) (μ : Measure �
   rw [Measure.prod_apply_symm hS]
   exact lintegral_congr fun e => prob_acertoΔ_faixa hΔ n e
 
+/-! ## Corolário gaussiano (parte da A1)
+
+Erro `e ~ N(β, σ²)` (`gaussianReal β σ²` da Mathlib), independente da posição; posição
+uniforme normalizada em `[0, Δ)`. Com `ρ = σ/Δ` e `b = β/Δ`, a probabilidade de acerto é
+`P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df`, onde `Φ` é a função de distribuição
+da normal padrão (`cdf (gaussianReal 0 1)`).
+
+Caminho: `forma_geral_Δ` dá `∫ max 0 (1 - |e|/Δ) dμ(e)`; pelo `lema_central` em `e/Δ`,
+o integrando é a medida das posições normalizadas `f ∈ [0,1)` com acerto; trocando a ordem
+(Tonelli) sai a forma intermediária `forma_geral_Δ_fatias`, válida para qualquer lei `μ`:
+`∫_{f ∈ [0,1)} μ([−fΔ, (1−f)Δ)) df`. No caso gaussiano, `μ([a, c)) = Φ((c−β)/σ) − Φ((a−β)/σ)`. -/
+
+open ProbabilityTheory
+open scoped ENNReal NNReal
+
+theorem measurableSet_acerto (x : ℝ) : MeasurableSet (acerto x) := by
+  rw [acerto_eq_Ico]
+  exact measurableSet_Ico
+
+/-- Para `f ∈ [0,1)`, o acerto com erro normalizado `e/Δ` equivale a `e ∈ [−fΔ, (1−f)Δ)`. -/
+theorem acerto_div_iff {Δ : ℝ} (hΔ : 0 < Δ) (e f : ℝ) (hf : f ∈ Ico (0 : ℝ) 1) :
+    f ∈ acerto (e / Δ) ↔ e ∈ Ico (-f * Δ) ((1 - f) * Δ) := by
+  obtain ⟨h0, h1⟩ := hf
+  have ha : -(e / Δ) ≤ f ↔ -f * Δ ≤ e := by
+    rw [neg_le, le_div_iff₀ hΔ]
+  have hb : f < 1 - e / Δ ↔ e < (1 - f) * Δ := by
+    rw [lt_sub_iff_add_lt, add_comm, ← lt_sub_iff_add_lt, div_lt_iff₀ hΔ]
+  simp only [acerto_eq_Ico, mem_Ico, max_le_iff, lt_min_iff]
+  constructor
+  · rintro ⟨⟨_, h2⟩, _, h4⟩
+    exact ⟨ha.mp h2, hb.mp h4⟩
+  · rintro ⟨h2, h4⟩
+    exact ⟨⟨h0, ha.mpr h2⟩, h1, hb.mpr h4⟩
+
+/-- Fatia em `f`: integrar a indicadora de acerto no erro dá `μ([−fΔ, (1−f)Δ))` se `f ∈ [0,1)`
+e `0` fora. -/
+theorem fatia_acerto {Δ : ℝ} (hΔ : 0 < Δ) (μ : Measure ℝ) (f : ℝ) :
+    ∫⁻ e, (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f ∂μ
+      = (Ico (0 : ℝ) 1).indicator (fun f => μ (Ico (-f * Δ) ((1 - f) * Δ))) f := by
+  by_cases hf : f ∈ Ico (0 : ℝ) 1
+  · rw [indicator_of_mem hf]
+    have h : (fun e => (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f)
+        = (Ico (-f * Δ) ((1 - f) * Δ)).indicator 1 := by
+      funext e
+      by_cases he : e ∈ Ico (-f * Δ) ((1 - f) * Δ)
+      · simp only [indicator_of_mem ((acerto_div_iff hΔ e f hf).mpr he), indicator_of_mem he,
+          Pi.one_apply]
+      · simp only [indicator_of_notMem (fun h => he ((acerto_div_iff hΔ e f hf).mp h)),
+          indicator_of_notMem he]
+    rw [h, lintegral_indicator_one measurableSet_Ico]
+  · rw [indicator_of_notMem hf]
+    have h : (fun e => (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f) = fun _ => 0 := by
+      funext e
+      exact indicator_of_notMem (fun h : f ∈ acerto (e / Δ) => hf (by obtain ⟨h1, _⟩ := h; exact h1)) _
+    rw [h, lintegral_zero]
+
+/-- Conjunto de acerto nos pares (erro, posição normalizada). -/
+def acertoPar (Δ : ℝ) : Set (ℝ × ℝ) :=
+  {p | max 0 (-(p.1 / Δ)) ≤ p.2} ∩ {p | p.2 < min 1 (1 - p.1 / Δ)}
+
+theorem measurableSet_acertoPar (Δ : ℝ) : MeasurableSet (acertoPar Δ) :=
+  (measurableSet_le (continuous_const.max (continuous_fst.div_const Δ).neg).measurable
+      measurable_snd).inter
+    (measurableSet_lt measurable_snd
+      (continuous_const.min (continuous_const.sub (continuous_fst.div_const Δ))).measurable)
+
+theorem measurable_acerto_par (Δ : ℝ) :
+    Measurable (Function.uncurry fun e f : ℝ => (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f) := by
+  have h : (Function.uncurry fun e f : ℝ => (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f)
+      = (acertoPar Δ).indicator 1 := by
+    funext p
+    obtain ⟨e, f⟩ := p
+    change (acerto (e / Δ)).indicator 1 f = (acertoPar Δ).indicator 1 (e, f)
+    have hiff : f ∈ acerto (e / Δ) ↔ (e, f) ∈ acertoPar Δ := by
+      rw [acerto_eq_Ico]
+      exact Iff.rfl
+    by_cases hp : f ∈ acerto (e / Δ)
+    · simp only [indicator_of_mem hp, indicator_of_mem (hiff.mp hp), Pi.one_apply]
+    · simp only [indicator_of_notMem hp, indicator_of_notMem (fun h => hp (hiff.mpr h))]
+  rw [h]
+  exact measurable_one.indicator (measurableSet_acertoPar Δ)
+
+/-- **Forma intermediária (qualquer lei `μ`).** Posição uniforme normalizada em `[0,Δ)` e erro
+com lei `μ`, independentes: a probabilidade de acerto é `∫_{f ∈ [0,1)} μ([−fΔ, (1−f)Δ)) df`. -/
+theorem forma_geral_Δ_fatias {Δ : ℝ} (hΔ : 0 < Δ) (μ : Measure ℝ) [SFinite μ] :
+    ((unifΔ Δ).prod μ) {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
+      = ∫⁻ f in Ico (0 : ℝ) 1, μ (Ico (-f * Δ) ((1 - f) * Δ)) := by
+  rw [forma_geral_Δ hΔ μ]
+  have h1 : ∀ e : ℝ, ENNReal.ofReal (max 0 (1 - |e| / Δ))
+      = ∫⁻ f, (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f := by
+    intro e
+    rw [lintegral_indicator_one (measurableSet_acerto _), lema_central, abs_div, abs_of_pos hΔ]
+  rw [lintegral_congr h1]
+  refine (lintegral_lintegral_swap (measurable_acerto_par Δ).aemeasurable).trans ?_
+  rw [← lintegral_indicator measurableSet_Ico]
+  exact lintegral_congr fun f => fatia_acerto hΔ μ f
+
+/-- Função de distribuição da normal padrão: `Φ x = P(Z ≤ x)`, `Z ~ N(0, 1)`. -/
+noncomputable def Φ (x : ℝ) : ℝ := cdf (gaussianReal 0 1) x
+
+theorem Φ_mono : Monotone Φ := fun _ _ h => monotone_cdf (gaussianReal 0 1) h
+
+/-- `N(β, σ²)` é a imagem de `N(0, 1)` por `z ↦ σz + β`. -/
+theorem gauss_preimage (β : ℝ) {σ : ℝ} (hσ : 0 < σ) {s : Set ℝ} (hs : MeasurableSet s) :
+    gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ)) s
+      = gaussianReal 0 1 ((fun z => σ * z + β) ⁻¹' s) := by
+  have h1 : (gaussianReal 0 1).map (σ * ·) = gaussianReal 0 (.mk (σ ^ 2) (sq_nonneg σ)) := by
+    rw [gaussianReal_map_const_mul, mul_zero, mul_one]
+  have h2 : (gaussianReal 0 (.mk (σ ^ 2) (sq_nonneg σ))).map (· + β)
+      = gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ)) := by
+    rw [gaussianReal_map_add_const, zero_add]
+  rw [← h2, ← h1, Measure.map_apply (measurable_add_const β) hs,
+    Measure.map_apply (measurable_const_mul σ) (hs.preimage (measurable_add_const β)),
+    preimage_preimage]
+
+theorem preimage_afim_Ico (β : ℝ) {σ : ℝ} (hσ : 0 < σ) (a c : ℝ) :
+    (fun z => σ * z + β) ⁻¹' Ico a c = Ico ((a - β) / σ) ((c - β) / σ) := by
+  ext z
+  simp only [mem_preimage, mem_Ico]
+  rw [div_le_iff₀ hσ, lt_div_iff₀ hσ]
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+
+theorem gauss01_Ico (s t : ℝ) : gaussianReal 0 1 (Ico s t) = ENNReal.ofReal (Φ t - Φ s) := by
+  haveI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal one_ne_zero
+  rw [measure_congr (Ico_ae_eq_Ioc (μ := gaussianReal 0 1) (a := s) (b := t)),
+    ← measure_cdf (gaussianReal 0 1), StieltjesFunction.measure_Ioc]
+  rfl
+
+/-- `P(a ≤ e < c) = Φ((c−β)/σ) − Φ((a−β)/σ)` para `e ~ N(β, σ²)`, `σ > 0`. -/
+theorem gauss_Ico (β : ℝ) {σ : ℝ} (hσ : 0 < σ) (a c : ℝ) :
+    gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ)) (Ico a c)
+      = ENNReal.ofReal (Φ ((c - β) / σ) - Φ ((a - β) / σ)) := by
+  rw [gauss_preimage β hσ measurableSet_Ico, preimage_afim_Ico β hσ, gauss01_Ico]
+
+/-- **Corolário gaussiano, forma com `Φ` dentro da integral de Lebesgue (em `ℝ≥0∞`).** -/
+theorem acerto_gaussiano_lintegral {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    ((unifΔ Δ).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
+      = ∫⁻ f in Ico (0 : ℝ) 1, ENNReal.ofReal
+          (Φ ((1 - f - β / Δ) / (σ / Δ)) - Φ ((-f - β / Δ) / (σ / Δ))) := by
+  rw [forma_geral_Δ_fatias hΔ]
+  have harg : ∀ c : ℝ, (c * Δ - β) / σ = (c - β / Δ) / (σ / Δ) := by
+    intro c
+    rw [div_div_eq_mul_div, sub_mul, div_mul_cancel₀ β hΔ.ne']
+  refine lintegral_congr fun f => ?_
+  rw [gauss_Ico β hσ, harg, harg]
+
+/-- `P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df`. -/
+noncomputable def Pstar (ρ b : ℝ) : ℝ :=
+  ∫ f in (0 : ℝ)..1, (Φ ((1 - f - b) / ρ) - Φ ((-f - b) / ρ))
+
+theorem integrando_nonneg {ρ : ℝ} (hρ : 0 < ρ) (b f : ℝ) :
+    0 ≤ Φ ((1 - f - b) / ρ) - Φ ((-f - b) / ρ) :=
+  sub_nonneg.mpr (Φ_mono (div_le_div_of_nonneg_right (by linarith) hρ.le))
+
+theorem Pstar_nonneg {ρ : ℝ} (hρ : 0 < ρ) (b : ℝ) : 0 ≤ Pstar ρ b :=
+  intervalIntegral.integral_nonneg zero_le_one fun f _ => integrando_nonneg hρ b f
+
+/-- **Corolário gaussiano da TETO-01.** Posição uniforme normalizada em `[0,Δ)` e erro
+`e ~ N(β, σ²)` independente, `Δ, σ > 0`: a probabilidade de acerto é `P*(σ/Δ, β/Δ)`. -/
+theorem acerto_gaussiano {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    ((unifΔ Δ).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
+      = ENNReal.ofReal (Pstar (σ / Δ) (β / Δ)) := by
+  have hρ : 0 < σ / Δ := div_pos hσ hΔ
+  have hΦm : Measurable Φ := Φ_mono.measurable
+  have hm : Measurable fun f : ℝ =>
+      Φ ((1 - f - β / Δ) / (σ / Δ)) - Φ ((-f - β / Δ) / (σ / Δ)) :=
+    (hΦm.comp (((continuous_const.sub continuous_id).sub continuous_const).div_const
+        (σ / Δ)).measurable).sub
+      (hΦm.comp ((continuous_id.neg.sub continuous_const).div_const (σ / Δ)).measurable)
+  have hint : Integrable (fun f : ℝ =>
+      Φ ((1 - f - β / Δ) / (σ / Δ)) - Φ ((-f - β / Δ) / (σ / Δ)))
+      (volume.restrict (Ico (0 : ℝ) 1)) := by
+    refine IntegrableOn.of_bound measure_Ico_lt_top hm.aestronglyMeasurable 1
+      (ae_of_all _ fun f => ?_)
+    have h0 := integrando_nonneg hρ (β / Δ) f
+    have h1 : Φ ((1 - f - β / Δ) / (σ / Δ)) ≤ 1 := cdf_le_one _ _
+    have h2 : 0 ≤ Φ ((-f - β / Δ) / (σ / Δ)) := cdf_nonneg _ _
+    rw [Real.norm_eq_abs, abs_of_nonneg h0]
+    linarith
+  rw [acerto_gaussiano_lintegral hΔ β hσ, Pstar, intervalIntegral.integral_of_le zero_le_one,
+    setIntegral_congr_set (Ico_ae_eq_Ioc (μ := volume) (a := (0 : ℝ)) (b := 1)).symm]
+  exact (ofReal_integral_eq_lintegral_ofReal hint
+    (ae_of_all _ fun f => integrando_nonneg hρ (β / Δ) f)).symm
+
+/-- O mesmo, em número real. -/
+theorem acerto_gaussiano_real {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    (((unifΔ Δ).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}).toReal
+      = Pstar (σ / Δ) (β / Δ) := by
+  rw [acerto_gaussiano hΔ β hσ, ENNReal.toReal_ofReal (Pstar_nonneg (div_pos hσ hΔ) _)]
+
+/-- **Corolário gaussiano em qualquer faixa** `[nΔ, nΔ + Δ)`. -/
+theorem acerto_gaussiano_faixa {Δ : ℝ} (hΔ : 0 < Δ) (n : ℤ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    ((unifΔFaixa Δ n).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
+      = ENNReal.ofReal (Pstar (σ / Δ) (β / Δ)) := by
+  rw [forma_geral_Δ_faixa hΔ n, ← forma_geral_Δ hΔ (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))),
+    acerto_gaussiano hΔ β hσ]
+
+/-- O mesmo, em número real. -/
+theorem acerto_gaussiano_faixa_real {Δ : ℝ} (hΔ : 0 < Δ) (n : ℤ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    (((unifΔFaixa Δ n).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}).toReal
+      = Pstar (σ / Δ) (β / Δ) := by
+  rw [acerto_gaussiano_faixa hΔ n β hσ, ENNReal.toReal_ofReal (Pstar_nonneg (div_pos hσ hΔ) _)]
+
 end Faros.Teto01
 
 -- Deve listar só [propext, Classical.choice, Quot.sound].
@@ -364,3 +577,21 @@ end Faros.Teto01
 #print axioms Faros.Teto01.unifΔFaixa_prob
 #print axioms Faros.Teto01.prob_acertoΔ_faixa
 #print axioms Faros.Teto01.forma_geral_Δ_faixa
+#print axioms Faros.Teto01.measurableSet_acerto
+#print axioms Faros.Teto01.acerto_div_iff
+#print axioms Faros.Teto01.fatia_acerto
+#print axioms Faros.Teto01.measurableSet_acertoPar
+#print axioms Faros.Teto01.measurable_acerto_par
+#print axioms Faros.Teto01.forma_geral_Δ_fatias
+#print axioms Faros.Teto01.Φ_mono
+#print axioms Faros.Teto01.gauss_preimage
+#print axioms Faros.Teto01.preimage_afim_Ico
+#print axioms Faros.Teto01.gauss01_Ico
+#print axioms Faros.Teto01.gauss_Ico
+#print axioms Faros.Teto01.acerto_gaussiano_lintegral
+#print axioms Faros.Teto01.integrando_nonneg
+#print axioms Faros.Teto01.Pstar_nonneg
+#print axioms Faros.Teto01.acerto_gaussiano
+#print axioms Faros.Teto01.acerto_gaussiano_real
+#print axioms Faros.Teto01.acerto_gaussiano_faixa
+#print axioms Faros.Teto01.acerto_gaussiano_faixa_real

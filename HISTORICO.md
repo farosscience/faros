@@ -119,3 +119,15 @@ Com a RAM-07 ainda em 0 votos, os achados do ensaio cego foram corrigidos antes 
 - **PREREGISTRO.md:** seção "Desvios registrados", com o D1: a lista de x\* é ordenada antes de cada nulo (estava só em `rodar.py`).
 - **Kit:** arquivos 1, 5 e 6, Textos 1 e 2, ROTEIRO, ENSAIO e SHA256SUMS refeitos. O Texto 2 pede que o auditor confira as correções, em vez de achar erros já corrigidos. A primeira versão do kit (`4607f92`) não teve auditoria; o `texto_votado` da A1 passa a ser o commit desta versão.
 - Nenhum número nem a resposta mudaram.
+
+## TETO-01: caso gaussiano em Lean (03/12/2026)
+
+O caso gaussiano da A1 foi formalizado no mesmo `analises/TETO-01/lean/Faros/Teto01.lean`
+(teorema novo, sem mudar os 13 anteriores): `acerto_gaussiano_faixa_real` dá a medida
+produto do acerto, como número real, igual a `Pstar (σ/Δ) (β/Δ)` para erro `gaussianReal β σ²`,
+`σ > 0`, em qualquer faixa `[nΔ, nΔ+Δ)`; passa pela forma intermediária `forma_geral_Δ_fatias`,
+válida para qualquer lei. Sem `sorry`, `#print axioms` para cada teorema novo, só axiomas
+padrão; iterado no branch `teto01-gauss` e levado à main só na versão verde. O que fica fora
+está na FICHA ("Caso gaussiano") e na evidência da A1. Auditor cego (agente sem contexto):
+aprovado com ressalvas, todas corrigidas antes do commit. Nenhum nível mudou. O kit da A5 e o
+`enunciado_formal` (3c05c7a) não mudaram.

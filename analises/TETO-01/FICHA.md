@@ -9,7 +9,7 @@ Qual é a equação mais geral para a probabilidade de uma estimativa contínua 
 na mesma faixa discreta que o valor real? E qual família de casos ela cobre (faixas
 desiguais, várias dimensões, tolerância de ±k faixas)?
 
-## Forma geral (compilada em Lean, ver "Verificação formal"; caso gaussiano e forma espectral ainda não)
+## Forma geral (compilada em Lean; caso gaussiano compilado em 03/12/2026; forma espectral ainda não; ver "Verificação formal")
 Com o erro e = estimativa − real (viés incluído), a faixa de largura Δ e o valor real
 em posição uniforme dentro da faixa:
 
@@ -79,6 +79,9 @@ consta do texto da A1.
 | `prob_acertoΔ`, `prob_acertoΔ_faixa` | Largura `Δ`, erro fixo: probabilidade = `max(0, 1−|e|/Δ)` |
 | `forma_geral_Δ`, `forma_geral_Δ_faixa` | Largura `Δ`, qualquer faixa, erro com lei `μ`: `P = ∫⁻ ofReal(max(0, 1−|e|/Δ)) dμ` |
 
+A tabela é um recorte: o arquivo tem também lemas auxiliares (por exemplo `acerto_eq_Ico`,
+`comprimento`) e os teoremas do caso gaussiano, na seção abaixo.
+
 Passos que NÃO estão no Lean (padrão, mas informais aqui):
 - o Lean dá o valor como `∫⁻ ofReal(max(0, 1−|e|/Δ)) dμ` (integral de Lebesgue com valores
   em [0, ∞]); a igualdade com a esperança `E[max(0, 1−|e|/Δ)]` (integral de Bochner, para
@@ -88,23 +91,72 @@ Passos que NÃO estão no Lean (padrão, mas informais aqui):
 - só a grade alinhada em 0 está coberta: faixas `[nΔ, nΔ+Δ)`. Grades deslocadas (por
   exemplo `[20,5; 21,5)`) não estão formalizadas literalmente.
 
+### Caso gaussiano (03/12/2026)
+
+No mesmo arquivo, com os mesmos controles do workflow (sem `sorry`, `#print axioms` para cada
+teorema novo, só `propext`, `Classical.choice` e `Quot.sound`). Compilação verde no GitHub
+Actions: https://github.com/farosscience/faros/actions/runs/47033926537 (branch de trabalho, commit `d7bb065`, mesmo .lean da main).
+
+Definições: `Φ x = cdf (gaussianReal 0 1) x`, a função de distribuição da normal padrão da
+Mathlib (a `gaussianReal` da Mathlib é definida pela densidade gaussiana); e
+`Pstar ρ b = ∫ f in 0..1, (Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ))`, integral real (intervalar) da
+Mathlib. A variância entra na `gaussianReal` como `σ²`, então `σ` é o desvio-padrão.
+
+| Teorema | O que prova |
+|---|---|
+| `forma_geral_Δ_fatias` | Faixa `[0,Δ)`, erro com qualquer medida s-finita `μ`: a medida produto do acerto é `∫⁻ f ∈ [0,1), μ([−fΔ, (1−f)Δ)) df` (forma intermediária, sem gaussiana) |
+| `gauss_Ico` | `e ~ N(β, σ²)`, `σ > 0`: `P(a ≤ e < c) = Φ((c−β)/σ) − Φ((a−β)/σ)` (em `[0, ∞]`, via `ofReal`) |
+| `acerto_gaussiano_lintegral` | Faixa `[0,Δ)`, erro `N(β, σ²)`: a medida produto do acerto é `∫⁻ f ∈ [0,1), ofReal(Φ((1−f−b)/ρ) − Φ((−f−b)/ρ))`, com `ρ = σ/Δ`, `b = β/Δ` |
+| `acerto_gaussiano`, `acerto_gaussiano_faixa` | Faixa `[0,Δ)` e faixa `[nΔ, nΔ+Δ)`: a medida produto do acerto é `ofReal(Pstar (σ/Δ) (β/Δ))` |
+| `acerto_gaussiano_real`, `acerto_gaussiano_faixa_real` | O mesmo como número real: `(medida do acerto).toReal = Pstar (σ/Δ) (β/Δ)` |
+
+Hipóteses dos teoremas `acerto_gaussiano*`: `Δ > 0`, `σ > 0`, `β` real (e `n` inteiro nas
+versões `_faixa`); posição com a uniforme normalizada da faixa; erro independente da posição
+no sentido da medida produto; acerto por `⌊(x+e)/Δ⌋ = ⌊x/Δ⌋`. `forma_geral_Δ_fatias` vale
+para qualquer medida s-finita `μ` (sem `σ` nem `β`); `gauss_Ico` é só sobre a gaussiana. Auxiliares: `measurableSet_acerto`, `acerto_div_iff`, `fatia_acerto`,
+`acertoPar`, `measurableSet_acertoPar`, `measurable_acerto_par`, `Φ_mono`, `gauss_preimage`,
+`preimage_afim_Ico`, `gauss01_Ico`, `integrando_nonneg`, `Pstar_nonneg`.
+
+O que esses teoremas **não** dizem:
+- nada sobre `σ = 0` (erro sem dispersão), que fica de fora;
+- que `f` é a posição normalizada do valor real dentro da faixa: no enunciado, `f` é só a
+  variável de integração (a leitura vem da prova, via `lema_central`, e da fórmula da A1);
+- uma fórmula explícita para `Φ` (integral de `e^{−t²/2}/√(2π)`): o arquivo usa a cdf da
+  normal padrão da Mathlib;
+- que a medida produto tem massa 1 (não é enunciado; as duas medidas são de probabilidade
+  pela Mathlib e por `unifΔFaixa_prob`, mas nenhum teorema do arquivo diz isso do produto);
+- a passagem de variáveis aleatórias independentes para a medida produto, faixa aleatória,
+  grades deslocadas e outra convenção de fronteira (as mesmas lacunas da forma geral);
+- que `P*` é um "teto" (cota máxima do acerto de qualquer estimador): o Lean só dá o valor
+  do acerto neste modelo;
+- nada sobre o cálculo numérico de `P*` no script da T1 nem sobre como `β` e `σ` são
+  estimados dos dados (o script usa viés e desvio-padrão do erro, com Δ = 1 °C).
+
+No caso gaussiano o valor sai como integral real em `f` (`Pstar`, e `toReal` da medida igual
+a ela). A identificação com `E[max(0, 1 − |e|/Δ)]` como integral de Bochner em `e`, que falta
+na forma geral, continua não formalizada também aqui.
+
 ### O que o Lean cobre em cada afirmação
 - **A1: coberta em parte.** Coberta: a forma geral, na forma `P = ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ`, para qualquer
   faixa `[nΔ, nΔ+Δ)`, qualquer largura `Δ > 0` e qualquer lei `μ` do erro (medida s-finita) independente da
-  posição. Não coberto: o caso gaussiano `P*(ρ, b)`, a forma espectral com `sinc²` e os
-  três passos informais listados acima.
-- **A2: não coberta.** É empírica (dados de 9 cidades). Além disso, compara com o teto
-  gaussiano, que não está formalizado.
+  posição. Coberto também (03/12/2026): o caso gaussiano `P*(ρ, b)`, como número real, para
+  `σ > 0` e qualquer faixa `[nΔ, nΔ+Δ)`, no modelo da medida produto, com as ressalvas da
+  seção "Caso gaussiano". Não coberto: a forma espectral com `sinc²`, os três passos
+  informais listados acima (para a forma geral) e as ressalvas do caso gaussiano.
+- **A2: não coberta.** É empírica (dados de 9 cidades). A fórmula do teto gaussiano `P*`
+  está provada em Lean desde 03/12/2026, mas a comparação com os dados não é matemática.
 - **A3: não coberta.** É empírica (falha de agregação em Singapura e Kuala Lumpur).
 - **A4: não coberta.** É empírica (caudas pesadas em Madrid, São Paulo e Tóquio).
 
 **Nível de verificação:** todas seguem em **V0**. Pelo protocolo, V1 exige um auditor que
 reproduza o resultado, V2 exige quórum e V3 vem depois disso. Além do mais, a prova em Lean
-cobre só uma parte da A1. O Lean entra como evidência da forma geral, à espera de auditoria.
+cobre só uma parte da A1 (falta a forma espectral). O Lean entra como evidência da forma geral
+e do caso gaussiano, à espera de auditoria externa; a prova do caso gaussiano ainda não foi
+lida por ninguém de fora, e nenhum nível mudou com ela.
 
 ## Perguntas em aberto
-1. Demonstrar formalmente o caso gaussiano e a forma espectral. A forma geral já está
-   compilada em Lean (seção acima).
+1. Demonstrar formalmente a forma espectral. A forma geral e o caso gaussiano já estão
+   compilados em Lean (seção acima).
 2. Generalizar para faixas desiguais, posição não uniforme, d dimensões e tolerância ±k.
 3. Caudas pesadas: só com σ não existe teto (erros concentrados perto de zero com raros
    erros enormes acertam quase sempre). Qual é o parâmetro de forma mínimo (curtose?
@@ -169,5 +221,5 @@ Casos com a mesma estrutura (medida contínua, com erro, julgada contra faixas o
   do Teorema 2 (22/10/2026); a parte de cima é o da coleta prospectiva, que ainda não começou.
 - `Pre-registro_Teorema1_2026-10-23.pdf` — e-mail de 23/10/2026: AINDA NÃO ESTÁ no repositório.
 - `celsius_resultados_retrospectivos_2026-10.xlsx` — só as abas Resultados_retrospectivo e Resultados_T1, valores idênticos aos da planilha original v13 (23/10/2026), sem fórmulas. A v13 completa fica com o autor, fora do repositório; o hash dela está no LEIA-ME.
-- `lean/Faros/Teto01.lean` — prova em Lean da forma geral (ver seção "Verificação formal").
+- `lean/Faros/Teto01.lean` — prova em Lean da forma geral e do caso gaussiano (ver seção "Verificação formal").
 - `reexecucao/dados_retrospectivo.csv` / `reexecucao/resultados_retrospectivo.json` — regerados pelo script no GitHub Actions em 30/11/2026 (ver `reexecucao/LEIA.md`).
