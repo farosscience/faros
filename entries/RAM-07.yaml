@@ -18,7 +18,11 @@ nota_de_estado: >-
   30/11/2026, a T1 pré-registrada deu "sim" para as 6 métricas (A1, V0); faltam
   auditorias externas. A pergunta fala em "provas formais", mas a análise usa o
   grafo de imports entre arquivos (não entre provas), e o pré-registro usa p
-  bilateral com Holm, não o "intervalo de 95%" do texto da pergunta.
+  bilateral com Holm, não o "intervalo de 95%" do texto da pergunta. Em
+  03/12/2026, antes de qualquer auditoria externa (0 votos), o texto da A1
+  passou a citar M6 e o alcance das comparações, o RESULTADO ganhou uma nota
+  com marcas [CORRIGIDO] e o pré-registro, o desvio D1 (ordem de x*), achados
+  do ensaio cego do kit de auditoria.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, modelo nulo]
 registrada_em: "2026-11-28"
@@ -39,8 +43,10 @@ afirmacoes:
       Pelo critério pré-registrado (6 métricas, 1000 nulos acíclicos que
       preservam graus, esquema de Besag e Clifford, Holm), as 6 métricas do
       Mathlib caem fora da distribuição dos nulos: resposta "sim". O Mathlib é
-      mais raso e largo, tem menos dependências transitivas e menos imports
-      redundantes, mas mais laços curtos a → b → c com a → c.
+      mais raso e largo que estes nulos, tem menos dependências transitivas
+      (M3, métrica confirmatória informada) e menos imports redundantes, mais
+      laços curtos a → b → c com a → c e assortatividade mais negativa. As
+      comparações valem contra este nulo, que não foi demonstrado uniforme.
     evidencia: Tentativa T1; ver analises/RAM-07/RESULTADO.md.
     nivel: V0
     estado: registrada

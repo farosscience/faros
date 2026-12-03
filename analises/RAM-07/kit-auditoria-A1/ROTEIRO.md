@@ -91,11 +91,12 @@ Inteiros têm de ser iguais; em M3, M4 e M6, diferença só no último dígito d
 
 Para que as cadeias possam bater, o Texto 1 escreve por extenso o que o pré-registro deixa para
 arquivos que não vão no kit: a regra da cadeia (`cadeia` em `../../RAM-11/nulo_livre.py`) e a
-numeração dos nós e das arestas (`carregar` em `../../RAM-11/medir.py`). Um detalhe **não está
-escrito no pré-registro**: a lista de arestas de x\* é ordenada antes de servir de partida para
-cada nulo (`xestrela` em `../rodar.py` devolve `sorted(x)`). Como a posição de cada aresta na
-lista decide o sorteio das trocas, outra leitura daria outros nulos (com a mesma distribuição). O
-Texto 1 declara isso, e o Texto 2 pede que o auditor avalie. Nenhum desses trechos traz resultado
+numeração dos nós e das arestas (`carregar` em `../../RAM-11/medir.py`). Um detalhe que estava
+só no código (a lista de arestas de x\* é ordenada antes de servir de partida para cada nulo;
+`xestrela` em `../rodar.py` devolve `sorted(x)`) foi registrado em 03/12/2026 como **desvio D1**
+no fim do pré-registro. Como a posição de cada aresta na lista decide o sorteio das trocas, outra
+leitura daria outros nulos (com a mesma lei). O Texto 1 aponta para o D1, e o Texto 2 pede que o
+auditor avalie. Nenhum desses trechos traz resultado
 do autor.
 
 ## Ensaio
@@ -113,8 +114,8 @@ aparece depois de liberar a etapa 2, porque ele e o ensaio trazem números do au
 | 2 | `grafo.tsv` | 1 | **não copiado para o kit** (1,9 MB): use `analises/RAM-06/grafo.tsv` com o mesmo nome |
 | 3 | `RAM07-A1-3-nulos.csv` | 2 | cópia byte a byte de `analises/RAM-07/nulos_T1.csv` |
 | 4 | `RAM07-A1-4-resultados.json` | 2 | cópia byte a byte de `analises/RAM-07/resultados.json` |
-| 5 | `RAM07-A1-5-RESULTADO.md` | 2 | cópia byte a byte de `analises/RAM-07/RESULTADO.md` (03/12/2026) |
-| 6 | `RAM07-A1-6-PREREGISTRO-integral.md` | 2 | cópia byte a byte de `analises/RAM-07/PREREGISTRO.md` (v0.2, commit `c361fc6`, hoje `06de9a8` no histórico reescrito) |
+| 5 | `RAM07-A1-5-RESULTADO.md` | 2 | cópia byte a byte de `analises/RAM-07/RESULTADO.md` (03/12/2026, com a nota e as marcas [CORRIGIDO]) |
+| 6 | `RAM07-A1-6-PREREGISTRO-integral.md` | 2 | cópia byte a byte de `analises/RAM-07/PREREGISTRO.md`: v0.2 (commit `c361fc6`, hoje `06de9a8` no histórico reescrito) mais a seção "Desvios registrados" (D1, 03/12/2026) |
 | — | `gerar_etapa1.py` | — | gera 1 a partir de 6 e confere que nenhum resultado do autor sobrou; não vai para o agente |
 | — | `RAM07-A1-Texto-1-para-colar.txt` / `-2-` | 1 / 2 | instruções das duas etapas |
 
@@ -124,8 +125,12 @@ pasta, no repositório: `sha256sum -c SHA256SUMS` (a linha do grafo aponta para
 `../../RAM-06/grafo.tsv`; quem recebeu só os arquivos confere o grafo pelo hash acima). Se algum
 arquivo de origem mudar, refaça o kit antes de mandar.
 
+**Versão do kit:** a de 03/12/2026, com as correções do ensaio (nota e marcas [CORRIGIDO] no
+RESULTADO, desvio D1 no pré-registro, A1 revista). A primeira versão (commit `4607f92`) não teve
+nenhuma auditoria.
+
 Ao registrar a auditoria: `tipo: recomputacao`, ligada à **A1**, com `texto_votado` = o commit em
-que este kit entrou no repositório (03/12/2026; ver `HISTORICO.md`, "Kit da RAM-07") (afirmação
+que esta versão do kit entrou no repositório (03/12/2026; ver `HISTORICO.md`, "Kit da RAM-07: correções do ensaio") (afirmação
 auditada no `RAM07-A1-Texto-2-para-colar.txt`, indicado no resumo); anotar quantos nulos a etapa
 1 completou e as perguntas 8, 9 e 10 do formulário; `cega: true` só se rodou na conta do próprio
 auditor, em conversa nova, sem contexto do Faros no assistente (primeira conversa sobre o Faros

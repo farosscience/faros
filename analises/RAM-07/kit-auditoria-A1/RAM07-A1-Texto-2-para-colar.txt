@@ -16,17 +16,17 @@ Faça, executando código Python de verdade:
 
 3. Para cada métrica, diga a quantos desvios-padrão dos 1000 nulos o valor real fica da mediana deles, e confira os números que o RESULTADO dá para isso.
 
-4. Avalie o que o RESULTADO diz sobre a deriva: as medianas dos 50 extras (10 × m) vão para o mesmo lado? Em quais métricas vão na direção do valor real? Com os números do CSV, quanto a mediana teria de andar, em desvios-padrão, para chegar ao real, comparado ao que andou de 5 × m para 10 × m? O "sim" depende de a cadeia estar misturada em 5 × m, ou o esquema de Besag e Clifford do pré-registro o sustenta mesmo assim? O que a deriva muda no tamanho do efeito descrito em palavras no RESULTADO ("cerca de um terço", "quase quatro vezes", "metade", "cinco vezes menos", "quatro vezes mais")?
+4. Avalie o que o RESULTADO diz sobre a deriva: as medianas dos 50 extras (10 × m) vão para o mesmo lado? Em quais métricas vão na direção do valor real? Com os números do CSV, quanto a mediana teria de andar, em desvios-padrão, para chegar ao real, comparado ao que andou de 5 × m para 10 × m? O "sim" depende de a cadeia estar misturada em 5 × m, ou o esquema de Besag e Clifford do pré-registro o sustenta mesmo assim? O que a deriva muda no tamanho do efeito descrito em palavras no RESULTADO ("cerca de um terço", "quase quatro vezes", "metade", "cinco vezes menos", "quatro vezes mais"; algumas já têm correção marcada [CORRIGIDO], ver item 7)?
 
 5. Diga o que a sua amostra cobre e o que não cobre (por exemplo: você refez o real, x* e alguns nulos, mas não os outros nulos nem os 50 extras). Diga se o determinismo das cadeias justifica, ou não, confiar nas linhas que você não refez.
 
 6. Compare a afirmação com o texto da pergunta da entrada, que é: "Existe alguma métrica de ramificação em grafos de dependência de provas formais cujo valor no Mathlib caia fora do intervalo de 95% de grafos nulos que preservam os graus de entrada e saída?" e com o critério: "Lista de métricas candidatas e modelo nulo declarados antes do cálculo, com pelo menos 100 nulos e correção de Holm para o número de métricas da lista." Aponte o que a análise responde de fato e onde ela se afasta do texto da pergunta.
 
-7. A afirmação omite alguma métrica que passou, ou alguma ressalva necessária (por exemplo, que as comparações em palavras valem contra este nulo, ou que M3 é confirmatória informada)? Confira também as frases do RESULTADO com números ("pelo menos 9 desvios-padrão", as razões em palavras) contra o que você calculou.
+7. O RESULTADO tem uma nota de 03/12/2026 no topo e trechos marcados [CORRIGIDO], e o pré-registro tem o desvio D1 no fim: são correções feitas pelo autor antes desta auditoria, depois de um ensaio. Confira se cada correção está certa e completa e se o texto original continua lá; confira também as outras frases do RESULTADO e da afirmação que têm números ou comparações em palavras contra o que você calculou.
 
-8. Aponte qualquer outro erro, exagero ou ressalva no RESULTADO e na afirmação abaixo, inclusive o detalhe da etapa 1 de que a lista de x* é ordenada antes de cada nulo, que não está escrito no pré-registro.
+8. Aponte qualquer outro erro, exagero ou ressalva no RESULTADO e na afirmação abaixo. Diga também se o desvio D1 (ordem da lista de x*, registrado depois da execução) afeta a validade do teste ou só a reprodução exata.
 
-Afirmação auditada (texto da A1 em entries/RAM-07.yaml, 03/12/2026): "Pelo critério pré-registrado (6 métricas, 1000 nulos acíclicos que preservam graus, esquema de Besag e Clifford, Holm), as 6 métricas do Mathlib caem fora da distribuição dos nulos: resposta "sim". O Mathlib é mais raso e largo, tem menos dependências transitivas e menos imports redundantes, mas mais laços curtos a → b → c com a → c."
+Afirmação auditada (texto da A1 em entries/RAM-07.yaml, revisto em 03/12/2026): "Pelo critério pré-registrado (6 métricas, 1000 nulos acíclicos que preservam graus, esquema de Besag e Clifford, Holm), as 6 métricas do Mathlib caem fora da distribuição dos nulos: resposta "sim". O Mathlib é mais raso e largo que estes nulos, tem menos dependências transitivas (M3, métrica confirmatória informada) e menos imports redundantes, mais laços curtos a → b → c com a → c e assortatividade mais negativa. As comparações valem contra este nulo, que não foi demonstrado uniforme."
 
 Seu veredito é sobre a afirmação acima:
 - confirma = os números e a resposta conferem e a afirmação não diz mais do que os dados mostram;
@@ -44,7 +44,7 @@ DISTÂNCIA EM DESVIOS-PADRÃO (item 3):
 DERIVA E TAMANHO DO EFEITO (item 4):
 O QUE A AMOSTRA COBRE (item 5):
 PERGUNTA × ANÁLISE (item 6):
-OMISSÕES E FRASES COM NÚMEROS (item 7):
+CORREÇÕES DO AUTOR E FRASES COM NÚMEROS (item 7):
 ERROS OU EXAGEROS DO AUTOR:
 RESSALVAS:
 PRÉ-REGISTRO DA ETAPA 1 (item 0):

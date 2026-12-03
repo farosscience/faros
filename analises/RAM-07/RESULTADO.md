@@ -1,5 +1,17 @@
 # RAM-07, tentativa T1: resultado
 
+> **Nota de 03/12/2026 (antes de qualquer auditoria externa; 0 votos).** Um ensaio cego do kit de
+> auditoria (agente sem contexto, operado pelo autor, não vota) refez o teste a partir dos nulos
+> sem achar erro numérico, mas apontou três problemas de texto, corrigidos aqui sem apagar o
+> original (trechos marcados [CORRIGIDO]): (1) "pelo menos 9 desvios-padrão" arredondava para cima:
+> M6 fica a 8,99; (2) "quatro vezes mais" laços arredondava para baixo o valor 4,4 (1.175/266), e
+> as razões em palavras valem contra este nulo em 5 × m e mudam com a deriva; (3) a afirmação A1
+> (entries/RAM-07.yaml) não citava M6, que também passa: a assortatividade do Mathlib é cerca de
+> duas vezes mais negativa que a mediana dos nulos. Além disso, a lista de arestas de x\* é
+> ordenada antes de servir de partida para cada nulo (`sorted(x)` em `rodar.py`), detalhe que
+> estava só no código; agora está registrado como desvio no fim do PREREGISTRO.md. Nada disso
+> muda os números nem a resposta.
+
 **Resposta pelo critério pré-registrado: sim.** As 6 métricas da lista caem
 fora da distribuição de 1000 nulos e passam na correção de Holm (todas com o
 menor p possível, 2/1001 ≈ 0,002: nenhum nulo empatou com o real ou passou dele).
@@ -18,8 +30,12 @@ Em palavras: comparado a grafos aleatórios com os mesmos graus, o Mathlib é
 **raso e largo** (cerca de um terço da profundidade, quase quatro vezes a
 largura), cada arquivo depende transitivamente de cerca de **metade** dos
 arquivos que dependeria nos nulos (1.073 contra 2.175, de 8.742), há **cinco
-vezes menos** imports redundantes no total, mas **quatro vezes mais** laços
-curtos a → b → c com a → c. Isso é afirmação em V0: ainda sem recomputação
+vezes menos** imports redundantes no total, mas **quatro vezes mais** [CORRIGIDO em 03/12/2026: 4,4 vezes, 1.175 contra 266] laços
+curtos a → b → c com a → c. [CORRIGIDO em 03/12/2026: faltava M6. As arestas ligam
+mais do que nos nulos arquivos que importam muito a arquivos pouco importados, e o inverso:
+a assortatividade, −0,039 (correlação fraca em valor absoluto, mas fora de todos os nulos), é cerca de duas vezes mais negativa que a mediana dos nulos,
+−0,019. Todas essas comparações valem contra este nulo, em 5 × m tentativas; com mais
+trocas (os 50 nulos de 10 × m, abaixo) as razões mudam um pouco.] Isso é afirmação em V0: ainda sem recomputação
 externa dos nulos.
 
 ## Execução e diagnósticos
@@ -36,7 +52,7 @@ externa dos nulos.
   **M3 ficou perto do limite.** Os 50 nulos de 10 × m deslocam as seis medianas
   na mesma direção (todas para baixo), o que indica deriva; em M1, M3, M4 e M6 o
   deslocamento vai na direção do valor real. Como o real fica a pelo menos 9
-  desvios-padrão dos nulos (M1 9,3; M2 21,9; M3 32; M4 69; M5 45; M6 9,0), isso
+  desvios-padrão dos nulos (M1 9,3; M2 21,9; M3 32; M4 69; M5 45; M6 9,0) [CORRIGIDO em 03/12/2026: a quase 9 ou mais; M6 fica a 8,99, arredondado acima para 9,0], isso
   não muda a resposta. (Corrigido na revisão geral de 01/12/2026: o texto
   anterior falava em "dezenas" de desvios-padrão para todas.)
 

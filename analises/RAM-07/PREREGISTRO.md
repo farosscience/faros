@@ -102,3 +102,13 @@ tentativa é registrada como não concluída, sem resultado.
   Holm é válido mesmo assim, mas conservador.
 - "Passar" significa só que o Mathlib difere deste nulo nesta métrica, não por
   que difere.
+
+## Desvios registrados
+
+- **D1 (registrado em 03/12/2026, depois da execução, antes de qualquer auditoria externa):**
+  "Cada nulo parte de x\*" não dizia em que ordem fica a lista de arestas de x\*. No código
+  (`rodar.py`, função `xestrela`), a lista de x\* é **ordenada** (`sorted`, pares de números
+  dos nós) antes de servir de partida para cada nulo. Como a cadeia sorteia posições da lista,
+  essa ordem decide quais trocas são propostas: outra ordem daria outros nulos, com a mesma lei
+  sobre grafos. Foi assim que os 1000 nulos e os 50 extras rodaram. Apontado por um ensaio cego
+  do kit de auditoria.

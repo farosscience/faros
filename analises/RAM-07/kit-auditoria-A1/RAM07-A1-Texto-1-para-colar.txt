@@ -24,7 +24,7 @@ Faça, executando código Python de verdade:
    - se aceita: lista[p] = (a, d) e lista[q] = (c, b) (nas mesmas posições), e conta uma troca aceita.
    Toda tentativa conta, inclusive as rejeitadas. Cada sorteio de rng.sample acontece uma vez por tentativa, aceita ou não.
 
-5. Rode a cadeia a partir da lista ordenada do grafo real, com semente 20301127, por exatamente 5 × m tentativas. O resultado é x*. Informe o número de trocas aceitas. Depois ORDENE a lista de arestas de x* (sorted()): é essa lista ordenada que serve de partida para cada nulo. (Esse detalhe está no código do autor, não no pré-registro; está dito aqui para que os números possam bater.)
+5. Rode a cadeia a partir da lista ordenada do grafo real, com semente 20301127, por exatamente 5 × m tentativas. O resultado é x*. Informe o número de trocas aceitas. Depois ORDENE a lista de arestas de x* (sorted()): é essa lista ordenada que serve de partida para cada nulo. (É o desvio D1, no fim do pré-registro.)
 
 6. Sorteie você mesmo 2 números distintos de 0 a 999 com random.SystemRandom().sample(range(1000), 2). Mostre quais saíram ANTES de rodar qualquer nulo, e rode os nulos nessa ordem.
 

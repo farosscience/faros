@@ -33,3 +33,12 @@ autor, mesma família de modelo).
 - Revisão do kit: aprovou com ressalvas, nada bloqueante. Corrigido: a página do site ainda
   mostrava o Texto 1 antigo (site regenerado); tolerância de ponto flutuante no ROTEIRO; tempo
   medido no ensaio e aviso de que o ChatGPT gratuito pode só fazer parte (x\* e 1 nulo bastam).
+
+## Depois do ensaio (03/12/2026)
+
+Como a RAM-07 ainda tinha 0 votos, os achados do ensaio foram corrigidos antes de qualquer
+auditoria externa: a A1 passou a citar M6 e o alcance das comparações; o RESULTADO ganhou uma nota
+datada no topo e marcas [CORRIGIDO] (texto original mantido); a ordem da lista de x\* virou o
+desvio D1 no fim do pré-registro. Os arquivos 1, 5 e 6 do kit e os Textos 1 e 2 foram refeitos;
+o Texto 2 agora pede que o auditor confira as correções, em vez de procurar os erros já
+corrigidos. Os números não mudaram.

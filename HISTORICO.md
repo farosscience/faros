@@ -109,3 +109,13 @@ A RAM-07 ganhou o kit de auditoria da A1, em `analises/RAM-07/kit-auditoria-A1/`
 - **Etapa 2:** cópias byte a byte de `nulos_T1.csv`, `resultados.json`, `RESULTADO.md` e `PREREGISTRO.md`. O Texto 2 pede o teste refeito do zero, a deriva entre 5 e 10 × m e o que ela faz com o tamanho do efeito, e a distância entre o texto da pergunta e a análise.
 - **Ensaio** (agente sem contexto, operado pelo autor, não vota): etapa 1 em cerca de 21 min com execuções de até ~110 s; real, x\* e os nulos 345 e 613 idênticos ao autor (M6 do real diferiu só no último dígito de ponto flutuante). Ver `ENSAIO.md` no kit.
 - O `texto_votado` das auditorias da A1 é o commit em que este kit entrou.
+
+## Kit da RAM-07: correções do ensaio (03/12/2026)
+
+Com a RAM-07 ainda em 0 votos, os achados do ensaio cego foram corrigidos antes de qualquer auditoria externa:
+
+- **A1** (entries/RAM-07.yaml): passou a citar M6 (assortatividade mais negativa), que também passa, e diz que as comparações valem contra este nulo e que M3 é confirmatória informada. A nota de estado registra a mudança.
+- **RESULTADO.md:** nota datada no topo e marcas [CORRIGIDO], sem apagar o texto original: "pelo menos 9 desvios-padrão" (M6 fica a 8,99), "quatro vezes mais" laços (4,4) e a falta de M6.
+- **PREREGISTRO.md:** seção "Desvios registrados", com o D1: a lista de x\* é ordenada antes de cada nulo (estava só em `rodar.py`).
+- **Kit:** arquivos 1, 5 e 6, Textos 1 e 2, ROTEIRO, ENSAIO e SHA256SUMS refeitos. O Texto 2 pede que o auditor confira as correções, em vez de achar erros já corrigidos. A primeira versão do kit (`4607f92`) não teve auditoria; o `texto_votado` da A1 passa a ser o commit desta versão.
+- Nenhum número nem a resposta mudaram.
