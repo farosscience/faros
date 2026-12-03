@@ -150,7 +150,8 @@ afirmacoes:
     medida; a A5 não repete isso. Separada da A1 em 01/12/2026. Só votam aqui leituras feitas
     com o texto da A5 em mãos (PROTOCOLO, "Afirmações provadas em Lean"); a AU1 foi feita antes
     da A5 existir e não vota (ver AU1). A AU2 (02/12/2026) leu com o texto da A5 em
-    mãos e confirmou, mas não é cega (memória do assistente ligada) e
+    mãos e confirmou, mas não é cega (a conta já tinha conversado sobre o Faros e a memória
+    estava ligada) e
     não vota. Ainda sem nenhum voto; faltam 3 leituras cegas, de preferência com GPT ou Gemini.'
   nivel: V0
   estado: registrada

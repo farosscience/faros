@@ -13,14 +13,16 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
 
 - Use a **sua própria conta** (não a do autor), numa **conversa nova, não temporária**: chat
   temporário costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.
-- **Desligue a memória antes de começar, sem apagar conversas.** No Claude, nas configurações,
-  desligue "Gerar memória a partir dos chats" e "Buscar e consultar chats". No ChatGPT, desligue
-  "Memória" e "Consultar histórico de chats". Em outro assistente, desligue as opções
-  equivalentes, se houver. Use uma conversa normal (não temporária, para ter o link de
-  compartilhamento), fora de qualquer Projeto do assistente e sem instruções personalizadas que
-  falem do Faros. Religue as opções depois de terminar e compartilhar. Se a memória ou o
-  histórico estavam ligados, ou se isso não for declarado na entrega, o voto não conta como cego.
-- Não fale do projeto com o agente antes. Desligue busca na web, ferramentas e execução de
+- **Memória: só importa se você já falou do Faros com este assistente.** Se esta conta já conversou com ele sobre o
+  Faros (conta qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de
+  começar, sem apagar conversas: no Claude, nas configurações, desligue "Gerar memória a partir
+  dos chats" e "Buscar e consultar chats"; no ChatGPT, desligue "Memória" e "Consultar histórico
+  de chats"; em outro assistente, as opções equivalentes, se houver. Religue depois de terminar e
+  compartilhar. Se é a primeira vez que fala do Faros com ele, pode deixar como está. Em todo
+  caso, não rode dentro de um Projeto do assistente nem com instruções personalizadas que falem
+  do Faros. O formulário pergunta isso; se já havia conversa sobre o Faros e a memória ou o
+  histórico estavam ligados, ou se não houver resposta, o voto não conta como cego.
+- Nesta conversa, não fale do projeto antes de colar o Texto 1. Desligue busca na web, ferramentas e execução de
   código, se houver essas opções.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
 
@@ -34,7 +36,8 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
    página do kit** no site (https://farosscience.github.io/faros/kit/TETO-01-A5/; não precisa de
    conta). Sem link que abra, a entrega não conta (ver "Como uma entrega é registrada" no
    AUDITAR.md). O formulário pede o modelo e o modo que aparecem na tela, se rodou na sua conta
-   numa conversa nova, se a memória e o histórico de chats estavam desligados, se você conhece
+   numa conversa nova, se já tinha conversado sobre o Faros com o assistente
+   (e, se sim, se a memória e o histórico de chats estavam desligados), se você conhece
    o autor e como quer ser creditado. Quem preferir pode, em
    vez do formulário, [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as
    mesmas informações.

@@ -4,8 +4,8 @@ Este arquivo é para quem aplica a auditoria. **Não anexe este roteiro ao agent
 
 > **Histórico, fora de uso (02/12/2026).** Este kit é da A1 e foi usado antes da regra de registro.
 > Os passos 1 e 4 abaixo (chat temporário, respostas copiadas ou prints) não valem mais: uma
-> auditoria nova precisa de conversa normal, compartilhável por link, com a memória e o histórico
-> de chats desligados (como desligar: "Para o voto contar como cego" no AUDITAR.md), e só conta
+> auditoria nova precisa de conversa normal, compartilhável por link, sem contexto do Faros no
+> assistente (ver "Para o voto contar como cego" no AUDITAR.md), e só conta
 > com o link conferido (ver "Como uma entrega é registrada" no [AUDITAR.md](../../../AUDITAR.md)).
 
 O que se audita: a leitura dos enunciados. A compilação já está provada pelo GitHub Actions
@@ -14,7 +14,7 @@ ou Claude, sem internet e sem rodar Lean nem código.
 
 ## Passos
 
-1. **Conversa nova**, normal e compartilhável por link (sem memória nem personalização), para o
+1. **Conversa nova**, normal e compartilhável por link (ver o aviso acima), para o
    agente não herdar contexto. Não use chat temporário (ver o aviso acima). Desligue busca na web, ferramentas e execução de código, se
    o chat tiver essas opções.
 2. **Etapa 1:** anexe `TETO01-1-Teto01.lean.txt` e `TETO01-2-afirmacao-A1.txt` e cole o

@@ -16,14 +16,16 @@ feita com eles não vota na A4.
 
 - Use a **sua própria conta** (não a do autor), numa **conversa nova, não temporária**: chat
   temporário costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.
-- **Desligue a memória antes de começar, sem apagar conversas.** No Claude, nas configurações,
-  desligue "Gerar memória a partir dos chats" e "Buscar e consultar chats". No ChatGPT, desligue
-  "Memória" e "Consultar histórico de chats". Em outro assistente, desligue as opções
-  equivalentes, se houver. Use uma conversa normal (não temporária, para ter o link de
-  compartilhamento), fora de qualquer Projeto do assistente e sem instruções personalizadas que
-  falem do Faros. Religue as opções depois de terminar e compartilhar. Se a memória ou o
-  histórico estavam ligados, ou se isso não for declarado na entrega, o voto não conta como cego.
-- Não fale do projeto com o agente antes. Desligue a busca na web, se houver a opção; a execução
+- **Memória: só importa se você já falou do Faros com este assistente.** Se esta conta já conversou com ele sobre o
+  Faros (conta qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de
+  começar, sem apagar conversas: no Claude, nas configurações, desligue "Gerar memória a partir
+  dos chats" e "Buscar e consultar chats"; no ChatGPT, desligue "Memória" e "Consultar histórico
+  de chats"; em outro assistente, as opções equivalentes, se houver. Religue depois de terminar e
+  compartilhar. Se é a primeira vez que fala do Faros com ele, pode deixar como está. Em todo
+  caso, não rode dentro de um Projeto do assistente nem com instruções personalizadas que falem
+  do Faros. O formulário pergunta isso; se já havia conversa sobre o Faros e a memória ou o
+  histórico estavam ligados, ou se não houver resposta, o voto não conta como cego.
+- Nesta conversa, não fale do projeto antes de colar o Texto 1. Desligue a busca na web, se houver a opção; a execução
   de código precisa ficar **ligada**.
 - O **número decisivo sai na etapa 1**: as cadeias sorteadas (o grafo real, calculado junto, serve de conferência), com todos os dígitos,
   **antes** de o agente ver qualquer resultado do autor. Não mande a etapa 2 antes de a etapa 1
@@ -85,8 +87,8 @@ Estimativa feita só com registros de execuções anteriores, sem rodar nada par
    AUDITAR.md). Peça ao agente os arquivos `auditoria.py` e `resultados.json`; se não aparecerem
    na conversa compartilhada, mande o conteúdo deles por uma issue (precisa de conta no GitHub),
    citando o link da conversa (o primeiro campo do formulário só aceita o link). O formulário pede
-   o modelo e o modo que aparecem na tela, se rodou na sua conta numa conversa nova, se a memória e o histórico de
-   chats estavam desligados, se você conhece o autor, como quer ser creditado e se já tinha feito outra auditoria da RAM-06 ou da
+   o modelo e o modo que aparecem na tela, se rodou na sua conta numa conversa nova, se já tinha conversado sobre o Faros com o assistente
+   (e, se sim, se a memória e o histórico de chats estavam desligados), se você conhece o autor, como quer ser creditado e se já tinha feito outra auditoria da RAM-06 ou da
    RAM-11. Quem preferir pode, em vez do formulário,
    [abrir uma issue](https://github.com/farosscience/faros/issues/new) com as mesmas informações.
 
@@ -120,5 +122,6 @@ pasta, no repositório: `sha256sum -c SHA256SUMS` (a linha do grafo aponta para
 
 Ao registrar a auditoria: `tipo: recomputacao`, ligada à **A4**, com `texto_votado` = o commit em
 que esta versão do kit entrou no repositório (02/12/2026; ver `HISTORICO.md`, "Kit da T3 refeito") (afirmação auditada no `RAM11-T3-Texto-2-para-colar.txt`,
-indicado no resumo); `cega: true` só se rodou na conta do próprio auditor, em conversa nova, com a
-memória e o histórico de chats declarados desligados, com as cadeias da etapa 1 entregues antes da etapa 2.
+indicado no resumo); `cega: true` só se rodou na conta do próprio auditor, em conversa nova, sem contexto
+do Faros no assistente (primeira conversa sobre o Faros naquela conta, ou memória e histórico
+de chats desligados, como declarado no formulário), com as cadeias da etapa 1 entregues antes da etapa 2.
