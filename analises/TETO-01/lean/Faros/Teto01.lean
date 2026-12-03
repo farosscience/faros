@@ -401,7 +401,7 @@ theorem fatia_acerto {Δ : ℝ} (hΔ : 0 < Δ) (μ : Measure ℝ) (f : ℝ) :
   · rw [indicator_of_notMem hf]
     have h : (fun e => (acerto (e / Δ)).indicator (1 : ℝ → ℝ≥0∞) f) = fun _ => 0 := by
       funext e
-      exact indicator_of_notMem (fun h => hf h.1) _
+      exact indicator_of_notMem (fun h : f ∈ acerto (e / Δ) => hf (by obtain ⟨h1, _⟩ := h; exact h1)) _
     rw [h, lintegral_zero]
 
 /-- Conjunto de acerto nos pares (erro, posição normalizada). -/
@@ -452,12 +452,12 @@ theorem Φ_mono : Monotone Φ := fun _ _ h => monotone_cdf (gaussianReal 0 1) h
 
 /-- `N(β, σ²)` é a imagem de `N(0, 1)` por `z ↦ σz + β`. -/
 theorem gauss_preimage (β : ℝ) {σ : ℝ} (hσ : 0 < σ) {s : Set ℝ} (hs : MeasurableSet s) :
-    gaussianReal β ⟨σ ^ 2, sq_nonneg σ⟩ s
+    gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ)) s
       = gaussianReal 0 1 ((fun z => σ * z + β) ⁻¹' s) := by
-  have h1 : (gaussianReal 0 1).map (σ * ·) = gaussianReal 0 ⟨σ ^ 2, sq_nonneg σ⟩ := by
+  have h1 : (gaussianReal 0 1).map (σ * ·) = gaussianReal 0 (.mk (σ ^ 2) (sq_nonneg σ)) := by
     rw [gaussianReal_map_const_mul, mul_zero, mul_one]
-  have h2 : (gaussianReal 0 ⟨σ ^ 2, sq_nonneg σ⟩).map (· + β)
-      = gaussianReal β ⟨σ ^ 2, sq_nonneg σ⟩ := by
+  have h2 : (gaussianReal 0 (.mk (σ ^ 2) (sq_nonneg σ))).map (· + β)
+      = gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ)) := by
     rw [gaussianReal_map_add_const, zero_add]
   rw [← h2, ← h1, Measure.map_apply (measurable_add_const β) hs,
     Measure.map_apply (measurable_const_mul σ) (hs.preimage (measurable_add_const β)),
@@ -478,13 +478,13 @@ theorem gauss01_Ico (s t : ℝ) : gaussianReal 0 1 (Ico s t) = ENNReal.ofReal (�
 
 /-- `P(a ≤ e < c) = Φ((c−β)/σ) − Φ((a−β)/σ)` para `e ~ N(β, σ²)`, `σ > 0`. -/
 theorem gauss_Ico (β : ℝ) {σ : ℝ} (hσ : 0 < σ) (a c : ℝ) :
-    gaussianReal β ⟨σ ^ 2, sq_nonneg σ⟩ (Ico a c)
+    gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ)) (Ico a c)
       = ENNReal.ofReal (Φ ((c - β) / σ) - Φ ((a - β) / σ)) := by
   rw [gauss_preimage β hσ measurableSet_Ico, preimage_afim_Ico β hσ, gauss01_Ico]
 
 /-- **Corolário gaussiano, forma com `Φ` dentro da integral de Lebesgue (em `ℝ≥0∞`).** -/
 theorem acerto_gaussiano_lintegral {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
-    ((unifΔ Δ).prod (gaussianReal β ⟨σ ^ 2, sq_nonneg σ⟩))
+    ((unifΔ Δ).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
         {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
       = ∫⁻ f in Ico (0 : ℝ) 1, ENNReal.ofReal
           (Φ ((1 - f - β / Δ) / (σ / Δ)) - Φ ((-f - β / Δ) / (σ / Δ))) := by
@@ -509,7 +509,7 @@ theorem Pstar_nonneg {ρ : ℝ} (hρ : 0 < ρ) (b : ℝ) : 0 ≤ Pstar ρ b :=
 /-- **Corolário gaussiano da TETO-01.** Posição uniforme normalizada em `[0,Δ)` e erro
 `e ~ N(β, σ²)` independente, `Δ, σ > 0`: a probabilidade de acerto é `P*(σ/Δ, β/Δ)`. -/
 theorem acerto_gaussiano {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
-    ((unifΔ Δ).prod (gaussianReal β ⟨σ ^ 2, sq_nonneg σ⟩))
+    ((unifΔ Δ).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
         {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
       = ENNReal.ofReal (Pstar (σ / Δ) (β / Δ)) := by
   have hρ : 0 < σ / Δ := div_pos hσ hΔ
@@ -536,10 +536,25 @@ theorem acerto_gaussiano {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 
 
 /-- O mesmo, em número real. -/
 theorem acerto_gaussiano_real {Δ : ℝ} (hΔ : 0 < Δ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
-    (((unifΔ Δ).prod (gaussianReal β ⟨σ ^ 2, sq_nonneg σ⟩))
+    (((unifΔ Δ).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
         {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}).toReal
       = Pstar (σ / Δ) (β / Δ) := by
   rw [acerto_gaussiano hΔ β hσ, ENNReal.toReal_ofReal (Pstar_nonneg (div_pos hσ hΔ) _)]
+
+/-- **Corolário gaussiano em qualquer faixa** `[nΔ, nΔ + Δ)`. -/
+theorem acerto_gaussiano_faixa {Δ : ℝ} (hΔ : 0 < Δ) (n : ℤ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    ((unifΔFaixa Δ n).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}
+      = ENNReal.ofReal (Pstar (σ / Δ) (β / Δ)) := by
+  rw [forma_geral_Δ_faixa hΔ n, ← forma_geral_Δ hΔ (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))),
+    acerto_gaussiano hΔ β hσ]
+
+/-- O mesmo, em número real. -/
+theorem acerto_gaussiano_faixa_real {Δ : ℝ} (hΔ : 0 < Δ) (n : ℤ) (β : ℝ) {σ : ℝ} (hσ : 0 < σ) :
+    (((unifΔFaixa Δ n).prod (gaussianReal β (.mk (σ ^ 2) (sq_nonneg σ))))
+        {p : ℝ × ℝ | ⌊(p.1 + p.2) / Δ⌋ = ⌊p.1 / Δ⌋}).toReal
+      = Pstar (σ / Δ) (β / Δ) := by
+  rw [acerto_gaussiano_faixa hΔ n β hσ, ENNReal.toReal_ofReal (Pstar_nonneg (div_pos hσ hΔ) _)]
 
 end Faros.Teto01
 
@@ -573,3 +588,5 @@ end Faros.Teto01
 #print axioms Faros.Teto01.Pstar_nonneg
 #print axioms Faros.Teto01.acerto_gaussiano
 #print axioms Faros.Teto01.acerto_gaussiano_real
+#print axioms Faros.Teto01.acerto_gaussiano_faixa
+#print axioms Faros.Teto01.acerto_gaussiano_faixa_real
