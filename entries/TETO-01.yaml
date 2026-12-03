@@ -112,8 +112,8 @@ afirmacoes:
     independentes para a medida produto; e, como na forma geral, faixa aleatória, grades
     deslocadas e outra convenção de fronteira; e que P* é um teto (cota máxima do acerto):
     o Lean só dá o valor do acerto neste modelo. O enunciado_formal desta entrada (3c05c7a)
-    cobre só a forma geral; o caso gaussiano está no commit indicado a seguir. Só axiomas padrão (#print axioms para cada
-    teorema novo); Actions verde em https://github.com/farosscience/faros/actions/runs/47033926537 (branch de trabalho teto01-gauss, commit d7bb065, com o mesmo .lean que foi para a main; a execução na main é conferida a seguir).
+    cobre só a forma geral; o caso gaussiano está no commit 53971a4. Só axiomas padrão (#print axioms para cada
+    teorema novo); Actions verde em https://github.com/farosscience/faros/actions/runs/47034296473 (commit 53971a4, main).
     (3) Fora do Lean: a forma espectral P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω. A parte formal
     da forma geral foi separada na A5; o caso gaussiano não tem afirmação própria. A leitura AU1 (01/12/2026), feita sobre o texto da A1, achou a
     A1 coberta só em parte pelo Lean, o que concorda com esta evidência. A prova do caso

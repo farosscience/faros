@@ -95,7 +95,7 @@ Passos que NÃO estão no Lean (padrão, mas informais aqui):
 
 No mesmo arquivo, com os mesmos controles do workflow (sem `sorry`, `#print axioms` para cada
 teorema novo, só `propext`, `Classical.choice` e `Quot.sound`). Compilação verde no GitHub
-Actions: https://github.com/farosscience/faros/actions/runs/47033926537 (branch de trabalho, commit `d7bb065`, mesmo .lean da main).
+Actions: https://github.com/farosscience/faros/actions/runs/47034296473 (commit `53971a4`, main).
 
 Definições: `Φ x = cdf (gaussianReal 0 1) x`, a função de distribuição da normal padrão da
 Mathlib (a `gaussianReal` da Mathlib é definida pela densidade gaussiana); e
