@@ -141,3 +141,12 @@ a lista do que fica fora está na evidência. `enunciado_formal` fixado em 53971
 execução verde 47034296473. Kit de leitura em `analises/TETO-01/kit-auditoria-A6/` (ROTEIRO,
 arquivos 1 e 2, Textos 1 e 2, SHA256SUMS); a evidência só entra no Texto 2. No site, a A6 entra
 na lista de auditorias abertas, sem destaque. Nenhuma leitura foi feita antes da A6 existir. Em V0, 0 votos.
+
+## RAM-10 pausada; A2 auditada (03/12/2026)
+
+A RAM-10 passou a **pausada** (a parte medida; não descartada). Na forma escrita, a pergunta é em grande parte respondida pela literatura (afirmação A2, V0). A versão reformulada, com o c de Tokunaga do HydroRIVERS contra árvores de percolação invasiva sobre ruído no mesmo contorno, não teve pré-registro aprovado: as versões 0.1, 0.2 e 0.3 foram reprovadas por três auditorias cegas. O bloqueante da terceira é que o piso de área não está ligado ao número de bacias que existe de fato. A conta de precisão (DP de c ≈ 0,40 entre redes reais, cerca de 80 bacias válidas, semi-largura ≈ 0,13) mostra que "equivalente", a previsão, só sairia com diferença real menor que cerca de 0,07.
+
+- A tentativa T2 virou o beco sem saída B1, com o que seria preciso para retomar (contagem de candidatas e etapa 0 antes de qualquer topologia; precisão com o n real; ressalvas da terceira auditoria; nova auditoria cega).
+- `analises/RAM-10/proposta-T2/`: a v0.3 do pré-registro (marcada como proposta não aprovada) e os relatórios das três auditorias (rodadas 1 e 2 só em resumo; a 3 na íntegra). Nenhum dado de rio foi baixado.
+- A2 e `LITERATURA.md` passaram por auditoria cega das fontes (inclusive Kirchner 1993, Li et al. 2026 e Morris e Roberts 2025): aprovadas com ressalvas de texto, aplicadas. A A2 ficou mais estreita ("uma bacia isolada"; objeções a Kirchner citadas; números de Zanardo com o escopo certo; transferência para o HydroRIVERS não estabelecida). Corrigida uma atribuição errada a Costa-Cabral e Burges 1997. Os números de Kirchner 1993 continuam sem segundo leitor. Relatório em `analises/RAM-10/AUDITORIA-A2.md`.
+- O branch `proposta/ram10-v0.3` fica como estava.

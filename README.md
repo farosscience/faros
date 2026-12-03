@@ -33,7 +33,8 @@ Nenhuma pergunta está resolvida. O que existe:
 - **RAM-07**: o pré-registro deu "sim" para as 6 métricas (V0, ainda sem auditoria externa dos nulos).
 - **TETO-01** (teto de acerto de uma estimativa julgada em faixas, vinda de um projeto de previsão de temperatura): forma geral compilada em Lean na forma ∫⁻ e caso gaussiano compilado; afirmações em V0; as partes formais (A5, forma geral; A6, caso gaussiano) esperam leituras.
 - **FAR-01** (que tipo de erro cada forma de auditoria encontra) está aberta.
-- As demais (RAM-01 a RAM-05, RAM-08 a RAM-10) estão abertas.
+- **RAM-10** (rios reais contra redes aleatórias): pausada em 03/12/2026. Na forma escrita, a literatura já responde (A2); a versão reformulada não teve pré-registro aprovado depois de três auditorias cegas.
+- As demais (RAM-01 a RAM-05, RAM-08 e RAM-09) estão abertas.
 
 As auditorias de 23/11/2026 são `legado`: feitas pelo próprio autor com agentes sem contexto, antes deste protocolo; não sobem nível nem decidem estado. O protocolo completo (sorteio de auditores, commit-reveal) ainda não foi aplicado: os auditores externos foram convidados pelo autor, são amigos ou pessoas próximas dele e usaram IA (GPT, Gemini ou Claude), e isso está declarado em cada registro.
 

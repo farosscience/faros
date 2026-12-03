@@ -33,7 +33,8 @@ No question is resolved. What exists:
 - **RAM-07**: the pre-registered test gave "yes" for all 6 metrics (claimed, V0; the null graphs have not yet been recomputed externally).
 - **TETO-01** (hit-rate ceiling of an estimate judged in bins, from a temperature-forecasting project): general form compiled in Lean as a lower Lebesgue integral; claims at V0; the formal part (A5) awaits readings.
 - **FAR-01** (what kind of error each form of audit finds) is open.
-- The others (RAM-01 to RAM-05, RAM-08 to RAM-10) are open.
+- **RAM-10** (real rivers versus random networks): paused on 2026-12-03. As written, the literature already answers it (A2); the reformulated version did not get an approved pre-registration after three blind audits.
+- The others (RAM-01 to RAM-05, RAM-08 and RAM-09) are open.
 
 Audits from 23 November 2026 are `legado`: run by the author with context-free agents, before this protocol; they do not move levels or decide states. The full protocol (random draw of auditors, commit-reveal) has not been applied yet: external auditors were invited by the author, are friends or people close to him, and all used AI assistants (GPT, Gemini or Claude). This is disclosed in every audit record.
 

@@ -9,11 +9,20 @@ criterio_de_resolucao: >-
   por ela. Se não, medir as razões de Horton numa lista de bacias fixada antes
   e comparar com redes aleatórias geradas pelo mesmo código, com recomputação
   no protocolo Faros.
-estado: aberta
+estado: pausada
 nota_de_estado: >-
-  Segundo a primeira rodada, Kirchner 1993 mostra que as leis de Horton são
-  quase inevitáveis em redes aleatórias. Antes de medir, é preciso ler o que já
-  foi feito: é o caso típico de pergunta "aberta" que pode estar só esquecida.
+  Pausada em 03/12/2026 (a parte medida; não descartada). A revisão da
+  literatura (analises/RAM-10/LITERATURA.md) concluiu que a pergunta, na forma
+  escrita (R_b contra redes aleatórias), é respondida pela literatura (A2). A
+  versão reformulada (c de Tokunaga do HydroRIVERS contra percolação invasiva
+  sobre ruído no mesmo contorno) não teve pré-registro aprovado: a v0.3 foi
+  reprovada pela terceira auditoria cega (o piso de área não está ligado ao
+  número de bacias que existe de fato), e a conta de precisão mostra que, com
+  DP de c ≈ 0,40 entre redes reais e cerca de 80 bacias válidas, a semi-largura
+  do intervalo fica perto de 0,13, então "equivalente" (a previsão) só sairia
+  com diferença real menor que cerca de 0,07. O que seria preciso para retomar
+  está no beco sem saída B1. A pergunta e o critério ficam como foram
+  registrados.
 area: geomorfologia
 tags: [ramificação, rios, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -25,6 +34,25 @@ fontes:
     doi: 10.1130/0091-7613(1993)021<0591:SIOHSL>2.3.CO;2
     hospedagem: link
     conferida: false
+  - titulo: Zanardo, Zaliapin e Foufoula-Georgiou 2013, Are American rivers Tokunaga self-similar? (JGR Earth Surface 118:166-183)
+    url: https://doi.org/10.1029/2012JF002392
+    doi: 10.1029/2012JF002392
+    hospedagem: link
+    conferida: true
+  - titulo: Norris, Turcotte e Rundle 2014, Loopless nontrapping invasion-percolation model for fracking (Phys. Rev. E 89, 022119)
+    url: https://arxiv.org/abs/1405.2287
+    arxiv: "1405.2287"
+    hospedagem: link
+    conferida: true
+  - titulo: Kovchegov, Zaliapin e Foufoula-Georgiou 2022, Critical Tokunaga model for river networks (Phys. Rev. E 105, 014301)
+    url: https://doi.org/10.1103/PhysRevE.105.014301
+    doi: 10.1103/PhysRevE.105.014301
+    hospedagem: link
+    conferida: true
+  - titulo: Li et al. 2026, Climate's influence on topography encoded in stream network topology and geometry (Nature Communications 17:3426)
+    url: https://www.nature.com/articles/s41467-026-70200-0
+    hospedagem: link
+    conferida: true
 dados:
   - nome: HydroRIVERS
     url: https://www.hydrosheds.org/products/hydrorivers
@@ -42,6 +70,37 @@ afirmacoes:
     nivel: V0
     estado: registrada
     tentativa: T1
+  - id: A2
+    texto: >-
+      Na forma escrita, com a razão de bifurcação R_b, a pergunta é em grande
+      parte respondida pela literatura, com uma ressalva. Para uma bacia
+      isolada, o R_b cai na faixa (cerca de 3 a 5) que redes topologicamente
+      aleatórias também produzem, e por isso não serve, sozinho, para distinguir
+      uma bacia de uma rede aleatória (Kirchner 1993; os números e o cálculo de
+      tamanho de amostra desse artigo não foram conferidos por um segundo
+      leitor, e a conclusão foi contestada: Dodds e Rothman 2000; Costa-Cabral e
+      Burges 1997; Peckham e Gupta 1999). Em conjuntos grandes, o desvio médio
+      dos rios em relação ao modelo de Shreve (R_b → 4; Tokunaga c = 2) já é
+      conhecido: c médio de cerca de 2,6 a 2,7 e R_b derivado de Tokunaga de
+      cerca de 4,6 (Zanardo et al. 2013: 408 redes de ordem 6 ou mais, DEM de
+      30 m, limiar de 0,1 km²; R_b = 4,64 ± 0,19 só nas ordens 7 a 9), com
+      valores individuais de cerca de 2,3 (Beaver Creek) a cerca de 2,9 (Buck
+      Creek). Não está estabelecido se esses valores se transferem para o
+      HydroRIVERS, com limiar de cerca de 10 km².
+    evidencia: >-
+      Revisão de 03/12/2026 por três agentes independentes e sem contexto
+      (fontes primárias, advogado do diabo, modelos nulos):
+      analises/RAM-10/LITERATURA.md. Auditoria cega das fontes em 03/12/2026
+      (agente sem contexto, operado pelo autor, não vota): aprovada com
+      ressalvas de texto, aplicadas neste texto e na LITERATURA.md; relatório em
+      analises/RAM-10/AUDITORIA-A2.md. Conferidas no texto ou no resumo:
+      Zanardo et al. 2013, Kovchegov et al. 2022, Peckham 1995, Peckham e Gupta
+      1999, Dodds e Rothman 2000, Tarboton 1996, Li et al. 2026; de Kirchner
+      1993 só o resumo (a conclusão confere; os números não). As réplicas de
+      1994 não foram achadas. Não diz nada medido no HydroRIVERS.
+    nivel: V0
+    estado: registrada
+    tentativa: T2
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -52,7 +111,51 @@ tentativas:
     artefatos:
       publicos: false
       nota: Texto da rodada registrado no documento do Projeto Ramificação.
-becos_sem_saida: []
+  - id: T2
+    data: "2026-12-03"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Revisão da literatura por três agentes independentes e sem contexto, e
+      pré-registro (analises/RAM-10/PREREGISTRO.md), feito antes de qualquer
+      download: c de Tokunaga de 100 bacias do HydroRIVERS contra 99 árvores de
+      percolação invasiva sobre ruído por bacia, com o mesmo contorno, a mesma
+      saída e a mesma poda de 10 km². As versões 0.1, 0.2 e 0.3 do pré-registro
+      foram reprovadas por três auditorias cegas; nenhum dado de rio foi
+      baixado e nada foi medido.
+    resultado: >-
+      Revisão da literatura em A2. Parte medida pausada sem pré-registro
+      aprovado (beco sem saída B1); a v0.3 e os relatórios das auditorias estão
+      em analises/RAM-10/proposta-T2/, marcados como proposta não aprovada.
+    artefatos:
+      publicos: true
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-10
+becos_sem_saida:
+  - id: B1
+    descricao: >-
+      Pré-registrar o teste do c de Tokunaga de bacias do HydroRIVERS contra
+      árvores de percolação invasiva sobre ruído no mesmo contorno, na grade de
+      15″ e com poda de 10 km² (pré-registro v0.3, com etapa 0 de viabilidade).
+    motivo: >-
+      Três versões do pré-registro reprovadas por auditorias cegas. Na v0.3, o
+      piso de área P sai só do nulo e não está ligado ao número de bacias que
+      existe acima dele: o desenho ainda pode sair "inconclusivo (inválido)" por
+      construção. Além disso, com DP de c ≈ 0,40 entre redes reais de ordem 6
+      (Zanardo et al. 2013) e cerca de 80 bacias válidas, a semi-largura do
+      intervalo de 90% fica perto de 0,13; "equivalente", a previsão, só sairia
+      com diferença real menor que cerca de 0,07, e o desfecho provável seria
+      "inconclusivo". O custo (cerca de 100 bacias × 119 árvores, até ~6,6
+      milhões de células cada) não se justifica com esse alcance.
+    evidencia: >-
+      Para retomar: (1) contar as bacias candidatas só pelos atributos dos
+      trechos de saída (NEXT_DOWN, ENDORHEIC, UPLAND_SKM, latitude) e rodar a
+      etapa 0, antes de qualquer topologia; se 0,8·min(100, n_cand) < 60,
+      registrar a T2 como inviável; (2) recalcular a precisão com esse n e com
+      a heterogeneidade real entre bacias, e decidir antes se "equivalente"
+      ainda é alcançável; (3) aplicar as ressalvas T1 a T9 da terceira
+      auditoria; (4) nova auditoria cega antes de qualquer download.
+      Relatórios e v0.3 em analises/RAM-10/proposta-T2/.
+    tentativa: T2
 auditorias: []
 relacionadas: [RAM-06]
 licenca: CC-BY-4.0
