@@ -16,8 +16,8 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-NAVY = "#0E2340"
-CREAM = "#F2E3BF"
+NAVY = "#000000"  # fundo (antes azul-marinho #0E2340)
+CREAM = "#FFFFFF"  # símbolo (antes creme #F2E3BF)
 FONT = sys.argv[1] if len(sys.argv) > 1 else "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
 DST = os.path.dirname(os.path.abspath(__file__))
 
@@ -95,9 +95,9 @@ w("faros-logo.svg", doc(W, 64, body))
 w("faros-logo-preto.svg", doc(W, 64, body, fill="#000000"))
 w("faros-logo-branco.svg", doc(W, 64, body, fill="#FFFFFF"))
 
-# foto de perfil: creme sobre azul-marinho, margem de 20%
+# foto de perfil: branco sobre preto, margem de 20%
 w("faros-perfil.svg", doc(400, 400, centered(400, 0.6), bg=NAVY, fill=CREAM))
-# ícone do site (favicon): símbolo maior, fundo azul-marinho
+# ícone do site (favicon): símbolo maior, fundo preto
 w("favicon.svg", doc(64, 64, centered(64, 0.84), bg=NAVY, fill=CREAM))
 
 # PNGs

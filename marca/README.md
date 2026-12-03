@@ -9,7 +9,7 @@ O símbolo é uma estilização livre do Farol de Alexandria em três blocos cha
 | `svg/faros-simbolo.svg` | símbolo em `currentColor` (herda a cor do texto ao redor) |
 | `svg/faros-simbolo-preto.svg`, `svg/faros-simbolo-branco.svg` | símbolo em uma cor, fundo transparente |
 | `svg/faros-logo.svg`, `-preto`, `-branco` | símbolo com a palavra, horizontal |
-| `svg/faros-perfil.svg` | foto de perfil: creme sobre azul-marinho, margem de 20% para o recorte redondo |
+| `svg/faros-perfil.svg` | foto de perfil: branco sobre preto, margem de 20% para o recorte redondo |
 | `svg/favicon.svg` | ícone do site |
 | `svg/github-social.svg` | prévia social do repositório |
 | `png/x-perfil-400.png` | foto de perfil do X (400 × 400) |
@@ -18,12 +18,12 @@ O símbolo é uma estilização livre do Farol de Alexandria em três blocos cha
 | `png/github-social-1280x640.png` | Settings → Social preview do repositório (1280 × 640) |
 | `svg/favicon-16.svg`, `png/favicon-16.png` | ícone de 16 px: versão simplificada, sem as frestas entre os blocos (que viram ruído nesse tamanho) |
 | `png/favicon-32.png`, `png/apple-touch-icon-180.png` | ícones do site |
+| `svg/capa.svg`, `png/capa-x-1500x500.png`, `png/capa-bluesky-3000x1000.png` | capa do X e do Bluesky: a torre com um facho que acende uma malha de pontos; sem texto; canto inferior esquerdo livre para a foto de perfil (gerada por `gerar_capa.py`) |
 | `png/simbolo-preto-512.png`, `png/simbolo-branco-512.png`, `png/logo-preto-1200.png`, `png/logo-branco-1200.png` | uso geral, fundo transparente |
 
 ## Cores
 
-- Azul-marinho `#0E2340`
-- Creme `#F2E3BF`
+- Preto `#000000` e branco `#FFFFFF` (desde 02/12/2026; a primeira versão usava azul-marinho `#0E2340` e creme `#F2E3BF`)
 - Em uma cor: preto no branco ou branco no preto. O símbolo foi desenhado numa grade de 64 unidades, com as bordas horizontais em coordenadas pares, para ficar nítido em 32 px.
 
 ## Uso
