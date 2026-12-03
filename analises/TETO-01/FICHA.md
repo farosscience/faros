@@ -136,6 +136,10 @@ No caso gaussiano o valor sai como integral real em `f` (`Pstar`, e `toReal` da 
 a ela). A identificação com `E[max(0, 1 − |e|/Δ)]` como integral de Bochner em `e`, que falta
 na forma geral, continua não formalizada também aqui.
 
+A parte formal do caso gaussiano tem afirmação própria desde 03/12/2026, a **A6** (texto em
+`entries/TETO-01.yaml`, `enunciado_formal` no commit `53971a4`), com kit de leitura em
+`kit-auditoria-A6/`, no molde da A5. Em V0, 0 votos.
+
 ### O que o Lean cobre em cada afirmação
 - **A1: coberta em parte.** Coberta: a forma geral, na forma `P = ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ`, para qualquer
   faixa `[nΔ, nΔ+Δ)`, qualquer largura `Δ > 0` e qualquer lei `μ` do erro (medida s-finita) independente da

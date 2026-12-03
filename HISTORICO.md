@@ -131,3 +131,13 @@ padrão; iterado no branch `teto01-gauss` e levado à main só na versão verde.
 está na FICHA ("Caso gaussiano") e na evidência da A1. Auditor cego (agente sem contexto):
 aprovado com ressalvas, todas corrigidas antes do commit. Nenhum nível mudou. O kit da A5 e o
 `enunciado_formal` (3c05c7a) não mudaram.
+
+## TETO-01: afirmação A6 e kit de leitura (03/12/2026)
+
+A parte formal do caso gaussiano ganhou afirmação própria, a A6, no molde da A5: o texto diz o
+que `acerto_gaussiano_faixa_real` e `acerto_gaussiano_faixa` enunciam (Δ > 0, n inteiro, β real,
+σ > 0, posição uniforme na faixa fixa, erro normal, medida produto, acerto por piso) e nada além;
+a lista do que fica fora está na evidência. `enunciado_formal` fixado em 53971a4, o commit da
+execução verde 47034296473. Kit de leitura em `analises/TETO-01/kit-auditoria-A6/` (ROTEIRO,
+arquivos 1 e 2, Textos 1 e 2, SHA256SUMS); a evidência só entra no Texto 2. No site, a A6 entra
+na lista de auditorias abertas, sem destaque. Nenhuma leitura foi feita antes da A6 existir. Em V0, 0 votos.

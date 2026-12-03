@@ -1,0 +1,14 @@
+AFIRMAÇÃO A6 (texto exato, como registrado no catálogo)
+
+Para Δ > 0, n inteiro, β real e σ > 0, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e com lei normal de média β e variância σ², combinados pela medida produto (modelo da independência) e com acerto definido por ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋: a medida produto do conjunto de acerto vale P*(σ/Δ, β/Δ), onde P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df e Φ é a função de distribuição da normal padrão.
+
+
+TEOREMAS CITADOS NA EVIDÊNCIA (da evidência registrada, não do texto da afirmação): acerto_gaussiano_faixa_real e acerto_gaussiano_faixa (e o caso da faixa [0, Δ): acerto_gaussiano_real e acerto_gaussiano).
+
+
+NOTAÇÃO (não faz parte do texto da afirmação)
+
+- Nos enunciados, x corresponde a p.1 e e a p.2. "Valor real" e "erro" são a interpretação de quem escreveu a A6; essas palavras não aparecem nos enunciados (só nos comentários do arquivo).
+- ρ e b são só nomes para os dois argumentos de P*; no Lean, P* se chama Pstar e Φ se chama Φ.
+- gaussianReal m v é a lei normal da Mathlib com média m e variância v (v é um número real não negativo, do tipo ℝ≥0). cdf é a função de distribuição de uma medida em ℝ.
+- ∫ f in 0..1 é a integral real (intervalar) da Mathlib; ∫⁻ é a integral de Lebesgue inferior (valores em [0, ∞]); ofReal leva um real para [0, ∞], com negativos indo para 0; toReal leva um valor de [0, ∞] para um real (∞ vira 0).

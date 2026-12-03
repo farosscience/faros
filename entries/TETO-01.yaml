@@ -115,7 +115,7 @@ afirmacoes:
     cobre só a forma geral; o caso gaussiano está no commit 53971a4. Só axiomas padrão (#print axioms para cada
     teorema novo); Actions verde em https://github.com/farosscience/faros/actions/runs/47034296473 (commit 53971a4, main).
     (3) Fora do Lean: a forma espectral P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω. A parte formal
-    da forma geral foi separada na A5; o caso gaussiano não tem afirmação própria. A leitura AU1 (01/12/2026), feita sobre o texto da A1, achou a
+    da forma geral foi separada na A5; o caso gaussiano tem afirmação própria desde 03/12/2026: a A6. A leitura AU1 (01/12/2026), feita sobre o texto da A1, achou a
     A1 coberta só em parte pelo Lean, o que concorda com esta evidência. A prova do caso
     gaussiano não foi auditada por ninguém de fora. Segue em V0: nível só sobe com auditoria
     externa, e a A1 inteira depende ainda da forma espectral.'
@@ -185,6 +185,35 @@ afirmacoes:
   auditorias:
   - AU2
   enunciado_formal: https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
+- id: A6
+  texto: 'Para Δ > 0, n inteiro, β real e σ > 0, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e
+    com lei normal de média β e variância σ², combinados pela medida produto (modelo da
+    independência) e com acerto definido por ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋: a medida produto do conjunto
+    de acerto vale P*(σ/Δ, β/Δ), onde P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df e Φ é
+    a função de distribuição da normal padrão.'
+  evidencia: 'Parte formal do caso gaussiano da A1 (procedência; não faz parte do texto
+    votado). Teoremas acerto_gaussiano_faixa_real (o valor como número real, toReal) e
+    acerto_gaussiano_faixa (o mesmo valor em [0, ∞], como ofReal de P*, que é ≥ 0 por
+    Pstar_nonneg), e o caso [0, Δ): acerto_gaussiano_real e acerto_gaussiano. No Lean, a lei
+    do erro é gaussianReal β σ² da Mathlib (variância σ²), Φ = cdf (gaussianReal 0 1) e P* é
+    Pstar, uma integral real (intervalar) em f de 0 a 1. Arquivo
+    analises/TETO-01/lean/Faros/Teto01.lean, commit 53971a4, só axiomas padrão (#print axioms
+    para cada teorema); Actions verde no mesmo commit em
+    https://github.com/farosscience/faros/actions/runs/47034296473. Fora da A6 e não
+    formalizado: ler esse valor como uma probabilidade de acerto (massa 1 da medida produto,
+    não enunciada, embora siga de unifΔFaixa_prob e de a gaussiana ser de probabilidade; passagem de variáveis aleatórias independentes para a medida produto); σ = 0;
+    f como posição normalizada do valor real (no enunciado é só a variável de integração); Φ
+    como integral explícita da densidade; a identificação com E[max(0, 1 − |e|/Δ)] como
+    integral em e (fora da A6: na forma ∫⁻ em [0, ∞] é a A5, forma_geral_Δ_faixa; como
+    esperança real, não formalizada); um valor real cuja lei não é uniforme numa única faixa fixa (faixa
+    aleatória), grades deslocadas e outra convenção de fronteira; que P* seja um teto (cota
+    máxima do acerto); e o cálculo numérico de P* e a estimação de β e σ a partir de dados.
+    Criada em 03/12/2026, no molde da A5, depois de compilado o caso gaussiano; nenhuma
+    leitura foi feita antes dela. Kit de leitura em analises/TETO-01/kit-auditoria-A6/. Ainda
+    sem nenhum voto; faltam 3 leituras cegas.'
+  nivel: V0
+  estado: registrada
+  enunciado_formal: https://github.com/farosscience/faros/blob/53971a400c33da8037f5ede6d3eda60cc35572ee/analises/TETO-01/lean/Faros/Teto01.lean
 tentativas:
 - id: T1
   data: '2026-10-26'

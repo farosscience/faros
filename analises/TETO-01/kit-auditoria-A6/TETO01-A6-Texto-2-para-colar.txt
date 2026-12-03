@@ -1,0 +1,16 @@
+Agora colo, logo abaixo, um trecho adaptado do que está registrado junto da A6 como evidência e como limite dela (a frase sobre a origem da afirmação, caminho de arquivo, commit, links, data e estado da afirmação foram tirados).
+
+Não releia as provas nem rode nada. Compare com a SUA leitura da etapa anterior. Não mude seu veredito para concordar com o texto; se mudar alguma coisa, diga o que e por quê.
+
+TRECHO ADAPTADO:
+"Teoremas acerto_gaussiano_faixa_real (o valor como número real, toReal) e acerto_gaussiano_faixa (o mesmo valor em [0, ∞], como ofReal de P*, que é ≥ 0 por Pstar_nonneg), e o caso [0, Δ): acerto_gaussiano_real e acerto_gaussiano. No Lean, a lei do erro é gaussianReal β σ² da Mathlib (variância σ²), Φ = cdf (gaussianReal 0 1) e P* é Pstar, uma integral real (intervalar) em f de 0 a 1. Só axiomas padrão. Fora da A6 e não formalizado: ler esse valor como uma probabilidade de acerto (massa 1 da medida produto, não enunciada, embora siga de unifΔFaixa_prob e de a gaussiana ser de probabilidade; passagem de variáveis aleatórias independentes para a medida produto); σ = 0; f como posição normalizada do valor real (no enunciado é só a variável de integração); Φ como integral explícita da densidade; a identificação com E[max(0, 1 − |e|/Δ)] como integral em e (fora da A6: na forma ∫⁻ em [0, ∞] é outra afirmação, provada por forma_geral_Δ_faixa; como esperança real, não formalizada); um valor real cuja lei não é uniforme numa única faixa fixa (faixa aleatória), grades deslocadas e outra convenção de fronteira; que P* seja um teto (cota máxima do acerto); e o cálculo numérico de P* e a estimação de β e σ a partir de dados."
+
+1. A lista do que fica "fora da A6" está certa? Está completa? Falta alguma diferença entre o Lean e uma leitura probabilística ("a probabilidade de acerto, com erro normal, é P*(σ/Δ, β/Δ)") que você encontrou?
+2. Alguma palavra ou símbolo da A6 sugere mais do que o Lean prova? Se sim, isso a torna falsa, ou só pede uma ressalva?
+3. A compilação NÃO é sua tarefa: não desconte por não poder conferi-la.
+
+Responda neste formato:
+LISTA DO QUE FICA FORA (certa? completa?):
+PALAVRAS QUE SUGEREM MAIS DO QUE O LEAN:
+MUDANÇAS NA MINHA LEITURA OU NO MEU VEREDITO DA ETAPA 1 (e por quê):
+RESSALVAS:

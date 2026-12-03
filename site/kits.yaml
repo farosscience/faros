@@ -90,6 +90,30 @@ kits:
       pt: "O voto é o veredito da etapa 1. A etapa 2 só acrescenta ressalvas."
       en: "The vote is the verdict of step 1. Step 2 only adds caveats."
 
+  - id: TETO-01-A6
+    entrada: TETO-01
+    afirmacao: A6
+    tempo: {pt: "não medido", en: "not measured"}
+    python: false
+    requisito:
+      pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação sobre o caso gaussiano, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só baixa, cola e entrega: não precisa saber Lean."
+      en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only download, paste and submit: no Lean knowledge needed."
+    roteiro: analises/TETO-01/kit-auditoria-A6/ROTEIRO.md
+    etapa1:
+      arquivos:
+        - analises/TETO-01/kit-auditoria-A6/TETO01-A6-1-Teto01.lean.txt
+        - analises/TETO-01/kit-auditoria-A6/TETO01-A6-2-afirmacao-A6.txt
+      texto: {arquivo: analises/TETO-01/kit-auditoria-A6/TETO01-A6-Texto-1-para-colar.txt}
+    etapa2:
+      arquivos: []
+      texto: {arquivo: analises/TETO-01/kit-auditoria-A6/TETO01-A6-Texto-2-para-colar.txt}
+    voto:
+      pt: "O voto é o veredito da etapa 1. A etapa 2 só acrescenta ressalvas."
+      en: "The vote is the verdict of step 1. Step 2 only adds caveats."
+    cego_extra:
+      pt: "Já fez a A5 da TETO-01 (forma geral)? Pode fazer esta e o voto conta: a A5 não mostra o texto nem a evidência desta afirmação. Se fez a A5 com o mesmo assistente, na mesma conta, desligue a memória antes (veja as regras acima)."
+      en: "Already did TETO-01 A5 (general form)? You can do this one and your vote counts: A5 does not show this claim's text or evidence. If you did A5 with the same assistant, on the same account, turn memory off first (see the rules above)."
+
   - id: RAM-07-A1
     entrada: RAM-07
     afirmacao: A1
