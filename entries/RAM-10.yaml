@@ -11,9 +11,13 @@ criterio_de_resolucao: >-
   no protocolo Faros.
 estado: aberta
 nota_de_estado: >-
-  Segundo a primeira rodada, Kirchner 1993 mostra que as leis de Horton são
-  quase inevitáveis em redes aleatórias. Antes de medir, é preciso ler o que já
-  foi feito: é o caso típico de pergunta "aberta" que pode estar só esquecida.
+  Em 03/12/2026 a revisão da literatura (analises/RAM-10/LITERATURA.md) concluiu
+  que a pergunta, na forma escrita (R_b contra redes aleatórias), é respondida
+  pela literatura (A2). A pergunta e o critério ficam como foram registrados; a
+  T2 testa uma versão reformulada, com o parâmetro c de Tokunaga contra árvores
+  de drenagem sem relevo com o mesmo contorno de bacia (pré-registro em
+  analises/RAM-10/PREREGISTRO.md, ainda sem execução). Previsão registrada:
+  "equivalente".
 area: geomorfologia
 tags: [ramificação, rios, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -23,6 +27,25 @@ fontes:
   - titulo: Kirchner 1993, Statistical inevitability of Horton's laws and the apparent randomness of stream channel networks (Geology)
     url: https://doi.org/10.1130/0091-7613(1993)021<0591:SIOHSL>2.3.CO;2
     doi: 10.1130/0091-7613(1993)021<0591:SIOHSL>2.3.CO;2
+    hospedagem: link
+    conferida: false
+  - titulo: Zanardo, Zaliapin e Foufoula-Georgiou 2013, Are American rivers Tokunaga self-similar? (JGR Earth Surface 118:166-183)
+    url: https://doi.org/10.1029/2012JF002392
+    doi: 10.1029/2012JF002392
+    hospedagem: link
+    conferida: true
+  - titulo: Norris, Turcotte e Rundle 2014, Loopless nontrapping invasion-percolation model for fracking (Phys. Rev. E 89, 022119)
+    url: https://arxiv.org/abs/1405.2287
+    arxiv: "1405.2287"
+    hospedagem: link
+    conferida: true
+  - titulo: Kovchegov, Zaliapin e Foufoula-Georgiou 2022, Critical Tokunaga model for river networks (Phys. Rev. E 105, 014301)
+    url: https://doi.org/10.1103/PhysRevE.105.014301
+    doi: 10.1103/PhysRevE.105.014301
+    hospedagem: link
+    conferida: true
+  - titulo: Li et al. 2026, Climate's influence on topography encoded in stream network topology and geometry (Nature Communications 17:3426)
+    url: https://www.nature.com/articles/s41467-026-70200-0
     hospedagem: link
     conferida: false
 dados:
@@ -42,6 +65,22 @@ afirmacoes:
     nivel: V0
     estado: registrada
     tentativa: T1
+  - id: A2
+    texto: >-
+      Na forma escrita, com a razão de bifurcação R_b, a pergunta é respondida
+      pela literatura: o R_b de uma bacia não a separa de redes topologicamente
+      aleatórias, e contra o modelo de Shreve o desvio dos rios (R_b perto de
+      4,6 contra 4; c de Tokunaga perto de 2,3 a 2,7 contra 2, em redes
+      extraídas de DEM fino) já é conhecido.
+    evidencia: >-
+      Revisão de 03/12/2026 por três agentes independentes e sem contexto
+      (fontes primárias, advogado do diabo, modelos nulos), mais duas auditorias cegas;
+      analises/RAM-10/LITERATURA.md. Fontes principais: Kirchner 1993 (números
+      lidos só por um agente), Zanardo et al. 2013, Kovchegov et al. 2022. Não
+      diz nada sobre o HydroRIVERS em particular, onde nada foi medido.
+    nivel: V0
+    estado: registrada
+    tentativa: T2
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -52,6 +91,22 @@ tentativas:
     artefatos:
       publicos: false
       nota: Texto da rodada registrado no documento do Projeto Ramificação.
+  - id: T2
+    data: "2026-12-03"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Revisão da literatura por três agentes independentes e sem contexto, e
+      pré-registro (analises/RAM-10/PREREGISTRO.md), feito antes de qualquer
+      download; as versões 0.1 e 0.2 foram reprovadas por duas auditorias cegas
+      e a 0.3 corrige os pontos, ainda sem auditoria: c de Tokunaga de 100 bacias do HydroRIVERS
+      contra 99 árvores de percolação invasiva sobre ruído por bacia, com o
+      mesmo contorno, a mesma saída e a mesma poda de 10 km². Execução ainda não
+      feita (GitHub Actions).
+    resultado: Revisão da literatura em A2; a parte medida ainda não rodou.
+    artefatos:
+      publicos: true
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-10
 becos_sem_saida: []
 auditorias: []
 relacionadas: [RAM-06]
