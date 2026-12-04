@@ -332,7 +332,7 @@ auditorias:
   tipo: leitura_formal
   auditor: Clara Garcia (amiga do autor; nome publicado com autorização)
   agente:
-    modelo: GPT-6.2, modelo de raciocínio (nome dado pelo próprio agente; modo não informado)
+    modelo: GPT-6.2 (declarado pela auditora; o agente se diz modelo de raciocínio)
     provedor: OpenAI
     declarado: true
   veredito: confirma
@@ -355,15 +355,16 @@ auditorias:
     etapas na ordem, Textos 1 e 2 iguais aos do kit, veredito da etapa 1 dado antes do Texto
     2. Um anexo só, oculto no compartilhamento (pelo agente, o .zip da etapa 1 com os dois
     arquivos; a página do kit pede para descompactar, mas o conteúdo lido é o do kit: o texto da A5 e os
-    enunciados citados batem com os arquivos). A página não mostra o modelo nem o modo; o
-    modelo vem só da resposta do agente. Ferramentas e execução de código ligadas ou não:
-    não informado (o .zip sugere que a leitura de arquivos estava ligada). Declarado pela
-    auditora por WhatsApp ao autor em 04/12/2026, repassado por ele: conta própria, conversa
-    nova e não temporária; a conta já tinha conversado sobre o Faros (pelo registro, ela fez a
+    enunciados citados batem com os arquivos). A página não mostra o modelo nem o modo.
+    Declarado pela auditora por WhatsApp ao autor em 04/12/2026, repassado por ele: GPT-6.2;
+    busca, ferramentas e execução de código não estavam ligadas; fora de Projeto do ChatGPT
+    e sem instruções personalizadas sobre o Faros; não abriu o repositório nem leu outras
+    auditorias antes de terminar; conta própria, conversa nova e não temporária; a conta já tinha conversado sobre o Faros (pelo registro, ela fez a
     AU3 da RAM-06 e da RAM-11 no ChatGPT), por isso desligou memória e histórico de chats antes de
     começar (perguntas 9 = Sim e 10 = Sim, estavam desligados: cega, AUDITAR, "Como uma entrega
     é registrada", item 5); não viu resultados do autor antes. O autor só mostrou onde desligar
-    a memória, sem ajudar no conteúdo. Primeiro voto válido da A5.'
+    a memória, sem ajudar no conteúdo. Primeiro voto válido da A5. Transcrição arquivada com
+    autorização em analises/TETO-01/AU3/, com o link da conversa compartilhada.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU3
 relacionadas:
 - FAR-01
