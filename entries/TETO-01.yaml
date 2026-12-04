@@ -18,7 +18,8 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   compilada em Lean (qualquer faixa, qualquer Δ, qualquer lei do erro independente da
   posição, na forma ∫⁻). Em 03/12/2026 o caso gaussiano da A1 foi compilado em Lean
   (acerto_gaussiano_faixa_real e afins; ver a evidência da A1); a forma espectral segue sem
-  prova formal. Nenhum nível mudou (só sobe com auditoria externa).
+  prova formal. Em 04/12/2026 a A5 subiu a V1 (compilação no Actions mais a AU3, leitura
+  cega que confirma); as outras afirmações seguem em V0.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -179,11 +180,22 @@ afirmacoes:
     da A5 existir e não vota (ver AU1). A AU2 (02/12/2026) leu com o texto da A5 em
     mãos e confirmou, mas não é cega (a conta já tinha conversado sobre o Faros e a memória
     estava ligada) e
-    não vota. Ainda sem nenhum voto; faltam 3 leituras cegas, de preferência com GPT ou Gemini.'
-  nivel: V0
+    não vota. A AU3 (04/12/2026, GPT, conta própria da auditora, memória e histórico
+    desligados) é a primeira leitura cega: confirma, e com a compilação no Actions leva a A5
+    a V1 (PROTOCOLO, "Afirmações provadas em Lean"). Ressalvas da AU3: uma leve e
+    interpretativa no texto da A5 ("(modelo da independência)", lido como a construção
+    produto; não muda o veredito); as demais são sobre os comentários e a evidência: os
+    comentários do .lean falam em "probabilidade de acerto", "E[…]", "independentes" e "lei
+    do erro" onde o enunciado só garante uma medida (com μ = 2δ₀ o valor é 2), e o comentário
+    de comprimento chama de comprimento uma diferença que pode ser negativa; a lista do que
+    fica fora poderia nomear a mensurabilidade e integrabilidade do integrando e a
+    identificação do evento de acerto com o conjunto do espaço produto (cobertas pelos itens
+    já listados). Faltam 2 leituras cegas para o quórum.'
+  nivel: V1
   estado: registrada
   auditorias:
   - AU2
+  - AU3
   enunciado_formal: https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
 - id: A6
   texto: 'Para Δ > 0, n inteiro, β real e σ > 0, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e
@@ -311,6 +323,48 @@ auditorias:
     contexto) e não vota; fica registrada como leitura e evidência. Transcrição arquivada com
     autorização em analises/TETO-01/AU2/, com o link da conversa compartilhada.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU2
+- id: AU3
+  data: '2026-12-04'
+  texto_votado: 01796c9
+  protocolo: faros-v0.1
+  cega: true
+  operada_pelo_autor: false
+  tipo: leitura_formal
+  auditor: Clara Garcia (amiga do autor; nome publicado com autorização)
+  agente:
+    modelo: GPT-6.2, modelo de raciocínio (nome dado pelo próprio agente; modo não informado)
+    provedor: OpenAI
+    declarado: true
+  veredito: confirma
+  resumo: 'Kit da A5 (analises/TETO-01/kit-auditoria-A5, commit 01796c9). Etapa 1, veredito
+    confirma: forma_geral_Δ_faixa, com a definição de unifΔFaixa, enuncia a A5 inteira trecho a
+    trecho (Δ > 0, n inteiro, uniforme normalizada em [nΔ, nΔ+Δ), grade alinhada em 0, μ
+    s-finita, medida produto, acerto por ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋, valor ∫⁻ ofReal(max(0, 1 − |e|/Δ))
+    dμ); os outros três teoremas são casos particulares; a A5 fala em medida, não em
+    probabilidade, e o Lean não exige que μ tenha massa 1. Etapa 2: manteve o veredito; lista
+    do que fica fora certa e completa quanto às diferenças substanciais identificadas na
+    etapa 1 (poderia nomear a
+    mensurabilidade e integrabilidade do integrando e a identificação do evento de acerto com o
+    conjunto do espaço produto). Ressalvas: uma leve no texto da A5, "(modelo da
+    independência)", rótulo interpretativo da construção produto que no máximo pede ressalva
+    e não muda o veredito; os comentários do .lean falam em "probabilidade de acerto", "E[…]",
+    "independentes" e "lei do erro" onde o enunciado só garante uma medida (exemplo: μ = 2δ₀
+    dá 2); o comentário de comprimento chama de comprimento uma diferença que pode ser
+    negativa; o comentário de lema_central_Δ cita a probabilidade que só prob_acertoΔ enuncia.
+    Conferência do link em 04/12/2026, no navegador: conversa começa no Texto 1 do kit, as duas
+    etapas na ordem, Textos 1 e 2 iguais aos do kit, veredito da etapa 1 dado antes do Texto
+    2. Um anexo só, oculto no compartilhamento (pelo agente, o .zip da etapa 1 com os dois
+    arquivos; a página do kit pede para descompactar, mas o conteúdo lido é o do kit: o texto da A5 e os
+    enunciados citados batem com os arquivos). A página não mostra o modelo nem o modo; o
+    modelo vem só da resposta do agente. Ferramentas e execução de código ligadas ou não:
+    não informado (o .zip sugere que a leitura de arquivos estava ligada). Declarado pela
+    auditora por WhatsApp ao autor em 04/12/2026, repassado por ele: conta própria, conversa
+    nova e não temporária; a conta já tinha conversado sobre o Faros (pelo registro, ela fez a
+    AU3 da RAM-06 e da RAM-11 no ChatGPT), por isso desligou memória e histórico de chats antes de
+    começar (perguntas 9 = Sim e 10 = Sim, estavam desligados: cega, AUDITAR, "Como uma entrega
+    é registrada", item 5); não viu resultados do autor antes. O autor só mostrou onde desligar
+    a memória, sem ajudar no conteúdo. Primeiro voto válido da A5.'
+  relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU3
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0

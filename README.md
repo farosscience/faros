@@ -31,7 +31,7 @@ Nenhuma pergunta está resolvida. O que existe:
 
 - **RAM-06** e **RAM-11** (Projeto Ramificação, grafo de imports do Mathlib): resposta "não" em V1, com 2 de 3 votos externos cegos cada. As auditorias foram feitas por amostra (na RAM-11, cada auditor refez 3 das 100 cadeias). As duas estiveram marcadas como resolvidas até a revisão geral de 01/12/2026, que tirou um voto de cada (um voto refez o número decisivo depois de ver o resultado; o outro rodou na conta do autor). Na RAM-11, o critério de mistura também não foi cumprido.
 - **RAM-07**: o pré-registro deu "sim" para as 6 métricas (V0, ainda sem auditoria externa dos nulos).
-- **TETO-01** (teto de acerto de uma estimativa julgada em faixas, vinda de um projeto de previsão de temperatura): forma geral compilada em Lean na forma ∫⁻ e caso gaussiano compilado; afirmações em V0; as partes formais (A5, forma geral; A6, caso gaussiano) esperam leituras.
+- **TETO-01** (teto de acerto de uma estimativa julgada em faixas, vinda de um projeto de previsão de temperatura): forma geral compilada em Lean na forma ∫⁻ e caso gaussiano compilado; A5 (parte formal, forma geral) em V1 desde 04/12/2026, com 1 de 3 leituras cegas; demais afirmações em V0; A6 (caso gaussiano) espera leituras.
 - **FAR-01** (que tipo de erro cada forma de auditoria encontra) está aberta.
 - **RAM-10** (rios reais contra redes aleatórias): pausada em 03/12/2026. Na forma escrita, a literatura já responde (A2); a versão reformulada não teve pré-registro aprovado depois de três auditorias cegas.
 - As demais (RAM-01 a RAM-05, RAM-08 e RAM-09) estão abertas.
