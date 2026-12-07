@@ -19,7 +19,9 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   posição, na forma ∫⁻). Em 03/12/2026 o caso gaussiano da A1 foi compilado em Lean
   (acerto_gaussiano_faixa_real e afins; ver a evidência da A1); a forma espectral segue sem
   prova formal. Em 04/12/2026 a A5 subiu a V1 (compilação no Actions mais a AU3, leitura
-  cega que confirma); as outras afirmações seguem em V0.
+  cega que confirma); as outras afirmações seguem em V0. Em 07/12/2026 a evidência da A5
+  ganhou uma cópia de reserva do enunciado_formal na main (d4ada26, mesmo blob; ver a nota
+  datada na A5).
 area: probabilidade aplicada
 tags:
 - previsão
@@ -190,7 +192,26 @@ afirmacoes:
     de comprimento chama de comprimento uma diferença que pode ser negativa; a lista do que
     fica fora poderia nomear a mensurabilidade e integrabilidade do integrando e a
     identificação do evento de acerto com o conjunto do espaço produto (cobertas pelos itens
-    já listados). Faltam 2 leituras cegas para o quórum.'
+    já listados). Faltam 2 leituras cegas para o quórum. Nota de 07/12/2026 (conservação
+    do enunciado_formal; texto da A5, link e votos não mudaram): o commit 3c05c7a ficou fora
+    da main com a reescrita do histórico de 01/12/2026 (HISTORICO.md) e pode ser apagado
+    pela coleta de lixo do GitHub. Conferido em 07/12/2026 (API do GitHub e git num clone):
+    o Teto01.lean tem o mesmo blob (1231ee27) em 3c05c7a, em d4ada26 (o commit equivalente
+    na main reescrita, ancestral da main atual) e na cópia do kit
+    (kit-auditoria-A5/TETO01-A5-1-Teto01.lean.txt, SHA-256 815d4ab7, igual ao do
+    SHA256SUMS); a pasta analises/TETO-01/lean inteira é a mesma árvore (7a95947e) em
+    3c05c7a, d4ada26 e 8300dd2. Cópia de reserva na main:
+    https://github.com/farosscience/faros/blob/d4ada2644e3bc1ba917a35badb3447d00bc4908a/analises/TETO-01/lean/Faros/Teto01.lean.
+    O d4ada26 não tem execução própria no Actions; a execução verde mais próxima na main é
+    https://github.com/farosscience/faros/actions/runs/46792659095 (commit 8300dd2, mesma
+    árvore lean e mesmo teto01-lean.yml, blob ead62ca). Como o PROTOCOLO pede compilação no
+    mesmo commit do link, o enunciado_formal continua sendo o de 3c05c7a; d4ada26 e a
+    execução em 8300dd2 são reserva para conferir o mesmo arquivo se 3c05c7a sumir. Uma tag
+    em 3c05c7a não é recomendada: esse commit ainda contém os dois arquivos de dados de
+    terceiros que a reescrita tirou do histórico. Se 3c05c7a sumir, o link quebra e a regra do
+    mesmo commit deixa de ser cumprida à letra; o caminho previsto é rodar o workflow do Lean
+    em d4ada26 (workflow_dispatch numa ref apontando para ele) e passar o enunciado_formal
+    para d4ada26, que tem o mesmo blob.'
   nivel: V1
   estado: registrada
   auditorias:
