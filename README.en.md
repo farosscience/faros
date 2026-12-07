@@ -35,6 +35,7 @@ No question is resolved. What exists:
 - **FAR-01** (what kind of error each form of audit finds) is open.
 - **RAM-10** (real rivers versus random networks): paused on 2026-12-03. As written, the literature already answers it (A2); the reformulated version did not get an approved pre-registration after three blind audits.
 - **RAM-08** (lemmas versus files in Mathlib): paused on 2026-12-07, before downloading any data. The feasibility calculation showed that the written criterion tends to give "yes" because of the test design, not the structure; what is needed to resume is in the entry.
+- **LTS-01** (do Left to Solve's "solved" open problems state what the original problem asked?): pre-registered on 7 Dec 2026, before the draw; no claims yet.
 - The others (RAM-01 to RAM-05 and RAM-09) are open.
 
 Audits from 23 November 2026 are `legado`: run by the author with context-free agents, before this protocol; they do not move levels or decide states. The full protocol (random draw of auditors, commit-reveal) has not been applied yet: external auditors were invited by the author, are friends or people close to him, and all used AI assistants (GPT, Gemini or Claude). This is disclosed in every audit record.

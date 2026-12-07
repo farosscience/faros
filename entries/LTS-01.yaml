@@ -1,0 +1,91 @@
+id: LTS-01
+titulo: Os problemas em aberto "resolvidos" do Left to Solve dizem o que o problema original pedia?
+pergunta: >-
+  Numa amostra sorteada dos problemas que o Left to Solve conta como problemas
+  em aberto resolvidos com enunciado conferido, restrita a conjecturas da OEIS
+  com enunciado em Lean de até 600 caracteres (commit b4fa886 de
+  lefttosolve2/open-math-agents), em quantos o enunciado em Lean diz o que a
+  conjectura original pedia? E em quantos o resultado já estava resolvido
+  antes, ou é trivial?
+criterio_de_resolucao: >-
+  Conforme analises/LTS-01/PREREGISTRO.md (v0.3): população de 2.345 ids
+  definida só por metadados; sorteio de 10 com semente publicada e aleatoriedade
+  do drand com assinatura verificada (rodada 6727646); cada item vira uma
+  afirmação de fidelidade, decidida por leituras cegas de um tipo próprio
+  (leitura_fidelidade, a criar no protocolo antes do sorteio; nível máximo V2)
+  com quórum de 3 de 3 ou 4 de 5; relata-se k de m itens não fiéis com
+  intervalo de Clopper-Pearson de 95%, e, descritivamente, quantos já estavam
+  resolvidos antes ou eram triviais. O resultado vale só para a população
+  restrita.
+estado: aberta
+nota_de_estado: >-
+  Registrada em 07/12/2026. Pré-registro escrito antes do sorteio, sem abrir
+  nenhum enunciado da população. Nenhuma afirmação ainda: as afirmações (uma por
+  item sorteado) só são criadas depois do sorteio, marcado para depois de
+  14/12/2026, 15h00 UTC. Na fila de reserva, depois da RAM-08.
+area: matemática formal
+tags: [Lean, fidelidade de enunciados, Left to Solve, OEIS, metaciência]
+registrada_em: "2026-12-07"
+retroativa: false
+enunciado_formal: null
+fontes:
+  - titulo: >-
+      lefttosolve2/open-math-agents, commit b4fa886 (README, CONTRIBUTING,
+      VERIFY, NOTICE, lib/outcome.ts; o rótulo "statement checked" é o campo
+      confirmed de content/open_review.json)
+    url: https://github.com/lefttosolve2/open-math-agents/tree/b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+    hospedagem: link
+    conferida: true
+  - titulo: >-
+      Issue "Question: measuring how often reviewed statements match the
+      original problem" (aberta em 07/12/2026; sem comentários em 07/12, ~19h50 UTC)
+    url: https://github.com/lefttosolve2/open-math-agents/issues/224213
+    hospedagem: link
+    conferida: true
+dados:
+  - nome: open-math-agents, content/open_review.json no commit fixado
+    url: https://github.com/lefttosolve2/open-math-agents/blob/b4fa88609e4964ef0a5aeeb5a498ae13f400e347/content/open_review.json
+    licenca: CC-BY-SA-4.0
+    hospedagem: link
+    versao: b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+    sha256: e364454cfd3d53854ad28e7324ab1eba87d61d7939d34035942c9e4125353558
+  - nome: open-math-agents, data/statements.json no commit fixado (enunciados Lean)
+    url: https://github.com/lefttosolve2/open-math-agents/blob/b4fa88609e4964ef0a5aeeb5a498ae13f400e347/data/statements.json
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+    sha256: 714bb9a797e639886f23dd30ec1e3345156d2d5cf7399957ca98e4b3590f2481
+  - nome: open-math-agents, data/catalog.json no commit fixado (inclui textos de fontes externas)
+    url: https://github.com/lefttosolve2/open-math-agents/blob/b4fa88609e4964ef0a5aeeb5a498ae13f400e347/data/catalog.json
+    licenca: CC-BY-SA-4.0
+    hospedagem: link
+    versao: b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+    sha256: c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015
+  - nome: open-math-agents, arquivos statements/<id>.lean no commit fixado
+    url: https://github.com/lefttosolve2/open-math-agents/tree/b4fa88609e4964ef0a5aeeb5a498ae13f400e347/statements
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+    sha256: null
+  - nome: Entradas da OEIS citadas pelos itens sorteados (citadas por link, não copiadas)
+    url: https://oeis.org
+    licenca: CC-BY-SA-4.0
+    hospedagem: link
+    versao: null
+    sha256: null
+ambiente: null
+afirmacoes: []
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [TETO-01]
+licenca: CC-BY-4.0
+en:
+  titulo: "Do Left to Solve's \"solved\" open problems state what the original problem asked?"
+  pergunta: >-
+    In a random sample of the problems Left to Solve counts as open problems
+    solved with a checked statement, restricted to OEIS conjectures whose Lean
+    statement has at most 600 characters (commit b4fa886 of
+    lefttosolve2/open-math-agents), in how many does the Lean statement say what
+    the original conjecture asked? And in how many was the result already
+    settled before, or trivial?
