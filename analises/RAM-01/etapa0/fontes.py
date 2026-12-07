@@ -10,7 +10,7 @@ FONTES = {
     "artigo": "https://zslpublications.onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rse2.399",
     "tese": "https://discovery.ucl.ac.uk/id/eprint/10204226/7/Wanxin%20Yang%20-%20PhD%20Thesis.pdf",
 }
-CHAVES = r"wytham|harvest|destructiv|manual measure|data availability|available at|zenodo|figshare|github\.com|area.preserv|leonardo|scaling exponent|\balpha\b|α|wbe|603 trees|> ?10 ?cm|10 cm"
+CHAVES = r"wytham|harvested|data availability|available at|zenodo|figshare|area.preserv|leonardo|scaling exponent|603 trees|milton keynes"
 os.makedirs("saida", exist_ok=True)
 for nome, url in FONTES.items():
     try:
@@ -25,15 +25,18 @@ for nome, url in FONTES.items():
         continue
     pdf = "/tmp/%s.pdf" % nome
     open(pdf, "wb").write(b)
-    subprocess.run(["pdftotext", "-layout", pdf, "saida/%s.txt" % nome], check=True)
+    subprocess.run(["pdftotext", pdf, "saida/%s.txt" % nome], check=True)
     txt = open("saida/%s.txt" % nome, errors="replace").read()
     print("   páginas:", txt.count("\f") + 1, "| caracteres:", len(txt))
-    pars = re.split(r"\n\s*\n", txt)
-    vistos = 0
-    for k, p in enumerate(pars):
-        if re.search(CHAVES, p, re.I):
-            q = re.sub(r"[ \t]+", " ", p).strip()
-            if len(q) > 40:
-                print("\n[%s §%d] %s" % (nome, k, q[:1800]))
-                vistos += 1
-    print("\n== %s: %d parágrafos com palavras-chave" % (nome, vistos))
+    linhas = txt.splitlines()
+    marcadas = set()
+    for k, l in enumerate(linhas):
+        if re.search(CHAVES, l, re.I):
+            marcadas.update(range(max(0, k - 5), min(len(linhas), k + 9)))
+    ant = -2
+    for k in sorted(marcadas):
+        if k != ant + 1:
+            print("\n[%s L%d]" % (nome, k))
+        print(linhas[k])
+        ant = k
+    print("\n== %s: %d linhas impressas" % (nome, len(marcadas)))

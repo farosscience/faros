@@ -64,7 +64,7 @@ big = max(zips, key=lambda f: f["size"])
 data = get(small["links"]["self"])
 print("\n== zip pequeno:", small["key"], len(data), "bytes")
 z = zipfile.ZipFile(io.BytesIO(data))
-z.extractall(os.path.join(OUT, "pequeno"))
+z.extractall("/tmp/pequeno")
 for i in z.infolist():
     print("  ", i.file_size, i.filename)
 import csv, collections
