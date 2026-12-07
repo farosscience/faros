@@ -21,7 +21,8 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   prova formal. Em 04/12/2026 a A5 subiu a V1 (compilação no Actions mais a AU3, leitura
   cega que confirma); as outras afirmações seguem em V0. Em 07/12/2026 a evidência da A5
   ganhou uma cópia de reserva do enunciado_formal na main (d4ada26, mesmo blob; ver a nota
-  datada na A5).
+  datada na A5). Ainda em 07/12/2026, o enunciado_formal da A5 e o da entrada passaram para
+  d4ada26, com compilação verde no mesmo commit (execução 47906672986).
 area: probabilidade aplicada
 tags:
 - previsão
@@ -31,7 +32,7 @@ tags:
 - temperatura
 registrada_em: '2026-11-30'
 retroativa: true
-enunciado_formal: https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
+enunciado_formal: https://github.com/farosscience/faros/blob/d4ada2644e3bc1ba917a35badb3447d00bc4908a/analises/TETO-01/lean/Faros/Teto01.lean
 fontes:
 - titulo: Burdick, Borror e Montgomery 2003, má classificação com erro de medição (J. Quality
     Technology 35(4))
@@ -95,7 +96,9 @@ afirmacoes:
     prob_acertoΔ, prob_acertoΔ_faixa, lema_central, lema_central_Δ, lema_central_faixa,
     lema_central_Δ_faixa e acerto_qualquer_x. Não formalizados: a passagem de ∫⁻ para
     E[·] (e a massa 1 da medida produto quando μ é de probabilidade), a passagem de variáveis aleatórias independentes para a medida produto, a forma com densidade p(e), faixa aleatória (no Lean n é fixo), outra convenção de fronteira e grades de faixas deslocadas (fora de [nΔ, nΔ+Δ)). Só axiomas padrão; Actions verde em
-    https://github.com/farosscience/faros/actions/runs/46549155094 (commit 3c05c7a).
+    https://github.com/farosscience/faros/actions/runs/46549155094 (commit 3c05c7a) [SUPERADO em
+    07/12/2026: mesmo arquivo em d4ada26, na main, Actions verde no mesmo commit em
+    https://github.com/farosscience/faros/actions/runs/47906672986].
     (2) Caso gaussiano (03/12/2026), no mesmo arquivo: acerto_gaussiano_faixa_real prova
     que, para Δ > 0, n inteiro, β real e σ > 0, com a posição uniforme normalizada na faixa
     [nΔ, nΔ+Δ) e o erro com lei gaussianReal β σ² da Mathlib (σ² é a variância), combinados
@@ -114,8 +117,8 @@ afirmacoes:
     a massa 1 da medida produto (não enunciada); a passagem de variáveis aleatórias
     independentes para a medida produto; e, como na forma geral, faixa aleatória, grades
     deslocadas e outra convenção de fronteira; e que P* é um teto (cota máxima do acerto):
-    o Lean só dá o valor do acerto neste modelo. O enunciado_formal desta entrada (3c05c7a)
-    cobre só a forma geral; o caso gaussiano está no commit 53971a4. Só axiomas padrão (#print axioms para cada
+    o Lean só dá o valor do acerto neste modelo. O enunciado_formal desta entrada (d4ada26 desde 07/12/2026;
+    antes 3c05c7a [SUPERADO], mesmo arquivo) cobre só a forma geral; o caso gaussiano está no commit 53971a4. Só axiomas padrão (#print axioms para cada
     teorema novo); Actions verde em https://github.com/farosscience/faros/actions/runs/47034296473 (commit 53971a4, main).
     (3) Fora do Lean: a forma espectral P = (Δ/2π) ∫ φ(ω) sinc²(ωΔ/2) dω. A parte formal
     da forma geral foi separada na A5; o caso gaussiano tem afirmação própria desde 03/12/2026: a A6. A leitura AU1 (01/12/2026), feita sobre o texto da A1, achou a
@@ -169,8 +172,12 @@ afirmacoes:
     ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋: a medida produto do conjunto de acerto vale
     ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ.'
   evidencia: 'Teoremas forma_geral_Δ_faixa e forma_geral_Δ (e o caso Δ = 1: forma_geral,
-    forma_geral_faixa) em analises/TETO-01/lean/Faros/Teto01.lean, commit 3c05c7a, só
-    axiomas padrão; Actions verde em https://github.com/farosscience/faros/actions/runs/46549155094.
+    forma_geral_faixa) em analises/TETO-01/lean/Faros/Teto01.lean, commit 3c05c7a [SUPERADO], só
+    axiomas padrão; Actions verde em https://github.com/farosscience/faros/actions/runs/46549155094
+    [SUPERADO]. Desde 07/12/2026: o mesmo arquivo (blob 1231ee27) no commit d4ada26, na main,
+    com Actions verde no mesmo commit em https://github.com/farosscience/faros/actions/runs/47906672986
+    (13/13 #print axioms só com propext, Classical.choice e Quot.sound; trecho do log
+    arquivado em analises/TETO-01/execucoes-lean/).
     Fora da A5 e não formalizado: ler esse valor como a probabilidade de acerto da A1
     (massa 1 da medida produto quando μ é de probabilidade, passagem de ∫⁻ para E real e
     passagem de variáveis aleatórias independentes para a medida produto). Também fora, por
@@ -202,22 +209,33 @@ afirmacoes:
     SHA256SUMS); a pasta analises/TETO-01/lean inteira é a mesma árvore (7a95947e) em
     3c05c7a, d4ada26 e 8300dd2. Cópia de reserva na main:
     https://github.com/farosscience/faros/blob/d4ada2644e3bc1ba917a35badb3447d00bc4908a/analises/TETO-01/lean/Faros/Teto01.lean.
-    O d4ada26 não tem execução própria no Actions; a execução verde mais próxima na main é
+    O d4ada26 não tem execução própria no Actions [SUPERADO: tem desde 07/12/2026, execução
+    47906672986]; a execução verde mais próxima na main é
     https://github.com/farosscience/faros/actions/runs/46792659095 (commit 8300dd2, mesma
     árvore lean e mesmo teto01-lean.yml, blob ead62ca). Como o PROTOCOLO pede compilação no
-    mesmo commit do link, o enunciado_formal continua sendo o de 3c05c7a; d4ada26 e a
+    mesmo commit do link, o enunciado_formal continua sendo o de 3c05c7a [SUPERADO pela nota
+    seguinte]; d4ada26 e a
     execução em 8300dd2 são reserva para conferir o mesmo arquivo se 3c05c7a sumir. Uma tag
     em 3c05c7a não é recomendada: esse commit ainda contém os dois arquivos de dados de
     terceiros que a reescrita tirou do histórico. Se 3c05c7a sumir, o link quebra e a regra do
     mesmo commit deixa de ser cumprida à letra; o caminho previsto é rodar o workflow do Lean
     em d4ada26 (workflow_dispatch numa ref apontando para ele) e passar o enunciado_formal
-    para d4ada26, que tem o mesmo blob.'
+    para d4ada26, que tem o mesmo blob. Nota de 07/12/2026, escrita por volta das 17h10 (troca do
+    enunciado_formal): o Lean rodou no próprio d4ada26 (execução #14, 07/12/2026 20:02–20:04 UTC,
+    https://github.com/farosscience/faros/actions/runs/47906672986, workflow_dispatch numa ref
+    apontando para d4ada26; verde, 13/13 axiomas padrão), e o enunciado_formal da A5 e o da
+    entrada passaram de 3c05c7a [SUPERADO] para d4ada26. Link antigo:
+    https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
+    [SUPERADO]. O arquivo é o mesmo (blob 1231ee27, igual ao da cópia do kit), por isso o
+    texto da A5 e o voto da AU3 (texto_votado 01796c9) não mudam. Trechos dos logs das
+    execuções 47906672986, 46549155094 e 46792659095 arquivados em
+    analises/TETO-01/execucoes-lean/, porque os logs do Actions expiram.'
   nivel: V1
   estado: registrada
   auditorias:
   - AU2
   - AU3
-  enunciado_formal: https://github.com/farosscience/faros/blob/3c05c7a72a228c42439ba578f0896b8010e21ca6/analises/TETO-01/lean/Faros/Teto01.lean
+  enunciado_formal: https://github.com/farosscience/faros/blob/d4ada2644e3bc1ba917a35badb3447d00bc4908a/analises/TETO-01/lean/Faros/Teto01.lean
 - id: A6
   texto: 'Para Δ > 0, n inteiro, β real e σ > 0, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e
     com lei normal de média β e variância σ², combinados pela medida produto (modelo da

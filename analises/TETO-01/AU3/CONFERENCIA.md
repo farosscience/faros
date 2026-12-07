@@ -15,3 +15,5 @@
 - **Leitura da regra:** Sim + desligados = cega (AUDITAR.md, "Como uma entrega é registrada", item 5). Voto válido: veredito decisivo com o ponto exato (forma_geral_Δ_faixa com unifΔFaixa enuncia a A5 trecho a trecho), sobre o texto identificado.
 - **Efeito:** primeiro voto válido da A5. Com a compilação verde no Actions (execução 46549155094, commit 3c05c7a, o do `enunciado_formal`), a A5 vai a **V1** (PROTOCOLO, "Afirmações provadas em Lean"). Faltam 2 leituras cegas para o quórum.
 - **Transcrição:** arquivada com autorização em `TRANSCRICAO.md`, nesta pasta. O resumo e as ressalvas estão em `entries/TETO-01.yaml`, AU3.
+
+- **Nota de 07/12/2026:** o `enunciado_formal` da A5 passou de `3c05c7a` para `d4ada26` (mesmo `Teto01.lean`, blob `1231ee27`; compilação verde no mesmo commit na execução 47906672986). O texto da A5 e o `texto_votado` não mudaram; o voto desta auditoria continua valendo.

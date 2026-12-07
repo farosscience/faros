@@ -2,8 +2,10 @@
 
 Este arquivo é para quem aplica a auditoria. **Não anexe este roteiro ao agente.**
 
+> Nota de 07/12/2026: o `enunciado_formal` da A5 passou de `3c05c7a` (fora da `main` desde a reescrita do histórico) para `d4ada26`, na `main`, com o mesmo `Teto01.lean` (blob `1231ee27`, a mesma cópia deste kit). A compilação no novo commit é a execução 47906672986. Os arquivos deste kit, os Textos 1 e 2 e o `texto_votado` (01796c9) não mudaram.
+
 O que se audita: se os teoremas em Lean que a A5 cita enunciam exatamente o que a A5 diz. A
-compilação já está provada pelo GitHub Actions (execução 46549155094, commit 3c05c7a) e não é
+compilação já está provada pelo GitHub Actions (execução 46549155094, commit 3c05c7a [SUPERADO: execução 47906672986, commit d4ada26]) e não é
 tarefa do auditor. Funciona com GPT, Gemini ou Claude, sem internet e sem rodar Lean nem código.
 
 Este é o kit que **vota na A5**. O kit da A1 (`../kit-auditoria-A1/`) é outro: leitura feita com
@@ -52,7 +54,7 @@ registrada, mas o que conta como voto cego é o da etapa 1.
 
 | Arquivo | Origem | SHA-256 |
 |---|---|---|
-| `TETO01-A5-1-Teto01.lean.txt` | cópia exata de `analises/TETO-01/lean/Faros/Teto01.lean` (commit 3c05c7a, o mesmo compilado na execução acima) | `815d4ab7a3a5ce98ca0e2a2e25f6a4a2cc5dc2d0ce35c74c0b1ce1be01faa6b9` |
+| `TETO01-A5-1-Teto01.lean.txt` | cópia exata de `analises/TETO-01/lean/Faros/Teto01.lean` (commit 3c05c7a, o mesmo compilado na execução acima; [SUPERADO: mesmo arquivo em d4ada26]) | `815d4ab7a3a5ce98ca0e2a2e25f6a4a2cc5dc2d0ce35c74c0b1ce1be01faa6b9` |
 | `TETO01-A5-2-afirmacao-A5.txt` | texto da A5 em `entries/TETO-01.yaml` (01/12/2026) mais notação | ver `SHA256SUMS` |
 | `TETO01-A5-Texto-1-para-colar.txt` / `-2-` | instruções das duas etapas | ver `SHA256SUMS` |
 

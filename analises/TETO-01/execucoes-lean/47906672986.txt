@@ -1,0 +1,55 @@
+# Trecho do log do GitHub Actions, execução 47906672986 (arquivado em 07/12/2026)
+
+Workflow: Lean TETO-01 (#14); evento: workflow_dispatch; ref: preservar/teto01-a5-d4ada26
+Commit: d4ada2644e3bc1ba917a35badb3447d00bc4908a
+Início: 2026-12-07T20:02:28Z; fim: 2026-12-07T20:04:34Z; conclusão: success
+URL: https://github.com/farosscience/faros/actions/runs/47906672986
+
+Passos do job:
+  Set up job: success
+  Run actions/checkout@v4: success
+  Instalar elan: success
+  Toolchain e dependências (fixadas em lean-toolchain e lakefile.toml): success
+  Baixar cache do Mathlib: success
+  Compilar: success
+  Conferir que não há sorry nem axioma extra: success
+  Guardar toolchain, manifest e log (para fixar versões): success
+  Post Run actions/checkout@v4: success
+  Complete job: success
+
+Linhas extraídas do log (sem códigos de cor; o resto do log foi omitido). Cada teorema aparece duas vezes: na compilação e na listagem numerada (grep -n) do passo de conferência, que termina com a linha esperado/n/ok. Nos logs mais antigos o GitHub mostra os nomes dos passos como UNKNOWN STEP.
+
+[Run actions/checkout@v4] 2026-12-07T20:02:35.5747579Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d4ada2644e3bc1ba917a35badb3447d00bc4908a:refs/remotes/origin/preservar/teto01-a5-d4ada26
+[Run actions/checkout@v4] 2026-12-07T20:02:36.1920066Z [command]/usr/bin/git checkout --progress --force -B preservar/teto01-a5-d4ada26 refs/remotes/origin/preservar/teto01-a5-d4ada26
+[Toolchain e dependências (fixadas em lean-toolchain e lakefile.toml)] 2026-12-07T20:02:46.5600506Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1
+[Toolchain e dependências (fixadas em lean-toolchain e lakefile.toml)] 2026-12-07T20:02:55.7131518Z info: leanprover-community/mathlib: fetching revision 'cdb08df4ae069b7f33b0993a5042c7fb4d32b502' from https://github.com/leanprover-community/mathlib4
+[Toolchain e dependências (fixadas em lean-toolchain e lakefile.toml)] 2026-12-07T20:02:57.9479012Z info: leanprover-community/mathlib: checking out revision 'cdb08df4ae069b7f33b0993a5042c7fb4d32b502'
+[Toolchain e dependências (fixadas em lean-toolchain e lakefile.toml)] 2026-12-07T20:03:10.7716710Z info: plausible: checking out revision '0d8633efc105d6b15b59a8103614ae0291ee8827'
+[Compilar] 2026-12-07T20:04:28.6519040Z info: Faros/Teto01.lean:354:0: 'Faros.Teto01.lema_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6519999Z info: Faros/Teto01.lean:355:0: 'Faros.Teto01.lema_central_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6520853Z info: Faros/Teto01.lean:356:0: 'Faros.Teto01.forma_geral' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6522001Z info: Faros/Teto01.lean:357:0: 'Faros.Teto01.acerto_qualquer_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6522936Z info: Faros/Teto01.lean:358:0: 'Faros.Teto01.lema_central_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6523823Z info: Faros/Teto01.lean:359:0: 'Faros.Teto01.forma_geral_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6524816Z info: Faros/Teto01.lean:360:0: 'Faros.Teto01.lema_central_Δ_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6525761Z info: Faros/Teto01.lean:361:0: 'Faros.Teto01.unifΔ_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6526753Z info: Faros/Teto01.lean:362:0: 'Faros.Teto01.prob_acertoΔ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6527700Z info: Faros/Teto01.lean:363:0: 'Faros.Teto01.forma_geral_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6528786Z info: Faros/Teto01.lean:364:0: 'Faros.Teto01.unifΔFaixa_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6529746Z info: Faros/Teto01.lean:365:0: 'Faros.Teto01.prob_acertoΔ_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Compilar] 2026-12-07T20:04:28.6530725Z info: Faros/Teto01.lean:366:0: 'Faros.Teto01.forma_geral_Δ_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:30.9968408Z ##[group]Run if grep -rnwE "sorry|admit|native_decide" Faros/; then echo "proibido no código"; exit 1; fi
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0120566Z 43:info: Faros/Teto01.lean:354:0: 'Faros.Teto01.lema_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0122006Z 44:info: Faros/Teto01.lean:355:0: 'Faros.Teto01.lema_central_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0122958Z 45:info: Faros/Teto01.lean:356:0: 'Faros.Teto01.forma_geral' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0123888Z 46:info: Faros/Teto01.lean:357:0: 'Faros.Teto01.acerto_qualquer_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0124845Z 47:info: Faros/Teto01.lean:358:0: 'Faros.Teto01.lema_central_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0125765Z 48:info: Faros/Teto01.lean:359:0: 'Faros.Teto01.forma_geral_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0126889Z 49:info: Faros/Teto01.lean:360:0: 'Faros.Teto01.lema_central_Δ_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0127948Z 50:info: Faros/Teto01.lean:361:0: 'Faros.Teto01.unifΔ_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0129058Z 51:info: Faros/Teto01.lean:362:0: 'Faros.Teto01.prob_acertoΔ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0130090Z 52:info: Faros/Teto01.lean:363:0: 'Faros.Teto01.forma_geral_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0130833Z 53:info: Faros/Teto01.lean:364:0: 'Faros.Teto01.unifΔFaixa_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0131500Z 54:info: Faros/Teto01.lean:365:0: 'Faros.Teto01.prob_acertoΔ_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0132314Z 55:info: Faros/Teto01.lean:366:0: 'Faros.Teto01.forma_geral_Δ_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Conferir que não há sorry nem axioma extra] 2026-12-07T20:04:31.0459685Z esperado=13 n=13 ok=13
