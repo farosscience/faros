@@ -12,11 +12,22 @@ criterio_de_resolucao: >-
   diferença entre os escores z dos dois (cada um contra o seu nulo) tem
   intervalo bootstrap que exclui zero. Resolve-se com a comparação recomputada
   no protocolo Faros.
-estado: aberta
+estado: pausada
 nota_de_estado: >-
-  Passo sugerido na primeira rodada: arquivos são um substituto grosseiro de
-  lemas. Antes, é preciso definir a "espessura" de um lema (linhas, número de
-  lemas abaixo dele ou número de usos).
+  Pausada em 07/12/2026, antes de baixar qualquer dado (não descartada). A
+  revisão da literatura (analises/RAM-08/LITERATURA.md) não achou quem tenha
+  calculado Strahler ou razão de bifurcação do Mathlib em nenhum dos dois
+  níveis; os dois grafos no mesmo commit já existem publicados (Li et al.
+  2026, commit 534cf0b). A conta de viabilidade (analises/RAM-08/VIABILIDADE.md)
+  mostrou que o critério escrito tende a dar "sim" pelo desenho do teste e
+  pelo tamanho dos grafos, não pela estrutura: o ramo "um fora e o outro
+  dentro" compara significâncias de testes com poder muito diferente, e a
+  resolução da diferença de escores z depende do número de nulos e da
+  construção do nulo (na RAM-06, só a leitura da ordem topológica move o z de
+  Ω do mesmo grafo em ~3,4). Beco sem saída B1, com o que seria preciso para
+  retomar: definir as arestas do grafo de declarações e a "espessura" de um
+  lema (passo já pedido na primeira rodada), emendar o critério para uma
+  estimativa com margem, ter réplicas (muitas raízes) e fixar o nulo.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, grafo de declarações]
 registrada_em: "2026-11-28"
@@ -24,13 +35,24 @@ retroativa: true
 enunciado_formal: null
 fontes:
   - titulo: >-
-      The Network Structure of Mathlib (segundo uma auditoria da primeira rodada, feita pelo autor com agente e não registrada como auditoria, já
-      extraiu um grafo de cerca de 308 mil declarações e 7.563 módulos; a
-      conferir antes de reaproveitar)
+      Li, Peng, Severini e Shafto 2026, The Network Structure of Mathlib
+      (commit 534cf0b; 308.129 declarações e 8.436.366 arestas; 7.563 módulos
+      e 23.570 arestas de import; sem Strahler nem razão de bifurcação).
+      Conferida em 07/12/2026 por dois leitores por resumo, nenhum de texto
+      integral; o conjunto de dados publicado tem um grafo de módulos
+      diferente do artigo (ver analises/RAM-08/LITERATURA.md)
     url: https://arxiv.org/abs/2604.24797
     arxiv: "2604.24797"
     hospedagem: link
-    conferida: false
+    conferida: true
+  - titulo: >-
+      Aksenov, Bodnia, Freedman e Mulligan 2026, Compression is all you need:
+      Modeling Mathematics (grafo de declarações do Mathlib no commit d167cc6,
+      com o núcleo do Lean; profundidade ~300; sem Strahler). Lida por resumo
+    url: https://arxiv.org/abs/2603.20396
+    arxiv: "2603.20396"
+    hospedagem: link
+    conferida: true
 dados:
   - nome: Mathlib
     url: https://github.com/leanprover-community/mathlib4
@@ -40,8 +62,59 @@ dados:
     sha256: null
 ambiente: null
 afirmacoes: []
-tentativas: []
-becos_sem_saida: []
+tentativas:
+  - id: T1
+    data: "2026-12-07"
+    contribuidor: zuimleo
+    agente: {modelo: Claude Opus 5.5, provedor: Anthropic, declarado: true}
+    metodo: >-
+      Revisão da literatura (fontes primárias abertas pela ferramenta de
+      leitura, que devolve resumos; o que foi lido e o que é de segunda mão
+      está marcado em analises/RAM-08/LITERATURA.md) e conta de viabilidade
+      antes de qualquer download (analises/RAM-08/VIABILIDADE.md), com os
+      nulos já publicados da RAM-06. As duas passaram por um auditor cego
+      (agente sem contexto), que abriu as fontes por conta própria, refez as
+      contas e aprovou com ressalvas, sem bloqueantes; ressalvas aplicadas.
+      Nenhum dado foi baixado e nada foi medido.
+    resultado: >-
+      Pergunta não respondida na literatura achada. Parte medida pausada antes
+      do pré-registro: beco sem saída B1.
+    artefatos:
+      publicos: true
+      url: https://github.com/farosscience/faros/tree/main/analises/RAM-08
+becos_sem_saida:
+  - id: B1
+    tentativa: T1
+    descricao: >-
+      Resolver a pergunta pelo critério escrito: Strahler e razões de
+      bifurcação dos dois grafos, cada um contra o seu nulo que preserva graus,
+      com "diferente" = um fora do intervalo de 95% do seu nulo e o outro
+      dentro, ou IC bootstrap da diferença dos escores z que exclui zero.
+    motivo: >-
+      Na leitura de uma raiz por grafo (padrão da RAM-06), há uma unidade por
+      nível e a única variação é a dos nulos. O primeiro ramo compara
+      significâncias de dois testes com poder muito diferente (o grafo de
+      declarações tem ~41 vezes mais nós e ~360 vezes mais arestas) e puxa para
+      "sim" em qualquer leitura. No segundo ramo, a semi-largura do IC
+      (~0,2–0,3 com 100 nulos, a partir dos nulos da RAM-06) cai com o número
+      de nulos, e só a leitura da ordem topológica move o z de Ω do mesmo
+      grafo de arquivos de −0,76 para +2,67. Ω pode não variar no nulo do grafo
+      de declarações (hipótese), e aí o z não se define. Desfecho provável
+      (probabilidade não estimada): um "sim" que vem do desenho, não do Mathlib.
+    evidencia: >-
+      Para retomar: (1) fixar que arestas entram no grafo de declarações
+      (explícitas, sintetizadas, enunciado, prova; núcleo do Lean) e a
+      "espessura" de um lema como peso do nó; (2) emendar o critério da entrada
+      para uma estimativa com margem de equivalência escrita antes, numa medida
+      que não cresça com o tamanho, com número de nulos fixado; (3) ter
+      réplicas: muitas raízes emparelhadas (módulo contra as declarações dele),
+      regra de agregação da raiz e blocos quase independentes, e refazer a
+      conta de precisão com esse n; (4) fixar o nulo sem depender da leitura
+      da ordem topológica, com diagnóstico de mistura; (5) conferir no texto
+      integral Li et al. e o conjunto MathlibGraph (o grafo de módulos
+      publicado tem 20.881 arestas, o do artigo 23.570); (6) nova conta de
+      viabilidade e auditoria cega antes de qualquer download. Ver
+      analises/RAM-08/VIABILIDADE.md.
 auditorias: []
 relacionadas: [RAM-06, RAM-07]
 licenca: CC-BY-4.0

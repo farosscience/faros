@@ -34,7 +34,8 @@ Nenhuma pergunta está resolvida. O que existe:
 - **TETO-01** (teto de acerto de uma estimativa julgada em faixas, vinda de um projeto de previsão de temperatura): forma geral compilada em Lean na forma ∫⁻ e caso gaussiano compilado; A5 (parte formal, forma geral) em V1 desde 04/12/2026, com 1 de 3 leituras cegas; demais afirmações em V0; A6 (caso gaussiano) espera leituras.
 - **FAR-01** (que tipo de erro cada forma de auditoria encontra) está aberta.
 - **RAM-10** (rios reais contra redes aleatórias): pausada em 03/12/2026. Na forma escrita, a literatura já responde (A2); a versão reformulada não teve pré-registro aprovado depois de três auditorias cegas.
-- As demais (RAM-01 a RAM-05, RAM-08 e RAM-09) estão abertas.
+- **RAM-08** (lemas contra arquivos no Mathlib): pausada em 07/12/2026, antes de baixar dados. A conta de viabilidade mostrou que o critério escrito tende a dar "sim" pelo desenho do teste, não pela estrutura; o que falta para retomar está na entrada.
+- As demais (RAM-01 a RAM-05 e RAM-09) estão abertas.
 
 As auditorias de 23/11/2026 são `legado`: feitas pelo próprio autor com agentes sem contexto, antes deste protocolo; não sobem nível nem decidem estado. O protocolo completo (sorteio de auditores, commit-reveal) ainda não foi aplicado: os auditores externos foram convidados pelo autor, são amigos ou pessoas próximas dele e usaram IA (GPT, Gemini ou Claude), e isso está declarado em cada registro.
 

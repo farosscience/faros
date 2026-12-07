@@ -158,3 +158,12 @@ A AU3 da TETO-01 (Clara Garcia, GPT-6.2 segundo o próprio agente, kit da A5, `t
 ## TETO-01: reserva do enunciado_formal da A5 (07/12/2026)
 
 O `enunciado_formal` da A5 (V1, um voto cego) aponta para `3c05c7a`, que ficou fora da `main` com a reescrita de 01/12/2026 e pode ser apagado pela coleta de lixo do GitHub. Nada do que foi votado mudou: o texto da A5, o link e o voto da AU3 continuam iguais. Conferido em 07/12/2026: o `Teto01.lean` tem o mesmo blob (`1231ee27`) em `3c05c7a`, em `d4ada26` (na `main`) e na cópia do kit da A5; a pasta `analises/TETO-01/lean` é a mesma árvore em `3c05c7a`, `d4ada26` e `8300dd2`. A evidência da A5 ganhou a cópia de reserva em `d4ada26` e a execução verde em `8300dd2` (46792659095), porque o `d4ada26` não tem execução própria. Uma tag em `3c05c7a` não é recomendada: esse commit ainda contém os dois arquivos de dados de terceiros que a reescrita tirou. Se `3c05c7a` sumir, o caminho previsto é rodar o Lean em `d4ada26` e passar o `enunciado_formal` para lá, com o mesmo blob.
+
+## RAM-08 pausada antes do pré-registro (07/12/2026)
+
+A RAM-08 (lemas contra arquivos no Mathlib) passou a **pausada**, antes de baixar qualquer dado. A revisão da literatura (`analises/RAM-08/LITERATURA.md`) não achou quem tenha calculado ordem de Strahler ou razão de bifurcação do Mathlib em nenhum dos dois níveis; os dois grafos no mesmo commit já existem publicados (Li et al. 2026, commit 534cf0b), mas o grafo de módulos do conjunto de dados não bate com o do artigo. A conta de viabilidade (`analises/RAM-08/VIABILIDADE.md`) mostrou que o critério escrito tende a dar "sim" pelo desenho do teste e pelo tamanho dos grafos, não pela estrutura: o ramo "um fora e o outro dentro" compara significâncias de testes com poder muito diferente, e a resolução da diferença de escores z depende do número de nulos e da construção do nulo.
+
+- Tentativa T1 (literatura e viabilidade) e beco sem saída B1, com o que seria preciso para retomar (definir as arestas do grafo de declarações e a "espessura" de um lema; emendar o critério para uma estimativa com margem; réplicas com muitas raízes; nulo fixado; conferir os dados; nova auditoria cega).
+- Auditoria cega dos dois arquivos (agente sem contexto, fontes abertas por ele, contas refeitas): aprovada com ressalvas, sem bloqueantes; ressalvas aplicadas. Relatório em `analises/RAM-08/AUDITORIA.md`.
+- As fontes foram lidas por resumo da ferramenta de leitura (dois leitores), nenhuma no texto integral.
+
