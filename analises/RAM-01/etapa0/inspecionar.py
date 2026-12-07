@@ -82,6 +82,9 @@ for i in z.infolist():
                     print("  coluna", repr(col), "->", sorted(c.items(), key=lambda kv: -kv[1]))
                 else:
                     print("  coluna", repr(col), ":", len(c), "valores distintos")
+        if "species" in rows[0] and "Dead" in rows[0]:
+            x = collections.Counter((r["species"], r["Dead"]) for r in rows)
+            print("  espécie x Dead:", sorted(x.items()))
     if n.endswith((".csv", ".txt", ".tsv")) and i.file_size < 3_000_000:
         txt = z.read(i).decode("utf-8", "replace").splitlines()
         print("\n-- TABELA", i.filename, "linhas:", len(txt))
@@ -120,6 +123,14 @@ print("  ...")
 for i in infos[-30:]:
     print("  ", i.file_size, i.filename)
 
+import re as _re
+for i in infos:
+    if not i.filename.lower().endswith(".mat"):
+        print("  NÃO-MAT:", i.file_size, i.filename)
+        if i.filename.lower().endswith(".txt") and i.file_size < 200_000:
+            print(zb.read(i).decode("utf-8", "replace")[:6000])
+ids = collections.Counter(_re.sub(r"^.*wytham_winter_([^-]+)-.*$", r"\1", i.filename) for i in infos if i.filename.lower().endswith(".mat"))
+print("árvores distintas nos QSMs:", len(ids), "| QSMs por árvore:", sorted(collections.Counter(ids.values()).items()))
 mats = sorted([i for i in infos if i.filename.lower().endswith(".mat")], key=lambda i: i.file_size)
 if mats:
     m = mats[len(mats) // 2]

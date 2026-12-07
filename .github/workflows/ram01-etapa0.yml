@@ -15,5 +15,8 @@ jobs:
       - run: pip install scipy==1.14.1 h5py==3.12.1
       - working-directory: analises/RAM-01/etapa0
         run: python inspecionar.py
+      - run: sudo apt-get install -y poppler-utils
+      - working-directory: analises/RAM-01/etapa0
+        run: python fontes.py
       - uses: actions/upload-artifact@v4
         with: {name: etapa0, path: analises/RAM-01/etapa0/saida/}
