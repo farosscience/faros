@@ -67,8 +67,21 @@ z = zipfile.ZipFile(io.BytesIO(data))
 z.extractall(os.path.join(OUT, "pequeno"))
 for i in z.infolist():
     print("  ", i.file_size, i.filename)
+import csv, collections
 for i in z.infolist():
     n = i.filename.lower()
+    if "__macosx" in n or os.path.basename(n).startswith(".") or ".ipynb_checkpoints" in n:
+        continue
+    if n.endswith(".csv") and os.path.basename(n) in ("trees_summary.csv", "tls_summary.csv"):
+        rows = list(csv.DictReader(io.StringIO(z.read(i).decode("utf-8", "replace"))))
+        print("\n-- CONTAGEM", i.filename, "árvores (linhas):", len(rows), "| colunas:", list(rows[0].keys()))
+        for col in rows[0].keys():
+            if any(t in col.lower() for t in ("spec", "sp_", "genus", "area", "plot", "census", "dead", "status")):
+                c = collections.Counter(r[col] for r in rows)
+                if len(c) <= 60:
+                    print("  coluna", repr(col), "->", sorted(c.items(), key=lambda kv: -kv[1]))
+                else:
+                    print("  coluna", repr(col), ":", len(c), "valores distintos")
     if n.endswith((".csv", ".txt", ".tsv")) and i.file_size < 3_000_000:
         txt = z.read(i).decode("utf-8", "replace").splitlines()
         print("\n-- TABELA", i.filename, "linhas:", len(txt))
