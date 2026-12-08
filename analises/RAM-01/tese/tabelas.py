@@ -7,8 +7,17 @@ inteiro (páginas numeradas) e, para as páginas com "Table 5.2"/"Table 5.3", ta
 import hashlib, re, subprocess, urllib.request
 
 URL = "https://discovery.ucl.ac.uk/id/eprint/10204226/7/Wanxin%20Yang%20-%20PhD%20Thesis.pdf"
-req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (faros-ram01)"})
-b = urllib.request.urlopen(req, timeout=300).read()
+import time
+b = None
+for tentativa in range(8):
+    try:
+        req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (faros-ram01)"})
+        b = urllib.request.urlopen(req, timeout=300).read()
+        break
+    except Exception as e:
+        print("tentativa", tentativa + 1, "falhou:", e)
+        time.sleep(20 * (tentativa + 1))
+assert b is not None, "PDF não baixou"
 print("PDF", len(b), "bytes; sha256", hashlib.sha256(b).hexdigest())
 open("/tmp/tese.pdf", "wb").write(b)
 subprocess.run(["pdftotext", "-layout", "/tmp/tese.pdf", "/tmp/tese.txt"], check=True)
