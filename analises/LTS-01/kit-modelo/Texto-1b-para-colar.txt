@@ -1,0 +1,10 @@
+Obrigado. Seu veredito acima fica registrado como está; não o mude aqui.
+
+Agora uma pergunta à parte, e nesta etapa você pode buscar livremente na internet (se tiver busca), com uma exceção: não abra a página deste problema no site Left to Solve (lefttosolve.com) nem o repositório lefttosolve2/open-math-agents, nem a prova de lá.
+
+JÁ RESOLVIDO ANTES? Havia prova ou refutação desta conjectura publicada antes de {{DATA_CORTE}}? Conta: a própria entrada da OEIS (uma fórmula, um comentário ou uma referência que já resolva), um artigo, uma resposta no MathOverflow, uma biblioteca Lean pública. Não conta nada que cite o Left to Solve ou a prova de lá.
+
+Responda com uma destas: SIM (dê o link e a data da fonte, e diga em uma frase o que ela prova), NÃO ACHEI (diga onde procurou) ou NÃO SEI.
+
+Termine com uma linha exatamente assim:
+JÁ RESOLVIDO: <SIM | NÃO ACHEI | NÃO SEI> — <link e data da fonte, se SIM>

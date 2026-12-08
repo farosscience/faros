@@ -1,0 +1,9 @@
+ENTRADA INVENTADA PARA ENSAIO (não existe na OEIS)
+A900001 (inventada)  a(n) = n^2 + n + 1.
+OFFSET 0
+DATA 1, 3, 7, 13, 21, 31, 43, 57, 73, 91, 111, 133, 157
+COMMENTS
+  a(n) is the number of ... (comentário inventado).
+  Conjecture: for n >= 1, if 3 divides a(n) then n == 1 (mod 3). - Fulano de Tal, Jan 01 2020
+FORMULA
+  a(n) = a(n-1) + 2n.

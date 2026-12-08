@@ -1,0 +1,32 @@
+# LTS-01: modelo de kit de leitura de fidelidade (sem item real)
+
+Modelo escrito em 07/12/2026, **antes do sorteio**. Não contém nenhum item da população: os campos
+entre `{{ }}` são preenchidos por item depois do sorteio (pré-registro v0.3, seção 11, item 5), e
+cada kit preenchido passa por auditoria cega antes de ir aos leitores (identificação da
+conjectura, substituições, etapa 1 sem vazamento da revisão do Left to Solve, inclusive se o
+comentário do `.lean` cita a revisão ou a prova).
+
+Arquivos:
+
+- `ROTEIRO.md`: para quem aplica a leitura (não vai ao assistente).
+- `Texto-1-para-colar.txt`: etapa 1, o voto (fidelidade e "trivial").
+- `Texto-1b-para-colar.txt`: etapa 1b, "já resolvido antes", depois do voto. O pré-registro põe
+  esta pergunta numa etapa à parte, depois do voto e antes da etapa 2; por isso é uma mensagem
+  separada, para que a busca livre só comece com o veredito já dado.
+- `Texto-2-para-colar.txt`: etapa 2, a revisão do Left to Solve e a prova.
+
+Campos a preencher por item:
+
+| Campo | O que é |
+|---|---|
+| `{{ITEM}}` | id da afirmação na entrada LTS-01 (A1 a A10, ou o da reserva) |
+| `{{ID_LTS}}` | id do problema no Left to Solve (por exemplo `oeis-…`) |
+| `{{A_OEIS}}` | número A da OEIS (seis dígitos) |
+| `{{LINK_OEIS}}` | `https://oeis.org/A……` |
+| `{{LINHA}}` | a linha identificada da entrada (como achá-la: autor, data, primeiras palavras), sem copiar o texto inteiro |
+| `{{DATA_CORTE}}` | data do pull request da prova; se a entrada mudou depois, vale a versão desta data (`https://oeis.org/A……/history`) |
+| `{{LINK_LEAN}}` | link para o `.lean` no commit fixado (`statements/<id>.lean` em b4fa886, ou o arquivo do formal-conjectures em 9097e2f para os `OeisA`) |
+| `{{ARQUIVO_LEAN}}` | nome da cópia anexada, se houver (Apache-2.0, com NOTICE; atribuição CC BY-SA 4.0 se o comentário citar a OEIS) |
+| `{{LINK_PAGINA_LTS}}`, `{{NOTA_REVISAO}}`, `{{ROUTINE}}`, `{{LINK_PROVA}}`, `{{LINK_PR}}`, `{{SENTIDO}}` | só no Texto 2 |
+| `{{PONTOS_REFUTA}}` | só no Texto 2, quando já houver um refuta válido no item: o ponto apontado, para resposta |
+| `{{TEXTO_VOTADO}}` | commit em que está o texto da afirmação entregue |

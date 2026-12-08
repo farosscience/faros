@@ -30,6 +30,8 @@ AUDITORES = RAIZ / "AUDITORES.md"
 LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0", "Apache-2.0", "MIT"}
 NIVEIS = {"V0": 0, "V1": 1, "V2": 2, "V3": 3}
 HOJE = dt.date.today().isoformat()
+# Prazos de votos fixados em pré-registro (não podem ser mudados no YAML).
+PRAZOS_PREREGISTRADOS = {"LTS-01": "2027-03-31"}  # analises/LTS-01/PREREGISTRO.md, seção 8
 
 # Campos que vêm de fora (formulário de entrega): nome do auditor e modelo/provedor declarados.
 # São texto puro, por lista de permitidos: letras e marcas de acento (Unicode), dígitos, espaço
@@ -170,6 +172,28 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
             if motivo:
                 erros.append(f"{a['id']}: {campo} {motivo}; campos de fora são texto puro")
 
+    for a in e["auditorias"]:
+        lei = a.get("leitura")
+        if a.get("tipo") == "leitura_fidelidade":
+            if not lei:
+                erros.append(f"{a['id']}: leitura_fidelidade exige o campo 'leitura'")
+            else:
+                cat, ver = lei["categoria"], a["veredito"]
+                esperado = {"fiel": ("confirma", "com_ressalvas"), "nao_sei": ("inconclusivo",)}.get(
+                    cat, ("refuta",))
+                if ver not in esperado:
+                    erros.append(f"{a['id']}: categoria '{cat}' não combina com o veredito '{ver}'")
+                if lei.get("ja_resolvido") == "sim" and not (lei.get("fonte_ja_resolvido")
+                                                            and lei.get("data_fonte_ja_resolvido")):
+                    erros.append(f"{a['id']}: ja_resolvido 'sim' exige 'fonte_ja_resolvido' e "
+                                 f"'data_fonte_ja_resolvido'")
+            if a["protocolo"] != "faros-v0.1":
+                erros.append(f"{a['id']}: leitura_fidelidade só existe no protocolo faros-v0.1")
+            if not a.get("texto_votado"):
+                erros.append(f"{a['id']}: leitura_fidelidade exige 'texto_votado'")
+        elif lei:
+            erros.append(f"{a['id']}: o campo 'leitura' só existe em auditoria leitura_fidelidade")
+
     for a in e["afirmacoes"]:
         refs = a.get("auditorias", [])
         if a.get("tentativa") and a["tentativa"] not in tent:
@@ -184,9 +208,45 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
                 erros.append(f"{a['id']}: auditoria {ref} é leitura_formal e só vota em afirmação "
                              f"com 'enunciado_formal' próprio")
 
+        fid = a.get("fidelidade")
+        for ref in refs:
+            tipo_ref = auds.get(ref, {}).get("tipo", "recomputacao")
+            if tipo_ref == "leitura_fidelidade" and not fid:
+                erros.append(f"{a['id']}: auditoria {ref} é leitura_fidelidade e só vota em afirmação "
+                             f"com 'fidelidade'")
+            if fid and ref in auds and tipo_ref != "leitura_fidelidade":
+                erros.append(f"{a['id']}: afirmação de fidelidade só aceita auditorias leitura_fidelidade "
+                             f"({ref} é {tipo_ref})")
+
         votos = votos_validos(a, auds)
         resultado = decisao(votos)
         estado = a["estado"]
+
+        if fid:
+            # Leituras de fidelidade (PROTOCOLO; LTS-01, pré-registro v0.3, seção 8): um voto não sobe
+            # nível; V0 até o quórum; V2 só com quórum que confirma; V1 e V3 não se usam.
+            if a["nivel"] in ("V1", "V3"):
+                erros.append(f"{a['id']}: afirmação de fidelidade não usa {a['nivel']} "
+                             f"(V0 até o quórum; V2 só com quórum que confirma)")
+            if a.get("enunciado_formal") or a.get("replicacao"):
+                erros.append(f"{a['id']}: afirmação de fidelidade não leva 'enunciado_formal' nem "
+                             f"'replicacao' (nenhum Lean prova fidelidade)")
+            prazo_fixo = PRAZOS_PREREGISTRADOS.get(nome)
+            if prazo_fixo and fid["prazo"] != prazo_fixo:
+                erros.append(f"{a['id']}: prazo {fid['prazo']} diferente do pré-registrado ({prazo_fixo})")
+            for ref in refs:
+                if ref in auds and auds[ref]["data"] > fid["prazo"]:
+                    erros.append(f"{a['id']}: auditoria {ref} depois do prazo ({fid['prazo']}); não vota")
+            quem = [(v.get("auditor") or "").strip() for v in votos]
+            if len(set(quem)) < len(quem):
+                erros.append(f"{a['id']}: o mesmo leitor votou mais de uma vez nesta afirmação")
+            if len(votos) > 5:
+                erros.append(f"{a['id']}: no máximo 5 votos por afirmação de fidelidade ({len(votos)})")
+            if estado == "sem_quorum" and (resultado is not None or HOJE <= fid["prazo"]):
+                erros.append(f"{a['id']}: 'sem_quorum' só depois do prazo ({fid['prazo']}) e sem decisão "
+                             f"do quórum (decisão calculada: {resultado or 'nenhuma'})")
+        elif estado == "sem_quorum":
+            erros.append(f"{a['id']}: 'sem_quorum' só existe em afirmação de fidelidade")
 
         # estados decididos exigem o quórum do protocolo
         if estado in ("confirmada", "refutada", "contestada") and resultado != estado:
@@ -198,6 +258,10 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
 
         # níveis
         nivel = NIVEIS[a["nivel"]]
+        if fid:
+            if nivel >= 2 and resultado != "confirmada":
+                erros.append(f"{a['id']}: {a['nivel']} exige afirmação confirmada pelo quórum")
+            continue
         # V1: em afirmação empírica, uma recomputação confirmada; em afirmação provada em Lean
         # (enunciado_formal próprio), a compilação faz esse papel e basta um voto que confirme.
         confirmam = [v for v in votos if v["veredito"] in ("confirma", "com_ressalvas")]
@@ -224,7 +288,22 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
 
     # estado da pergunta
     est = e["estado"]
-    if est == "resolvida" and not any(
+    fids = [a for a in e["afirmacoes"] if a.get("fidelidade")]
+    so_fid = bool(fids) and len(fids) == len(e["afirmacoes"])
+    if fids and est not in ("aberta", "resolvida"):
+        erros.append(f"estado '{est}' não se usa em pergunta com afirmações de fidelidade "
+                     f"(só aberta ou resolvida)")
+    if fids and est == "resolvida":
+        # pergunta de fidelidade: todos os itens decididos (ou sem quórum depois do prazo) e
+        # relatório agregado aprovado por auditoria cega (o link é conferido aqui; a aprovação, não)
+        abertos = [a["id"] for a in fids
+                   if a["estado"] not in ("confirmada", "refutada", "contestada", "sem_quorum")]
+        if abertos:
+            erros.append(f"estado 'resolvida' exige todos os itens de fidelidade decididos ou sem quórum "
+                         f"(faltam {abertos})")
+        if not e.get("relatorio_agregado"):
+            erros.append("estado 'resolvida' de pergunta de fidelidade exige 'relatorio_agregado'")
+    if est == "resolvida" and not so_fid and not any(
             a["estado"] == "confirmada" and NIVEIS[a["nivel"]] >= 2 for a in e["afirmacoes"]):
         erros.append("estado 'resolvida' exige uma afirmação confirmada de nível V2 ou mais")
     if est == "contestada" and not any(a["estado"] == "contestada" for a in e["afirmacoes"]):
@@ -252,6 +331,8 @@ def avisos_entrada(e: dict) -> list[str]:
     avisos = []
     becos_aud = {b.get("auditoria") for b in e["becos_sem_saida"]}
     for a in e["afirmacoes"]:
+        if a.get("fidelidade"):
+            continue  # item de fidelidade refutado é achado registrado, não beco sem saída (PROTOCOLO)
         if a["estado"] in ("refutada", "questionada") and not (set(a.get("auditorias", [])) & becos_aud):
             avisos.append(f"{a['id']}: afirmação {a['estado']} sem beco sem saída correspondente")
     for t in e["tentativas"]:

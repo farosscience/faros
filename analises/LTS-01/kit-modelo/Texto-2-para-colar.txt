@@ -1,0 +1,15 @@
+Agora você pode ver o que o projeto Left to Solve registrou sobre este enunciado. Seu veredito da primeira mensagem já está registrado e é ele que conta; aqui você pode acrescentar observações, mas não reescreva o veredito.
+
+- Página do problema: {{LINK_PAGINA_LTS}}
+- Nota de revisão deles: {{NOTA_REVISAO}}
+- Classificação "routine" deles (quer dizer "a finite check, an identity or a short argument"): {{ROUTINE}}
+- Prova aceita: {{LINK_PROVA}} (pull request: {{LINK_PR}}); sentido do resultado: {{SENTIDO}}
+{{PONTOS_REFUTA}}
+
+Faça:
+1. A revisão deles aponta alguma diferença entre o Lean e a conjectura que você não viu, ou dá como fiel algo que você achou não fiel? Comente cada diferença, dizendo se ela muda o que é pedido.
+2. Se você achou o enunciado não fiel: dado o sentido do resultado, a prova ainda resolve a conjectura original? (A prova de um enunciado mais forte resolve a conjectura; a refutação de um enunciado mais fraco a refuta; nos outros casos, diga que não resolve ou que não dá para saber.)
+3. Compare a sua resposta de "trivial" com o "routine" deles, em uma frase.
+4. Se houver acima um ponto apontado por outra leitura, responda a ele: ele procede? Por quê?
+
+Termine com uma linha: OBSERVAÇÕES DA ETAPA 2: <nenhuma | lista curta>

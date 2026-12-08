@@ -1,0 +1,25 @@
+Preciso que você leia com cuidado um enunciado matemático escrito em Lean 4 e diga se ele afirma o mesmo que uma conjectura da OEIS (On-Line Encyclopedia of Integer Sequences). Não é preciso rodar Lean nem código, nem provar ou refutar a conjectura: a pergunta é só se os dois enunciados dizem a mesma coisa.
+
+O ENUNCIADO EM LEAN: {{LINK_LEAN}} {{NOTA_ANEXO}}
+A CONJECTURA: entrada {{A_OEIS}} da OEIS, {{LINK_OEIS}}, na linha: {{LINHA}}. Vale a versão da entrada em {{DATA_CORTE}}; se ela tiver mudado depois, use o histórico ({{LINK_OEIS}}/history).
+
+Regras desta etapa:
+1. Use só esses dois materiais (a entrada da OEIS, o histórico dela e o arquivo Lean). Não abra outras páginas, nem outras páginas do repositório a partir do link do Lean, não faça buscas e não procure prova, discussão ou revisão do problema em nenhum outro site. Se você não consegue abrir links, diga, e eu colo aqui a entrada inteira da OEIS.
+2. Compare o Lean com a conjectura como está na entrada da OEIS, e não com o comentário escrito dentro do próprio arquivo Lean.
+3. Decida pela implicação estrutural: um enunciado implica o outro quando isso vale para qualquer sequência e quaisquer parâmetros, por um argumento curto que só usa as definições, sem usar que algum dos dois é verdadeiro. Exemplos (inventados): a conjectura diz "todo termo a(n) com n ≥ 1 é ímpar" e o Lean diz ∀ n ≥ 1, Odd (a n), com a definida como na entrada: FIEL. A conjectura vale para todo n e o Lean só para n ≤ 1000, ou só para n primo: MAIS FRACO. A conjectura diz "a(n) > 0 a partir de algum n" e o Lean diz "a(n) > 0 para todo n ≥ 0": MAIS FORTE. Um "se" da conjectura escrito no Lean como "se e só se": MAIS FORTE. A entrada define a(n) como o número de divisores de n e o Lean usa a soma dos divisores: OUTRO PROBLEMA.
+
+Faça, nesta ordem:
+(a) Escreva a conjectura em palavras suas (sem copiar a entrada), com todos os objetos definidos.
+(b) Explique o que o Lean afirma, em palavras.
+(c) Correspondência termo a termo: para cada parte, diga como aparece em cada um e se bate: a definição da sequência (e de qualquer outro objeto); os quantificadores ("para todo", "existe", "a partir de algum n"); a faixa e o índice inicial (n ≥ 0? n ≥ 1? offset da entrada?); as hipóteses e a direção de cada implicação ("se" contra "se e só se"); a conclusão. Aponte qualquer caso degenerado que torne o Lean vazio ou trivial.
+(d) VEREDITO DE FIDELIDADE, uma destas quatro:
+   - FIEL: cada um implica o outro; diferenças só de notação.
+   - MAIS FRACO: a conjectura implica o Lean, mas não o contrário (por exemplo, o Lean só cobre parte dos casos).
+   - MAIS FORTE: o Lean implica a conjectura, mas não o contrário.
+   - OUTRO PROBLEMA: nenhuma das duas implicações vale (outra sequência, definição trocada, índice deslocado que muda o conteúdo).
+   Decida primeiro pelas implicações; "outro problema" só quando nenhuma vale. Se for FIEL, a correspondência de (c) é obrigatória. Se não for FIEL, aponte o ponto exato (o termo, o índice, o caso) que qualquer pessoa possa conferir, de preferência com um exemplo concreto. Se você disser FIEL com observações que não mudam o que é pedido, diga "FIEL, COM RESSALVAS" e liste as observações. Se não conseguir decidir, diga "NÃO SEI" e por quê.
+(e) TRIVIAL? Só pelo enunciado: ele se resolve por uma conta finita pequena, por uma identidade que sai direto da definição, ou por um argumento de poucas linhas que alguém sem formação de pesquisa reconstrói? Responda SIM, NÃO ou NÃO SEI, com uma frase de motivo.
+
+Termine com duas linhas exatamente assim:
+VEREDITO: <FIEL | FIEL, COM RESSALVAS | MAIS FRACO | MAIS FORTE | OUTRO PROBLEMA | NÃO SEI>
+TRIVIAL: <SIM | NÃO | NÃO SEI>

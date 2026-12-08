@@ -138,6 +138,14 @@
     "licenca": {
       "const": "CC-BY-4.0"
     },
+    "relatorio_agregado": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https://github\\.com/.+/blob/[0-9a-f]{40}/.+$",
+      "description": "Só para entradas com afirmações de fidelidade (PROTOCOLO, leituras de fidelidade): link, fixado num commit, para o relatório agregado já aprovado por auditoria cega. Exigido para 'resolvida'."
+    },
     "retroativa": {
       "type": "boolean",
       "description": "true quando a entrada foi registrada depois de tentativas já feitas: o critério de resolução não foi fixado antes delas."
@@ -147,6 +155,85 @@
     "licenca_spdx": {
       "type": "string",
       "description": "Identificador SPDX ou 'LicenseRef-<nome>' para licenças próprias."
+    },
+    "objeto_fidelidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Marca uma afirmação de fidelidade: 'o enunciado formal em <formal> diz o que o problema em <original> pede'. Os objetos lidos ficam fixados aqui.",
+      "required": [
+        "formal",
+        "original",
+        "trecho",
+        "prazo"
+      ],
+      "properties": {
+        "formal": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/.+\\.lean$",
+          "description": "Arquivo Lean lido, fixado num SHA completo de 40 caracteres."
+        },
+        "original": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "Onde está o problema original (por exemplo a entrada da OEIS). Citado por link, não copiado."
+        },
+        "trecho": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Qual problema da fonte original (por exemplo a linha da entrada, com autor e data) e a versão que vale (data de corte)."
+        },
+        "prazo": {
+          "type": "string",
+          "format": "date",
+          "description": "Último dia para votos; depois dele, sem decisão, a afirmação fica 'sem_quorum'."
+        }
+      }
+    },
+    "leitura_fidelidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categoria",
+        "trivial"
+      ],
+      "properties": {
+        "categoria": {
+          "enum": [
+            "fiel",
+            "mais_fraco",
+            "mais_forte",
+            "outro_problema",
+            "nao_sei"
+          ],
+          "description": "Veredito de fidelidade da etapa 1. 'fiel' só com veredito confirma ou com_ressalvas; as três seguintes só com refuta; 'nao_sei' só com inconclusivo."
+        },
+        "trivial": {
+          "enum": [
+            "sim",
+            "nao",
+            "nao_sei"
+          ],
+          "description": "Pergunta secundária da etapa 1, só pelo enunciado. Descritiva, não é voto."
+        },
+        "ja_resolvido": {
+          "enum": [
+            "sim",
+            "nao_achei",
+            "nao_sei"
+          ],
+          "description": "Pergunta secundária da etapa 1b (depois do voto). Descritiva, não é voto."
+        },
+        "fonte_ja_resolvido": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "Link da fonte anterior; obrigatório quando ja_resolvido = sim."
+        },
+        "data_fonte_ja_resolvido": {
+          "type": "string",
+          "format": "date",
+          "description": "Data da fonte anterior; obrigatória quando ja_resolvido = sim."
+        }
+      }
     },
     "fonte": {
       "type": "object",
@@ -304,9 +391,10 @@
             "em_auditoria",
             "confirmada",
             "refutada",
-            "contestada"
+            "contestada",
+            "sem_quorum"
           ],
-          "description": "'questionada' = posta em dúvida só por auditoria legada; confirmada, refutada e contestada exigem o quórum do PROTOCOLO."
+          "description": "'questionada' = posta em dúvida só por auditoria legada; confirmada, refutada e contestada exigem o quórum do PROTOCOLO; 'sem_quorum' só em afirmação de fidelidade, depois do prazo dela, sem decisão."
         },
         "tentativa": {
           "type": "string",
@@ -319,6 +407,9 @@
             "pattern": "^AU[1-9][0-9]*$"
           },
           "uniqueItems": true
+        },
+        "fidelidade": {
+          "$ref": "#/$defs/objeto_fidelidade"
         },
         "replicacao": {
           "type": [
@@ -492,9 +583,14 @@
         "tipo": {
           "enum": [
             "recomputacao",
-            "leitura_formal"
+            "leitura_formal",
+            "leitura_fidelidade"
           ],
-          "description": "Sem o campo = recomputacao. leitura_formal = leitura dos enunciados em Lean; só vota em afirmação com enunciado_formal (PROTOCOLO, afirmações provadas em Lean)."
+          "description": "Sem o campo = recomputacao. leitura_formal = leitura dos enunciados em Lean; só vota em afirmação com enunciado_formal (PROTOCOLO, afirmações provadas em Lean). leitura_fidelidade = leitura que compara um enunciado formal com o problema original; só vota em afirmação com 'fidelidade' (PROTOCOLO, leituras de fidelidade)."
+        },
+        "leitura": {
+          "$ref": "#/$defs/leitura_fidelidade",
+          "description": "Obrigatório em tipo leitura_fidelidade; proibido nos outros tipos."
         },
         "auditor": {
           "type": [
