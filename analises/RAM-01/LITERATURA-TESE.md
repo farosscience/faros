@@ -162,3 +162,18 @@ intervalos (RMSE e WW-A. c.); (5) "nenhum nó" em WW-A. c. contradiz a tabela, e
 contradiz o n não publicado; (6) a autora diz 12 grupos > 1, a tabela mostra 11; (7) "furcation
 nodes"/"branch segments" e as 559 árvores do cap. 3; (8) a página do PDF prometida e não dada.
 Não conferido por ninguém: figuras 5.9 e 5.10, código e dados da autora.
+
+## 6. Decisão (07/12/2026, ~21h45)
+
+- A tese entrou como **fonte** de `entries/RAM-01.yaml` e `entries/RAM-02.yaml`, com nota datada do
+  que cobre e do que não cobre (seção 4). Estado das entradas e nível das afirmações sem mudança.
+- **RAM-01/02 sem pré-registro por ora** (decisão do autor): nos galhos com pai > 10 cm a tese já
+  cobre o teste de α = 2, e o ganho do Faros ali seria pequeno. Retomar só com um critério que
+  acrescente algo ao que a tese faz, por exemplo galhos finos (pai < 10 cm) ou α estimado com
+  validação do método de medida (a regra da etapa 0 ou referência externa).
+- Auditor cego da nota (07/12/2026): aprovado com ressalvas, duas bloqueantes, corrigidas: (B1) "mais da
+  metade dos nós" era apresentado como fato; a agregação do grupo é inferência, e com n par a mediana só
+  garante "pelo menos metade"; (B2) na RAM-02 a nota de estado dizia que a tese responde em parte, mas
+  ela não varia a janela: virou "fonte de contexto". Aplicadas também: conjunto de árvores diferente
+  (554 contra 835) na lista do que não cobre, e "conferida pela extração do PDF no Actions". Números
+  conferidos contra o log do job 147086727073 (ainda disponível); estado e níveis sem mudança.

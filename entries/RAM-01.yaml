@@ -17,6 +17,7 @@ nota_de_estado: >-
   estimativa α ≈ 2 da segunda rodada: ela depende de descartar cerca de 20% das
   bifurcações e de como se mede o diâmetro; com escolhas razoáveis, α fica
   entre 2,5 e 4.
+  Em 07/12/2026 a tese do Treegraph (W. Yang, UCL, 2024) entrou como fonte; ela responde só em parte. Decisão do autor: sem pré-registro por ora, porque nos galhos com pai > 10 cm a tese já cobre o teste de α = 2; retomar só com um critério que acrescente algo (por exemplo, galhos finos ou α estimado com validação do método).
 area: biologia vegetal
 tags: [ramificação, regra de Leonardo, escaneamento a laser, TreeQSM]
 registrada_em: "2026-11-28"
@@ -32,6 +33,30 @@ fontes:
     url: https://edepot.wur.nl/472345
     hospedagem: link
     conferida: false
+  - titulo: >-
+      W. Yang 2024, tese de doutorado (UCL), Treegraph; tabelas 5.2 e 5.3.
+      Nota de 07/12/2026: Cobre o teste de α = 2 por espécie em Wytham, só em bifurcações com
+      galho pai > 10 cm, com raios do Treegraph: razão de áreas mediana
+      1,27 (freixo), 1,26 (carvalho), 1,25 (aveleira), 1,16 (bordo-sicômoro),
+      1,14 (pilriteiro) e 1,16 (sem espécie); 0,76 no bordo-campestre (2
+      árvores). Se a mediana do grupo for sobre os nós (a tese não diz como agrega;
+      inferência pelas legendas), mediana > 1 quer dizer que pelo menos
+      metade dos nós tem razão > 1 em α = 2, isto é, α > 2 nesses nós ou
+      nenhum α (filho mais grosso que o pai): indício, por outro algoritmo e
+      só com pai > 10 cm, contra a A2, no sentido da AU1. Não cobre: não estima α (testa α = 2 fixo);
+      não publica o n de nós por espécie; não diz como o "IC 95%" é
+      calculado (pela largura, provavelmente a dispersão dos nós, não
+      verificado); sem bootstrap por árvore; sem janela de medição fixada (o
+      raio é o do ajuste do Treegraph); o Treegraph não foi validado em
+      Wytham (validação em 8 árvores de Milton Keynes); o conjunto de árvores
+      é outro (554 em 1 ha na tese, 835 em 1,4 ha nos dados do Faros;
+      pareamento não feito). Fonte conferida pela extração do PDF no Actions,
+      não por leitura direta. Lida no GitHub
+      Actions (execução 47950408353); o auditor cego conferiu os números
+      contra o log, sem abrir o PDF. Ver analises/RAM-01/LITERATURA-TESE.md
+    url: https://discovery.ucl.ac.uk/id/eprint/10204226
+    hospedagem: link
+    conferida: true
 dados:
   - nome: Wytham Woods TLS + QSMs
     url: https://zenodo.org/records/7307956

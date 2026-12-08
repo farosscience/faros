@@ -13,12 +13,34 @@ nota_de_estado: >-
   Segundo uma auditoria legada, a faixa 3,1–3,9 obtida com os raios da nuvem é
   sobretudo viés da janela de medição; uma janela mais apertada não mostrou
   viés. Falta a curva completa, e nada passou pelo protocolo Faros.
+  Em 07/12/2026 a tese do Treegraph (W. Yang, UCL, 2024) entrou como fonte de contexto; ela não responde esta pergunta (não varia a janela). Decisão do autor: sem pré-registro por ora, em conjunto com a RAM-01 (ver a nota de lá); retomar só com um critério que acrescente algo (por exemplo, galhos finos ou α estimado com validação do método).
 area: biologia vegetal
 tags: [ramificação, método, escaneamento a laser]
 registrada_em: "2026-11-28"
 retroativa: true
 enunciado_formal: null
-fontes: []
+fontes:
+  - titulo: >-
+      W. Yang 2024, tese de doutorado (UCL), Treegraph; tabelas 5.2 e 5.3.
+      Nota de 07/12/2026: Cobre só o domínio de galho pai > 10 cm, com outro
+      algoritmo (Treegraph): teste de α = 2 por espécie em Wytham, com
+      razão de áreas mediana entre 1,14 e 1,27 nos grupos com mais árvores
+      (se a mediana for sobre os nós, o que a tese não diz: pelo menos metade
+      dos nós com α > 2 ou sem solução). Não varia
+      a janela de medição, que é a pergunta desta entrada. Não cobre: não estima α (testa α = 2 fixo);
+      não publica o n de nós por espécie; não diz como o "IC 95%" é
+      calculado (pela largura, provavelmente a dispersão dos nós, não
+      verificado); sem bootstrap por árvore; sem janela de medição fixada (o
+      raio é o do ajuste do Treegraph); o Treegraph não foi validado em
+      Wytham (validação em 8 árvores de Milton Keynes); o conjunto de árvores
+      é outro (554 em 1 ha na tese, 835 em 1,4 ha nos dados do Faros;
+      pareamento não feito). Fonte conferida pela extração do PDF no Actions,
+      não por leitura direta. Lida no GitHub
+      Actions (execução 47950408353); o auditor cego conferiu os números
+      contra o log, sem abrir o PDF. Ver analises/RAM-01/LITERATURA-TESE.md
+    url: https://discovery.ucl.ac.uk/id/eprint/10204226
+    hospedagem: link
+    conferida: true
 dados:
   - nome: Wytham Woods TLS + QSMs
     url: https://zenodo.org/records/7307956
