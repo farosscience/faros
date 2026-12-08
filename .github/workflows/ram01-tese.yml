@@ -1,0 +1,15 @@
+name: RAM-01 tese (tabelas 5.2 e 5.3)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tese:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+      - working-directory: analises/RAM-01/tese
+        run: python3 tabelas.py
