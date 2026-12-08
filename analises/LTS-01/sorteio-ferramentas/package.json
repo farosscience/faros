@@ -1,0 +1,9 @@
+{
+  "name": "faros-lts01-sorteio",
+  "private": true,
+  "description": "Verificação da rodada do drand pelo cliente oficial (drand-client), para o sorteio da LTS-01",
+  "type": "module",
+  "dependencies": {
+    "drand-client": "1.4.2"
+  }
+}

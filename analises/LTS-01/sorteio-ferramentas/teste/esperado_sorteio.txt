@@ -1,0 +1,54 @@
+commit: b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+populacao: 62
+sha256_lista_ordenada: 3483a8731fdf9ae1b10c7fca9a7e594d39436c35c10b271ed6a20b9e5699baf8
+semente: 7132b222a71b90da68b8e7a6d056ae07a34b6c751eee9a5675be0860590a2d3e
+1	amostra	oeis-A900041
+2	amostra	oeis-A900020
+3	amostra	oeis-A900026
+4	amostra	oeis-A900036
+5	amostra	oeis-A900048
+6	amostra	oeis-A900003
+7	amostra	oeis-A900017
+8	amostra	oeis-A900016
+9	amostra	oeis-A900052
+10	amostra	oeis-A900055
+11	reserva	oeis-A900012
+12	reserva	oeis-A900013
+13	reserva	oeis-A900022
+14	reserva	oeis-A900038
+15	reserva	oeis-A900027
+16	reserva	oeis-A900029
+17	reserva	oeis-A900019
+18	reserva	oeis-A900011
+19	reserva	oeis-A900045
+20	reserva	oeis-A900049
+21	reserva	oeis-A900009
+22	reserva	oeis-A900053
+23	reserva	oeis-A900046
+24	reserva	oeis-A900015
+25	reserva	oeis-A900040
+26	reserva	OeisA900999
+27	reserva	oeis-A900056
+28	reserva	oeis-A900025
+29	reserva	oeis-A900034
+30	reserva	oeis-A900059
+31	reserva	oeis-A900030
+32	reserva	oeis-A900014
+33	reserva	oeis-A900007
+34	reserva	oeis-A900058
+35	reserva	oeis-A900001
+36	reserva	oeis-A900032
+37	reserva	oeis-A900050
+38	reserva	oeis-A900004
+39	reserva	oeis-A900023
+40	reserva	oeis-A900054
+41	reserva	oeis-A900051
+42	reserva	oeis-A900042
+43	reserva	oeis-A900018
+44	reserva	oeis-A900021
+45	reserva	oeis-A900047
+46	reserva	oeis-A900037
+47	reserva	oeis-A900033
+48	reserva	oeis-A900057
+49	reserva	oeis-A900039
+50	reserva	oeis-A9x600

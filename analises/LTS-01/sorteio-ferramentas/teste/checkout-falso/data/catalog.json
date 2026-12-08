@@ -1,0 +1,8 @@
+{
+ "problems": [
+  {
+   "id": "OeisA900999",
+   "lean": "theorem c : True := trivial"
+  }
+ ]
+}

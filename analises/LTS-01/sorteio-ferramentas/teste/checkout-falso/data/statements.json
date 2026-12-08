@@ -1,0 +1,197 @@
+{
+ "mo-123": {
+  "lean": "theorem m : True := trivial"
+ },
+ "oeis-A900001": {
+  "lean": "theorem falso_1 : True := trivial"
+ },
+ "oeis-A900002": {
+  "lean": "theorem falso_2 : True := trivial"
+ },
+ "oeis-A900003": {
+  "lean": "theorem falso_3 : True := trivial"
+ },
+ "oeis-A900004": {
+  "lean": "theorem falso_4 : True := trivial"
+ },
+ "oeis-A900005": {
+  "lean": "theorem falso_5 : True := trivial"
+ },
+ "oeis-A900006": {
+  "lean": "theorem falso_6 : True := trivial"
+ },
+ "oeis-A900007": {
+  "lean": "theorem falso_7 : True := trivial"
+ },
+ "oeis-A900008": {
+  "lean": "theorem falso_8 : True := trivial"
+ },
+ "oeis-A900009": {
+  "lean": "theorem falso_9 : True := trivial"
+ },
+ "oeis-A900010": {
+  "lean": "theorem falso_10 : True := trivial"
+ },
+ "oeis-A900011": {
+  "lean": "theorem falso_11 : True := trivial"
+ },
+ "oeis-A900012": {
+  "lean": "theorem falso_12 : True := trivial"
+ },
+ "oeis-A900013": {
+  "lean": "theorem falso_13 : True := trivial"
+ },
+ "oeis-A900014": {
+  "lean": "theorem falso_14 : True := trivial"
+ },
+ "oeis-A900015": {
+  "lean": "theorem falso_15 : True := trivial"
+ },
+ "oeis-A900016": {
+  "lean": "theorem falso_16 : True := trivial"
+ },
+ "oeis-A900017": {
+  "lean": "theorem falso_17 : True := trivial"
+ },
+ "oeis-A900018": {
+  "lean": "theorem falso_18 : True := trivial"
+ },
+ "oeis-A900019": {
+  "lean": "theorem falso_19 : True := trivial"
+ },
+ "oeis-A900020": {
+  "lean": "theorem falso_20 : True := trivial"
+ },
+ "oeis-A900021": {
+  "lean": "theorem falso_21 : True := trivial"
+ },
+ "oeis-A900022": {
+  "lean": "theorem falso_22 : True := trivial"
+ },
+ "oeis-A900023": {
+  "lean": "theorem falso_23 : True := trivial"
+ },
+ "oeis-A900024": {
+  "lean": "theorem falso_24 : True := trivial"
+ },
+ "oeis-A900025": {
+  "lean": "theorem falso_25 : True := trivial"
+ },
+ "oeis-A900026": {
+  "lean": "theorem falso_26 : True := trivial"
+ },
+ "oeis-A900027": {
+  "lean": "theorem falso_27 : True := trivial"
+ },
+ "oeis-A900028": {
+  "lean": "theorem falso_28 : True := trivial"
+ },
+ "oeis-A900029": {
+  "lean": "theorem falso_29 : True := trivial"
+ },
+ "oeis-A900030": {
+  "lean": "theorem falso_30 : True := trivial"
+ },
+ "oeis-A900031": {
+  "lean": "theorem falso_31 : True := trivial"
+ },
+ "oeis-A900032": {
+  "lean": "theorem falso_32 : True := trivial"
+ },
+ "oeis-A900033": {
+  "lean": "theorem falso_33 : True := trivial"
+ },
+ "oeis-A900034": {
+  "lean": "theorem falso_34 : True := trivial"
+ },
+ "oeis-A900035": {
+  "lean": "theorem falso_35 : True := trivial"
+ },
+ "oeis-A900036": {
+  "lean": "theorem falso_36 : True := trivial"
+ },
+ "oeis-A900037": {
+  "lean": "theorem falso_37 : True := trivial"
+ },
+ "oeis-A900038": {
+  "lean": "theorem falso_38 : True := trivial"
+ },
+ "oeis-A900039": {
+  "lean": "theorem falso_39 : True := trivial"
+ },
+ "oeis-A900040": {
+  "lean": "theorem falso_40 : True := trivial"
+ },
+ "oeis-A900041": {
+  "lean": "theorem falso_41 : True := trivial"
+ },
+ "oeis-A900042": {
+  "lean": "theorem falso_42 : True := trivial"
+ },
+ "oeis-A900043": {
+  "lean": "theorem falso_43 : True := trivial"
+ },
+ "oeis-A900044": {
+  "lean": "theorem falso_44 : True := trivial"
+ },
+ "oeis-A900045": {
+  "lean": "theorem falso_45 : True := trivial"
+ },
+ "oeis-A900046": {
+  "lean": "theorem falso_46 : True := trivial"
+ },
+ "oeis-A900047": {
+  "lean": "theorem falso_47 : True := trivial"
+ },
+ "oeis-A900048": {
+  "lean": "theorem falso_48 : True := trivial"
+ },
+ "oeis-A900049": {
+  "lean": "theorem falso_49 : True := trivial"
+ },
+ "oeis-A900050": {
+  "lean": "theorem falso_50 : True := trivial"
+ },
+ "oeis-A900051": {
+  "lean": "theorem falso_51 : True := trivial"
+ },
+ "oeis-A900052": {
+  "lean": "theorem falso_52 : True := trivial"
+ },
+ "oeis-A900053": {
+  "lean": "theorem falso_53 : True := trivial"
+ },
+ "oeis-A900054": {
+  "lean": "theorem falso_54 : True := trivial"
+ },
+ "oeis-A900055": {
+  "lean": "theorem falso_55 : True := trivial"
+ },
+ "oeis-A900056": {
+  "lean": "theorem falso_56 : True := trivial"
+ },
+ "oeis-A900057": {
+  "lean": "theorem falso_57 : True := trivial"
+ },
+ "oeis-A900058": {
+  "lean": "theorem falso_58 : True := trivial"
+ },
+ "oeis-A900059": {
+  "lean": "theorem falso_59 : True := trivial"
+ },
+ "oeis-A900060": {
+  "lean": "theorem falso_60 : True := trivial"
+ },
+ "oeis-A9x600": {
+  "lean": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+ },
+ "oeis-A9xflag": {
+  "lean": "theorem f : True := trivial"
+ },
+ "oeis-A9xlongo": {
+  "lean": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ "oeis-A9xvar.variants.v1": {
+  "lean": "theorem v : True := trivial"
+ }
+}
