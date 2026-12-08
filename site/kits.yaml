@@ -96,7 +96,7 @@ kits:
     entrada: TETO-01
     afirmacao: A5
     subtitulo: {pt: "forma geral, a mais curta", en: "general form, the shorter one"}
-    tempo: {pt: "talvez 10 a 20 minutos (estimativa a partir de um ensaio feito com agentes; não medido com pessoas)", en: "perhaps 10 to 20 minutes (estimate based on a trial run with agents; not measured with people)"}
+    tempo: {pt: "cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, tempo declarado, não cronometrado; ela não respondeu às perguntas finais da IA, então o fluxo completo pode levar mais)", en: "about 10 minutes, according to the first person who tried it through the site (a single report, self-reported, not timed; they skipped the AI's final questions, so the full flow may take longer)"}
     python: false
     colar_tudo: true
     leve: true  # não usado desde 08/12/2026 (os kits de leitura usam colar_tudo)
@@ -120,7 +120,7 @@ kits:
     entrada: TETO-01
     afirmacao: A6
     subtitulo: {pt: "caso gaussiano", en: "Gaussian case"}
-    tempo: {pt: "não medido (a A5, parecida e mais curta, foi estimada em 10 a 20 minutos num ensaio feito com agentes)", en: "not measured (A5, similar and shorter, was estimated at 10 to 20 minutes in a trial run with agents)"}
+    tempo: {pt: "não medido. Na A5, mais curta (~23 mil caracteres contra ~35 mil), a primeira pessoa que testou pelo site declarou cerca de 10 minutos, sem responder às perguntas finais (um único relato, não cronometrado). A A6 provavelmente leva mais", en: "not measured. On A5, which is shorter (~23k characters vs ~35k), the first person who tried it through the site reported about 10 minutes, without answering the final questions (a single report, not timed). A6 likely takes longer"}
     python: false
     colar_tudo: true
     requisito:
