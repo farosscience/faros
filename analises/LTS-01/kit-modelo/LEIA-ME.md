@@ -40,4 +40,6 @@ sem mudança e a cópia do `.lean` (o `{{ARQUIVO_LEAN}}`, que então precisa exi
 em `etapa1.arquivos`), para a pessoa não baixar nem anexar nada; nesse caso o `{{NOTA_ANEXO}}`
 diz que o arquivo vai colado no fim da mensagem. O gerador acrescenta ao fim do Texto 2 as
 perguntas de declaração (`site/perguntas-finais.txt`), depois do voto (Texto 1) e do Texto 1b.
-A auditoria cega de cada kit confere também o texto que o "Copiar tudo" gera.
+A auditoria cega de cada kit confere também o texto que o "Copiar tudo" gera, inclusive que a cópia
+colada do `.lean` leva a atribuição e a licença exigidas nas seções 3 e 6 do pré-registro (Apache-2.0
+com NOTICE; CC BY-SA 4.0 se o comentário citar a OEIS), por exemplo num cabeçalho da própria cópia.

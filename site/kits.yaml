@@ -91,10 +91,11 @@ kits:
   - id: TETO-01-A5
     entrada: TETO-01
     afirmacao: A5
+    subtitulo: {pt: "forma geral, a mais curta", en: "general form, the shorter one"}
     tempo: {pt: "não medido", en: "not measured"}
     python: false
     colar_tudo: true
-    leve: true  # aparece ao lado do destaque, como opção sem código
+    leve: true  # não usado desde 08/12/2026 (os kits de leitura usam colar_tudo)
     requisito:
       pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
       en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
@@ -114,6 +115,7 @@ kits:
   - id: TETO-01-A6
     entrada: TETO-01
     afirmacao: A6
+    subtitulo: {pt: "caso gaussiano", en: "Gaussian case"}
     tempo: {pt: "não medido", en: "not measured"}
     python: false
     colar_tudo: true

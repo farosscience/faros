@@ -175,7 +175,7 @@ T = {
         "passo2_txt": "Abra uma conversa nova, anexe os arquivos que você baixou, cole o Texto 1 e envie. Espere a resposta inteira. Se o assistente parar no meio, mande só \"continue\".",
         "copiar": "Copiar o Texto 1", "copiar2": "Copiar o Texto 2", "copiado": "Copiado",
         "mostrar": "Mostrar o texto",
-        "passo3": "Depois, copie o Texto 2",
+        "passo3": "Etapa 2: depois, copie o Texto 2",
         "passo3_trava": "Só abra esta etapa depois que a resposta da etapa 1 estiver completa: aqui aparece o resultado do autor.",
         "liberar": "A etapa 1 terminou: mostrar a etapa 2",
         "confirma": "A resposta da etapa 1 já está completa? Depois disso você verá o resultado do autor.",
@@ -188,7 +188,7 @@ T = {
         "form_prov": "O formulário sem conta está sendo configurado. Enquanto isso, a entrega é por uma issue no GitHub (precisa de conta): cole o link da conversa compartilhada (sem link que abra, a entrega não conta) e diga o modelo e o modo que aparecem na tela, se rodou na sua própria conta numa conversa nova, se já tinha conversado sobre o Faros com o assistente (e, se sim, se a memória e o histórico de chats estavam desligados), se conhece o autor e como quer ser creditado (nome, apelido ou anônimo).",
         "issue": "Abrir uma issue",
         "regras": "Para o voto contar como cego",
-        "r_conta": "Use a sua própria conta do assistente, numa conversa nova. Se esta conta já conversou com este assistente sobre o Faros (conta qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar, sem apagar conversas: no Claude, nas configurações, desligue “Gerar memória a partir dos chats” e “Buscar e consultar chats”; no ChatGPT, desligue “Memória” e “Consultar histórico de chats”; em outro assistente, as opções equivalentes, se houver. Religue depois de terminar e compartilhar. Se é a primeira vez que fala do Faros com ele, pode deixar como está. Em todo caso, não rode dentro de um Projeto do assistente nem com instruções personalizadas que falem do Faros. Se já havia conversa sobre o Faros e a memória ou o histórico estavam ligados, ou se isso não for respondido, o voto não conta como cego. Não use chat temporário: ele costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.",
+        "r_conta": "Use a sua própria conta do assistente, numa conversa nova. Se esta conta já conversou com este assistente sobre o Faros (vale qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar, sem apagar conversas: no Claude, nas configurações, desligue “Gerar memória a partir dos chats” e “Buscar e consultar chats”; no ChatGPT, desligue “Memória” e “Consultar histórico de chats”; em outro assistente, as opções equivalentes, se houver. Religue depois de terminar e compartilhar. Se é a primeira vez que fala do Faros com ele, pode deixar como está. Em todo caso, não rode dentro de um Projeto do assistente nem com instruções personalizadas que falem do Faros. Se já havia conversa sobre o Faros e a memória ou o histórico estavam ligados, ou se isso não for respondido, o voto não conta como cego. Não use chat temporário: ele costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.",
         "r_antes": "Nesta conversa, não fale do Faros antes de colar o Texto 1, não abra o repositório e não leia o resultado de outras auditorias antes de terminar.",
         "r_py": "Deixe a execução de código ligada. Desligue a busca na web, se houver a opção.",
         "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções.",
@@ -246,7 +246,7 @@ T = {
         "passo2_txt": "Open a new chat, attach the files you downloaded, paste Text 1 and send. Wait for the full answer. If the assistant stops halfway, just send \"continue\".",
         "copiar": "Copy Text 1", "copiar2": "Copy Text 2", "copiado": "Copied",
         "mostrar": "Show the text",
-        "passo3": "Then copy Text 2",
+        "passo3": "Step 2: then copy Text 2",
         "passo3_trava": "Open this step only after the step 1 answer is complete: this is where the author's result appears.",
         "liberar": "Step 1 is done: show step 2",
         "confirma": "Is the step 1 answer complete? After this you will see the author\u0027s result.",
@@ -284,56 +284,60 @@ T = {
 # Textos da entrada nova (08/12/2026): entender, querer, conseguir.
 T["pt"].update({
     "um_min": "Faros em 1 minuto",
+    "um_min_o_que": "Um catálogo aberto de perguntas científicas e das afirmações que tentam respondê-las.",
     "um_min_txt": "Uma afirmação só sobe quando outras pessoas a conferem: a IA delas refaz o passo decisivo antes de ver a resposta do autor. Becos sem saída ficam registrados. Lean confere a prova; pessoas conferem se ela diz o que a afirmação diz.",
     "um_min_mais": "Cada pergunta do catálogo tem um critério, escrito antes, do que contaria como resposta. No piloto, quem conferiu até agora foram pessoas convidadas que conhecem o autor; qualquer pessoa pode conferir.",
     "lts_rot": "LTS-01: leitura de fidelidade",
-    "lts_antes": "Em 14/12: o Left to Solve diz que estes problemas em aberto foram resolvidos por IA. Foram mesmo? Sorteamos 10 e cada um precisa de 3 juízes.",
-    "lts_antes_mut": "“Estes”: os 2.345 problemas da OEIS que o Left to Solve marca como resolvidos com o enunciado conferido e que entram no pré-registro. Cada juiz confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original; não refaz a prova. O sorteio usa um número público (drand) que ninguém conhece antes de 14/12/2026, 15h UTC (12h em Brasília). Com divergência, um item pode precisar de até 5 juízes.",
+    "lts_antes": "Em 14/12: o Left to Solve marca estes problemas em aberto como resolvidos por agentes de IA, com provas em Lean e o enunciado conferido. O enunciado provado diz mesmo o que o problema pedia? Sorteamos 10, e cada um precisa de 3 juízes.",
+    "lts_antes_mut": "“Estes”: os 2.345 problemas da OEIS que o Left to Solve marca como resolvidos com o enunciado conferido e que entram no pré-registro. Cada juiz (um leitor de fora) confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original; não refaz nem julga a prova, e um enunciado não fiel não quer dizer que a resolução anunciada esteja errada. O sorteio usa um número público (drand) que ninguém conhece antes de 14/12/2026, 15h UTC (12h em Brasília). Com divergência, um item pode precisar de até 5 juízes. Os kits saem depois do sorteio; enquanto isso, as leituras abaixo são do mesmo tipo: comparar um enunciado em Lean com uma afirmação.",
     "lts_sorteado": "Os 10 problemas foram sorteados. Os kits de leitura estão sendo preparados e conferidos; aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 juízes.",
     "lts_lista": "Os 10 problemas sorteados. Cada juiz confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original. Cada um precisa de 3 juízes (até 5, se houver divergência).",
     "lts_juizes": "{n} de 3 juízes",
-    "lts_prereg": "Pré-registro",
+    "lts_juizes_mais": "{n} juízes (até 5, por divergência)",
+    "lts_prereg": "Pré-registro (pode abrir: foi escrito antes e não tem resultado)",
     "sem_baixar": "Participe agora, sem baixar nada",
     "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude ou Gemini), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
     "avancada": "Opção avançada: rodar código com dados grandes",
     "avancada_txt": "Estes kits pedem baixar arquivos, anexá-los e um assistente que execute Python por bastante tempo.",
-    "tudo_passo": "Copie tudo e cole numa conversa nova",
+    "tudo_passo": "Etapa 1: copie tudo e cole numa conversa nova",
     "tudo_txt": "Abra uma conversa nova no seu assistente, cole e envie. O arquivo .lean já vai dentro do texto: nada para baixar nem anexar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_btn": "Copiar tudo",
-    "tudo_tam": "{n} mil caracteres, com {arqs} dentro. No Claude, um texto longo colado aparece como um bloco anexado: é normal.",
+    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. No Claude, um texto longo colado pode aparecer como um bloco anexado. Colar um texto desse tamanho ainda não foi testado em todos os assistentes: se o seu recusar, use a opção de anexar logo abaixo.",
     "tudo_alt": "Prefere anexar os arquivos? Baixe-os e copie só o Texto 1",
     "passo1b": "Depois do veredito, copie o Texto 1b",
     "passo1b_txt": "Só depois que a resposta da etapa 1 trouxer o veredito. Na mesma conversa, cole e envie.",
     "copiar1b": "Copiar o Texto 1b",
-    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário: é um campo só e não precisa de conta.",
+    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário (não precisa de conta). Se o formulário ainda trouxer outras perguntas, responda também: estão saindo de lá.",
     "r_conhece": "Conhecer o autor não impede a auditoria: só diga quando o assistente perguntar, no fim. Ele também pergunta se esta conta já tinha conversado sobre o Faros com ele.",
     "rotulo_avancada": "Opção avançada",
     "logo": "Faros, início",
 })
 T["en"].update({
     "um_min": "Faros in 1 minute",
+    "um_min_o_que": "An open catalog of scientific questions and of the claims that try to answer them.",
     "um_min_txt": "A claim only moves up when other people check it: their AI redoes the decisive step before seeing the author's answer. Dead ends stay on the record. Lean checks the proof; people check that it says what the claim says.",
     "um_min_mais": "Each question in the catalog has a criterion, written in advance, for what would count as an answer. In the pilot, the people who checked so far were invited and know the author; anyone can check.",
     "lts_rot": "LTS-01: fidelity reading",
-    "lts_antes": "On 14 Dec: Left to Solve says these open problems were solved by AI. Were they really? We draw 10, and each one needs 3 judges.",
-    "lts_antes_mut": "“These”: the 2,345 OEIS problems that Left to Solve marks as solved with the statement checked and that fall within the pre-registration. Each judge checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem; nobody redoes the proof. The draw uses a public number (drand) that nobody knows before 14 Dec 2026, 15:00 UTC. If judges disagree, an item may need up to 5.",
+    "lts_antes": "On 14 Dec: Left to Solve marks these open problems as solved by AI agents, with Lean proofs and the statement checked. Does the proved statement really say what the problem asked? We draw 10, and each one needs 3 judges.",
+    "lts_antes_mut": "“These”: the 2,345 OEIS problems that Left to Solve marks as solved with the statement checked and that fall within the pre-registration. Each judge (an outside reader) checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem; nobody redoes or grades the proof, and an unfaithful statement does not mean the announced solution is wrong. The draw uses a public number (drand) that nobody knows before 14 Dec 2026, 15:00 UTC. If judges disagree, an item may need up to 5. The kits come out after the draw; meanwhile, the readings below are of the same kind: comparing a Lean statement with a claim.",
     "lts_sorteado": "The 10 problems have been drawn. The reading kits are being prepared and checked; they will appear here once ready. Each one will need 3 judges.",
     "lts_lista": "The 10 problems drawn. Each judge checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem. Each needs 3 judges (up to 5 if they disagree).",
     "lts_juizes": "{n} of 3 judges",
-    "lts_prereg": "Pre-registration",
+    "lts_juizes_mais": "{n} judges (up to 5, after disagreement)",
+    "lts_prereg": "Pre-registration (safe to open: written in advance, no results)",
     "sem_baixar": "Take part now, no downloads",
     "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude or Gemini), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
     "avancada": "Advanced option: run code on large data",
     "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
-    "tudo_passo": "Copy everything and paste it into a new chat",
+    "tudo_passo": "Step 1: copy everything and paste it into a new chat",
     "tudo_txt": "Open a new chat with your assistant, paste and send. The .lean file is already inside the text: nothing to download or attach. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_btn": "Copy everything",
-    "tudo_tam": "{n} thousand characters, with {arqs} inside. In Claude, a long pasted text shows up as an attached block: that is normal.",
+    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In Claude, a long pasted text may show up as an attached block. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
     "tudo_alt": "Prefer to attach the files? Download them and copy only Text 1",
     "passo1b": "After the verdict, copy Text 1b",
     "passo1b_txt": "Only after the step 1 answer gives its verdict. In the same chat, paste and send.",
     "copiar1b": "Copy Text 1b",
-    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat. Then use the chat's share button, copy the link and paste it into the form: a single box, no account needed.",
+    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat. Then use the chat's share button, copy the link and paste it into the form (no account needed). If the form still has other questions, answer them too: they are being removed from it.",
     "r_conhece": "Knowing the author does not rule you out: just say so when the assistant asks, at the end. It also asks whether this account had talked about Faros with it before.",
     "rotulo_avancada": "Advanced option",
     "logo": "Faros, home",
@@ -462,7 +466,8 @@ def nome_kit(k: dict, lang: str) -> str:
     e = k["e"]
     tit = e["en"]["titulo"] if lang == "en" else e["titulo"]
     claim = "claim" if lang == "en" else "afirmação"
-    return f"{e['id']}, {claim} {k['afirmacao']}: {tit}"
+    sub = f" ({k['subtitulo'][lang]})" if k.get("subtitulo") else ""
+    return f"{e['id']}, {claim} {k['afirmacao']}{sub}: {tit}"
 
 
 def texto_familia(k: dict, lang: str) -> str:
@@ -543,7 +548,7 @@ def bloco_lts(lang, cfg, kits_lts):
         h += f'<p class="lead">{t["lts_lista"]}</p><div class="grade">'
         for k in kits_lts:
             h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
-                  f'<div class="prog">{t["lts_juizes"].format(n=k["votos"])}</div>'
+                  f'<div class="prog">{(t["lts_juizes"] if k["votos"] <= 3 else t["lts_juizes_mais"]).format(n=k["votos"])}</div>'
                   f'<div class="barra" role="img" aria-label="{k["votos"]}/3"><span style="width:{min(100, int(100 * k["votos"] / 3))}%"></span></div>'
                   f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
         h += '</div>'
@@ -563,7 +568,7 @@ def pag_inicio(lang, kits, entradas, cfg):
     outros = [k for k in resto if k not in leitura and k not in avanc]
     corpo = FAIXA
     corpo += (f'<section class="um" aria-labelledby="um"><h1 id="um">{t["um_min"]}</h1>'
-              f'<p class="lead">{E(t["um_min_txt"])}</p><p class="mut">{E(t["um_min_mais"])}</p></section>')
+              f'<p>{E(t["um_min_o_que"])}</p><p class="lead">{E(t["um_min_txt"])}</p><p class="mut">{E(t["um_min_mais"])}</p></section>')
     corpo += bloco_lts(lang, cfg, kits_lts)
     if leitura:
         corpo += f'<h2>{t["sem_baixar"]}</h2><p>{t["sem_baixar_txt"]}</p>'

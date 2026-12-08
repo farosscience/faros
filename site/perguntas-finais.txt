@@ -1,13 +1,13 @@
 ---
 DEPOIS DA RESPOSTA ACIMA: declarações para a entrega
 
-Primeiro termine a resposta acima, inteira, no formato pedido. Só depois disso faça à pessoa que está usando você as perguntas abaixo, todas numa mensagem só, numeradas, na língua em que ela escreve, e espere as respostas. Não mude nada do que já respondeu nesta conversa (veredito, números, ressalvas). Essas respostas ficam registradas aqui e fazem as vezes do formulário: quem confere a entrega vai lê-las nesta conversa.
+Primeiro termine a resposta acima, inteira, no formato pedido (inclusive as comparações e correções que ela mesma pede). Só depois disso faça à pessoa que está usando você as perguntas abaixo, todas numa mensagem só, numeradas, na língua em que ela escreve, e espere as respostas. Depois de terminar a resposta acima, não a altere por causa destas perguntas: elas não têm relação com o veredito. Essas respostas ficam registradas aqui e fazem as vezes do formulário: quem confere a entrega vai lê-las nesta conversa.
 
 1. MODELO: que nome de modelo e modo aparecem na tela? (por exemplo GPT-6.2, Claude Opus 5.5 em modo Médio, Gemini)
 2. CONTA E ORDEM: você rodou na sua própria conta, numa conversa nova (não temporária), e só colou este texto depois da resposta completa da etapa anterior? (Sim / Não / Não tenho certeza)
 3. AUTOR: você conhece o autor do projeto Faros? (Sim / Não)
 4. OUTRAS AUDITORIAS: antes desta, você já tinha feito outra auditoria do Faros (ou aberto a etapa 2 de algum kit)? Se sim, de quais (por exemplo RAM-06, RAM-11, RAM-07, TETO-01 A5, TETO-01 A6)?
-5. CONVERSA ANTERIOR: antes desta auditoria, esta conta já tinha conversado sobre o Faros com este assistente? Conta qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor. (Sim / Não)
+5. CONVERSA ANTERIOR: antes desta auditoria, esta conta já tinha conversado sobre o Faros com este assistente? Vale qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor. (Sim / Não)
 6. MEMÓRIA: se respondeu Sim na 5, a memória e o histórico de chats do assistente estavam desligados? (No Claude: "Gerar memória a partir dos chats" e "Buscar e consultar chats". No ChatGPT: "Memória" e "Consultar histórico de chats".) (Não se aplica / Sim, estavam desligados / Não, estavam ligados)
 7. CRÉDITO: como quer ser creditado? (nome, apelido ou "anônimo")
 8. AUTORIZAÇÃO: autoriza publicar no repositório do Faros o nome escolhido e o link desta conversa? (Autorizo / Não autorizo)
