@@ -77,6 +77,8 @@ def checar_cfg(cfg: dict) -> None:
                 caminho_seguro(a, f"{k['id']}/{etapa}")
             if "arquivo" in k[etapa]["texto"]:
                 caminho_seguro(k[etapa]["texto"]["arquivo"], f"{k['id']}/{etapa}/texto")
+        if k.get("etapa1b"):
+            caminho_seguro(k["etapa1b"]["texto"]["arquivo"], f"{k['id']}/etapa1b/texto")
         caminho_seguro(k["roteiro"].split("#")[0], f"{k['id']}/roteiro")
 
 
@@ -101,6 +103,30 @@ def ler_texto(spec: dict) -> str:
     if "arquivo" in spec:
         return (RAIZ / spec["arquivo"]).read_text(encoding="utf-8").rstrip("\n")
     return bloco_auditar(spec["auditar_md"], spec["bloco"])
+
+
+PERGUNTAS_FINAIS = RAIZ / "site" / "perguntas-finais.txt"
+AVISO_COLADO = ("Os arquivos que o texto abaixo chama de anexos não vão anexados: o conteúdo de cada um está colado "
+                "no fim desta mensagem, entre as linhas \"===== INÍCIO DO ARQUIVO nome =====\" e "
+                "\"===== FIM DO ARQUIVO nome =====\". Onde o texto diz \"anexei\", leia \"colei abaixo\", e trate "
+                "cada trecho como o arquivo de mesmo nome.")
+
+
+def texto_ultimo(k: dict) -> str:
+    """Texto da última etapa (a 2) com as perguntas de declaração no fim, depois do formato de resposta."""
+    return ler_texto(k["etapa2"]["texto"]) + "\n\n" + PERGUNTAS_FINAIS.read_text(encoding="utf-8").rstrip("\n")
+
+
+def texto_tudo(k: dict) -> str:
+    """'Copiar tudo': aviso + Texto 1 sem mudança + os arquivos da etapa 1 colados. Nada da etapa 1b ou 2."""
+    partes = [AVISO_COLADO, ler_texto(k["etapa1"]["texto"])]
+    for a in k["etapa1"]["arquivos"]:
+        nome = Path(a).name
+        conteudo = caminho_seguro(a, f"{k['id']}/etapa1").read_text(encoding="utf-8").rstrip("\n")
+        if "===== FIM DO ARQUIVO" in conteudo:
+            raise SystemExit(f"{a}: contém a marca de fim de arquivo")
+        partes.append(f"===== INÍCIO DO ARQUIVO {nome} =====\n{conteudo}\n===== FIM DO ARQUIVO {nome} =====")
+    return "\n\n".join(partes)
 
 
 def externas(e: dict) -> list[dict]:
@@ -254,43 +280,131 @@ T = {
     },
 }
 
+
+# Textos da entrada nova (08/12/2026): entender, querer, conseguir.
+T["pt"].update({
+    "um_min": "Faros em 1 minuto",
+    "um_min_txt": "Uma afirmação só sobe quando outras pessoas a conferem: a IA delas refaz o passo decisivo antes de ver a resposta do autor. Becos sem saída ficam registrados. Lean confere a prova; pessoas conferem se ela diz o que a afirmação diz.",
+    "um_min_mais": "Cada pergunta do catálogo tem um critério, escrito antes, do que contaria como resposta. No piloto, quem conferiu até agora foram pessoas convidadas que conhecem o autor; qualquer pessoa pode conferir.",
+    "lts_rot": "LTS-01: leitura de fidelidade",
+    "lts_antes": "Em 14/12: o Left to Solve diz que estes problemas em aberto foram resolvidos por IA. Foram mesmo? Sorteamos 10 e cada um precisa de 3 juízes.",
+    "lts_antes_mut": "“Estes”: os 2.345 problemas da OEIS que o Left to Solve marca como resolvidos com o enunciado conferido e que entram no pré-registro. Cada juiz confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original; não refaz a prova. O sorteio usa um número público (drand) que ninguém conhece antes de 14/12/2026, 15h UTC (12h em Brasília). Com divergência, um item pode precisar de até 5 juízes.",
+    "lts_sorteado": "Os 10 problemas foram sorteados. Os kits de leitura estão sendo preparados e conferidos; aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 juízes.",
+    "lts_lista": "Os 10 problemas sorteados. Cada juiz confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original. Cada um precisa de 3 juízes (até 5, se houver divergência).",
+    "lts_juizes": "{n} de 3 juízes",
+    "lts_prereg": "Pré-registro",
+    "sem_baixar": "Participe agora, sem baixar nada",
+    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude ou Gemini), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
+    "avancada": "Opção avançada: rodar código com dados grandes",
+    "avancada_txt": "Estes kits pedem baixar arquivos, anexá-los e um assistente que execute Python por bastante tempo.",
+    "tudo_passo": "Copie tudo e cole numa conversa nova",
+    "tudo_txt": "Abra uma conversa nova no seu assistente, cole e envie. O arquivo .lean já vai dentro do texto: nada para baixar nem anexar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
+    "tudo_btn": "Copiar tudo",
+    "tudo_tam": "{n} mil caracteres, com {arqs} dentro. No Claude, um texto longo colado aparece como um bloco anexado: é normal.",
+    "tudo_alt": "Prefere anexar os arquivos? Baixe-os e copie só o Texto 1",
+    "passo1b": "Depois do veredito, copie o Texto 1b",
+    "passo1b_txt": "Só depois que a resposta da etapa 1 trouxer o veredito. Na mesma conversa, cole e envie.",
+    "copiar1b": "Copiar o Texto 1b",
+    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário: é um campo só e não precisa de conta.",
+    "r_conhece": "Conhecer o autor não impede a auditoria: só diga quando o assistente perguntar, no fim. Ele também pergunta se esta conta já tinha conversado sobre o Faros com ele.",
+    "rotulo_avancada": "Opção avançada",
+    "logo": "Faros, início",
+})
+T["en"].update({
+    "um_min": "Faros in 1 minute",
+    "um_min_txt": "A claim only moves up when other people check it: their AI redoes the decisive step before seeing the author's answer. Dead ends stay on the record. Lean checks the proof; people check that it says what the claim says.",
+    "um_min_mais": "Each question in the catalog has a criterion, written in advance, for what would count as an answer. In the pilot, the people who checked so far were invited and know the author; anyone can check.",
+    "lts_rot": "LTS-01: fidelity reading",
+    "lts_antes": "On 14 Dec: Left to Solve says these open problems were solved by AI. Were they really? We draw 10, and each one needs 3 judges.",
+    "lts_antes_mut": "“These”: the 2,345 OEIS problems that Left to Solve marks as solved with the statement checked and that fall within the pre-registration. Each judge checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem; nobody redoes the proof. The draw uses a public number (drand) that nobody knows before 14 Dec 2026, 15:00 UTC. If judges disagree, an item may need up to 5.",
+    "lts_sorteado": "The 10 problems have been drawn. The reading kits are being prepared and checked; they will appear here once ready. Each one will need 3 judges.",
+    "lts_lista": "The 10 problems drawn. Each judge checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem. Each needs 3 judges (up to 5 if they disagree).",
+    "lts_juizes": "{n} of 3 judges",
+    "lts_prereg": "Pre-registration",
+    "sem_baixar": "Take part now, no downloads",
+    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude or Gemini), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
+    "avancada": "Advanced option: run code on large data",
+    "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
+    "tudo_passo": "Copy everything and paste it into a new chat",
+    "tudo_txt": "Open a new chat with your assistant, paste and send. The .lean file is already inside the text: nothing to download or attach. Wait for the full answer; if it stops halfway, just send \"continue\".",
+    "tudo_btn": "Copy everything",
+    "tudo_tam": "{n} thousand characters, with {arqs} inside. In Claude, a long pasted text shows up as an attached block: that is normal.",
+    "tudo_alt": "Prefer to attach the files? Download them and copy only Text 1",
+    "passo1b": "After the verdict, copy Text 1b",
+    "passo1b_txt": "Only after the step 1 answer gives its verdict. In the same chat, paste and send.",
+    "copiar1b": "Copy Text 1b",
+    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat. Then use the chat's share button, copy the link and paste it into the form: a single box, no account needed.",
+    "r_conhece": "Knowing the author does not rule you out: just say so when the assistant asks, at the end. It also asks whether this account had talked about Faros with it before.",
+    "rotulo_avancada": "Advanced option",
+    "logo": "Faros, home",
+})
+
 CSS = """
-:root{--fg:#1b1f24;--mut:#57606a;--bg:#fff;--card:#f6f8fa;--bd:#d0d7de;--ac:#0b5cad;--ok:#1a7f37;color-scheme:light}
-:root[data-tema=escuro]{--fg:#e6edf3;--mut:#9da7b3;--bg:#0d1117;--card:#161b22;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fg:#e6edf3;--mut:#9da7b3;--bg:#0d1117;--card:#161b22;--bd:#30363d;--ac:#58a6ff;--ok:#3fb950;color-scheme:dark}}
-.tema{font:inherit;font-size:.9rem;margin-left:auto;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:.45rem .7rem;cursor:pointer}
-.btn{color:#fff}:root[data-tema=escuro] .btn:not(.sec){color:#0d1117}
-@media (prefers-color-scheme:dark){:root:not([data-tema=claro]) .btn:not(.sec){color:#0d1117}}
+:root{--fg:#000;--mut:#4a4a4a;--bg:#fff;--card:#f5f5f5;--bd:#cfcfcf;--ac:#000;--acfg:#fff;--av:#8a5a00;color-scheme:light}
+:root[data-tema=escuro]{--fg:#fff;--mut:#bdbdbd;--bg:#000;--card:#111;--bd:#3a3a3a;--ac:#fff;--acfg:#000;--av:#e0a800;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fg:#fff;--mut:#bdbdbd;--bg:#000;--card:#111;--bd:#3a3a3a;--ac:#fff;--acfg:#000;--av:#e0a800;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
-main{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 3rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;max-width:52rem;margin:0 auto;padding:.75rem 1.25rem;border-bottom:1px solid var(--bd)}
-header a{color:var(--fg);text-decoration:none}.marca{font-weight:700;font-size:1.15rem}
-nav{display:flex;gap:.25rem 1rem;flex-wrap:wrap;font-size:.95rem}nav a{display:inline-block;padding:.6rem .2rem}
-a{color:var(--ac)}h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2rem}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
-.destaque{border:2px solid var(--ac)}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);-webkit-text-size-adjust:100%}
+main{max-width:50rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;max-width:50rem;margin:0 auto;padding:.6rem 1.25rem;border-bottom:1px solid var(--bd)}
+header a{color:var(--fg);text-decoration:none}
+.marca{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:1.2rem;letter-spacing:.01em;padding:.3rem 0}
+.marca svg{width:1.9rem;height:1.9rem;display:block}
+nav{display:flex;gap:.1rem .9rem;flex-wrap:wrap;align-items:center;font-size:.95rem}nav a{display:inline-block;padding:.55rem .15rem}
+.tema{font:inherit;font-size:.9rem;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:.45rem .7rem;cursor:pointer;min-height:44px}
+a{color:var(--fg);text-decoration-thickness:1px;text-underline-offset:.18em}
+h1{font-size:1.65rem;line-height:1.2;margin:1.2rem 0 .6rem}h2{font-size:1.25rem;line-height:1.3;margin-top:2.2rem}h3{font-size:1.06rem;line-height:1.35;margin:.2rem 0 .5rem}
+.faixa{display:block;width:100%;height:8.5rem;background:#000;border-radius:12px;margin:1rem 0 0}
+.um{border:2px solid var(--fg);border-radius:12px;padding:1.1rem 1.2rem;margin:1rem 0}
+.um h1{margin-top:0;font-size:1.45rem}.um .lead{font-size:1.15rem;line-height:1.55;font-weight:500;margin:.2rem 0 .7rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1rem 1.1rem;margin:1rem 0}
+.destaque{border:2px solid var(--fg);background:var(--bg)}
+.rot{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--fg);border-radius:999px;padding:.1rem .6rem;margin-bottom:.4rem}
+.lts .lead{font-size:1.15rem;line-height:1.5;font-weight:600}
 .grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .grade .card{margin:0}
 .mut{color:var(--mut);font-size:.93rem}
 .prog{font-weight:700}
 .barra{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:.4rem 0}
-.barra span{display:block;height:100%;background:var(--ac)}
-.btn{display:inline-block;padding:.65rem 1rem;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;margin:.25rem .4rem .25rem 0}
-.btn.sec{background:transparent;color:var(--ac)}
+.barra span{display:block;height:100%;background:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.25rem;border-radius:10px;border:2px solid var(--ac);background:var(--ac);color:var(--acfg);text-decoration:none;font:inherit;font-weight:700;cursor:pointer;margin:.3rem .4rem .3rem 0}
+.btn.grande{font-size:1.1rem;min-height:56px;padding:.8rem 1.6rem}
+.btn.sec{background:transparent;color:var(--fg)}
+.btn:focus-visible,a:focus-visible,.tema:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .arquivos{display:flex;flex-wrap:wrap;gap:.25rem;margin:.5rem 0}
 ol.passos{padding-left:0;list-style:none;counter-reset:p}
-ol.passos>li{counter-increment:p;position:relative;padding:1rem 1rem 1rem 3.4rem;margin:1rem 0;background:var(--card);border:1px solid var(--bd);border-radius:10px}
-ol.passos>li::before{content:counter(p);position:absolute;left:1rem;top:1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.passos>li{counter-increment:p;position:relative;padding:1rem 1rem 1rem 3.4rem;margin:1rem 0;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+ol.passos>li::before{content:counter(p);position:absolute;left:1rem;top:1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center}
 ol.passos h2{margin:0 0 .5rem;font-size:1.15rem}
 textarea{width:100%;min-height:12rem;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.6rem}
-details summary{cursor:pointer;color:var(--ac);margin:.4rem 0}
+details summary{cursor:pointer;margin:.5rem 0;text-decoration:underline;text-underline-offset:.18em}
 [hidden]{display:none!important}
-.aviso{border-left:4px solid #bf8700;padding:.4rem .8rem;background:var(--card)}
+.aviso{border-left:4px solid var(--av);padding:.4rem .8rem;background:var(--card)}
 ul.lim{padding-left:1.2rem}
-footer{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--mut);font-size:.85rem;border-top:1px solid var(--bd)}
-@media (min-width:48rem){body{font-size:16px}h1{font-size:1.9rem}}
+footer{max-width:50rem;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--mut);font-size:.85rem;border-top:1px solid var(--bd)}
+@media (min-width:48rem){body{font-size:16.5px}h1{font-size:1.9rem}.faixa{height:11rem}.um h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:opacity .15s}.btn:hover{opacity:.85}}
 """
+
+
+# Marca (marca/svg/faros-simbolo.svg, em currentColor) e faixa inspirada na capa (marca/gerar_capa.py):
+# o facho sai do topo da torre e acende os pontos da grade que atravessa. SVG em linha, sem imagem.
+SIMBOLO = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="currentColor">'
+           '<path d="M18 60H46L44 36H20Z"/><path d="M22 34H42L40 22H24Z"/><path d="M28 20H36V12H28Z"/>'
+           '<path d="M28 10C28 6.5 32 5 32 2C32 5 36 6.5 36 10Z"/></g></svg>')
+FAIXA = ('<svg class="faixa" viewBox="0 0 800 200" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">'
+         '<defs><pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse">'
+         '<circle cx="11" cy="11" r="2" fill="#3A3A3A"/></pattern>'
+         '<pattern id="pa" width="22" height="22" patternUnits="userSpaceOnUse">'
+         '<circle cx="11" cy="11" r="2.8" fill="#FFF"/></pattern>'
+         '<clipPath id="fx"><path d="M125 52L820 4L820 132Z"/></clipPath></defs>'
+         '<rect width="800" height="200" fill="#000"/>'
+         '<rect x="176" width="624" height="200" fill="url(#pd)"/>'
+         '<path d="M125 52L820 4L820 132Z" fill="#FFF" fill-opacity=".10"/>'
+         '<rect x="176" width="624" height="200" fill="url(#pa)" clip-path="url(#fx)"/>'
+         '<g fill="#FFF" transform="translate(32 6) scale(2.9)"><path d="M18 60H46L44 36H20Z"/>'
+         '<path d="M22 34H42L40 22H24Z"/><path d="M28 20H36V12H28Z"/>'
+         '<path d="M28 10C28 6.5 32 5 32 2C32 5 36 6.5 36 10Z"/></g></svg>')
 
 JS = """
 function copiar(id,btn){var t=document.getElementById(id);var ok=function(){var o=btn.textContent;btn.textContent=btn.dataset.ok;setTimeout(function(){btn.textContent=o},2000)};
@@ -315,11 +429,11 @@ def pagina(lang: str, prof: int, titulo: str, corpo: str, alt: str, github: bool
     outro = base + ("en/" if t["outro"] == "en" else "") + alt
     return f"""<!doctype html>
 <html lang="{t['lang']}"><head><meta charset="utf-8">
-<link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="icon" href="{base}favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{base}apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="{E(t['sobre'][0])}">
 <script>try{{var t=localStorage.getItem("faros-tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
 <style>{CSS}</style></head><body>
-<header><a class="marca" href="{raiz_lang}index.html">Faros</a>
+<header><a class="marca" href="{raiz_lang}index.html" aria-label="{t['logo']}">{SIMBOLO}<span>Faros</span></a>
 <nav><a href="{raiz_lang}index.html">{t['voltar']}</a><a href="{raiz_lang}auditores/index.html">{t['pag_auditores']}</a>
 {f'<a href="{REPO}">GitHub</a>' if github else ''}<a href="{outro}" hreflang="{t['outro']}">{t['outro_nome']}</a>
 <button class="tema" type="button" onclick="trocarTema(this)" data-r="{t['tema_r']}" aria-label="{t['tema']}">{t['tema']}</button></nav></header>
@@ -398,37 +512,71 @@ def requisito(k, lang):
     return t["precisa_py"] if k["python"] else t["precisa_ler"]
 
 
-def pag_inicio(lang, kits, entradas):
+def cartao_kit(k, lang, sec=True, rotulo=""):
+    t = T[lang]
+    h = f'<div class="card">' + (f'<p class="rot">{rotulo}</p>' if rotulo else '')
+    h += f'<h3>{E(nome_kit(k, lang))}</h3>{barra(k, lang)}<p>{texto_falta(k, lang)}</p>'
+    if k.get("sem_kit"):
+        return h + f'<p class="mut">{t["sem_kit"]}</p></div>'
+    return h + (f'<p class="mut">{t["tempo"]}: {E(k["tempo"][lang])}. {requisito(k, lang)}</p>'
+                f'<a class="btn{" sec" if sec else ""}" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
+
+
+def estado_lts(cfg: dict, kits_lts: list) -> str:
+    """antes (sorteio não publicado), sorteado (sorteio publicado, kits ainda não) ou lista."""
+    if kits_lts:
+        return "lista"
+    arq = (cfg.get("lts01") or {}).get("sorteio", "")
+    return "sorteado" if arq and (RAIZ / arq).is_file() else "antes"
+
+
+def bloco_lts(lang, cfg, kits_lts):
+    t = T[lang]
+    c = cfg.get("lts01") or {}
+    est = estado_lts(cfg, kits_lts)
+    h = f'<section class="card destaque lts" aria-labelledby="lts"><p class="rot" id="lts">{t["lts_rot"]}</p>'
+    if est == "antes":
+        h += f'<p class="lead">{t["lts_antes"]}</p><p class="mut">{t["lts_antes_mut"]}</p>'
+    elif est == "sorteado":
+        h += f'<p class="lead">{t["lts_sorteado"]}</p>'
+    else:
+        h += f'<p class="lead">{t["lts_lista"]}</p><div class="grade">'
+        for k in kits_lts:
+            h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
+                  f'<div class="prog">{t["lts_juizes"].format(n=k["votos"])}</div>'
+                  f'<div class="barra" role="img" aria-label="{k["votos"]}/3"><span style="width:{min(100, int(100 * k["votos"] / 3))}%"></span></div>'
+                  f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
+        h += '</div>'
+    if c.get("prereg"):
+        h += f'<p class="mut"><a href="{REPO}/blob/main/{E(c["prereg"])}">{t["lts_prereg"]}</a></p>'
+    return h + '</section>'
+
+
+def pag_inicio(lang, kits, entradas, cfg):
     t = T[lang]
     n_res = sum(e["estado"] == "resolvida" for e in entradas.values())
-    corpo = f"<h1>Faros</h1>" + "".join(f"<p>{E(s)}</p>" for s in t["sobre"])
-    corpo += f'<p><b>{t["voce_faz"]}</b></p>' + (f'<p class="mut">{t["textos_pt"]}</p>' if t["textos_pt"] else '')
+    lts_id = (cfg.get("lts01") or {}).get("entrada", "LTS-01")
+    kits_lts = [k for k in kits if k["entrada"] == lts_id and not k.get("sem_kit")]
+    resto = [k for k in kits if k["entrada"] != lts_id]
+    leitura = [k for k in resto if k.get("colar_tudo") and not k.get("sem_kit")]
+    avanc = [k for k in resto if k.get("avancado")]
+    outros = [k for k in resto if k not in leitura and k not in avanc]
+    corpo = FAIXA
+    corpo += (f'<section class="um" aria-labelledby="um"><h1 id="um">{t["um_min"]}</h1>'
+              f'<p class="lead">{E(t["um_min_txt"])}</p><p class="mut">{E(t["um_min_mais"])}</p></section>')
+    corpo += bloco_lts(lang, cfg, kits_lts)
+    if leitura:
+        corpo += f'<h2>{t["sem_baixar"]}</h2><p>{t["sem_baixar_txt"]}</p>'
+        if t["textos_pt"]:
+            corpo += f'<p class="mut">{t["textos_pt"]}</p>'
+        corpo += '<div class="grade">' + "".join(cartao_kit(k, lang, sec=(i > 0)) for i, k in enumerate(leitura)) + '</div>'
+    if outros:
+        corpo += f'<h2>{t["outras"]}</h2><div class="grade">' + "".join(cartao_kit(k, lang) for k in outros) + '</div>'
+    if avanc:
+        corpo += (f'<h2>{t["avancada"]}</h2><p class="mut">{t["avancada_txt"]}</p><div class="grade">'
+                  + "".join(cartao_kit(k, lang) for k in avanc) + '</div>')
     corpo += f'<p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
-    top, resto = kits[0], kits[1:]
-    # Opção leve: o primeiro kit marcado "leve" (sem código) que não seja o destaque.
-    leve = next((k for k in resto if k.get("leve") and not k.get("sem_kit")), None)
-    if leve:
-        resto = [k for k in resto if k is not leve]
-    corpo += f'<h2>{t["acao"]}</h2><div class="grade"><div class="card destaque"><h3>{E(nome_kit(top, lang))}</h3>{barra(top, lang)}'
-    corpo += f'<p>{texto_falta(top, lang)}</p><p><b>{t["tempo"]}:</b> {E(top["tempo"][lang])}.</p>'
-    corpo += f'<p>{requisito(top, lang)}</p><p>{texto_familia(top, lang)}</p>'
-    corpo += f'<a class="btn" href="kit/{E(top["id"])}/index.html">{t["comecar"]}</a></div>'
-    if leve:
-        corpo += (f'<div class="card"><p class="prog">{t["leve"]}</p><h3>{E(nome_kit(leve, lang))}</h3>{barra(leve, lang)}'
-                  f'<p>{texto_falta(leve, lang)}</p><p><b>{t["tempo"]}:</b> {E(leve["tempo"][lang])}.</p>'
-                  f'<p>{requisito(leve, lang)}</p>'
-                  f'<a class="btn sec" href="kit/{E(leve["id"])}/index.html">{t["comecar"]}</a></div>')
-    corpo += '</div>'
-    corpo += f'<h2>{t["outras"]}</h2><div class="grade">'
-    for k in resto:
-        corpo += f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>{barra(k, lang)}<p>{texto_falta(k, lang)}</p>'
-        if k.get("sem_kit"):
-            corpo += f'<p class="mut">{t["sem_kit"]}</p></div>'
-        else:
-            corpo += (f'<p class="mut">{t["tempo"]}: {E(k["tempo"][lang])}. '
-                      f'{requisito(k, lang)}</p>'
-                      f'<a class="btn sec" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
-    corpo += f'</div><p><a href="auditores/index.html">{t["auditores"]}</a> · <a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a> <span class="mut">{t["spoiler"]}</span></p>'
+    corpo += f'<p><a href="auditores/index.html">{t["auditores"]}</a> · <a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a> <span class="mut">{t["spoiler"]}</span></p>'
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
 
 
@@ -450,19 +598,20 @@ def botoes(k, etapa, lang, tudo):
     return h
 
 
-def caixa_texto(idt, texto, rotulo, lang, src=None):
+def caixa_texto(idt, texto, rotulo, lang, src=None, grande=False):
     """Caixa com botão de copiar. Com src, o texto não vai no HTML: é carregado de src ao liberar a etapa."""
     t = T[lang]
     corpo = "" if src else E(texto)
     attr = f' data-src="{E(src)}"' if src else ""
-    return (f'<button class="btn" data-ok="{t["copiado"]}" onclick="copiar(\'{idt}\',this)">{rotulo}</button>'
+    return (f'<button class="btn{" grande" if grande else ""}" data-ok="{t["copiado"]}" onclick="copiar(\'{idt}\',this)">{rotulo}</button>'
             f'<details><summary>{t["mostrar"]}</summary><textarea id="{idt}"{attr} readonly>{corpo}</textarea></details>')
 
 
 def pag_kit(lang, k, cfg):
     t = T[lang]
     e = k["e"]
-    corpo = f'<h1>{E(nome_kit(k, lang))}</h1>{barra(k, lang)}<p>{texto_falta(k, lang)} {texto_familia(k, lang)}</p>'
+    corpo = (f'<p class="rot">{t["rotulo_avancada"]}</p>' if k.get("avancado") else '')
+    corpo += f'<h1>{E(nome_kit(k, lang))}</h1>{barra(k, lang)}<p>{texto_falta(k, lang)} {texto_familia(k, lang)}</p>'
     corpo += f'<p><b>{t["tempo"]}:</b> {E(k["tempo"][lang])}.</p><p>{requisito(k, lang)}</p>'
     if t["textos_pt"]:
         corpo += f'<p class="mut">{t["textos_pt"]}</p>'
@@ -471,8 +620,21 @@ def pag_kit(lang, k, cfg):
               f'<li>{t["r_antes"]}</li>{extra}<li>{t["r_py"] if k["python"] else t["r_ler"]}</li><li>{t["r_conhece"]}</li></ul>'
               f'<p>{E(k["voto"][lang])}</p>' + (f'<p class="aviso">{E(k["aviso"][lang])}</p>' if k.get("aviso") else '') + '</div>')
     corpo += '<ol class="passos">'
-    corpo += f'<li><h2>{t["passo1"]}</h2><p>{t["passo1_txt"]}</p>{botoes(k, "etapa1", lang, t["baixar_tudo"])}</li>'
-    corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</li>'
+    if k.get("colar_tudo"):
+        tudo = texto_tudo(k)
+        e_ = " e " if lang == "pt" else " and "
+        arqs = e_.join(Path(a).name for a in k["etapa1"]["arquivos"])
+        corpo += (f'<li><h2>{t["tudo_passo"]}</h2><p>{t["tudo_txt"]}</p>'
+                  f'{caixa_texto("textotudo", tudo, t["tudo_btn"], lang, grande=True)}'
+                  f'<p class="mut">{t["tudo_tam"].format(n=round(len(tudo) / 1000), arqs=E(arqs))}</p>'
+                  f'<details><summary>{t["tudo_alt"]}</summary>{botoes(k, "etapa1", lang, t["baixar_tudo"])}'
+                  f'<p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</details></li>')
+    else:
+        corpo += f'<li><h2>{t["passo1"]}</h2><p>{t["passo1_txt"]}</p>{botoes(k, "etapa1", lang, t["baixar_tudo"])}</li>'
+        corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</li>'
+    if k.get("etapa1b"):
+        corpo += (f'<li><h2>{t["passo1b"]}</h2><p class="aviso">{t["passo1b_txt"]}</p>'
+                  f'{caixa_texto("texto1b", ler_texto(k["etapa1b"]["texto"]), t["copiar1b"], lang)}</li>')
     tem2 = bool(k["etapa2"]["arquivos"])
     corpo += (f'<li><h2>{t["passo3"]}</h2><p class="aviso">{t["passo3_trava"]}</p>'
               f'<button class="btn sec" data-q="{t['confirma']}" data-erro="{t['erro_texto2']}" onclick="liberar(this)">{t["liberar"]}</button>'
@@ -535,15 +697,18 @@ def main() -> int:
                     shutil.copyfile(real, pasta / Path(a).name)
                     z.write(real, Path(a).name)
         # O Texto 2 fica fora do HTML da página: só é carregado depois da confirmação da etapa 1.
-        escrever(f"arquivos/{k['id']}/texto2.txt", ler_texto(k["etapa2"]["texto"]))
+        escrever(f"arquivos/{k['id']}/texto2.txt", texto_ultimo(k))
     for lang, pre in (("pt", ""), ("en", "en/")):
-        escrever(pre + "index.html", pag_inicio(lang, kits, entradas))
+        escrever(pre + "index.html", pag_inicio(lang, kits, entradas, cfg))
         escrever(pre + "auditores/index.html", pag_auditores(lang, entradas))
         for k in kits:
             if not k.get("sem_kit"):
                 escrever(f"{pre}kit/{k['id']}/index.html", pag_kit(lang, k, cfg))
+    for orig, dest in (("marca/svg/favicon.svg", "favicon.svg"), ("marca/png/favicon-32.png", "favicon-32.png"),
+                       ("marca/png/apple-touch-icon-180.png", "apple-touch-icon.png")):
+        shutil.copyfile(RAIZ / orig, saida / dest)
     (saida / ".nojekyll").write_text("")
-    print(f"site gerado em {saida}: {len(kits)} auditorias abertas; destaque {kits[0]['id']}")
+    print(f"site gerado em {saida}: {len(kits)} auditorias abertas")
     return 0
 
 

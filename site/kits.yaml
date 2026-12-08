@@ -3,6 +3,24 @@
 # o que não está nos YAML: quais arquivos vão em cada etapa e o tempo estimado.
 # Regra: nenhum arquivo com resultado do autor na etapa 1.
 # Ordem = desempate quando duas auditorias têm o mesmo progresso.
+#
+# Desde 08/12/2026:
+# - colar_tudo: true (kits de leitura) = a página oferece "Copiar tudo": um aviso, o Texto 1 sem
+#   mudança e os arquivos da etapa 1 colados no fim. Nada da etapa 1b nem da 2 entra nesse texto.
+#   Os arquivos continuam disponíveis para quem preferir anexar.
+# - avancado: true = kit que roda código com dados grandes; aparece como "opção avançada".
+# - etapa1b (opcional): {texto: {arquivo: ...}}, mostrada entre a etapa 1 e a 2 (kits da LTS-01).
+# - O gerador acrescenta site/perguntas-finais.txt no FIM do texto da etapa 2 de todo kit, depois
+#   do formato de resposta: a IA do auditor faz as perguntas de declaração depois do voto, e as
+#   respostas ficam na conversa compartilhada (AUDITAR.md, "Como uma entrega é registrada", item 6).
+
+# Destaque da LTS-01 na página inicial. Antes do sorteio: texto de chamada. Com o arquivo do
+# sorteio publicado e nenhum kit: "sorteados, kits em preparação". Com kits cuja entrada é LTS-01
+# (ids LTS-01-A1 a LTS-01-A10, cada um com colar_tudo e etapa1b): a lista dos itens com "x de 3 juízes".
+lts01:
+  entrada: LTS-01
+  sorteio: analises/LTS-01/sorteio/sorteio.txt
+  prereg: analises/LTS-01/PREREGISTRO.md
 
 formulario:
   # Links dos formulários de entrega (Google Forms, conta farosscience). Vazio = caminho provisório
@@ -16,6 +34,7 @@ kits:
     afirmacao: A4
     tempo: {pt: "30 a 60 min (estimativa, não medida)", en: "30 to 60 min (estimate, not measured)"}
     python: true
+    avancado: true
     requisito:
       pt: "um assistente que execute código Python e aguente a tarefa inteira na mesma conversa: ele escreve o código, monta o grafo e gera 100 grafos aleatórios. Já completaram esta etapa: ChatGPT (GPT-6.2 e GPT-6 Astra Pro, em 2 auditorias). Também foi do começo ao fim no ChatGPT gratuito (GPT-6), num iPhone com Safari e com os anexos aceitos, num ensaio do autor em 02/12/2026 (ensaio, não vota). Já travou: Gemini (parou em 2 dos 100 por limite de execução). No app do Claude, ainda não foi testada."
       en: "an assistant that runs Python code and can carry the whole task in one conversation: it writes the code, builds the graph and generates 100 random graphs. Completed this step so far: ChatGPT (GPT-6.2 and GPT-6 Astra Pro, in 2 audits). It also ran from start to finish on free ChatGPT (GPT-6), on an iPhone with Safari, with the attachments accepted, in a rehearsal by the author on 2 Dec 2026 (a rehearsal, not a vote). Got stuck: Gemini (stopped at 2 of the 100 because of an execution limit). Not yet tested in the Claude app."
@@ -42,6 +61,7 @@ kits:
   - id: RAM-11-A4
     entrada: RAM-11
     afirmacao: A4
+    avancado: true
     tempo: {pt: "cerca de 20 min no Claude (estimativa a partir de execuções de agentes, não medida no app); não medido no ChatGPT e no Gemini", en: "about 20 min on Claude (estimate from agent runs, not measured in the app); not measured on ChatGPT or Gemini"}
     python: true
     roteiro: analises/RAM-11/kit-auditoria-T3/ROTEIRO.md
@@ -73,10 +93,11 @@ kits:
     afirmacao: A5
     tempo: {pt: "não medido", en: "not measured"}
     python: false
+    colar_tudo: true
     leve: true  # aparece ao lado do destaque, como opção sem código
     requisito:
-      pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só baixa, cola e entrega: não precisa saber Lean."
-      en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only download, paste and submit: no Lean knowledge needed."
+      pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
+      en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A5/ROTEIRO.md
     etapa1:
       arquivos:
@@ -95,9 +116,10 @@ kits:
     afirmacao: A6
     tempo: {pt: "não medido", en: "not measured"}
     python: false
+    colar_tudo: true
     requisito:
-      pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação sobre o caso gaussiano, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só baixa, cola e entrega: não precisa saber Lean."
-      en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only download, paste and submit: no Lean knowledge needed."
+      pt: "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação sobre o caso gaussiano, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
+      en: "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A6/ROTEIRO.md
     etapa1:
       arquivos:
@@ -117,6 +139,7 @@ kits:
   - id: RAM-07-A1
     entrada: RAM-07
     afirmacao: A1
+    avancado: true
     tempo: {pt: "30 a 60 min (estimativa; num ensaio com Claude, a etapa 1 levou cerca de 21 min, com execuções de até 2 min; não medido no ChatGPT)", en: "30 to 60 min (estimate; in a rehearsal with Claude, step 1 took about 21 min, with runs of up to 2 min; not measured on ChatGPT)"}
     python: true
     requisito:

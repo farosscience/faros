@@ -24,6 +24,8 @@ jobs:
         run: python scripts/test_validate.py
       - name: Testes de segurança do site (texto de fora sai como texto)
         run: python scripts/test_site_seguranca.py
+      - name: Testes da entrada do site (Copiar tudo, perguntas finais, LTS-01)
+        run: python scripts/test_site_kits.py
       - name: Validar entradas
         run: python scripts/validate.py --catalogo
       - name: Conferir se o CATALOGO.md está atualizado

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Testes da entrada do site (08/12/2026): "Copiar tudo", perguntas finais e destaque da LTS-01.
+
+Rodar: python scripts/test_site_kits.py. Trabalha em cópias temporárias; não altera o repositório.
+"""
+from __future__ import annotations
+
+import html
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+import gerar_site as g  # noqa: E402
+
+falhas: list[str] = []
+
+
+def checar(cond: bool, msg: str) -> None:
+    print(("ok    " if cond else "FALHA ") + msg)
+    if not cond:
+        falhas.append(msg)
+
+
+def linhas_longas(t: str) -> list[str]:
+    return [ln.strip() for ln in t.splitlines() if len(ln.strip()) > 30]
+
+
+def gerar(raiz: Path) -> Path:
+    saida = raiz / "_site"
+    r = subprocess.run([sys.executable, "scripts/gerar_site.py", str(saida)], cwd=raiz, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stdout, r.stderr)
+    return saida
+
+
+def copia() -> Path:
+    dest = Path(tempfile.mkdtemp()) / "r"
+    shutil.copytree(RAIZ, dest, ignore=shutil.ignore_patterns(".git", "_site", "__pycache__"))
+    return dest
+
+
+cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
+perguntas = (RAIZ / "site" / "perguntas-finais.txt").read_text(encoding="utf-8").strip()
+saida = gerar(copia())
+
+# 1. "Copiar tudo": Texto 1 inteiro, arquivos inteiros, nada da etapa 1b nem da 2, nada das perguntas.
+leitura = [k for k in cfg["kits"] if k.get("colar_tudo")]
+checar(len(leitura) >= 2, f"há kits de leitura com colar_tudo ({len(leitura)})")
+for k in leitura:
+    tudo = g.texto_tudo(k)
+    t1 = g.ler_texto(k["etapa1"]["texto"])
+    t2 = g.ler_texto(k["etapa2"]["texto"])
+    checar(t1 in tudo, f"{k['id']}: Copiar tudo traz o Texto 1 sem mudança")
+    for a in k["etapa1"]["arquivos"]:
+        checar((RAIZ / a).read_text(encoding="utf-8").rstrip("\n") in tudo, f"{k['id']}: traz {Path(a).name} inteiro")
+    vaza = [ln for ln in linhas_longas(t2) if ln in tudo]
+    if k.get("etapa1b"):
+        vaza += [ln for ln in linhas_longas(g.ler_texto(k["etapa1b"]["texto"])) if ln in tudo]
+    for a in k["etapa2"]["arquivos"]:
+        vaza += [ln for ln in linhas_longas((RAIZ / a).read_text(encoding="utf-8")) if ln in tudo]
+    checar(not vaza, f"{k['id']}: nada da etapa 1b/2 no Copiar tudo {vaza[:2]}")
+    checar("DECLARAÇÕES" not in tudo and perguntas.splitlines()[1] not in tudo,
+           f"{k['id']}: as perguntas finais não estão no Copiar tudo")
+    for lang, pre in (("pt", ""), ("en", "en/")):
+        pag = (saida / pre / "kit" / k["id"] / "index.html").read_text(encoding="utf-8")
+        m = re.search(r'<textarea id="textotudo"[^>]*>(.*?)</textarea>', pag, re.S)
+        checar(bool(m) and html.unescape(m.group(1)) == tudo, f"{k['id']} ({lang}): a página copia exatamente esse texto")
+        checar(not any(ln in html.unescape(pag) for ln in linhas_longas(t2)), f"{k['id']} ({lang}): Texto 2 fora do HTML")
+        checar("chatgpt.com/?q" not in pag and "claude.ai/new?q" not in pag,
+               f"{k['id']} ({lang}): sem botão de conversa preenchida (não confiável no teste de 08/12)")
+
+# 2. Perguntas finais: no fim do texto da etapa 2 de todo kit, depois do texto original (e do formato do voto).
+for k in cfg["kits"]:
+    if k.get("sem_kit"):
+        continue
+    t2 = g.ler_texto(k["etapa2"]["texto"])
+    arq = (saida / "arquivos" / k["id"] / "texto2.txt").read_text(encoding="utf-8")
+    checar(arq.startswith(t2) and arq.rstrip().endswith(perguntas) and arq.index(perguntas) > len(t2) - 1,
+           f"{k['id']}: perguntas finais no fim do Texto 2, depois do texto original")
+    t1 = (saida / "kit" / k["id"] / "index.html").read_text(encoding="utf-8")
+    checar("DECLARAÇÕES" not in html.unescape(t1), f"{k['id']}: perguntas fora da página (só no texto2.txt)")
+
+# 3. Destaque da LTS-01: antes do sorteio, depois do sorteio sem kits, e com kits.
+inicio = (saida / "index.html").read_text(encoding="utf-8")
+checar("Faros em 1 minuto" in inicio and "Em 14/12" in inicio, "início pt: 1 minuto e LTS-01 antes do sorteio")
+checar(inicio.index("Faros em 1 minuto") < inicio.index("Em 14/12") < inicio.index("Participe agora"),
+       "ordem: 1 minuto, LTS-01, kits")
+checar("Faros in 1 minute" in (saida / "en" / "index.html").read_text(encoding="utf-8"), "início en")
+checar("não se conhecem" not in inicio and "don't know each other" not in inicio,
+       "não afirma que os auditores não se conhecem")
+r = copia()
+(r / "analises" / "LTS-01" / "sorteio").mkdir()
+(r / "analises" / "LTS-01" / "sorteio" / "sorteio.txt").write_text("teste\n")
+s2 = gerar(r)
+pag = (s2 / "index.html").read_text(encoding="utf-8")
+checar("foram sorteados" in pag and "Em 14/12" not in pag, "LTS-01 depois do sorteio, sem kits")
+# com um kit de teste (afirmação inventada, só nesta cópia)
+ent = r / "entries" / "LTS-01.yaml"
+d = yaml.safe_load(ent.read_text(encoding="utf-8"))
+d.setdefault("afirmacoes", []).append({"id": "A1", "texto": "teste", "nivel": "V0", "estado": "registrada",
+                                       "auditorias": [], "evidencia": "teste"})
+ent.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False), encoding="utf-8")
+c2 = yaml.safe_load((r / "site" / "kits.yaml").read_text(encoding="utf-8"))
+base = next(k for k in c2["kits"] if k["id"] == "TETO-01-A5")
+c2["kits"].append({**base, "id": "LTS-01-A1", "entrada": "LTS-01", "afirmacao": "A1",
+                   "etapa1b": {"texto": {"arquivo": "analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt"}}})
+(r / "site" / "kits.yaml").write_text(yaml.safe_dump(c2, allow_unicode=True, sort_keys=False), encoding="utf-8")
+s3 = gerar(r)
+pag = (s3 / "index.html").read_text(encoding="utf-8") if (s3 / "index.html").exists() else ""
+checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag and "0 de 3 juízes" in pag,
+       "LTS-01 com kits: lista os itens com juízes e Começar")
+kp = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8") if (s3 / "kit" / "LTS-01-A1").exists() else ""
+checar('id="texto1b"' in kp and kp.index('id="textotudo"') < kp.index('id="texto1b"') < kp.index('id="texto2"'),
+       "kit com etapa 1b: ordem Copiar tudo, 1b, 2")
+
+# 4. Marca e peso: logo e favicon em todas as páginas, nada carregado de fora.
+for h in saida.rglob("*.html"):
+    t = h.read_text(encoding="utf-8")
+    rel = h.relative_to(saida)
+    checar('class="marca"' in t and "<svg" in t and 'rel="icon"' in t, f"{rel}: logo e favicon")
+    externos = re.findall(r'<(?:link|script|img)[^>]+(?:href|src)="https?://[^"]+"', t)
+    checar(not externos, f"{rel}: nada carregado de fora {externos[:1]}")
+for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
+    checar((saida / f).is_file(), f"{f} publicado")
+checar(max(h.stat().st_size for h in saida.glob("index.html")) < 60_000, "página inicial leve (< 60 kB)")
+
+print(f"\n{len(falhas)} falha(s).")
+sys.exit(1 if falhas else 0)

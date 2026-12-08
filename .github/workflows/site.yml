@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # O commit do sorteio é feito com o GITHUB_TOKEN e não dispara o push acima; isto republica o
+  # site logo depois, para o destaque da LTS-01 sair de "Em 14/12" (só lê a main).
+  workflow_run:
+    workflows: ["LTS-01 sorteio (drand 6727646)"]
+    types: [completed]
 
 permissions:
   contents: read

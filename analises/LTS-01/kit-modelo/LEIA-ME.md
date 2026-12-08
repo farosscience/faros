@@ -30,3 +30,14 @@ Campos a preencher por item:
 | `{{LINK_PAGINA_LTS}}`, `{{NOTA_REVISAO}}`, `{{ROUTINE}}`, `{{LINK_PROVA}}`, `{{LINK_PR}}`, `{{SENTIDO}}` | só no Texto 2 |
 | `{{PONTOS_REFUTA}}` | só no Texto 2, quando já houver um refuta válido no item: o ponto apontado, para resposta |
 | `{{TEXTO_VOTADO}}` | commit em que está o texto da afirmação entregue |
+
+## No site (desde 08/12/2026)
+
+Cada kit preenchido entra em `site/kits.yaml` com id `LTS-01-A<n>`, `colar_tudo: true` e
+`etapa1b: {texto: {arquivo: .../Texto-1b-para-colar.txt}}`; a página inicial passa a listar os
+itens no destaque da LTS-01. Com `colar_tudo`, o botão "Copiar tudo" junta um aviso, o Texto 1
+sem mudança e a cópia do `.lean` (o `{{ARQUIVO_LEAN}}`, que então precisa existir no kit e estar
+em `etapa1.arquivos`), para a pessoa não baixar nem anexar nada; nesse caso o `{{NOTA_ANEXO}}`
+diz que o arquivo vai colado no fim da mensagem. O gerador acrescenta ao fim do Texto 2 as
+perguntas de declaração (`site/perguntas-finais.txt`), depois do voto (Texto 1) e do Texto 1b.
+A auditoria cega de cada kit confere também o texto que o "Copiar tudo" gera.
