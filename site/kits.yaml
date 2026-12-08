@@ -17,6 +17,10 @@
 # Destaque da LTS-01 na página inicial. Antes do sorteio: texto de chamada. Com o arquivo do
 # sorteio publicado e nenhum kit: "sorteados, kits em preparação". Com kits cuja entrada é LTS-01
 # (ids LTS-01-A1 a LTS-01-A10, cada um com colar_tudo e etapa1b): a lista dos itens com "x de 3 juízes".
+# Kit do botão "Começar" do bloco "Como participar" (página inicial). Se fechar, vale o primeiro
+# kit de leitura (colar_tudo) aberto.
+participar: TETO-01-A5
+
 lts01:
   entrada: LTS-01
   sorteio: analises/LTS-01/sorteio/sorteio.txt
@@ -92,7 +96,7 @@ kits:
     entrada: TETO-01
     afirmacao: A5
     subtitulo: {pt: "forma geral, a mais curta", en: "general form, the shorter one"}
-    tempo: {pt: "não medido", en: "not measured"}
+    tempo: {pt: "talvez 10 a 20 minutos (estimativa a partir de um ensaio feito com agentes; não medido com pessoas)", en: "perhaps 10 to 20 minutes (estimate based on a trial run with agents; not measured with people)"}
     python: false
     colar_tudo: true
     leve: true  # não usado desde 08/12/2026 (os kits de leitura usam colar_tudo)
@@ -116,7 +120,7 @@ kits:
     entrada: TETO-01
     afirmacao: A6
     subtitulo: {pt: "caso gaussiano", en: "Gaussian case"}
-    tempo: {pt: "não medido", en: "not measured"}
+    tempo: {pt: "não medido (a A5, parecida e mais curta, foi estimada em 10 a 20 minutos num ensaio feito com agentes)", en: "not measured (A5, similar and shorter, was estimated at 10 to 20 minutes in a trial run with agents)"}
     python: false
     colar_tudo: true
     requisito:

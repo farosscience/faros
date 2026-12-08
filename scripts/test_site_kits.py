@@ -92,6 +92,15 @@ inicio = (saida / "index.html").read_text(encoding="utf-8")
 checar("Faros em 1 minuto" in inicio and "Em 14/12" in inicio, "início pt: 1 minuto e LTS-01 antes do sorteio")
 checar(inicio.index("Faros em 1 minuto") < inicio.index("Em 14/12") < inicio.index("Participe agora"),
        "ordem: 1 minuto, LTS-01, kits")
+checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index("Em 14/12"),
+       "ordem: 1 minuto, Como participar, LTS-01")
+checar('<a class="btn grande" href="kit/TETO-01-A5/index.html">Começar</a>' in inicio, "Começar leva ao kit da A5")
+checar('<details class="dentro"><summary>Como funciona por dentro</summary>' in inicio and "<details open" not in inicio,
+       "regras recolhidas num bloco fechado")
+kp5 = (saida / "kit" / "TETO-01-A5" / "index.html").read_text(encoding="utf-8")
+checar(kp5.index("Antes de começar") < kp5.index('<details class="dentro">') < kp5.index("Para o voto contar como cego")
+       < kp5.index('id="textotudo"'), "kit de leitura: essencial visível, regras completas recolhidas")
+checar("Fazer o mesmo" not in kp5 and "Use a sua própria conta" in kp5, "kit: regra de memória continua na página")
 checar("Faros in 1 minute" in (saida / "en" / "index.html").read_text(encoding="utf-8"), "início en")
 checar("não se conhecem" not in inicio and "don't know each other" not in inicio,
        "não afirma que os auditores não se conhecem")
@@ -114,7 +123,7 @@ c2["kits"].append({**base, "id": "LTS-01-A1", "entrada": "LTS-01", "afirmacao": 
 (r / "site" / "kits.yaml").write_text(yaml.safe_dump(c2, allow_unicode=True, sort_keys=False), encoding="utf-8")
 s3 = gerar(r)
 pag = (s3 / "index.html").read_text(encoding="utf-8") if (s3 / "index.html").exists() else ""
-checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag and "0 de 3 juízes" in pag,
+checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag and "0 de 3 pessoas" in pag,
        "LTS-01 com kits: lista os itens com juízes e Começar")
 kp = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8") if (s3 / "kit" / "LTS-01-A1").exists() else ""
 checar('id="texto1b"' in kp and kp.index('id="textotudo"') < kp.index('id="texto1b"') < kp.index('id="texto2"'),
