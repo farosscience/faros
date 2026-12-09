@@ -174,7 +174,12 @@ def main() -> int:
         recusa(cfg(), "não existe", "sem analises/LTS-01/sorteio/")
 
         # sorteio falso, pelo próprio sorteio_drand (rodada 1000, lista de mentira)
-        sd.executar(c)
+        # o sorteio falso não pode herdar GITHUB_REF=refs/heads/main do Actions (o teste "fora da main" depende disso)
+        salvo = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GITHUB_")}
+        try:
+            sd.executar(c)
+        finally:
+            os.environ.update(salvo)
         st = (raiz / "analises/LTS-01/sorteio/sorteio.txt").read_text()
         ordem = re.findall(r"^\d+\t\w+\t(\S+)$", st, re.M)
         ok(st == (SDT / "esperado_sorteio.txt").read_text(), "sorteio falso = esperado_sorteio.txt do teste do sorteio")
