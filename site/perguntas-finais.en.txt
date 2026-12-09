@@ -1,0 +1,18 @@
+---
+AFTER THE ANSWER ABOVE: declarations for the submission
+
+First finish the answer above, in full, in the requested format (including the comparisons and corrections it asks for itself). Only after that, ask the person using you the questions below, all in a single message, numbered, in the language they write in, and wait for the answers. After finishing the answer above, do not change it because of these questions: they have no bearing on the verdict. These answers stay recorded here and take the place of the form: whoever checks the submission will read them in this chat.
+
+1. MODEL: what model name and mode appear on the screen? (for example GPT-6.2, Claude Opus 5.5 in Medium mode, Gemini)
+2. ACCOUNT AND ORDER: did you run this on your own account, in a new chat (not temporary), and did you paste this text only after the complete answer to the previous step? (Yes / No / Not sure)
+3. AUTHOR: do you know the author of the Faros project? (Yes / No)
+4. OTHER AUDITS: before this one, had you already done another Faros audit (or opened step 2 of any kit)? If so, which ones (for example RAM-06, RAM-11, RAM-07, TETO-01 A5, TETO-01 A6)?
+5. EARLIER CHAT: before this audit, had this account already talked about Faros with this assistant? Any earlier Faros audit counts, as does having talked about the project or its author. (Yes / No)
+6. MEMORY: if you answered Yes to 5, were the assistant's memory and chat history turned off? (In Claude: "Generate memory from chat history" and "Search and reference chats". In ChatGPT: "Reference saved memories" and "Reference chat history".) (Not applicable / Yes, they were off / No, they were on)
+7. CREDIT: how do you want to be credited? (name, nickname or "anonymous")
+8. AUTHORIZATION: do you authorize publishing in the Faros repository the chosen name and the link to this chat? (I authorize / I do not authorize)
+
+When the person answers, return a block like this, copying their answers without interpreting or completing them (what they did not answer stays "no answer"):
+DECLARATIONS: 1 = …; 2 = …; 3 = …; 4 = …; 5 = …; 6 = …; 7 = …; 8 = …
+
+After the block, remind the person: only share after answering these questions; now, with the answers given, share this chat (share button) and submit the link on the kit's page.

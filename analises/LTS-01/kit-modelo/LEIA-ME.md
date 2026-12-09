@@ -47,3 +47,7 @@ terminar. Os valores esperados do recibo: `python scripts/gerar_site.py --recibo
 A auditoria cega de cada kit confere também o texto que o "Copiar tudo" gera, inclusive que a cópia
 colada do `.lean` leva a atribuição e a licença exigidas nas seções 3 e 6 do pré-registro (Apache-2.0
 com NOTICE; CC BY-SA 4.0 se o comentário citar a OEIS), por exemplo num cabeçalho da própria cópia.
+
+## Versão em inglês (desde 09/12/2026)
+
+`Texto-1-para-colar.en.txt`, `Texto-1b-para-colar.en.txt` e `Texto-2-para-colar.en.txt` são a versão em inglês do modelo, checada pela regra do PROTOCOLO, "Traduções dos textos de um kit" (tradução de volta sem contexto e comparação por auditor cego; registro em `TRADUCAO.md`). Os campos `{{ }}` são os mesmos. Cada kit preenchido em inglês entra no `site/kits.yaml` no bloco `en` do kit (`etapa1`, `etapa1b`, `etapa2`, `roteiro`), passa pela mesma checagem antes de ir aos leitores e ganha recibo próprio (`python scripts/gerar_site.py --recibo LTS-01-A<n> en`). O `.lean` não é traduzido.

@@ -81,6 +81,17 @@ def checar_cfg(cfg: dict) -> None:
         if k.get("etapa1b"):
             caminho_seguro(k["etapa1b"]["texto"]["arquivo"], f"{k['id']}/etapa1b/texto")
         caminho_seguro(k["roteiro"].split("#")[0], f"{k['id']}/roteiro")
+        if k.get("en"):
+            en = k["en"]
+            for etapa in ("etapa1", "etapa2"):
+                for a in en[etapa]["arquivos"]:
+                    caminho_seguro(a, f"{k['id']}/en/{etapa}")
+                caminho_seguro(en[etapa]["texto"]["arquivo"], f"{k['id']}/en/{etapa}/texto")
+            if en.get("etapa1b"):
+                caminho_seguro(en["etapa1b"]["texto"]["arquivo"], f"{k['id']}/en/etapa1b/texto")
+            if bool(en.get("etapa1b")) != bool(k.get("etapa1b")):
+                raise SystemExit(f"kits.yaml: {k['id']}: a versão en precisa ter as mesmas etapas da pt")
+            caminho_seguro(en["roteiro"], f"{k['id']}/en/roteiro")
 
 
 def carregar_entradas() -> dict:
@@ -107,32 +118,62 @@ def ler_texto(spec: dict) -> str:
 
 
 PERGUNTAS_FINAIS = RAIZ / "site" / "perguntas-finais.txt"
+PERGUNTAS_FINAIS_EN = RAIZ / "site" / "perguntas-finais.en.txt"
 AVISO_COLADO = ("Os arquivos que o texto abaixo chama de anexos não vão anexados: o conteúdo de cada um está colado "
                 "no fim desta mensagem, entre as linhas \"===== INÍCIO DO ARQUIVO nome =====\" e "
                 "\"===== FIM DO ARQUIVO nome =====\". Onde o texto diz \"anexei\", leia \"colei abaixo\", e trate "
                 "cada trecho como o arquivo de mesmo nome.")
 
 
-def texto_ultimo(k: dict) -> str:
+AVISO_COLADO_EN = ("The files that the text below calls attachments are not attached: the content of each one is pasted "
+                   "at the end of this message, between the lines \"===== START OF FILE name =====\" and "
+                   "\"===== END OF FILE name =====\". Where the text says \"I have attached\", read \"I pasted below\", and "
+                   "treat each excerpt as the file of the same name.")
+MARCAS = {"pt": ("===== INÍCIO DO ARQUIVO {n} =====", "===== FIM DO ARQUIVO {n} =====",
+                 "===== FIM DO TEXTO COLADO (código de fim: {f}) ====="),
+          "en": ("===== START OF FILE {n} =====", "===== END OF FILE {n} =====",
+                 "===== END OF PASTED TEXT (end code: {f}) =====")}
+
+
+def tem_en(k: dict) -> bool:
+    """Kit com versão em inglês conferida (PROTOCOLO, "Traduções dos textos de um kit")."""
+    return bool(k.get("en"))
+
+
+def kl(k: dict, lang: str) -> dict:
+    """O kit na língua pedida: em inglês, etapa1/etapa1b/etapa2/roteiro vêm do bloco en do kits.yaml, se houver.
+    Sem versão em inglês, vale a portuguesa (a página avisa)."""
+    if lang == "en" and tem_en(k):
+        return {**k, **{c: k["en"][c] for c in ("etapa1", "etapa1b", "etapa2", "roteiro") if c in k["en"]}}
+    return k
+
+
+def texto_ultimo(k: dict, lang: str = "pt") -> str:
     """Texto da última etapa (a 2) com as perguntas de declaração no fim, depois do formato de resposta."""
-    return ler_texto(k["etapa2"]["texto"]) + "\n\n" + PERGUNTAS_FINAIS.read_text(encoding="utf-8").rstrip("\n")
+    kk = kl(k, lang)
+    pf = PERGUNTAS_FINAIS_EN if (lang == "en" and tem_en(k)) else PERGUNTAS_FINAIS
+    return ler_texto(kk["etapa2"]["texto"]) + "\n\n" + pf.read_text(encoding="utf-8").rstrip("\n")
 
 
 def _arquivos_etapa1(k: dict) -> list[tuple[str, str]]:
     out = []
     for a in k["etapa1"]["arquivos"]:
         conteudo = caminho_seguro(a, f"{k['id']}/etapa1").read_text(encoding="utf-8").rstrip("\n")
-        if "===== FIM DO ARQUIVO" in conteudo or "===== FIM DO TEXTO COLADO" in conteudo:
+        if any(m in conteudo for m in ("===== FIM DO ARQUIVO", "===== FIM DO TEXTO COLADO", "===== END OF FILE",
+                                         "===== END OF PASTED TEXT")):
             raise SystemExit(f"{a}: contém a marca de fim de arquivo")
         out.append((Path(a).name, conteudo))
     return out
 
 
-def recibo(k: dict) -> dict:
+def recibo(k: dict, lang: str = "pt") -> dict:
     """Recibo do 'Copiar tudo' (desde 09/12/2026). Tudo sai do conteúdo do kit, então qualquer pessoa recalcula
     a partir do commit: código = SHA-256 do Texto 1 e dos arquivos colados (com os nomes), 8 primeiros dígitos
     hex no código do kit e os 6 seguintes no código de fim; 3 pares (âncora, linha não vazia seguinte) do arquivo
-    .lean (ou do maior), sem comentários, únicos no colado, a ~25%, 55% e 85% do arquivo."""
+    .lean (ou do maior), sem comentários, únicos no colado, a ~25%, 55% e 85% do arquivo.
+    Versão em inglês (desde 09/12/2026): mesma conta sobre o Texto 1 e os arquivos em inglês, código FAROS-<kit>-EN-."""
+    en = lang == "en" and tem_en(k)
+    k = kl(k, lang)
     texto1 = ler_texto(k["etapa1"]["texto"])
     arqs = _arquivos_etapa1(k)
     h = hashlib.sha256(texto1.encode("utf-8"))
@@ -160,11 +201,23 @@ def recibo(k: dict) -> dict:
         p = pares[int(f * (len(pares) - 1))]
         if p not in escolha:
             escolha.append(p)
-    return {"codigo": f"FAROS-{k['id']}-{hx[:8]}", "fim": hx[8:14], "arquivo": alvo[0], "n_linhas": len(linhas),
+    return {"codigo": f"FAROS-{k['id']}-{'EN-' if en else ''}{hx[:8]}", "fim": hx[8:14], "en": en, "arquivo": alvo[0], "n_linhas": len(linhas),
             "pares": [(i + 1, linhas[i], j + 1, linhas[j]) for i, j in escolha]}
 
 
 def aviso_recibo(r: dict) -> str:
+    if r.get("en"):
+        ancoras = "\n".join(f"- after: {a.strip()}" for _, a, _, _ in r["pares"])
+        return ("Before anything else, start your answer with the block below, filled in with what you received. "
+                "It lets whoever checks the submission know that the text arrived whole, because in some assistants "
+                "the pasted text does not appear in the shared chat. Do not interpret anything here; just copy and count.\n"
+                f"RECEIPT: kit code = (repeat: {r['codigo']}); end code = (repeat the code that appears in the "
+                f"last line of this message); lines of the file {r['arquivo']} = (how many lines there are between its "
+                "start and end marks, if you can count them); following = (in the file "
+                f"{r['arquivo']}, find each line below and copy, exactly, the first non-empty line that comes right after "
+                "it, one per line, in the same order)\n"
+                f"{ancoras}\n"
+                "After the RECEIPT block, follow the text below normally, in the answer format it asks for.")
     ancoras = "\n".join(f"- depois de: {a.strip()}" for _, a, _, _ in r["pares"])
     return ("Antes de qualquer outra coisa, comece a sua resposta com o bloco abaixo, preenchido com o que você recebeu. "
             "Ele serve para quem confere a entrega saber que o texto chegou inteiro, porque em alguns assistentes "
@@ -178,14 +231,17 @@ def aviso_recibo(r: dict) -> str:
             "Depois do bloco RECIBO, siga o texto abaixo normalmente, no formato de resposta que ele pede.")
 
 
-def texto_tudo(k: dict) -> str:
+def texto_tudo(k: dict, lang: str = "pt") -> str:
     """'Copiar tudo': aviso (com o pedido de recibo) + Texto 1 sem mudança + os arquivos da etapa 1 colados +
-    linha final com o código de fim. Nada da etapa 1b ou 2."""
-    r = recibo(k)
-    partes = [AVISO_COLADO + "\n\n" + aviso_recibo(r), ler_texto(k["etapa1"]["texto"])]
-    for nome, conteudo in _arquivos_etapa1(k):
-        partes.append(f"===== INÍCIO DO ARQUIVO {nome} =====\n{conteudo}\n===== FIM DO ARQUIVO {nome} =====")
-    partes.append(f"===== FIM DO TEXTO COLADO (código de fim: {r['fim']}) =====")
+    linha final com o código de fim. Nada da etapa 1b ou 2. Em inglês, só com a versão conferida do kit."""
+    r = recibo(k, lang)
+    li = "en" if r["en"] else "pt"
+    ini, fim, fim_tudo = MARCAS[li]
+    kk = kl(k, lang)
+    partes = [(AVISO_COLADO_EN if r["en"] else AVISO_COLADO) + "\n\n" + aviso_recibo(r), ler_texto(kk["etapa1"]["texto"])]
+    for nome, conteudo in _arquivos_etapa1(kk):
+        partes.append(f"{ini.format(n=nome)}\n{conteudo}\n{fim.format(n=nome)}")
+    partes.append(fim_tudo.format(f=r["fim"]))
     return "\n\n".join(partes)
 
 
@@ -206,7 +262,11 @@ T = {
             "Uma afirmação só sobe de nível quando pessoas de fora refazem ou conferem o trabalho com o próprio assistente de IA (ChatGPT, Gemini ou Claude), sem ver o resultado antes. No piloto, os auditores até agora foram pessoas convidadas que conhecem o autor; qualquer pessoa pode auditar.",
         ],
         "voce_faz": "O que você faz: baixa alguns arquivos, cola dois textos prontos numa conversa nova do seu assistente, ele refaz o trabalho, e você manda o link da conversa. Não precisa saber programar.",
-        "resolvidas": "Perguntas resolvidas até hoje: {n} de {t}.",
+        "mov": "Em andamento: {a} perguntas com auditoria aberta agora, à espera de votos; {v} votos cegos válidos registrados até hoje, em {p} perguntas",
+        "mov_data": "o mais recente em {d}",
+        "mov_fora": "{n} desses votos em afirmações sem kit aberto agora",
+        "mov_nenhuma": ". Uma pergunta só passa a resolvida quando o critério escrito antes é cumprido por inteiro; até hoje, nenhuma chegou lá.",
+        "mov_res": ". Perguntas resolvidas até hoje: {n}.",
         "acao": "A auditoria com mais votos até agora",
         "votos": "{n} de {q} votos cegos",
         "falta": "Falta {k} voto cego para completar {q}. Três votos iguais decidem; se houver divergência, são precisos mais 2 auditores.",
@@ -253,7 +313,8 @@ T = {
         "r_py": "Deixe a execução de código ligada. Desligue a busca na web, se houver a opção.",
         "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções.",
         "r_conhece": "Conhecer o autor não impede a auditoria: só diga no formulário. Diga também se já tinha conversado sobre o Faros com o assistente; o formulário pergunta.",
-        "textos_pt": "",
+        "textos_pt": "", "textos_en": "", "roteiro_en": "", "textos_pt_alguns": "",
+        "outra_lingua": "Se você já fez esta afirmação na versão em inglês do kit, não faça de novo: seria o mesmo leitor votando duas vezes.",
         "erro_texto2": "Não foi possível carregar o Texto 2. Recarregue a página e tente de novo.",
         "roteiro": "Roteiro completo (para quem aplica; abra só depois de entregar)",
         "pergunta": "Pergunta",
@@ -277,7 +338,11 @@ T = {
             "A claim only moves up a level when outside people redo or check the work with their own AI assistant (ChatGPT, Gemini or Claude), without seeing the result first. In the pilot, auditors so far have been invited people who know the author; anyone can audit.",
         ],
         "voce_faz": "What you do: download a few files, paste two ready-made texts into a new chat with your assistant, it redoes the work, and you send the chat link. No programming needed.",
-        "resolvidas": "Questions resolved so far: {n} of {t}.",
+        "mov": "In progress: {a} questions with an audit open now, waiting for votes; {v} valid blind votes recorded so far, across {p} questions",
+        "mov_data": "the latest on {d}",
+        "mov_fora": "{n} of these votes on claims with no kit open now",
+        "mov_nenhuma": ". A question only becomes resolved when the criterion written in advance is met in full; none has got there yet.",
+        "mov_res": ". Questions resolved so far: {n}.",
         "acao": "The audit with the most votes so far",
         "votos": "{n} of {q} blind votes",
         "falta": "{k} more blind vote is needed to reach {q}. Three matching votes decide; if they disagree, 2 more auditors are needed.",
@@ -325,7 +390,11 @@ T = {
         "r_ler": "Turn web search and code execution off, if there are those options.",
         "r_conhece": "Knowing the author does not rule you out: just say so in the form. Also say whether you had talked about Faros with the assistant before; the form asks.",
         "erro_texto2": "Could not load Text 2. Reload the page and try again.",
-        "textos_pt": "The texts and files are in Portuguese. Paste them unchanged: the assistants handle them well, and the answer can come in any language.",
+        "textos_pt": "This kit has no checked English version yet: its texts and files are in Portuguese. Paste them unchanged: the assistants handle them well, and the answer can come in any language.",
+        "textos_en": "The texts of this kit are in English, in a translation checked for fidelity before use (back-translation by an agent without context, compared with the original by a blind auditor). The Lean file is the same as in the original kit; its comments are in Portuguese, and the assistant reads them as part of the file. A vote cast with this version counts for the same claim as one cast with the Portuguese version.",
+        "roteiro_en": "Full script (for whoever runs it; open only after you submit)",
+        "textos_pt_alguns": "These kits are still only in Portuguese (no checked English version yet): paste their texts unchanged; the assistants handle them well, and the answer can come in any language.",
+        "outra_lingua": "If you have already done this claim with the Portuguese version of the kit, do not do it again: it would be the same reader voting twice.",
         "roteiro": "Full script (for whoever runs it, in Portuguese; open only after you submit)",
         "pergunta": "Question",
         "ja_auditou": "Already audited this question (any claim)",
@@ -388,13 +457,13 @@ T["en"].update({
     "lts_juizes_mais": "{n} judges (up to 5, after disagreement)",
     "lts_prereg": "Pre-registration (safe to open: written in advance, no results)",
     "sem_baixar": "Take part now, no downloads",
-    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
+    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the Portuguese version of the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
     "avancada": "Advanced option: run code on large data",
     "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
     "tudo_passo": "Step 1: copy everything and paste it into a new chat",
     "tudo_txt": "Open a new chat with your assistant, paste and send. The .lean file is already inside the text: nothing to download or attach. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_btn": "Copy everything",
-    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In some assistants (in the 9 Dec 2026 test: Claude, ChatGPT and Sabiá) a long pasted text shows up as an attached block, which is not visible in the shared link; that is why the AI starts its answer with a RECIBO block (Portuguese for receipt: codes and a few lines of the file), so whoever checks knows the text arrived whole. This is normal: you do not need to do anything with it. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
+    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In some assistants (in the 9 Dec 2026 test, with the Portuguese version: Claude, ChatGPT and Sabiá) a long pasted text shows up as an attached block, which is not visible in the shared link; that is why the AI starts its answer with a RECEIPT block (codes and a few lines of the file), so whoever checks knows the text arrived whole. This is normal: you do not need to do anything with it. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
     "tudo_alt": "Prefer to attach the files? Download them and copy only Text 1",
     "passo1b": "After the verdict, copy Text 1b",
     "passo1b_txt": "Only after the step 1 answer gives its verdict. In the same chat, paste and send.",
@@ -439,14 +508,14 @@ T["pt"].update({
 })
 T["en"].update({
     "part_tit": "How to take part (no maths needed)",
-    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer) does the analysis. It takes 4 steps.",
+    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the Portuguese version of the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer) does the analysis. It takes 4 steps.",
     "part_passos": [
         "Open the kit and press “Copy everything”.",
-        "Paste it into a new chat with your assistant and send. Wait for the full answer (it includes a “VEREDITO” line, Portuguese for verdict).",
+        "Paste it into a new chat with your assistant and send. Wait for the full answer (it includes a “VERDICT” line).",
         "When the AI is done, go back to the kit, press “Step 1 is done”, copy the second text the site shows and paste it into the same chat. At the end, the AI asks a few questions (which AI you used, account, memory, how you want to be credited): answer them right there.",
         "Only share after answering the AI's questions. Then share the chat (your assistant's share button) and paste the link into the kit's form.",
     ],
-    "part_tempo": "Time (kit A5): about 10 minutes, according to the first person who tried it through the site (a single report, self-reported, not timed, without the final questions step).",
+    "part_tempo": "Time (kit A5): about 10 minutes, according to the first person who tried it through the site, with the Portuguese version (a single report, self-reported, not timed, without the final questions step).",
     "part_cego": "Use a new, normal chat (not temporary), in your own account. If you have talked about Faros with this assistant before, turn memory off first; the kit page says how.",
     "part_btn": "Start",
     "lts_rot": "LTS-01: did the AI prove the right question?",
@@ -621,13 +690,28 @@ def barra(k: dict, lang: str) -> str:
             f'<div class="barra" role="img" aria-label="{k["votos"]}/{QUORUM}"><span style="width:{pct}%"></span></div>')
 
 
+# Trechos em português do campo agente.modelo dos YAML, mostrados em inglês em /en/ (o YAML não muda).
+MODELO_EN = [("(declarado pela auditora; o agente se diz modelo de raciocínio)",
+              "(declared by the auditor; the agent says it is a reasoning model)"),
+             ("declarado no memorando", "declared in the memo"), (" na etapa 1", " in step 1"),
+             ("modo declarado: Neon - Alto", "declared mode: Neon - High"), ("modo Médio", "Medium mode"),
+             ("rótulo na tela 'Neon', alto esforço", "on-screen label 'Neon', high effort")]
+
+
+def modelo_lang(m: str, lang: str) -> str:
+    if lang == "en":
+        for a, b in MODELO_EN:
+            m = m.replace(a, b)
+    return m
+
+
 def creditos(e: dict, lang: str) -> str:
     t = T[lang]
     validos = v.votos_validos_da_entrada(e)
     itens = []
     for a in externas(e):
         afs = [f["id"] for f in e["afirmacoes"] if a["id"] in f.get("auditorias", [])]
-        modelo = (a.get("agente") or {}).get("modelo", "")
+        modelo = modelo_lang((a.get("agente") or {}).get("modelo", ""), lang)
         nome = v.nome_auditor(a)
         if lang == "en" and nome == v.ANONIMO:
             nome = "Anonymous auditor, by request"
@@ -702,13 +786,34 @@ def bloco_participar(lang, cfg, leitura):
     passos = "".join(f"<li>{E(x)}</li>" for x in t["part_passos"])
     return (f'<section class="part" aria-labelledby="part"><h2 id="part">{t["part_tit"]}</h2>'
             f'<p class="lead">{E(t["part_lead"])}</p><ol>{passos}</ol><p class="mut">{E(t["part_tempo"])}</p>'
-            f'<p class="mut">{E(t["part_cego"])}</p>' + (f'<p class="mut">{t["textos_pt"]}</p>' if t["textos_pt"] else '')
+            f'<p class="mut">{E(t["part_cego"])}</p>' + (f'<p class="mut">{t["textos_pt"]}</p>' if (t["textos_pt"] and not tem_en(k)) else '')
             + f'<a class="btn grande" href="kit/{E(k["id"])}/index.html">{t["part_btn"]}</a></section>')
+
+
+def texto_movimento(lang, kits, entradas):
+    """Linha de andamento da página inicial (desde 09/12/2026, no lugar de "resolvidas: n de t"): perguntas com
+    auditoria aberta agora, votos cegos válidos (os que contam para o quórum), em quantas perguntas e o mais
+    recente, e o aviso de que nenhuma pergunta está resolvida enquanto for verdade. Tudo sai dos YAML."""
+    t = T[lang]
+    abertas = len({k["entrada"] for k in kits if not k.get("sem_kit")})
+    votos = [(e["id"], a) for e in entradas.values() for a in v.votos_validos_da_entrada(e)]
+    n_perg = len({i for i, _ in votos})
+    datas = sorted(str(a.get("data")) for _, a in votos if a.get("data"))
+    txt = t["mov"].format(a=abertas, v=len(votos), p=n_perg)
+    nos_kits = sum(k["votos"] for k in kits if not k.get("sem_kit"))
+    extra = [t["mov_fora"].format(n=len(votos) - nos_kits)] if nos_kits < len(votos) else []
+    if datas:
+        y, m, d = datas[-1].split("-")
+        meses = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        extra.append(t["mov_data"].format(d=f"{d}/{m}/{y}" if lang == "pt" else f"{int(d)} {meses[int(m) - 1]} {y}"))
+    if extra:
+        txt += " (" + "; ".join(extra) + ")"
+    n_res = sum(e["estado"] == "resolvida" for e in entradas.values())
+    return txt + (t["mov_nenhuma"] if n_res == 0 else t["mov_res"].format(n=n_res))
 
 
 def pag_inicio(lang, kits, entradas, cfg):
     t = T[lang]
-    n_res = sum(e["estado"] == "resolvida" for e in entradas.values())
     lts_id = (cfg.get("lts01") or {}).get("entrada", "LTS-01")
     kits_lts = [k for k in kits if k["entrada"] == lts_id and not k.get("sem_kit")]
     resto = [k for k in kits if k["entrada"] != lts_id]
@@ -722,18 +827,20 @@ def pag_inicio(lang, kits, entradas, cfg):
     corpo += bloco_lts(lang, cfg, kits_lts)
     if leitura:
         corpo += f'<h2>{t["sem_baixar"]}</h2><p>{t["sem_baixar_txt"]}</p>'
-        if t["textos_pt"]:
-            corpo += f'<p class="mut">{t["textos_pt"]}</p>'
+        if t["textos_pt"] and any(not tem_en(k) for k in leitura):
+            corpo += f'<p class="mut">{t["textos_pt_alguns"]}</p>'
         corpo += '<div class="grade">' + "".join(cartao_kit(k, lang, sec=(i > 0), falta=False) for i, k in enumerate(leitura)) + '</div>'
     if outros:
         corpo += f'<h2>{t["outras"]}</h2><div class="grade">' + "".join(cartao_kit(k, lang) for k in outros) + '</div>'
     if avanc:
-        corpo += (f'<h2>{t["avancada"]}</h2><p class="mut">{t["avancada_txt"]}</p><div class="grade">'
+        corpo += (f'<h2>{t["avancada"]}</h2><p class="mut">{t["avancada_txt"]}'
+                  + (f' {t["textos_pt_alguns"]}' if (t["textos_pt"] and any(not tem_en(k) for k in avanc)) else '')
+                  + '</p><div class="grade">'
                   + "".join(cartao_kit(k, lang) for k in avanc) + '</div>')
     corpo += (f'<details class="dentro"><summary>{t["dentro"]}</summary><p>{E(t["um_min_mais"])}</p>'
               f'<p>{E(t["dentro_votos"])}</p><p><a href="{REPO}/blob/main/PROTOCOLO.md">{t["como_funciona"]}</a> '
               f'<span class="mut">{t["spoiler"]}</span></p></details>')
-    corpo += f'<p class="mut">{t["resolvidas"].format(n=n_res, t=len(entradas))}</p>'
+    corpo += f'<p class="mut">{E(texto_movimento(lang, kits, entradas))}</p>'
     corpo += f'<p><a href="auditores/index.html">{t["auditores"]}</a></p>'
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
 
@@ -743,16 +850,22 @@ def RAIZ_REL(lang):
     return "../../" + ("../" if lang == "en" else "")
 
 
+def pasta_arq(k, lang):
+    """Pasta dos arquivos do kit no site: arquivos/<kit>/ ou, na versão em inglês, arquivos/<kit>/en/."""
+    return f'arquivos/{k["id"]}/' + ("en/" if (lang == "en" and tem_en(k)) else "")
+
+
 def botoes(k, etapa, lang, tudo):
     r = RAIZ_REL(lang)
-    arqs = k[etapa]["arquivos"]
+    arqs = kl(k, lang)[etapa]["arquivos"]
     if not arqs:
         return ""
+    pa = pasta_arq(k, lang)
     h = '<div class="arquivos">'
     for a in arqs:
         nome = Path(a).name
-        h += f'<a class="btn" href="{r}arquivos/{E(k["id"])}/{etapa}/{E(nome)}" download="{E(nome)}">↓ {E(nome)}</a>'
-    h += f'</div><p><a class="btn sec" href="{r}arquivos/{E(k["id"])}/{E(k["id"])}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span></p>'
+        h += f'<a class="btn" href="{r}{E(pa)}{etapa}/{E(nome)}" download="{E(nome)}">↓ {E(nome)}</a>'
+    h += f'</div><p><a class="btn sec" href="{r}{E(pa)}{E(k["id"])}-{etapa}.zip" download>{tudo}</a> <span class="mut">{T[lang]["zip"]}</span></p>'
     return h
 
 
@@ -772,11 +885,12 @@ def pag_kit(lang, k, cfg):
     corpo += f'<h1>{E(nome_kit(k, lang))}</h1>{barra(k, lang)}'
     corpo += f'<p><b>{t["tempo"]}:</b> {E(k["tempo"][lang])}.</p><p>{requisito(k, lang)}</p>'
     if t["textos_pt"]:
-        corpo += f'<p class="mut">{t["textos_pt"]}</p>'
+        corpo += f'<p class="mut">{t["textos_en"] if tem_en(k) else t["textos_pt"]}</p>'
+    kk = kl(k, lang)
     extra = f'<li>{E(k["cego_extra"][lang])}</li>' if k.get("cego_extra") else ''
     if k.get("colar_tudo"):
         corpo += (f'<div class="card"><h2 style="margin-top:0">{t["antes_tit"]}</h2><ul class="lim"><li>{t["antes_1"]}</li>'
-                  f'<li>{t["antes_2"]}</li>{extra}<li>{t["antes_3_1b"] if k.get("etapa1b") else t["antes_3"]}</li><li>{t["antes_4"]}</li></ul></div>')
+                  f'<li>{t["antes_2"]}</li>{extra}' + (f'<li>{t["outra_lingua"]}</li>' if tem_en(k) else '') + f'<li>{t["antes_3_1b"] if k.get("etapa1b") else t["antes_3"]}</li><li>{t["antes_4"]}</li></ul></div>')
         corpo += f'<details class="dentro"><summary>{t["dentro"]}</summary>'
     else:
         corpo += '<div class="card">'
@@ -787,27 +901,27 @@ def pag_kit(lang, k, cfg):
               + ('</details>' if k.get("colar_tudo") else '</div>'))
     corpo += '<ol class="passos">'
     if k.get("colar_tudo"):
-        tudo = texto_tudo(k)
+        tudo = texto_tudo(k, lang)
         e_ = " e " if lang == "pt" else " and "
-        arqs = e_.join(Path(a).name for a in k["etapa1"]["arquivos"])
+        arqs = e_.join(Path(a).name for a in kk["etapa1"]["arquivos"])
         corpo += (f'<li><h2>{t["tudo_passo"]}</h2><p>{t["tudo_txt"]}</p>'
                   f'{caixa_texto("textotudo", tudo, t["tudo_btn"], lang, grande=True)}'
                   f'<p class="mut">{t["tudo_tam"].format(n=round(len(tudo) / 1000), arqs=E(arqs))}</p>'
                   f'<details><summary>{t["tudo_alt"]}</summary>{botoes(k, "etapa1", lang, t["baixar_tudo"])}'
-                  f'<p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</details></li>')
+                  f'<p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(kk["etapa1"]["texto"]), t["copiar"], lang)}</details></li>')
     else:
         corpo += f'<li><h2>{t["passo1"]}</h2><p>{t["passo1_txt"]}</p>{botoes(k, "etapa1", lang, t["baixar_tudo"])}</li>'
-        corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(k["etapa1"]["texto"]), t["copiar"], lang)}</li>'
-    if k.get("etapa1b"):
+        corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(kk["etapa1"]["texto"]), t["copiar"], lang)}</li>'
+    if kk.get("etapa1b"):
         corpo += (f'<li><h2>{t["passo1b"]}</h2><p class="aviso">{t["passo1b_txt"]}</p>'
-                  f'{caixa_texto("texto1b", ler_texto(k["etapa1b"]["texto"]), t["copiar1b"], lang)}</li>')
-    tem2 = bool(k["etapa2"]["arquivos"])
+                  f'{caixa_texto("texto1b", ler_texto(kk["etapa1b"]["texto"]), t["copiar1b"], lang)}</li>')
+    tem2 = bool(kk["etapa2"]["arquivos"])
     corpo += (f'<li><h2>{t["passo3"]}</h2><p class="aviso">{t["passo3_trava"]}</p>'
               f'<button class="btn sec" data-q="{t['confirma']}" data-erro="{t['erro_texto2']}" onclick="liberar(this)">{t["liberar"]}</button>'
               f'<div id="etapa2" hidden><p>{t["passo3_txt"] if tem2 else t["passo3_txt_sem"]}</p>'
               f'{botoes(k, "etapa2", lang, t["baixar_tudo2"])}'
-              f'{caixa_texto("texto2", "", t["copiar2"], lang, src=RAIZ_REL(lang) + f"arquivos/{k['id']}/texto2.txt")}'
-              f'<p class="mut"><a href="{REPO}/blob/main/{E(k["roteiro"])}">{t["roteiro"]}</a></p></div></li>')
+              f'{caixa_texto("texto2", "", t["copiar2"], lang, src=RAIZ_REL(lang) + pasta_arq(k, lang) + "texto2.txt")}'
+              f'<p class="mut"><a href="{REPO}/blob/main/{E(kk["roteiro"])}">{t["roteiro_en"] if (lang == "en" and tem_en(k)) else t["roteiro"]}</a></p></div></li>')
     f_cfg = cfg["formulario"]
     url = f_cfg.get(f"url_{lang}") or f_cfg.get("url_pt") or ""
     nota_form = t["form_so_pt"] if (lang == "en" and url and not f_cfg.get("url_en")) else ""
@@ -834,11 +948,14 @@ def pag_auditores(lang, entradas):
 
 # ---------------------------------------------------------------- saída
 
-def imprimir_recibo(kid: str) -> int:
-    """Valores esperados do RECIBO de um kit com colar_tudo, para conferir uma entrega (AUDITAR, item 8)."""
+def imprimir_recibo(kid: str, lang: str = "pt") -> int:
+    """Valores esperados do RECIBO de um kit com colar_tudo, para conferir uma entrega (AUDITAR, item 8).
+    Com 'en', os do RECEIPT da versão em inglês (código FAROS-<kit>-EN-)."""
     cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
     k = next(x for x in cfg["kits"] if x["id"] == kid)
-    r = recibo(k)
+    if lang == "en" and not tem_en(k):
+        raise SystemExit(f"{kid}: sem versão em inglês")
+    r = recibo(k, lang)
     print(f"código do kit = {r['codigo']}\ncódigo de fim = {r['fim']}\nlinhas do arquivo {r['arquivo']} = {r['n_linhas']}")
     for na, a, nb, b in r["pares"]:
         print(f"depois da linha {na} ({a.strip()}) vem a linha {nb} = {b}")
@@ -847,7 +964,7 @@ def imprimir_recibo(kid: str) -> int:
 
 def main() -> int:
     if len(sys.argv) > 2 and sys.argv[1] == "--recibo":
-        return imprimir_recibo(sys.argv[2])
+        return imprimir_recibo(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "pt")
     saida = Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "_site")
     if saida.exists():
         shutil.rmtree(saida)
@@ -875,6 +992,19 @@ def main() -> int:
                     real = caminho_seguro(a, f"{k['id']}/{etapa}")  # confere de novo na hora de copiar
                     shutil.copyfile(real, pasta / Path(a).name)
                     z.write(real, Path(a).name)
+        if tem_en(k):
+            for etapa in ("etapa1", "etapa2"):
+                arqs = k["en"][etapa]["arquivos"]
+                if not arqs:
+                    continue
+                pasta = saida / "arquivos" / k["id"] / "en" / etapa
+                pasta.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(saida / "arquivos" / k["id"] / "en" / f"{k['id']}-{etapa}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+                    for a in arqs:
+                        real = caminho_seguro(a, f"{k['id']}/en/{etapa}")
+                        shutil.copyfile(real, pasta / Path(a).name)
+                        z.write(real, Path(a).name)
+            escrever(f"arquivos/{k['id']}/en/texto2.txt", texto_ultimo(k, "en"))
         # O Texto 2 fica fora do HTML da página: só é carregado depois da confirmação da etapa 1.
         escrever(f"arquivos/{k['id']}/texto2.txt", texto_ultimo(k))
     for lang, pre in (("pt", ""), ("en", "en/")):

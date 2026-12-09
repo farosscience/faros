@@ -1,0 +1,10 @@
+Thank you. Your verdict above is recorded as it is; do not change it here.
+
+Now a separate question, and in this step you may search the internet freely (if you have search), with one exception: do not open this problem's page on the Left to Solve site (lefttosolve.com) nor the lefttosolve2/open-math-agents repository, nor the proof there.
+
+ALREADY SOLVED BEFORE? Was a proof or disproof of this conjecture published before {{DATA_CORTE}}? These count: the OEIS entry itself (a formula, a comment or a reference that already settles it), a paper, an answer on MathOverflow, a public Lean library. Nothing that cites Left to Solve or the proof there counts.
+
+Answer with one of these: YES (give the link and the date of the source, and say in one sentence what it proves), NOT FOUND (say where you looked) or DON'T KNOW.
+
+End with one line exactly like this:
+ALREADY SOLVED: <YES | NOT FOUND | DON'T KNOW> — <link and date of the source, if YES>

@@ -10,6 +10,9 @@
 #   Os arquivos continuam disponíveis para quem preferir anexar.
 # - avancado: true = kit que roda código com dados grandes; aparece como "opção avançada".
 # - etapa1b (opcional): {texto: {arquivo: ...}}, mostrada entre a etapa 1 e a 2 (kits da LTS-01).
+# - en (opcional, desde 09/12/2026): versão em inglês do kit (etapa1, etapa1b, etapa2, roteiro), usada só em /en/.
+#   Só entra depois da checagem de fidelidade (PROTOCOLO, "Traduções dos textos de um kit"; TRADUCAO.md na
+#   pasta do kit). O .lean é o mesmo arquivo. Em /en/, o fim do texto da etapa 2 é site/perguntas-finais.en.txt.
 # - O gerador acrescenta site/perguntas-finais.txt no FIM do texto da etapa 2 de todo kit, depois
 #   do formato de resposta: a IA do auditor faz as perguntas de declaração depois do voto, e as
 #   respostas ficam na conversa compartilhada (AUDITAR.md, "Como uma entrega é registrada", item 6).
@@ -96,13 +99,13 @@ kits:
     entrada: TETO-01
     afirmacao: A5
     subtitulo: {pt: "forma geral, a mais curta", en: "general form, the shorter one"}
-    tempo: {pt: "cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, tempo declarado, não cronometrado; ela não respondeu às perguntas finais da IA, então o fluxo completo pode levar mais)", en: "about 10 minutes, according to the first person who tried it through the site (a single report, self-reported, not timed; they skipped the AI's final questions, so the full flow may take longer)"}
+    tempo: {pt: "cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, tempo declarado, não cronometrado; ela não respondeu às perguntas finais da IA, então o fluxo completo pode levar mais)", en: "about 10 minutes, according to the first person who tried it through the site, with the Portuguese version (a single report, self-reported, not timed; they skipped the AI's final questions, so the full flow may take longer)"}
     python: false
     colar_tudo: true
     leve: true  # não usado desde 08/12/2026 (os kits de leitura usam colar_tudo)
     requisito:
       pt: "qualquer assistente (ChatGPT, Claude ou Gemini. O Sabiá, da Maritaca AI, em chat.maritaca.ai, foi testado em ensaio pelo autor neste kit; a conversa compartilhada dele não mostra o texto colado, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
-      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author on this kit; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
+      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author on the Portuguese version of this kit; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A5/ROTEIRO.md
     etapa1:
       arquivos:
@@ -112,6 +115,16 @@ kits:
     etapa2:
       arquivos: []
       texto: {arquivo: analises/TETO-01/kit-auditoria-A5/TETO01-A5-Texto-2-para-colar.txt}
+    en:  # versão em inglês conferida (PROTOCOLO, "Traduções dos textos de um kit"; TRADUCAO.md na pasta do kit)
+      roteiro: analises/TETO-01/kit-auditoria-A5/ROTEIRO.en.md
+      etapa1:
+        arquivos:
+          - analises/TETO-01/kit-auditoria-A5/TETO01-A5-1-Teto01.lean.txt
+          - analises/TETO-01/kit-auditoria-A5/TETO01-A5-2-afirmacao-A5.en.txt
+        texto: {arquivo: analises/TETO-01/kit-auditoria-A5/TETO01-A5-Texto-1-para-colar.en.txt}
+      etapa2:
+        arquivos: []
+        texto: {arquivo: analises/TETO-01/kit-auditoria-A5/TETO01-A5-Texto-2-para-colar.en.txt}
     voto:
       pt: "O voto é o veredito da etapa 1. A etapa 2 só acrescenta ressalvas."
       en: "The vote is the verdict of step 1. Step 2 only adds caveats."
@@ -120,12 +133,12 @@ kits:
     entrada: TETO-01
     afirmacao: A6
     subtitulo: {pt: "caso gaussiano", en: "Gaussian case"}
-    tempo: {pt: "não medido. Na A5, mais curta (~23 mil caracteres contra ~35 mil), a primeira pessoa que testou pelo site declarou cerca de 10 minutos, sem responder às perguntas finais (um único relato, não cronometrado). A A6 provavelmente leva mais", en: "not measured. On A5, which is shorter (~23k characters vs ~35k), the first person who tried it through the site reported about 10 minutes, without answering the final questions (a single report, not timed). A6 likely takes longer"}
+    tempo: {pt: "não medido. Na A5, mais curta (~23 mil caracteres contra ~35 mil), a primeira pessoa que testou pelo site declarou cerca de 10 minutos, sem responder às perguntas finais (um único relato, não cronometrado). A A6 provavelmente leva mais", en: "not measured. On A5, which is shorter (~23k characters vs ~35k in Portuguese), the first person who tried it through the site, with the Portuguese version, reported about 10 minutes, without answering the final questions (a single report, not timed). A6 likely takes longer"}
     python: false
     colar_tudo: true
     requisito:
       pt: "qualquer assistente (ChatGPT, Claude ou Gemini. O Sabiá, da Maritaca AI, em chat.maritaca.ai, foi testado em ensaio pelo autor só no kit da A5, não neste; a conversa compartilhada dele não mostra o texto colado, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação sobre o caso gaussiano, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
-      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author only on the A5 kit, not this one; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
+      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author only on the Portuguese version of the A5 kit, not this one; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A6/ROTEIRO.md
     etapa1:
       arquivos:
@@ -135,6 +148,16 @@ kits:
     etapa2:
       arquivos: []
       texto: {arquivo: analises/TETO-01/kit-auditoria-A6/TETO01-A6-Texto-2-para-colar.txt}
+    en:  # versão em inglês conferida (PROTOCOLO, "Traduções dos textos de um kit"; TRADUCAO.md na pasta do kit)
+      roteiro: analises/TETO-01/kit-auditoria-A6/ROTEIRO.en.md
+      etapa1:
+        arquivos:
+          - analises/TETO-01/kit-auditoria-A6/TETO01-A6-1-Teto01.lean.txt
+          - analises/TETO-01/kit-auditoria-A6/TETO01-A6-2-afirmacao-A6.en.txt
+        texto: {arquivo: analises/TETO-01/kit-auditoria-A6/TETO01-A6-Texto-1-para-colar.en.txt}
+      etapa2:
+        arquivos: []
+        texto: {arquivo: analises/TETO-01/kit-auditoria-A6/TETO01-A6-Texto-2-para-colar.en.txt}
     voto:
       pt: "O voto é o veredito da etapa 1. A etapa 2 só acrescenta ressalvas."
       en: "The vote is the verdict of step 1. Step 2 only adds caveats."

@@ -1,0 +1,16 @@
+Now I paste, just below, an adapted excerpt of what is registered alongside A5 as its evidence and as its limits (references to another claim, file paths and links were removed).
+
+Do not reread the proofs or run anything. Compare it with YOUR reading from the previous step. Do not change your verdict to agree with the text; if you change anything, say what and why.
+
+ADAPTED EXCERPT:
+"Theorems forma_geral_Δ_faixa and forma_geral_Δ (and the case Δ = 1: forma_geral, forma_geral_faixa), standard axioms only. Outside A5 and not formalized: reading this value as a hit probability (mass 1 of the product measure when μ is a probability measure, passage from ∫⁻ to a real expectation, and passage from independent random variables to the product measure)."
+
+1. Is the list of what stays "outside A5" right? Is it complete? Is any difference you found between the Lean and a probabilistic reading ("the hit probability is E[max(0, 1 − |e|/Δ)]") missing?
+2. Does any word or symbol in A5 suggest more than the Lean proves? If so, does that make it false, or does it only call for a caveat?
+3. The compilation is NOT your task: do not mark down for not being able to check it.
+
+Answer in this format:
+LIST OF WHAT STAYS OUTSIDE (right? complete?):
+WORDS THAT SUGGEST MORE THAN THE LEAN:
+CHANGES TO MY READING OR TO MY STEP 1 VERDICT (and why):
+CAVEATS:

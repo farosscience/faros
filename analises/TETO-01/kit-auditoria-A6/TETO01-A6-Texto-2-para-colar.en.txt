@@ -1,0 +1,16 @@
+Now I paste, just below, an adapted excerpt of what is registered alongside A6 as its evidence and as its limits (the sentence about the claim's origin, file path, commit, links, date and status of the claim were removed).
+
+Do not reread the proofs or run anything. Compare it with YOUR reading from the previous step. Do not change your verdict to agree with the text; if you change anything, say what and why.
+
+ADAPTED EXCERPT:
+"Theorems acerto_gaussiano_faixa_real (the value as a real number, toReal) and acerto_gaussiano_faixa (the same value in [0, ∞], as ofReal of P*, which is ≥ 0 by Pstar_nonneg), and the case [0, Δ): acerto_gaussiano_real and acerto_gaussiano. In the Lean, the error's law is Mathlib's gaussianReal β σ² (variance σ²), Φ = cdf (gaussianReal 0 1) and P* is Pstar, a real (interval) integral in f from 0 to 1. Standard axioms only. Outside A6 and not formalized: reading this value as a hit probability (mass 1 of the product measure, not stated, although it follows from unifΔFaixa_prob and from the Gaussian being a probability measure; passage from independent random variables to the product measure); σ = 0; f as the normalized position of the true value (in the statement it is only the integration variable); Φ as an explicit integral of the density; the identification with E[max(0, 1 − |e|/Δ)] as an integral in e (outside A6: in the ∫⁻ form in [0, ∞] it is another claim, proved by forma_geral_Δ_faixa; as a real expectation, not formalized); a true value whose law is not uniform on a single fixed bin (random bin), shifted grids and another boundary convention; that P* is a ceiling (an upper bound on the hit rate); and the numerical computation of P* and the estimation of β and σ from data."
+
+1. Is the list of what stays "outside A6" right? Is it complete? Is any difference you found between the Lean and a probabilistic reading ("the hit probability, with normal error, is P*(σ/Δ, β/Δ)") missing?
+2. Does any word or symbol in A6 suggest more than the Lean proves? If so, does that make it false, or does it only call for a caveat?
+3. The compilation is NOT your task: do not mark down for not being able to check it.
+
+Answer in this format:
+LIST OF WHAT STAYS OUTSIDE (right? complete?):
+WORDS THAT SUGGEST MORE THAN THE LEAN:
+CHANGES TO MY READING OR TO MY STEP 1 VERDICT (and why):
+CAVEATS:

@@ -1,0 +1,15 @@
+CLAIM A6 (English translation of the exact text, which is registered in Portuguese in the catalog)
+
+For Δ > 0, n an integer, β real and σ > 0, with the position of the true value uniform on the fixed bin [nΔ, nΔ+Δ) (grid aligned at 0) and the error e with a normal law of mean β and variance σ², combined by the product measure (independence model) and with hit defined by ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋: the product measure of the hit set equals P*(σ/Δ, β/Δ), where P*(ρ, b) = ∫₀¹ [Φ((1 − f − b)/ρ) − Φ((−f − b)/ρ)] df and Φ is the distribution function of the standard normal.
+
+
+THEOREMS CITED IN THE EVIDENCE (from the registered evidence, not from the text of the claim): acerto_gaussiano_faixa_real and acerto_gaussiano_faixa (and the case of the bin [0, Δ): acerto_gaussiano_real and acerto_gaussiano).
+
+
+NOTATION (not part of the text of the claim)
+
+- In the statements, x corresponds to p.1 and e to p.2. "True value" and "error" are the interpretation of whoever wrote A6; these words do not appear in the statements (only their Portuguese originals, "valor real" and "erro", appear in the file's comments, which are in Portuguese).
+- Glossary for the Portuguese names in the Lean (translation note): faixa = bin, acerto = hit, forma geral = general form, gaussiano = Gaussian, desloca = shift.
+- ρ and b are just names for the two arguments of P*; in the Lean, P* is called Pstar and Φ is called Φ.
+- gaussianReal m v is Mathlib's normal law with mean m and variance v (v is a nonnegative real number, of type ℝ≥0). cdf is the distribution function of a measure on ℝ.
+- ∫ f in 0..1 is Mathlib's real (interval) integral; ∫⁻ is the lower Lebesgue integral (values in [0, ∞]); ofReal takes a real number to [0, ∞], with negatives going to 0; toReal takes a value in [0, ∞] to a real number (∞ becomes 0).

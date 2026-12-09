@@ -5,6 +5,7 @@ Rodar: python scripts/test_site_kits.py. Trabalha em cópias temporárias; não 
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 import shutil
@@ -95,7 +96,35 @@ for k in leitura:
     for lang, pre in (("pt", ""), ("en", "en/")):
         pag = (saida / pre / "kit" / k["id"] / "index.html").read_text(encoding="utf-8")
         m = re.search(r'<textarea id="textotudo"[^>]*>(.*?)</textarea>', pag, re.S)
-        checar(bool(m) and html.unescape(m.group(1)) == tudo, f"{k['id']} ({lang}): a página copia exatamente esse texto")
+        checar(bool(m) and html.unescape(m.group(1)) == g.texto_tudo(k, lang), f"{k['id']} ({lang}): a página copia exatamente esse texto")
+    # Versão em inglês (desde 09/12/2026): Texto 1 en sem mudança, arquivos en inteiros, recibo EN, nada em
+    # português fora do .lean, perguntas finais em inglês no fim do texto2 en, e TRADUCAO.md com os SHA-256
+    # atuais dos originais e das traduções (se um original muda, a tradução precisa ser refeita e conferida).
+    if g.tem_en(k):
+        ke = g.kl(k, "en")
+        te = g.texto_tudo(k, "en")
+        re_ = g.recibo(k, "en")
+        checar(g.ler_texto(ke["etapa1"]["texto"]) in te, f"{k['id']} (en): Copiar tudo traz o Texto 1 en sem mudança")
+        checar(all((RAIZ / a).read_text(encoding="utf-8").rstrip("\n") in te for a in ke["etapa1"]["arquivos"]),
+               f"{k['id']} (en): traz os arquivos en inteiros")
+        checar(re.fullmatch(rf"FAROS-{re.escape(k['id'])}-EN-[0-9a-f]{{8}}", re_["codigo"]) is not None
+               and re_["codigo"] != r["codigo"], f"{k['id']} (en): código do recibo próprio")
+        checar(te.rstrip().endswith(f"(end code: {re_['fim']}) =====") and te.count(re_["fim"]) == 1,
+               f"{k['id']} (en): código de fim só na última linha")
+        lean = next(a for a in ke["etapa1"]["arquivos"] if ".lean" in a)
+        checar(lean in k["etapa1"]["arquivos"], f"{k['id']} (en): o .lean é o mesmo arquivo do kit pt")
+        fora = te.replace((RAIZ / lean).read_text(encoding="utf-8").rstrip("\n"), "")
+        checar(not re.search(r"\b(não|você|afirmação|etapa|INÍCIO|RECIBO|anexei|colei)\b", fora),
+               f"{k['id']} (en): nada em português no Copiar tudo fora do .lean")
+        t2e = (saida / "arquivos" / k["id"] / "en" / "texto2.txt").read_text(encoding="utf-8")
+        checar(t2e.startswith(g.ler_texto(ke["etapa2"]["texto"])) and "DECLARATIONS:" in t2e and "DECLARAÇÕES" not in t2e,
+               f"{k['id']} (en): texto2 en com as perguntas finais em inglês")
+        trad = (RAIZ / Path(ke["roteiro"]).parent / "TRADUCAO.md").read_text(encoding="utf-8")
+        orig = list(k["etapa1"]["arquivos"]) + [k["etapa1"]["texto"]["arquivo"], k["etapa2"]["texto"]["arquivo"]]
+        trs = list(ke["etapa1"]["arquivos"]) + [ke["etapa1"]["texto"]["arquivo"], ke["etapa2"]["texto"]["arquivo"]]
+        for a in sorted(set(orig + trs)) + ["site/perguntas-finais.txt", "site/perguntas-finais.en.txt"]:
+            hx = hashlib.sha256((RAIZ / a).read_bytes()).hexdigest()
+            checar(f"{hx}  {a}" in trad, f"{k['id']} (en): TRADUCAO.md traz o SHA-256 atual de {a}")
         checar(not any(ln in html.unescape(pag) for ln in linhas_longas(t2)), f"{k['id']} ({lang}): Texto 2 fora do HTML")
         checar("chatgpt.com/?q" not in pag and "claude.ai/new?q" not in pag,
                f"{k['id']} ({lang}): sem botão de conversa preenchida (não confiável no teste de 08/12)")
@@ -143,7 +172,8 @@ ent.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False), encoding=
 c2 = yaml.safe_load((r / "site" / "kits.yaml").read_text(encoding="utf-8"))
 base = next(k for k in c2["kits"] if k["id"] == "TETO-01-A5")
 c2["kits"].append({**base, "id": "LTS-01-A1", "entrada": "LTS-01", "afirmacao": "A1",
-                   "etapa1b": {"texto": {"arquivo": "analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt"}}})
+                   "etapa1b": {"texto": {"arquivo": "analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt"}},
+                   "en": {**base["en"], "etapa1b": {"texto": {"arquivo": "analises/LTS-01/kit-modelo/Texto-1b-para-colar.en.txt"}}}})
 (r / "site" / "kits.yaml").write_text(yaml.safe_dump(c2, allow_unicode=True, sort_keys=False), encoding="utf-8")
 s3 = gerar(r)
 pag = (s3 / "index.html").read_text(encoding="utf-8") if (s3 / "index.html").exists() else ""

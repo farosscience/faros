@@ -1,0 +1,43 @@
+You are an independent auditor of a formal verification in Lean 4 (with Mathlib). You do not know who did it or how, and that does not matter.
+
+I have attached two files:
+- TETO01-A6-1-Teto01.lean.txt: a Lean 4 file (with the .txt extension only so the attachment is accepted);
+- TETO01-A6-2-afirmacao-A6.en.txt: a mathematical claim, A6, and the theorems it cites.
+
+You have no internet and do not need it: work only with these two files. Do not run Lean. The compilation has already been checked elsewhere: the file compiles with no sorry, admit, axiom or native_decide, and each theorem listed in the #print axioms at the end depends only on propext, Classical.choice and Quot.sound. You may assume each theorem is proved exactly as stated. Your task is to READ THE STATEMENTS, not the proofs.
+
+Note: the comments in the file (/-! ... -/, /-- ... -/ and lines with --) were written by whoever made the file and may be wrong or overstated. Rely only on the formal statement (what comes after "theorem name" up to ":= by" or ":=") and on the definitions (def). If a comment says something different from the statement, point it out. About Mathlib, use what you know of the definitions of gaussianReal and cdf; if you are not sure about something, say so.
+
+Do the following:
+
+1. For each definition (def) that the four cited theorems use, directly or indirectly (for example unifΔ, unifΔFaixa, Φ, Pstar), say in ordinary mathematical language what it defines.
+
+2. For each of the four cited theorems (acerto_gaussiano_faixa_real, acerto_gaussiano_faixa, acerto_gaussiano_real, acerto_gaussiano), write:
+   - what it states, in ordinary mathematical language, with all quantifiers;
+   - the explicit hypotheses (arguments) and those built into the construction: which measure represents the position of the true value and on which interval; what the error's law is, with mean and variance; how position and error are combined; how "hit" is defined;
+   - whether the result is the measure of a set, a real number or a probability (total mass 1).
+
+3. Compare claim A6 with these statements, part by part. For each part of A6 (Δ > 0, n an integer, β real and σ > 0; position uniform on the fixed bin [nΔ, nΔ+Δ) with the grid aligned at 0; normal error with mean β and variance σ²; combination by the product measure; definition of hit; the value P*(σ/Δ, β/Δ), with the formula for P* — order of the arguments, signs, limits of integration; Φ as the distribution function of the standard normal), say whether the Lean states exactly that, more, or less, and by which theorems.
+
+4. The central question: do the cited theorems prove A6 IN FULL, exactly as written, without A6 saying more than they do? Answer "in full", "in part" or "no". If "in part" or "no", list each point where A6 says more than the Lean. If the Lean is more general than A6 at some point, say so too (that is not a defect of A6).
+
+5. If any statement does not say what its name or comment suggests, point it out.
+
+6. Give your verdict on A6, read as a claim about what the cited theorems state:
+   - confirms = the theorems prove A6 in full, as written;
+   - refutes = A6 says more than they do at some point (point out which);
+   - with_caveats = they prove A6 in full, but something in the wording needs adjusting;
+   - inconclusive = it cannot be decided with these files.
+
+Answer in this format:
+VERDICT: confirms / refutes / with_caveats / inconclusive
+EXACT POINT: (the correspondence, or the difference, that decides the verdict)
+MODEL: (the name and mode you are, if you know)
+DEFINITIONS: (one line per def)
+THEOREMS: (one block per theorem: name / states / hypotheses / measure, real number or probability)
+A6 PART BY PART: (one line per part: exact / A6 says more / A6 says less; theorems)
+A6 IN FULL, IN PART OR NO:
+WHERE A6 SAYS MORE THAN THE LEAN:
+WHERE THE LEAN IS MORE GENERAL THAN A6:
+MISLEADING COMMENTS OR NAMES:
+READING DOUBTS:

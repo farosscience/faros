@@ -1,0 +1,15 @@
+Now you can see what the Left to Solve project recorded about this statement. Your verdict from the first message is already recorded and it is the one that counts; here you may add remarks, but do not rewrite the verdict.
+
+- Problem page: {{LINK_PAGINA_LTS}}
+- Their review note: {{NOTA_REVISAO}}
+- Their "routine" classification (it means "a finite check, an identity or a short argument"): {{ROUTINE}}
+- Accepted proof: {{LINK_PROVA}} (pull request: {{LINK_PR}}); direction of the result: {{SENTIDO}}
+{{PONTOS_REFUTA}}
+
+Do:
+1. Does their review point out any difference between the Lean and the conjecture that you did not see, or does it call faithful something you found not faithful? Comment on each difference, saying whether it changes what is asked.
+2. If you found the statement not faithful: given the direction of the result, does the proof still settle the original conjecture? (A proof of a stronger statement settles the conjecture; a disproof of a weaker statement disproves it; in the other cases, say that it does not settle it or that it cannot be known.)
+3. Compare your "trivial" answer with their "routine" in one sentence.
+4. If there is above a point raised by another reading, answer it: does it hold? Why?
+
+End with one line: STEP 2 REMARKS: <none | short list>

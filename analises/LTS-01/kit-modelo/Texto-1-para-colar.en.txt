@@ -1,0 +1,25 @@
+I need you to read carefully a mathematical statement written in Lean 4 and say whether it states the same as a conjecture from the OEIS (On-Line Encyclopedia of Integer Sequences). There is no need to run Lean or code, nor to prove or disprove the conjecture: the question is only whether the two statements say the same thing.
+
+THE LEAN STATEMENT: {{LINK_LEAN}} {{NOTA_ANEXO}}
+THE CONJECTURE: OEIS entry {{A_OEIS}}, {{LINK_OEIS}}, in the line: {{LINHA}}. The version of the entry as of {{DATA_CORTE}} is the one that counts; if it changed later, use the history ({{LINK_OEIS}}/history).
+
+Rules for this step:
+1. Use only these two materials (the OEIS entry, its history and the Lean file). Do not open other pages, nor other pages of the repository from the Lean link, do not search and do not look for a proof, discussion or review of the problem on any other site. If you cannot open links, say so, and I will paste the whole OEIS entry here.
+2. Compare the Lean with the conjecture as it is in the OEIS entry, and not with the comment written inside the Lean file itself.
+3. Decide by structural implication: one statement implies the other when this holds for any sequence and any parameters, by a short argument that only uses the definitions, without using that either of the two is true. Examples (made up): the conjecture says "every term a(n) with n ≥ 1 is odd" and the Lean says ∀ n ≥ 1, Odd (a n), with a defined as in the entry: FAITHFUL. The conjecture holds for every n and the Lean only for n ≤ 1000, or only for prime n: WEAKER. The conjecture says "a(n) > 0 from some n on" and the Lean says "a(n) > 0 for every n ≥ 0": STRONGER. An "if" of the conjecture written in the Lean as "if and only if": STRONGER. The entry defines a(n) as the number of divisors of n and the Lean uses the sum of the divisors: DIFFERENT PROBLEM.
+
+Do, in this order:
+(a) Write the conjecture in your own words (without copying the entry), with all objects defined.
+(b) Explain what the Lean states, in words.
+(c) Term-by-term correspondence: for each part, say how it appears in each one and whether it matches: the definition of the sequence (and of any other object); the quantifiers ("for all", "there exists", "from some n on"); the range and the starting index (n ≥ 0? n ≥ 1? the entry's offset?); the hypotheses and the direction of each implication ("if" versus "if and only if"); the conclusion. Point out any degenerate case that makes the Lean empty or trivial.
+(d) FIDELITY VERDICT, one of these four:
+   - FAITHFUL: each implies the other; differences only of notation.
+   - WEAKER: the conjecture implies the Lean, but not the converse (for example, the Lean only covers part of the cases).
+   - STRONGER: the Lean implies the conjecture, but not the converse.
+   - DIFFERENT PROBLEM: neither implication holds (another sequence, a swapped definition, a shifted index that changes the content).
+   Decide by the implications first; "different problem" only when neither holds. If it is FAITHFUL, the correspondence in (c) is mandatory. If it is not FAITHFUL, point out the exact point (the term, the index, the case) that anyone can check, preferably with a concrete example. If you say FAITHFUL with remarks that do not change what is asked, say "FAITHFUL, WITH CAVEATS" and list the remarks. If you cannot decide, say "DON'T KNOW" and why.
+(e) TRIVIAL? From the statement alone: is it settled by a small finite computation, by an identity that follows directly from the definition, or by an argument of a few lines that someone without research training can reconstruct? Answer YES, NO or DON'T KNOW, with a one-sentence reason.
+
+End with two lines exactly like this:
+VERDICT: <FAITHFUL | FAITHFUL, WITH CAVEATS | WEAKER | STRONGER | DIFFERENT PROBLEM | DON'T KNOW>
+TRIVIAL: <YES | NO | DON'T KNOW>

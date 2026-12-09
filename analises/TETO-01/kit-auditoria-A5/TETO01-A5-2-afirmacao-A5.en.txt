@@ -1,0 +1,15 @@
+CLAIM A5 (English translation of the exact text, which is registered in Portuguese in the catalog)
+
+Formal part of A1. For Δ > 0 and n an integer, with the position of the true value uniform on the fixed bin [nΔ, nΔ+Δ) (grid aligned at 0) and the error e with an s-finite measure μ, combined by the product measure (independence model) and with hit defined by ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋: the product measure of the hit set equals ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ.
+
+(The first sentence only says where A5 came from; A1 is another claim and is not part of this audit.)
+
+
+THEOREMS CITED AS PROOF (from the registered evidence, not from the text of the claim): forma_geral_Δ_faixa and forma_geral_Δ (and the case Δ = 1: forma_geral and forma_geral_faixa).
+
+
+NOTATION (not part of the text of the claim)
+
+- In the statements, x corresponds to p.1 and e to p.2. "True value", "estimate" (x + e) and "error" are the interpretation of whoever wrote A5; these words do not appear in the Lean. (The file's comments are in Portuguese.)
+- Glossary for the Portuguese names in the Lean (translation note): faixa = bin, acerto = hit, forma geral = general form, gaussiano = Gaussian, desloca = shift.
+- ∫⁻ is Mathlib's lower Lebesgue integral (values in [0, ∞]); ofReal takes a real number to [0, ∞], with negatives going to 0.
