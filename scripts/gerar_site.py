@@ -297,7 +297,7 @@ T["pt"].update({
     "lts_juizes_mais": "{n} juízes (até 5, por divergência)",
     "lts_prereg": "Pré-registro (pode abrir: foi escrito antes e não tem resultado)",
     "sem_baixar": "Participe agora, sem baixar nada",
-    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude ou Gemini), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
+    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; por enquanto, uma entrega feita no Sabiá ainda não conta, porque a conversa compartilhada dele não mostra o texto colado), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
     "avancada": "Opção avançada: rodar código com dados grandes",
     "avancada_txt": "Estes kits pedem baixar arquivos, anexá-los e um assistente que execute Python por bastante tempo.",
     "tudo_passo": "Etapa 1: copie tudo e cole numa conversa nova",
@@ -328,7 +328,7 @@ T["en"].update({
     "lts_juizes_mais": "{n} judges (up to 5, after disagreement)",
     "lts_prereg": "Pre-registration (safe to open: written in advance, no results)",
     "sem_baixar": "Take part now, no downloads",
-    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude or Gemini), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
+    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; for now, a submission made with Sabiá does not count yet, because its shared chats do not show the pasted text), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
     "avancada": "Advanced option: run code on large data",
     "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
     "tudo_passo": "Step 1: copy everything and paste it into a new chat",
@@ -349,7 +349,7 @@ T["en"].update({
 # "Faros em 1 minuto"; LTS-01 em linguagem simples; regras e detalhes num bloco fechado.
 T["pt"].update({
     "part_tit": "Como participar (sem saber matemática)",
-    "part_lead": "Você não precisa entender o conteúdo: quem faz a análise é a sua IA (ChatGPT, Claude ou Gemini). São 4 passos.",
+    "part_lead": "Você não precisa entender o conteúdo: quem faz a análise é a sua IA (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; por enquanto, uma entrega feita no Sabiá ainda não conta, porque a conversa compartilhada dele não mostra o texto colado). São 4 passos.",
     "part_passos": [
         "Abra o kit e aperte “Copiar tudo”.",
         "Cole numa conversa nova do seu assistente e envie. Espere a resposta inteira (ela traz uma linha “VEREDITO”).",
@@ -377,7 +377,7 @@ T["pt"].update({
 })
 T["en"].update({
     "part_tit": "How to take part (no maths needed)",
-    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude or Gemini) does the analysis. It takes 4 steps.",
+    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; for now, a submission made with Sabiá does not count yet, because its shared chats do not show the pasted text) does the analysis. It takes 4 steps.",
     "part_passos": [
         "Open the kit and press “Copy everything”.",
         "Paste it into a new chat with your assistant and send. Wait for the full answer (it includes a “VEREDITO” line, Portuguese for verdict).",
