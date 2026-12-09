@@ -15,4 +15,4 @@ Primeiro termine a resposta acima, inteira, no formato pedido (inclusive as comp
 Quando a pessoa responder, devolva um bloco assim, copiando as respostas dela sem interpretar nem completar (o que ela não respondeu fica "sem resposta"):
 DECLARAÇÕES: 1 = …; 2 = …; 3 = …; 4 = …; 5 = …; 6 = …; 7 = …; 8 = …
 
-Depois do bloco, lembre a pessoa de compartilhar esta conversa agora (botão de compartilhar), já com as respostas, e de entregar o link na página do kit.
+Depois do bloco, lembre a pessoa: só compartilhar depois de responder a estas perguntas; agora, já com as respostas, compartilhe esta conversa (botão de compartilhar) e entregue o link na página do kit.

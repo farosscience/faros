@@ -101,8 +101,8 @@ kits:
     colar_tudo: true
     leve: true  # não usado desde 08/12/2026 (os kits de leitura usam colar_tudo)
     requisito:
-      pt: "qualquer assistente (ChatGPT, Claude ou Gemini. O Sabiá, da Maritaca AI, em chat.maritaca.ai, foi testado em ensaio pelo autor neste kit; por enquanto, a conversa compartilhada dele não mostra o texto colado, e uma entrega feita nele ainda não conta). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
-      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author on this kit; for now, its shared chats do not show the pasted text, and a submission made with it does not count yet). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
+      pt: "qualquer assistente (ChatGPT, Claude ou Gemini. O Sabiá, da Maritaca AI, em chat.maritaca.ai, foi testado em ensaio pelo autor neste kit; a conversa compartilhada dele não mostra o texto colado, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
+      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author on this kit; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer). No code to run: it reads a file of Lean proofs and a claim, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A5/ROTEIRO.md
     etapa1:
       arquivos:
@@ -124,8 +124,8 @@ kits:
     python: false
     colar_tudo: true
     requisito:
-      pt: "qualquer assistente (ChatGPT, Claude ou Gemini. O Sabiá, da Maritaca AI, em chat.maritaca.ai, foi testado em ensaio pelo autor só no kit da A5, não neste; por enquanto, a conversa compartilhada dele não mostra o texto colado, e uma entrega feita nele ainda não conta). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação sobre o caso gaussiano, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
-      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author only on the A5 kit, not this one; for now, its shared chats do not show the pasted text, and a submission made with it does not count yet). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
+      pt: "qualquer assistente (ChatGPT, Claude ou Gemini. O Sabiá, da Maritaca AI, em chat.maritaca.ai, foi testado em ensaio pelo autor só no kit da A5, não neste; a conversa compartilhada dele não mostra o texto colado, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta). Não roda código: ele lê um arquivo de provas em Lean e uma afirmação sobre o caso gaussiano, e diz se a afirmação corresponde ao que os teoremas enunciam. Você só copia, cola e entrega: não precisa saber Lean."
+      en: "any assistant (ChatGPT, Claude or Gemini. Sabiá, by Maritaca AI, at chat.maritaca.ai, was tried in a rehearsal by the author only on the A5 kit, not this one; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer). No code to run: it reads a file of Lean proofs and a claim about the Gaussian case, and says whether the claim matches what the theorems state. You only copy, paste and submit: no Lean knowledge needed."
     roteiro: analises/TETO-01/kit-auditoria-A6/ROTEIRO.md
     etapa1:
       arquivos:

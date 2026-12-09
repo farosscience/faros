@@ -9,6 +9,7 @@ Uso: python scripts/gerar_site.py [pasta_de_saida]
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 import shutil
@@ -117,15 +118,74 @@ def texto_ultimo(k: dict) -> str:
     return ler_texto(k["etapa2"]["texto"]) + "\n\n" + PERGUNTAS_FINAIS.read_text(encoding="utf-8").rstrip("\n")
 
 
-def texto_tudo(k: dict) -> str:
-    """'Copiar tudo': aviso + Texto 1 sem mudança + os arquivos da etapa 1 colados. Nada da etapa 1b ou 2."""
-    partes = [AVISO_COLADO, ler_texto(k["etapa1"]["texto"])]
+def _arquivos_etapa1(k: dict) -> list[tuple[str, str]]:
+    out = []
     for a in k["etapa1"]["arquivos"]:
-        nome = Path(a).name
         conteudo = caminho_seguro(a, f"{k['id']}/etapa1").read_text(encoding="utf-8").rstrip("\n")
-        if "===== FIM DO ARQUIVO" in conteudo:
+        if "===== FIM DO ARQUIVO" in conteudo or "===== FIM DO TEXTO COLADO" in conteudo:
             raise SystemExit(f"{a}: contém a marca de fim de arquivo")
+        out.append((Path(a).name, conteudo))
+    return out
+
+
+def recibo(k: dict) -> dict:
+    """Recibo do 'Copiar tudo' (desde 09/12/2026). Tudo sai do conteúdo do kit, então qualquer pessoa recalcula
+    a partir do commit: código = SHA-256 do Texto 1 e dos arquivos colados (com os nomes), 8 primeiros dígitos
+    hex no código do kit e os 6 seguintes no código de fim; 3 pares (âncora, linha não vazia seguinte) do arquivo
+    .lean (ou do maior), sem comentários, únicos no colado, a ~25%, 55% e 85% do arquivo."""
+    texto1 = ler_texto(k["etapa1"]["texto"])
+    arqs = _arquivos_etapa1(k)
+    h = hashlib.sha256(texto1.encode("utf-8"))
+    for nome, conteudo in arqs:
+        h.update(b"\0" + nome.encode("utf-8") + b"\0" + conteudo.encode("utf-8"))
+    hx = h.hexdigest()
+    alvo = next((a for a in arqs if ".lean" in a[0]), max(arqs, key=lambda a: len(a[1])))
+    linhas = alvo[1].split("\n")
+    # Âncora: linha única no texto colado inteiro, com >= 30 caracteres; pede-se a linha não vazia seguinte
+    # (também única), que a IA acha sem contar linhas. Âncoras a ~25%, 55% e 85% do arquivo.
+    todo = texto1 + "\n" + "\n".join(c for _, c in arqs)
+    def unica(l):
+        st = l.strip()
+        if st.startswith(("--", "/-", "-/", "*", "#", "theorem ", "lemma ", "def ", "noncomputable def ")) \
+                or "-/" in st or "/-" in st:
+            return False  # sem comentários, #print e cabeçalhos: o recibo não deve destacar enunciados nem frases do autor
+        return len(st) >= 30 and sum(x.strip() == l.strip() for x in todo.split("\n")) == 1
+    pares = []
+    for i, l in enumerate(linhas):
+        j = next((j for j in range(i + 1, len(linhas)) if linhas[j].strip()), None)
+        if j is not None and unica(l) and unica(linhas[j]):
+            pares.append((i, j))
+    escolha = []
+    for f in (0.25, 0.55, 0.85):
+        p = pares[int(f * (len(pares) - 1))]
+        if p not in escolha:
+            escolha.append(p)
+    return {"codigo": f"FAROS-{k['id']}-{hx[:8]}", "fim": hx[8:14], "arquivo": alvo[0], "n_linhas": len(linhas),
+            "pares": [(i + 1, linhas[i], j + 1, linhas[j]) for i, j in escolha]}
+
+
+def aviso_recibo(r: dict) -> str:
+    ancoras = "\n".join(f"- depois de: {a.strip()}" for _, a, _, _ in r["pares"])
+    return ("Antes de qualquer outra coisa, comece a sua resposta com o bloco abaixo, preenchido com o que você recebeu. "
+            "Ele serve para quem confere a entrega saber que o texto chegou inteiro, porque em alguns assistentes "
+            "o texto colado não aparece na conversa compartilhada. Não interprete nada aqui; só copie e conte.\n"
+            f"RECIBO: código do kit = (repita: {r['codigo']}); código de fim = (repita o código que aparece na "
+            f"última linha desta mensagem); linhas do arquivo {r['arquivo']} = (quantas linhas há entre as marcas de "
+            "início e de fim dele, se conseguir contar); seguintes = (no arquivo "
+            f"{r['arquivo']}, ache cada linha abaixo e copie, exata, a primeira linha não vazia que vem logo depois "
+            "dela, uma por linha, na mesma ordem)\n"
+            f"{ancoras}\n"
+            "Depois do bloco RECIBO, siga o texto abaixo normalmente, no formato de resposta que ele pede.")
+
+
+def texto_tudo(k: dict) -> str:
+    """'Copiar tudo': aviso (com o pedido de recibo) + Texto 1 sem mudança + os arquivos da etapa 1 colados +
+    linha final com o código de fim. Nada da etapa 1b ou 2."""
+    r = recibo(k)
+    partes = [AVISO_COLADO + "\n\n" + aviso_recibo(r), ler_texto(k["etapa1"]["texto"])]
+    for nome, conteudo in _arquivos_etapa1(k):
         partes.append(f"===== INÍCIO DO ARQUIVO {nome} =====\n{conteudo}\n===== FIM DO ARQUIVO {nome} =====")
+    partes.append(f"===== FIM DO TEXTO COLADO (código de fim: {r['fim']}) =====")
     return "\n\n".join(partes)
 
 
@@ -297,18 +357,18 @@ T["pt"].update({
     "lts_juizes_mais": "{n} juízes (até 5, por divergência)",
     "lts_prereg": "Pré-registro (pode abrir: foi escrito antes e não tem resultado)",
     "sem_baixar": "Participe agora, sem baixar nada",
-    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; por enquanto, uma entrega feita no Sabiá ainda não conta, porque a conversa compartilhada dele não mostra o texto colado), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
+    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; nele o texto colado não aparece no link, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
     "avancada": "Opção avançada: rodar código com dados grandes",
     "avancada_txt": "Estes kits pedem baixar arquivos, anexá-los e um assistente que execute Python por bastante tempo.",
     "tudo_passo": "Etapa 1: copie tudo e cole numa conversa nova",
     "tudo_txt": "Abra uma conversa nova no seu assistente, cole e envie. O arquivo .lean já vai dentro do texto: nada para baixar nem anexar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_btn": "Copiar tudo",
-    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. No Claude, um texto longo colado pode aparecer como um bloco anexado. Colar um texto desse tamanho ainda não foi testado em todos os assistentes: se o seu recusar, use a opção de anexar logo abaixo.",
+    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. Em alguns assistentes (no teste de 09/12/2026: Claude, ChatGPT e Sabiá) um texto longo colado aparece como um bloco anexado, que não fica visível no link compartilhado; por isso a IA começa a resposta com um bloco RECIBO (códigos e algumas linhas do arquivo), para quem confere saber que o texto chegou inteiro. É normal: não precisa fazer nada com ele. Colar um texto desse tamanho ainda não foi testado em todos os assistentes: se o seu recusar, use a opção de anexar logo abaixo.",
     "tudo_alt": "Prefere anexar os arquivos? Baixe-os e copie só o Texto 1",
     "passo1b": "Depois do veredito, copie o Texto 1b",
     "passo1b_txt": "Só depois que a resposta da etapa 1 trouxer o veredito. Na mesma conversa, cole e envie.",
     "copiar1b": "Copiar o Texto 1b",
-    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário (não precisa de conta). Se o formulário ainda tiver outras perguntas, responda também.",
+    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa: só compartilhe depois de responder às perguntas da IA. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário (não precisa de conta). Se o formulário ainda tiver outras perguntas, responda também.",
     "r_conhece": "Conhecer o autor não impede a auditoria: só diga quando o assistente perguntar, no fim. Ele também pergunta se esta conta já tinha conversado sobre o Faros com ele.",
     "rotulo_avancada": "Opção avançada",
     "logo": "Faros, início",
@@ -328,18 +388,18 @@ T["en"].update({
     "lts_juizes_mais": "{n} judges (up to 5, after disagreement)",
     "lts_prereg": "Pre-registration (safe to open: written in advance, no results)",
     "sem_baixar": "Take part now, no downloads",
-    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; for now, a submission made with Sabiá does not count yet, because its shared chats do not show the pasted text), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
+    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
     "avancada": "Advanced option: run code on large data",
     "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
     "tudo_passo": "Step 1: copy everything and paste it into a new chat",
     "tudo_txt": "Open a new chat with your assistant, paste and send. The .lean file is already inside the text: nothing to download or attach. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_btn": "Copy everything",
-    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In Claude, a long pasted text may show up as an attached block. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
+    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In some assistants (in the 9 Dec 2026 test: Claude, ChatGPT and Sabiá) a long pasted text shows up as an attached block, which is not visible in the shared link; that is why the AI starts its answer with a RECIBO block (Portuguese for receipt: codes and a few lines of the file), so whoever checks knows the text arrived whole. This is normal: you do not need to do anything with it. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
     "tudo_alt": "Prefer to attach the files? Download them and copy only Text 1",
     "passo1b": "After the verdict, copy Text 1b",
     "passo1b_txt": "Only after the step 1 answer gives its verdict. In the same chat, paste and send.",
     "copiar1b": "Copy Text 1b",
-    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat. Then use the chat's share button, copy the link and paste it into the form (no account needed). If the form still has other questions, answer them too.",
+    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat: only share after answering the AI's questions. Then use the chat's share button, copy the link and paste it into the form (no account needed). If the form still has other questions, answer them too.",
     "r_conhece": "Knowing the author does not rule you out: just say so when the assistant asks, at the end. It also asks whether this account had talked about Faros with it before.",
     "rotulo_avancada": "Advanced option",
     "logo": "Faros, home",
@@ -349,12 +409,12 @@ T["en"].update({
 # "Faros em 1 minuto"; LTS-01 em linguagem simples; regras e detalhes num bloco fechado.
 T["pt"].update({
     "part_tit": "Como participar (sem saber matemática)",
-    "part_lead": "Você não precisa entender o conteúdo: quem faz a análise é a sua IA (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; por enquanto, uma entrega feita no Sabiá ainda não conta, porque a conversa compartilhada dele não mostra o texto colado). São 4 passos.",
+    "part_lead": "Você não precisa entender o conteúdo: quem faz a análise é a sua IA (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; nele o texto colado não aparece no link, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta). São 4 passos.",
     "part_passos": [
         "Abra o kit e aperte “Copiar tudo”.",
         "Cole numa conversa nova do seu assistente e envie. Espere a resposta inteira (ela traz uma linha “VEREDITO”).",
         "Quando a IA terminar, volte ao kit, aperte “A etapa 1 terminou”, copie o segundo texto que o site mostra e cole na mesma conversa. No fim, a IA faz umas perguntas (qual IA você usou, conta, memória, como quer aparecer nos créditos): responda ali mesmo.",
-        "Compartilhe a conversa (botão de compartilhar do assistente) e cole o link no formulário do kit.",
+        "Só compartilhe depois de responder às perguntas da IA. Então compartilhe a conversa (botão de compartilhar do assistente) e cole o link no formulário do kit.",
     ],
     "part_tempo": "Tempo (kit A5): cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, declarado, não cronometrado, sem a etapa final de perguntas).",
     "part_cego": "Use uma conversa nova e normal (não temporária), na sua própria conta. Se você já conversou sobre o Faros com esse assistente, desligue a memória antes; a página do kit diz como.",
@@ -374,15 +434,17 @@ T["pt"].update({
     "antes_2": "Se esta conta já conversou com este assistente sobre o Faros (vale ter feito outra auditoria do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar (como fazer: em “Como funciona por dentro”, logo abaixo). Se é a primeira vez, pode deixar como está.",
     "antes_3": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue para esta conversa.",
     "antes_4": "Você não precisa entender a resposta da IA: só copie, cole e entregue.",
+    "antes_3_1b": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); logo depois de colar o texto, abra você o link da OEIS e cole a entrada inteira. A busca pode ser ligada na etapa 1b, que pede isso.",
+    "r_ler_1b": "Desligue a busca na web e a execução de código até a etapa 1 terminar (a resposta com o veredito), se houver essas opções. A busca pode ser ligada na etapa 1b.",
 })
 T["en"].update({
     "part_tit": "How to take part (no maths needed)",
-    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; for now, a submission made with Sabiá does not count yet, because its shared chats do not show the pasted text) does the analysis. It takes 4 steps.",
+    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECIBO block the AI writes at the start of its answer) does the analysis. It takes 4 steps.",
     "part_passos": [
         "Open the kit and press “Copy everything”.",
         "Paste it into a new chat with your assistant and send. Wait for the full answer (it includes a “VEREDITO” line, Portuguese for verdict).",
         "When the AI is done, go back to the kit, press “Step 1 is done”, copy the second text the site shows and paste it into the same chat. At the end, the AI asks a few questions (which AI you used, account, memory, how you want to be credited): answer them right there.",
-        "Share the chat (your assistant's share button) and paste the link into the kit's form.",
+        "Only share after answering the AI's questions. Then share the chat (your assistant's share button) and paste the link into the kit's form.",
     ],
     "part_tempo": "Time (kit A5): about 10 minutes, according to the first person who tried it through the site (a single report, self-reported, not timed, without the final questions step).",
     "part_cego": "Use a new, normal chat (not temporary), in your own account. If you have talked about Faros with this assistant before, turn memory off first; the kit page says how.",
@@ -402,6 +464,8 @@ T["en"].update({
     "antes_2": "If this account has talked with this assistant about Faros before (doing another Faros audit counts, as does talking about the project or its author), turn memory off before you start (how: under “How it works inside”, just below). If this is the first time, you can leave it as it is.",
     "antes_3": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off for this chat.",
     "antes_4": "You do not need to understand the AI's answer: just copy, paste and submit.",
+    "antes_3_1b": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); right after pasting the text, open the OEIS link yourself and paste the whole entry. Search can be turned on in step 1b, which asks for it.",
+    "r_ler_1b": "Turn web search and code execution off until step 1 is done (the answer with the verdict), if there are those options. Search can be turned on in step 1b.",
 })
 
 CSS = """
@@ -712,12 +776,12 @@ def pag_kit(lang, k, cfg):
     extra = f'<li>{E(k["cego_extra"][lang])}</li>' if k.get("cego_extra") else ''
     if k.get("colar_tudo"):
         corpo += (f'<div class="card"><h2 style="margin-top:0">{t["antes_tit"]}</h2><ul class="lim"><li>{t["antes_1"]}</li>'
-                  f'<li>{t["antes_2"]}</li>{extra}<li>{t["antes_3"]}</li><li>{t["antes_4"]}</li></ul></div>')
+                  f'<li>{t["antes_2"]}</li>{extra}<li>{t["antes_3_1b"] if k.get("etapa1b") else t["antes_3"]}</li><li>{t["antes_4"]}</li></ul></div>')
         corpo += f'<details class="dentro"><summary>{t["dentro"]}</summary>'
     else:
         corpo += '<div class="card">'
     corpo += (f'<h2 style="margin-top:0">{t["regras"]}</h2><ul class="lim"><li>{t["r_conta"]}</li>'
-              f'<li>{t["r_antes"]}</li>{extra}<li>{t["r_py"] if k["python"] else t["r_ler"]}</li><li>{t["r_conhece"]}</li></ul>'
+              f'<li>{t["r_antes"]}</li>{extra}<li>{t["r_py"] if k["python"] else (t["r_ler_1b"] if k.get("etapa1b") else t["r_ler"])}</li><li>{t["r_conhece"]}</li></ul>'
               f'<p>{E(k["voto"][lang])}</p>' + (f'<p class="aviso">{E(k["aviso"][lang])}</p>' if k.get("aviso") else '')
               + f'<p>{texto_falta(k, lang)} {texto_familia(k, lang)}</p>'
               + ('</details>' if k.get("colar_tudo") else '</div>'))
@@ -770,7 +834,20 @@ def pag_auditores(lang, entradas):
 
 # ---------------------------------------------------------------- saída
 
+def imprimir_recibo(kid: str) -> int:
+    """Valores esperados do RECIBO de um kit com colar_tudo, para conferir uma entrega (AUDITAR, item 8)."""
+    cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
+    k = next(x for x in cfg["kits"] if x["id"] == kid)
+    r = recibo(k)
+    print(f"código do kit = {r['codigo']}\ncódigo de fim = {r['fim']}\nlinhas do arquivo {r['arquivo']} = {r['n_linhas']}")
+    for na, a, nb, b in r["pares"]:
+        print(f"depois da linha {na} ({a.strip()}) vem a linha {nb} = {b}")
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) > 2 and sys.argv[1] == "--recibo":
+        return imprimir_recibo(sys.argv[2])
     saida = Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "_site")
     if saida.exists():
         shutil.rmtree(saida)

@@ -68,6 +68,30 @@ for k in leitura:
     checar(not vaza, f"{k['id']}: nada da etapa 1b/2 no Copiar tudo {vaza[:2]}")
     checar("DECLARAÇÕES" not in tudo and perguntas.splitlines()[1] not in tudo,
            f"{k['id']}: as perguntas finais não estão no Copiar tudo")
+    # Recibo (desde 09/12/2026): código no aviso, antes do Texto 1; código de fim só na última linha;
+    # linhas pedidas existem no arquivo; os valores das linhas não aparecem fora do arquivo colado.
+    r = g.recibo(k)
+    checar(re.fullmatch(rf"FAROS-{re.escape(k['id'])}-[0-9a-f]{{8}}", r["codigo"]) is not None, f"{k['id']}: código do kit")
+    checar(tudo.index(r["codigo"]) < tudo.index(t1), f"{k['id']}: pedido de RECIBO antes do Texto 1")
+    checar(tudo.count(r["fim"]) == 1 and tudo.rstrip().endswith(f"(código de fim: {r['fim']}) ====="),
+           f"{k['id']}: código de fim só na última linha")
+    alvo = next(a for a in k["etapa1"]["arquivos"] if Path(a).name == r["arquivo"])
+    ls = (RAIZ / alvo).read_text(encoding="utf-8").rstrip("\n").split("\n")
+    checar(r["n_linhas"] == len(ls) and len(r["pares"]) == 3
+           and all(ls[na - 1] == x and ls[nb - 1] == y and nb > na and not any(l.strip() for l in ls[na:nb - 1])
+                   for na, x, nb, y in r["pares"]), f"{k['id']}: pares do recibo conferem com {r['arquivo']}")
+    aviso = tudo[:tudo.index(t1)]
+    checar(not any(y.strip() in aviso for _, _, _, y in r["pares"]), f"{k['id']}: o aviso não entrega as linhas pedidas")
+    checar(all(tudo.count(x.strip()) == 2 and tudo.count(y.strip()) == 1 for _, x, _, y in r["pares"]),
+           f"{k['id']}: âncoras e respostas únicas no colado")
+    k2 = dict(k); k2["etapa1"] = dict(k["etapa1"]); k2["etapa1"]["texto"] = {"arquivo": k["etapa1"]["texto"]["arquivo"]}
+    checar(g.recibo(k2)["codigo"] == r["codigo"], f"{k['id']}: recibo reprodutível")
+    orig = g.ler_texto
+    g.ler_texto = lambda spec: orig(spec) + " "
+    checar(g.recibo(k)["codigo"] != r["codigo"], f"{k['id']}: código muda se o Texto 1 muda")
+    g.ler_texto = orig
+    checar(not any(x.strip().startswith(("--", "/-", "#", "theorem ", "lemma ", "def ")) or y.strip().startswith(("--", "/-", "#"))
+                   for _, x, _, y in r["pares"]), f"{k['id']}: âncoras sem comentários, #print nem cabeçalhos")
     for lang, pre in (("pt", ""), ("en", "en/")):
         pag = (saida / pre / "kit" / k["id"] / "index.html").read_text(encoding="utf-8")
         m = re.search(r'<textarea id="textotudo"[^>]*>(.*?)</textarea>', pag, re.S)

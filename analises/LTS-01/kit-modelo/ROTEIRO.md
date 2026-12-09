@@ -23,10 +23,12 @@ concordantes (ou 4 de 5).
 - **Não abra, antes de terminar a etapa 1, nem a página do problema no Left to Solve, nem a
   prova, nem resultados de outras leituras.** A etapa 1 só usa a entrada da OEIS (e o histórico
   dela) e o arquivo Lean.
-- Busca na web: na etapa 1, só para abrir os dois links dados, sem navegar a partir deles. Se o
-  assistente não abre links, você abre a entrada da OEIS (na versão da data de corte) e cola na
-  conversa **a entrada inteira**, não um trecho escolhido; quem registra anota que foi colada. Prefira
-  anexar a cópia do `.lean` a mandar o link do repositório. A busca livre é só na etapa 1b.
+- **Busca na web e execução de código: desligue até a etapa 1 terminar** (a resposta com o veredito;
+  desde 09/12/2026). Sem busca, o assistente não abre a entrada da OEIS: logo depois de colar o texto,
+  abra você o link (na versão da data de corte) e cole na conversa **a entrada inteira**, mesmo que
+  ele não peça, não um trecho escolhido; quem registra anota que foi colada (AUDITAR, item 8,
+  condição 5). Use o "Copiar tudo" do site (o `.lean` vai colado) ou anexe a cópia do `.lean`. A busca pode ser ligada na etapa 1b, que é
+  a única com busca livre.
 
 ## Passos
 
@@ -35,8 +37,13 @@ concordantes (ou 4 de 5).
    antes do passo 2.
 2. **Etapa 1b:** cole `Texto-1b-para-colar.txt` (pode ligar a busca na web agora).
 3. **Etapa 2, na mesma conversa:** cole `Texto-2-para-colar.txt`.
-4. **No fim:** compartilhe a conversa, copie o link e preencha o formulário da página do kit.
+4. **No fim:** responda na conversa às perguntas que a IA faz; **só compartilhe depois de responder
+   a elas**. Então compartilhe a conversa, copie o link e cole no formulário da página do kit.
    Sem link que abra, a entrega não conta.
+
+Com o "Copiar tudo" do site, a IA começa a resposta da etapa 1 com um bloco RECIBO (códigos e
+algumas linhas do arquivo colado). Deixe como está: em alguns assistentes o texto colado não aparece
+no link, e é o recibo que mostra que ele chegou inteiro (AUDITAR, item 8).
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 
