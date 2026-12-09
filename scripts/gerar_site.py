@@ -62,8 +62,46 @@ def caminho_seguro(rel: str, onde: str) -> Path:
     return p
 
 
+def auditoria_lts01_ok(k: dict) -> bool:
+    """Kit da LTS-01 com "Começar" só se: todos os arquivos dele estão em analises/LTS-01/kits/<id>/ e batem com o
+    SHA256SUMS da pasta (recalculado aqui); e exatamente uma seção '## <id>' nos relatórios de
+    analises/LTS-01/kits-auditoria/ traz o código do kit (SHA-256 do SHA256SUMS), cita cada id de SUBSTITUICOES.txt
+    e tem uma única linha de veredito, exatamente 'VEREDITO: aprovado' (desde 09/12/2026)."""
+    kid = k["id"]
+    pasta = RAIZ / "analises" / "LTS-01" / "kits" / kid
+    base = f"analises/LTS-01/kits/{kid}/"
+    usados = [k["roteiro"].split("#")[0], k["etapa1"]["texto"].get("arquivo", ""), k["etapa2"]["texto"].get("arquivo", ""),
+              (k.get("etapa1b") or {}).get("texto", {}).get("arquivo", ""), *k["etapa1"]["arquivos"], *k["etapa2"]["arquivos"]]
+    en = k.get("en") or {}  # versão em inglês: os arquivos dela também têm de estar no kit auditado
+    usados += [str(en.get("roteiro") or "").split("#")[0], *(en.get("etapa1") or {}).get("arquivos", []),
+               *(en.get("etapa2") or {}).get("arquivos", [])]
+    usados += [(en.get(e) or {}).get("texto", {}).get("arquivo", "") for e in ("etapa1", "etapa1b", "etapa2")]
+    somas = pasta / "SHA256SUMS"
+    if not somas.is_file() or any(not u.startswith(base) or "/" in u[len(base):] for u in usados if u):
+        return False
+    esperado = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+                       for p in sorted(pasta.iterdir()) if p.is_file() and p.name != "SHA256SUMS")
+    if somas.read_text(encoding="utf-8") != esperado or any(Path(u).name not in esperado for u in usados if u):
+        return False
+    codigo = hashlib.sha256(somas.read_bytes()).hexdigest()
+    subs = [l.split("\t")[0] for l in (pasta / "SUBSTITUICOES.txt").read_text(encoding="utf-8").splitlines() if l] \
+        if (pasta / "SUBSTITUICOES.txt").is_file() else []
+    secoes = []
+    for rel in sorted((RAIZ / "analises" / "LTS-01" / "kits-auditoria").glob("*.md")):
+        secoes += re.findall(rf"^## {re.escape(kid)}[ \t]*$(.*?)(?=^## |\Z)", rel.read_text(encoding="utf-8"), re.M | re.S)
+    if len(secoes) != 1:
+        return False
+    sec = secoes[0]
+    vered = [l.strip() for l in sec.splitlines() if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
+    cita = lambda i: re.search(rf"(?<![A-Za-z0-9_.-]){re.escape(i)}(?![A-Za-z0-9_])", sec) is not None
+    return codigo in sec and vered == ["VEREDITO: aprovado"] and all(cita(i) for i in subs)
+
+
 def checar_cfg(cfg: dict) -> None:
     """Confere o kits.yaml antes de gerar qualquer página."""
+    ids = [str(k.get("id", "")) for k in cfg["kits"]]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("kits.yaml: id de kit repetido")
     for lang in ("pt", "en"):
         url = (cfg.get("formulario") or {}).get(f"url_{lang}") or ""
         if url and not url.startswith(FORM_OK):
@@ -73,6 +111,8 @@ def checar_cfg(cfg: dict) -> None:
             raise SystemExit(f"kits.yaml: id de kit inválido: {k.get('id')!r}")
         if k.get("sem_kit"):
             continue
+        if k.get("entrada") == "LTS-01" and not auditoria_lts01_ok(k):
+            raise SystemExit(f"{k['id']}: kit da LTS-01 sem auditoria cega aprovada do conteúdo atual (kits-auditoria/)")
         for etapa in ("etapa1", "etapa2"):
             for a in k[etapa]["arquivos"]:
                 caminho_seguro(a, f"{k['id']}/{etapa}")
@@ -198,6 +238,8 @@ def recibo(k: dict, lang: str = "pt") -> dict:
             pares.append((i, j))
     escolha = []
     for f in (0.25, 0.55, 0.85):
+        if not pares:
+            break  # arquivo curto sem linha-âncora (enunciados da LTS-01): o recibo fica com os códigos e as linhas
         p = pares[int(f * (len(pares) - 1))]
         if p not in escolha:
             escolha.append(p)
@@ -213,21 +255,21 @@ def aviso_recibo(r: dict) -> str:
                 "the pasted text does not appear in the shared chat. Do not interpret anything here; just copy and count.\n"
                 f"RECEIPT: kit code = (repeat: {r['codigo']}); end code = (repeat the code that appears in the "
                 f"last line of this message); lines of the file {r['arquivo']} = (how many lines there are between its "
-                "start and end marks, if you can count them); following = (in the file "
-                f"{r['arquivo']}, find each line below and copy, exactly, the first non-empty line that comes right after "
-                "it, one per line, in the same order)\n"
-                f"{ancoras}\n"
+                "start and end marks, if you can count them)"
+                + (("; following = (in the file "
+                    f"{r['arquivo']}, find each line below and copy, exactly, the first non-empty line that comes right after "
+                    "it, one per line, in the same order)\n" + ancoras) if r["pares"] else "") + "\n"
                 "After the RECEIPT block, follow the text below normally, in the answer format it asks for.")
     ancoras = "\n".join(f"- depois de: {a.strip()}" for _, a, _, _ in r["pares"])
+    seg = ("; seguintes = (no arquivo "
+           f"{r['arquivo']}, ache cada linha abaixo e copie, exata, a primeira linha não vazia que vem logo depois "
+           "dela, uma por linha, na mesma ordem)\n" + ancoras) if r["pares"] else ""
     return ("Antes de qualquer outra coisa, comece a sua resposta com o bloco abaixo, preenchido com o que você recebeu. "
             "Ele serve para quem confere a entrega saber que o texto chegou inteiro, porque em alguns assistentes "
             "o texto colado não aparece na conversa compartilhada. Não interprete nada aqui; só copie e conte.\n"
             f"RECIBO: código do kit = (repita: {r['codigo']}); código de fim = (repita o código que aparece na "
             f"última linha desta mensagem); linhas do arquivo {r['arquivo']} = (quantas linhas há entre as marcas de "
-            "início e de fim dele, se conseguir contar); seguintes = (no arquivo "
-            f"{r['arquivo']}, ache cada linha abaixo e copie, exata, a primeira linha não vazia que vem logo depois "
-            "dela, uma por linha, na mesma ordem)\n"
-            f"{ancoras}\n"
+            f"início e de fim dele, se conseguir contar){seg}\n"
             "Depois do bloco RECIBO, siga o texto abaixo normalmente, no formato de resposta que ele pede.")
 
 
@@ -495,6 +537,7 @@ T["pt"].update({
     "lts_lista": "Os 10 problemas sorteados. Em cada um, a sua IA confere se a pergunta que foi provada é mesmo a pergunta original. Cada um precisa de 3 pessoas (até 5, se elas discordarem).",
     "lts_juizes": "{n} de 3 pessoas",
     "lts_juizes_mais": "{n} pessoas (até 5, por divergência)",
+    "lts_prep": "Kit em preparação: ele passa por uma conferência cega antes de abrir.",
     "lts_tec": "Termos técnicos da LTS-01",
     "dentro": "Como funciona por dentro",
     "dentro_votos": "Cada conferência é um voto. Uma afirmação precisa de 3 votos cegos (dados sem ver a resposta do autor): três votos iguais decidem; se houver divergência, são precisos mais 2. Para o voto contar como cego, as condições estão na página de cada kit.",
@@ -525,6 +568,7 @@ T["en"].update({
     "lts_lista": "The 10 problems drawn. For each, your AI checks whether the question that was proved really is the original question. Each needs 3 people (up to 5 if they disagree).",
     "lts_juizes": "{n} of 3 people",
     "lts_juizes_mais": "{n} people (up to 5, after disagreement)",
+    "lts_prep": "Kit being prepared: it goes through a blind check before it opens.",
     "lts_tec": "LTS-01 technical terms",
     "dentro": "How it works inside",
     "dentro_votos": "Each check is a vote. A claim needs 3 blind votes (cast without seeing the author's answer): three matching votes decide; if they disagree, 2 more are needed. The conditions for a vote to count as blind are on each kit page.",
@@ -652,8 +696,10 @@ def montar(entradas: dict, cfg: dict) -> list[dict]:
     for i, k in enumerate(cfg["kits"]):
         e = entradas[k["entrada"]]
         auds = {a["id"]: a for a in e["auditorias"]}
-        af = next(a for a in e["afirmacoes"] if a["id"] == k["afirmacao"])
-        votos = v.votos_validos(af, auds)
+        af = next((a for a in e["afirmacoes"] if a["id"] == k["afirmacao"]), None)
+        if af is None and not k.get("sem_kit"):
+            raise SystemExit(f"kit {k['id']}: afirmação {k['afirmacao']} não existe em {k['entrada']}")
+        votos = v.votos_validos(af, auds) if af else []
         fams = sorted({FAMILIA.get((a.get("agente") or {}).get("provedor"), "?") for a in votos})
         kits.append({**k, "ordem": i, "e": e, "votos": len(votos), "lista_votos": votos, "fams": fams})
     abertos = [k for k in kits if k.get("sem_kit") or v.decisao(k["lista_votos"]) is None]
@@ -763,7 +809,8 @@ def bloco_lts(lang, cfg, kits_lts):
             h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
                   f'<div class="prog">{(t["lts_juizes"] if k["votos"] <= 3 else t["lts_juizes_mais"]).format(n=k["votos"])}</div>'
                   f'<div class="barra" role="img" aria-label="{k["votos"]}/3"><span style="width:{min(100, int(100 * k["votos"] / 3))}%"></span></div>'
-                  f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
+                  + (f'<p class="mut">{t["lts_prep"]}</p></div>' if k.get("sem_kit")
+                     else f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>'))
         h += '</div>'
     h += f'<details><summary>{t["lts_tec"]}</summary>' + (f'<p class="mut">{t["lts_antes_mut"]}</p>' if est == "antes" else '')
     if c.get("prereg"):
@@ -815,7 +862,7 @@ def texto_movimento(lang, kits, entradas):
 def pag_inicio(lang, kits, entradas, cfg):
     t = T[lang]
     lts_id = (cfg.get("lts01") or {}).get("entrada", "LTS-01")
-    kits_lts = [k for k in kits if k["entrada"] == lts_id and not k.get("sem_kit")]
+    kits_lts = sorted((k for k in kits if k["entrada"] == lts_id), key=lambda k: int(k["afirmacao"][1:]))
     resto = [k for k in kits if k["entrada"] != lts_id]
     leitura = [k for k in resto if k.get("colar_tudo") and not k.get("sem_kit")]
     avanc = [k for k in resto if k.get("avancado")]
@@ -948,10 +995,27 @@ def pag_auditores(lang, entradas):
 
 # ---------------------------------------------------------------- saída
 
+KITS_LTS01 = re.compile(r"LTS-01-A[1-9][0-9]*")
+
+
+def carregar_cfg() -> dict:
+    """site/kits.yaml + os kits da LTS-01 gerados por analises/LTS-01/kits-ferramentas/gerar_kits.py
+    (site/kits-lts01.yaml, se existir; desde 09/12/2026). Do arquivo gerado só entram kits LTS-01-A<n>."""
+    cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
+    gerado = RAIZ / "site" / "kits-lts01.yaml"
+    if gerado.is_file():
+        extra = (yaml.safe_load(gerado.read_text(encoding="utf-8")) or {}).get("kits") or []
+        for k in extra:
+            if not KITS_LTS01.fullmatch(str(k.get("id", ""))) or k.get("entrada") != "LTS-01":
+                raise SystemExit(f"site/kits-lts01.yaml: kit fora da LTS-01: {k.get('id')!r}")
+        cfg["kits"] = list(cfg["kits"]) + extra
+    return cfg
+
+
 def imprimir_recibo(kid: str, lang: str = "pt") -> int:
     """Valores esperados do RECIBO de um kit com colar_tudo, para conferir uma entrega (AUDITAR, item 8).
     Com 'en', os do RECEIPT da versão em inglês (código FAROS-<kit>-EN-)."""
-    cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
+    cfg = carregar_cfg()
     k = next(x for x in cfg["kits"] if x["id"] == kid)
     if lang == "en" and not tem_en(k):
         raise SystemExit(f"{kid}: sem versão em inglês")
@@ -968,7 +1032,7 @@ def main() -> int:
     saida = Path(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "_site")
     if saida.exists():
         shutil.rmtree(saida)
-    cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
+    cfg = carregar_cfg()
     checar_cfg(cfg)
     entradas = carregar_entradas()
     kits = montar(entradas, cfg)

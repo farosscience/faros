@@ -14,6 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import hashlib
 import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -171,10 +172,34 @@ d.setdefault("afirmacoes", []).append({"id": "A1", "texto": "teste", "nivel": "V
 ent.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False), encoding="utf-8")
 c2 = yaml.safe_load((r / "site" / "kits.yaml").read_text(encoding="utf-8"))
 base = next(k for k in c2["kits"] if k["id"] == "TETO-01-A5")
-c2["kits"].append({**base, "id": "LTS-01-A1", "entrada": "LTS-01", "afirmacao": "A1",
-                   "etapa1b": {"texto": {"arquivo": "analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt"}},
-                   "en": {**base["en"], "etapa1b": {"texto": {"arquivo": "analises/LTS-01/kit-modelo/Texto-1b-para-colar.en.txt"}}}})
+# desde 09/12/2026 um kit da LTS-01 só abre com os arquivos em analises/LTS-01/kits/<id>/, conferidos pelo
+# SHA256SUMS, e com a auditoria cega do conteúdo atual (kits-auditoria/)
+kd = r / "analises" / "LTS-01" / "kits" / "LTS-01-A1"
+kd.mkdir(parents=True)
+def para_kit(rel):
+    shutil.copyfile(r / rel, kd / Path(rel).name)
+    return f"analises/LTS-01/kits/LTS-01-A1/{Path(rel).name}"
+kit = {**base, "id": "LTS-01-A1", "entrada": "LTS-01", "afirmacao": "A1",
+       "roteiro": para_kit(base["roteiro"]),
+       "etapa1": {"arquivos": [para_kit(a) for a in base["etapa1"]["arquivos"]], "texto": {"arquivo": para_kit(base["etapa1"]["texto"]["arquivo"])}},
+       "etapa1b": {"texto": {"arquivo": para_kit("analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt")}},
+       "etapa2": {"arquivos": [], "texto": {"arquivo": para_kit(base["etapa2"]["texto"]["arquivo"])}}}
+be = base["en"]
+kit["en"] = {**be, "roteiro": para_kit(be["roteiro"]) if be.get("roteiro") else None,
+             "etapa1": {"arquivos": [para_kit(a) for a in be["etapa1"]["arquivos"]], "texto": {"arquivo": para_kit(be["etapa1"]["texto"]["arquivo"])}},
+             "etapa1b": {"texto": {"arquivo": para_kit("analises/LTS-01/kit-modelo/Texto-1b-para-colar.en.txt")}},
+             "etapa2": {**be["etapa2"], "texto": {"arquivo": para_kit(be["etapa2"]["texto"]["arquivo"])}}}
+kit["en"] = {k: v for k, v in kit["en"].items() if v is not None}
+c2["kits"].append(kit)
 (r / "site" / "kits.yaml").write_text(yaml.safe_dump(c2, allow_unicode=True, sort_keys=False), encoding="utf-8")
+somas = "".join(f"{hashlib.sha256(q.read_bytes()).hexdigest()}  {q.name}\n" for q in sorted(kd.iterdir()))
+(kd / "SHA256SUMS").write_text(somas)
+s_sem = r / "_sem_auditoria"
+rr = subprocess.run([sys.executable, str(r / "scripts" / "gerar_site.py"), str(s_sem)], capture_output=True, text=True)
+checar(rr.returncode != 0 and "sem auditoria cega" in rr.stdout + rr.stderr, "LTS-01: kit sem auditoria do kit não é publicado")
+(r / "analises" / "LTS-01" / "kits-auditoria").mkdir()
+(r / "analises" / "LTS-01" / "kits-auditoria" / "teste.md").write_text(
+    "## LTS-01-A1\n" + hashlib.sha256(somas.encode()).hexdigest() + "\nVEREDITO: aprovado\n")
 s3 = gerar(r)
 pag = (s3 / "index.html").read_text(encoding="utf-8") if (s3 / "index.html").exists() else ""
 checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag and "0 de 3 pessoas" in pag,

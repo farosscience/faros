@@ -7,9 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
   # O commit do sorteio é feito com o GITHUB_TOKEN e não dispara o push acima; isto republica o
-  # site logo depois, para o destaque da LTS-01 sair de "Em 14/12" (só lê a main).
+  # site logo depois, para o destaque da LTS-01 sair de "Em 14/12" (só lê a main). O mesmo vale para o
+  # commit do gerador dos kits da LTS-01 (desde 09/12/2026).
   workflow_run:
-    workflows: ["LTS-01 sorteio (drand 6727646)"]
+    workflows: ["LTS-01 sorteio (drand 6727646)", "LTS-01 kits (gerador)"]
     types: [completed]
 
 permissions:

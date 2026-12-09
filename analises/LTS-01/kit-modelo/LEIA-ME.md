@@ -51,3 +51,11 @@ com NOTICE; CC BY-SA 4.0 se o comentário citar a OEIS), por exemplo num cabeça
 ## Versão em inglês (desde 09/12/2026)
 
 `Texto-1-para-colar.en.txt`, `Texto-1b-para-colar.en.txt` e `Texto-2-para-colar.en.txt` são a versão em inglês do modelo, checada pela regra do PROTOCOLO, "Traduções dos textos de um kit" (tradução de volta sem contexto e comparação por auditor cego; registro em `TRADUCAO.md`). Os campos `{{ }}` são os mesmos. Cada kit preenchido em inglês entra no `site/kits.yaml` no bloco `en` do kit (`etapa1`, `etapa1b`, `etapa2`, `roteiro`), passa pela mesma checagem antes de ir aos leitores e ganha recibo próprio (`python scripts/gerar_site.py --recibo LTS-01-A<n> en`). O `.lean` não é traduzido.
+
+## Gerador (desde 09/12/2026)
+
+O preenchimento por item e as entradas no site são feitos por `analises/LTS-01/kits-ferramentas/gerar_kits.py`
+(workflow "LTS-01 kits (gerador)"), a partir do sorteio arquivado e de `analises/LTS-01/montagem.yaml`: os kits
+vão para `analises/LTS-01/kits/LTS-01-A<n>/` e para `site/kits-lts01.yaml` (não para o `site/kits.yaml`). A
+linha da entrada da OEIS, a data de corte e a auditoria cega de cada kit continuam com quem monta; ver o LEIA-ME
+do gerador.
