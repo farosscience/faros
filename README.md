@@ -36,6 +36,7 @@ Nenhuma pergunta está resolvida. O que existe:
 - **RAM-10** (rios reais contra redes aleatórias): pausada em 03/12/2026. Na forma escrita, a literatura já responde (A2); a versão reformulada não teve pré-registro aprovado depois de três auditorias cegas.
 - **RAM-08** (lemas contra arquivos no Mathlib): pausada em 07/12/2026, antes de baixar dados. A conta de viabilidade mostrou que o critério escrito tende a dar "sim" pelo desenho do teste, não pela estrutura; o que falta para retomar está na entrada.
 - **LTS-01** (os problemas em aberto "resolvidos" do Left to Solve dizem o que o problema original pedia?): pré-registro de 07/12/2026, antes do sorteio; nenhuma afirmação ainda.
+- **PAP-01** (os teoremas que o PaperLib rotula como correspondência exata de um resultado clássico dizem o que o teorema clássico diz?): pré-registro de 09/12/2026, auditado às cegas, antes do sorteio (rodada 6721886 do drand, 12/12/2026); nenhuma afirmação ainda.
 - As demais (RAM-01 a RAM-05 e RAM-09) estão abertas.
 
 As auditorias de 23/11/2026 são `legado`: feitas pelo próprio autor com agentes sem contexto, antes deste protocolo; não sobem nível nem decidem estado. O protocolo completo (sorteio de auditores, commit-reveal) ainda não foi aplicado: os auditores externos foram convidados pelo autor, são amigos ou pessoas próximas dele e usaram IA (GPT, Gemini ou Claude), e isso está declarado em cada registro.

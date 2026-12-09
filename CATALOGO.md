@@ -10,6 +10,7 @@ ainda não chegaram a uma decisão (regra 3 de 3, ou 4 de 5). Para auditar, veja
 | --- | --- | --- | --- | --- | --- | --- |
 | [FAR-01](entries/FAR-01.yaml) | Que tipo de erro cada forma de auditoria encontra? | aberta | 1 (V0) | — | 0 | sim |
 | [LTS-01](entries/LTS-01.yaml) | Os problemas em aberto "resolvidos" do Left to Solve dizem o que o problema original pedia? | aberta | 0 (—) | — | 0 | não |
+| [PAP-01](entries/PAP-01.yaml) | Os teoremas que o PaperLib rotula como exactMatch de um resultado clássico dizem o que o teorema clássico diz? | aberta | 0 (—) | — | 0 | não |
 | [RAM-01](entries/RAM-01.yaml) | Expoente da regra de Leonardo em Wytham Woods | aberta | 3 (V0) | — | 1 | sim |
 | [RAM-02](entries/RAM-02.yaml) | Sensibilidade de α à janela de medição do diâmetro | aberta | 2 (V0) | — | 0 | sim |
 | [RAM-03](entries/RAM-03.yaml) | O TreeQSM impõe a regra de Leonardo? | aberta | 2 (V0) | — | 0 | sim |

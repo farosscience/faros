@@ -1,0 +1,81 @@
+id: PAP-01
+titulo: Os teoremas que o PaperLib rotula como exactMatch de um resultado clássico dizem o que o teorema clássico diz?
+pergunta: >-
+  Numa amostra sorteada dos teoremas públicos do PaperLib (a biblioteca Lean 4
+  de google-deepmind/formal-papers, commit 91adefe) cujo título no docstring
+  tem a palavra "theorem" e que as anotações do próprio PaperLib dão como
+  exactMatch de um resultado provado numa obra publicada antes de 1980 (critério
+  só com metadados do catálogo de JosiahPark/paper-lib-entire-catalog, commit
+  34060a3), em quantos o enunciado em Lean diz o que o teorema clássico diz
+  (fiel, mais fraco, mais forte, outro problema)?
+criterio_de_resolucao: >-
+  Conforme analises/PAP-01/PREREGISTRO.md (v0.2): população de 7.345
+  teoremas rotulados exactMatch pelo próprio PaperLib, definida só por
+  metadados; enunciado clássico pela regra da fonte do pré-registro; sorteio de 10 (mais 40 de reserva) com semente
+  publicada e aleatoriedade do drand com assinatura BLS verificada (rodada
+  6721886, 12/12/2026, 15h00 UTC); cada item vira uma afirmação de fidelidade,
+  decidida por leituras cegas do tipo leitura_fidelidade (nível máximo V2),
+  com quórum de 3 de 3 ou 4 de 5 e prazo de 30/06/2027; relata-se k de m itens
+  não fiéis com intervalo de Clopper-Pearson de 95%. O resultado vale só para a
+  população restrita, no commit 91adefe.
+estado: aberta
+nota_de_estado: >-
+  Registrada em 09/12/2026. Pré-registro escrito antes do sorteio, sem abrir
+  nenhum título nem enunciado da população; auditado às cegas antes da main.
+  Nenhuma afirmação ainda: as afirmações (uma por item sorteado) só são criadas
+  depois do sorteio, que só pode rodar depois de 12/12/2026, 15h00 UTC. Na fila,
+  logo depois da LTS-01.
+area: matemática formal
+tags: [Lean, fidelidade de enunciados, PaperLib, formal-papers, metaciência]
+registrada_em: "2026-12-09"
+retroativa: false
+enunciado_formal: null
+fontes:
+  - titulo: >-
+      google-deepmind/formal-papers, commit 91adefe (README e LICENSE:
+      formalizações geradas por IA, megateoremas, canal de discrepâncias,
+      Apache-2.0)
+    url: https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886
+    hospedagem: link
+    conferida: true
+  - titulo: >-
+      JosiahPark/paper-lib-entire-catalog, commit 34060a3 (README, "How it was
+      built" e "Proved does not mean faithful"; LICENSE MIT; NOTICE:
+      dados derivados do PaperLib sob Apache-2.0; data/stats.json). Catálogo
+      não oficial que descreve o formal-papers no commit 91adefe
+    url: https://github.com/JosiahPark/paper-lib-entire-catalog/tree/34060a3040eb41b76d30f5290d466fb0accf1d4e
+    hospedagem: link
+    conferida: true
+dados:
+  - nome: >-
+      paper-lib-entire-catalog, fields/<Campo>/data/{named_results.csv.gz,
+      results.jsonl.gz, works.csv, megatheorems.csv} dos 30 campos no commit
+      fixado (120 arquivos; SHA-256 do manifesto no sortear.py, 62c61b2d…099e)
+    url: https://github.com/JosiahPark/paper-lib-entire-catalog/tree/34060a3040eb41b76d30f5290d466fb0accf1d4e/fields
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: 34060a3040eb41b76d30f5290d466fb0accf1d4e
+    sha256: null
+  - nome: formal-papers, arquivos Lean do PaperLib no commit fixado (enunciados dos itens sorteados)
+    url: https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886
+    licenca: Apache-2.0
+    hospedagem: link
+    versao: 91adefe6461210c45db016e24d90cbff62062886
+    sha256: null
+ambiente: null
+afirmacoes: []
+tentativas: []
+becos_sem_saida: []
+auditorias: []
+relacionadas: [LTS-01]
+licenca: CC-BY-4.0
+en:
+  titulo: Do the theorems PaperLib labels as an exactMatch of a classical result state what the classical theorem says?
+  pergunta: >-
+    In a random sample of the public theorems of PaperLib (the Lean 4 library
+    of google-deepmind/formal-papers, commit 91adefe) whose docstring title
+    contains the word "theorem" and that PaperLib's own annotations give as an
+    exactMatch of a result proved in a work published before 1980 (criterion
+    using only metadata from JosiahPark/paper-lib-entire-catalog, commit
+    34060a3), in how many does the Lean statement say what the classical
+    theorem says (faithful, weaker, stronger, a different problem)?

@@ -31,7 +31,8 @@ LICENCAS_ARQUIVAVEIS = {"CC-BY-4.0", "CC0-1.0", "Apache-2.0", "MIT"}
 NIVEIS = {"V0": 0, "V1": 1, "V2": 2, "V3": 3}
 HOJE = dt.date.today().isoformat()
 # Prazos de votos fixados em pré-registro (não podem ser mudados no YAML).
-PRAZOS_PREREGISTRADOS = {"LTS-01": "2027-03-31"}  # analises/LTS-01/PREREGISTRO.md, seção 8
+PRAZOS_PREREGISTRADOS = {"LTS-01": "2027-03-31",  # analises/LTS-01/PREREGISTRO.md, seção 8
+                         "PAP-01": "2027-06-30"}  # analises/PAP-01/PREREGISTRO.md, seção 8
 
 # Campos que vêm de fora (formulário de entrega): nome do auditor e modelo/provedor declarados.
 # São texto puro, por lista de permitidos: letras e marcas de acento (Unicode), dígitos, espaço

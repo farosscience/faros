@@ -1,0 +1,54 @@
+commit_catalogo: 34060a3040eb41b76d30f5290d466fb0accf1d4e
+populacao: 60
+sha256_lista_ordenada: f2996c04b81fdff16843a4f11d5e5a13adfe35d75b02332ee2deca19ea4ad207
+semente: 4eff26188af2338230ccec30509752cd840ca5eb831fdd76da5c1b10df35f8f3
+1	amostra	PaperLib.Falso6.A::entra6
+2	amostra	PaperLib.Falso3.A::entra_b3
+3	amostra	PaperLib.Falso5.A::entra_b5
+4	amostra	PaperLib.Falso21.A::entra_b21
+5	amostra	PaperLib.Falso2.A::entra2
+6	amostra	PaperLib.Falso9.A::entra9
+7	amostra	PaperLib.Falso28.A::entra28
+8	amostra	PaperLib.Falso8.A::entra_b8
+9	amostra	PaperLib.Falso25.A::entra25
+10	amostra	PaperLib.Falso20.A::entra_b20
+11	reserva	PaperLib.Falso27.A::entra27
+12	reserva	PaperLib.Falso16.A::entra_b16
+13	reserva	PaperLib.Falso23.A::entra23
+14	reserva	PaperLib.Falso22.A::entra22
+15	reserva	PaperLib.Falso29.A::entra_b29
+16	reserva	PaperLib.Falso21.A::entra21
+17	reserva	PaperLib.Falso20.A::entra20
+18	reserva	PaperLib.Falso13.A::entra13
+19	reserva	PaperLib.Falso18.A::entra_b18
+20	reserva	PaperLib.Falso0.A::entra_b0
+21	reserva	PaperLib.Falso6.A::entra_b6
+22	reserva	PaperLib.Falso12.A::entra12
+23	reserva	PaperLib.Falso11.A::entra11
+24	reserva	PaperLib.Falso26.A::entra26
+25	reserva	PaperLib.Falso1.A::entra1
+26	reserva	PaperLib.Falso2.A::entra_b2
+27	reserva	PaperLib.Falso14.A::entra_b14
+28	reserva	PaperLib.Falso26.A::entra_b26
+29	reserva	PaperLib.Falso18.A::entra18
+30	reserva	PaperLib.Falso19.A::entra_b19
+31	reserva	PaperLib.Falso11.A::entra_b11
+32	reserva	PaperLib.Falso16.A::entra16
+33	reserva	PaperLib.Falso10.A::entra10
+34	reserva	PaperLib.Falso28.A::entra_b28
+35	reserva	PaperLib.Falso4.A::entra4
+36	reserva	PaperLib.Falso23.A::entra_b23
+37	reserva	PaperLib.Falso14.A::entra14
+38	reserva	PaperLib.Falso7.A::entra7
+39	reserva	PaperLib.Falso15.A::entra_b15
+40	reserva	PaperLib.Falso10.A::entra_b10
+41	reserva	PaperLib.Falso5.A::entra5
+42	reserva	PaperLib.Falso13.A::entra_b13
+43	reserva	PaperLib.Falso29.A::entra29
+44	reserva	PaperLib.Falso27.A::entra_b27
+45	reserva	PaperLib.Falso1.A::entra_b1
+46	reserva	PaperLib.Falso8.A::entra8
+47	reserva	PaperLib.Falso24.A::entra24
+48	reserva	PaperLib.Falso4.A::entra_b4
+49	reserva	PaperLib.Falso17.A::entra_b17
+50	reserva	PaperLib.Falso19.A::entra19

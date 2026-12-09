@@ -1,0 +1,74 @@
+name: PAP-01 sorteio (drand 6721886)
+
+# Sorteio da amostra da PAP-01 (pré-registro, seções 5 e 12; cópia do workflow da LTS-01). Só manual, só na main, sem
+# parâmetros: rodada, cadeia, chave, semente, relays, n e script estão fixados em
+# analises/PAP-01/sorteio-ferramentas/sorteio_drand.py. O script recusa rodar antes de
+# 12/12/2026 15h00 UTC e recusa se analises/PAP-01/sorteio/ já existir. Repetir a execução
+# depois do arquivo não muda nada: a saída é determinada pela rodada pública e pela lista.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pap01-sorteio
+  cancel-in-progress: false
+
+jobs:
+  sorteio:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Dependências fixadas
+        working-directory: analises/PAP-01/sorteio-ferramentas
+        run: |
+          pip install --require-hashes --only-binary=:all: -r requirements.txt
+          npm ci
+      - name: Testes antes do sorteio (rodada 1000 e lista de mentira)
+        working-directory: analises/PAP-01/sorteio-ferramentas
+        run: python3 -I teste/test_sorteio.py
+      - name: Catálogo do PaperLib no commit fixado (só os arquivos de metadados dos 30 campos)
+        run: |
+          git init -q "$RUNNER_TEMP/cat"
+          cd "$RUNNER_TEMP/cat"
+          git remote add origin https://github.com/JosiahPark/paper-lib-entire-catalog.git
+          git fetch -q --depth 1 --filter=blob:none origin 34060a3040eb41b76d30f5290d466fb0accf1d4e
+          test "$(git rev-parse FETCH_HEAD)" = 34060a3040eb41b76d30f5290d466fb0accf1d4e
+          git ls-tree -r --name-only FETCH_HEAD | grep -E '^fields/[^/]+/data/(named_results\.csv\.gz|results\.jsonl\.gz|works\.csv|megatheorems\.csv)$' > "$RUNNER_TEMP/lista.txt"
+          test "$(wc -l < "$RUNNER_TEMP/lista.txt")" = 120
+          xargs git checkout -q FETCH_HEAD -- < "$RUNNER_TEMP/lista.txt"
+      - name: Sorteio (busca a rodada, verifica a assinatura, combina, sorteia, arquiva)
+        run: python3 -I analises/PAP-01/sorteio-ferramentas/sorteio_drand.py --checkout "$RUNNER_TEMP/cat"
+      - name: Mostrar no log tudo o que foi arquivado
+        run: |
+          cd analises/PAP-01/sorteio
+          for f in *; do echo "===== $f"; cat "$f"; echo; done
+          sha256sum -c <(grep -v '  \.\./\|  catalogo/' SHA256SUMS)
+      - name: Commit do arquivo na main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "L. Z. C."
+          git config user.email "zuimleo@users.noreply.github.com"
+          git add analises/PAP-01/sorteio
+          git commit -q -m "PAP-01: sorteio com a rodada 6721886 do drand (arquivo da execução ${GITHUB_RUN_ID})" \
+            -m "Feito pelo workflow pap01-sorteio.yml no commit ${GITHUB_SHA}. Assinatura BLS verificada por py_ecc e pelo drand-client; saída integral em analises/PAP-01/sorteio/."
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main \
+              && git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main && exit 0
+            sleep 10
+          done
+          echo "::error::push falhou; o sorteio está no log acima e pode ser refeito (mesma saída)"
+          exit 1
