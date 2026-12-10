@@ -31,7 +31,7 @@ def base() -> dict:
     e["auditorias"] = [
         {"id": f"AU{i}", "data": "2026-11-30", "auditor": "teste", "protocolo": "faros-v0.1",
          "cega": True, "operada_pelo_autor": False, "veredito": "confirma", "resumo": "teste"}
-        for i in (1, 2, 3, 4)  # AU4: a A5 real cita a AU4 (09/12/2026)
+        for i in (1, 2, 3, 4, 5)  # AU4 e AU5: a A5 e a A6 reais citam a AU4 e a AU5 (09 e 10/12/2026)
     ]
     a2 = next(a for a in e["afirmacoes"] if a["id"] == "A2")
     a2.update(nivel="V3", estado="confirmada", auditorias=["AU1", "AU2", "AU3"])

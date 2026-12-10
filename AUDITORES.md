@@ -23,6 +23,7 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 - RAM-06 AU3 \(A4; GPT-6.2; veredito\: com\_ressalvas; voto válido\)
 - RAM-11 AU3 \(A2; GPT-6.2; veredito\: com\_ressalvas; voto válido\)
 - TETO-01 AU3 \(A5; GPT-6.2 \(declarado pela auditora; o agente se diz modelo de raciocínio\); veredito\: confirma; voto válido\)
+- TETO-01 AU5 \(A6; GPT-6.2 \(declarado na conversa como 'GTP6.2 High'; o agente se diz GPT-6.2, modelo de raciocínio, esforço não informado\); veredito\: confirma; voto válido\)
 
 ## Guilherme Cavalini
 

@@ -23,7 +23,8 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   ganhou uma cópia de reserva do enunciado_formal na main (d4ada26, mesmo blob; ver a nota
   datada na A5). Ainda em 07/12/2026, o enunciado_formal da A5 e o da entrada passaram para
   d4ada26, com compilação verde no mesmo commit (execução 47906672986). Em 09/12/2026 a A5 recebeu
-  a segunda leitura cega (AU4, confirma) e continua em V1, com 2 de 3 votos.
+  a segunda leitura cega (AU4, confirma) e continua em V1, com 2 de 3 votos. Em 10/12/2026 a A6
+  recebeu a primeira leitura cega (AU5, versão em inglês do kit, confirma) e subiu a V1.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -266,10 +267,21 @@ afirmacoes:
     aleatória), grades deslocadas e outra convenção de fronteira; que P* seja um teto (cota
     máxima do acerto); e o cálculo numérico de P* e a estimação de β e σ a partir de dados.
     Criada em 03/12/2026, no molde da A5, depois de compilado o caso gaussiano; nenhuma
-    leitura foi feita antes dela. Kit de leitura em analises/TETO-01/kit-auditoria-A6/. Ainda
-    sem nenhum voto; faltam 3 leituras cegas.'
-  nivel: V0
+    leitura foi feita antes dela. Kit de leitura em analises/TETO-01/kit-auditoria-A6/.
+    10/12/2026: a AU5 (Clara Garcia, GPT, versão em inglês do kit, texto_votado bc263ad) é a
+    primeira leitura cega: confirma ("in full") na etapa 1, mantido na etapa 2. Com a
+    compilação no Actions no commit do enunciado_formal (47034296473, 53971a4) e esse voto, a
+    A6 sobe a V1 (PROTOCOLO, "Afirmações provadas em Lean"); V2 exige quórum (3 de 3, ou 4 de
+    5). Faltam 2 leituras cegas. Observações da AU5 sobre comentários do .lean (não mudam a A6
+    nem o .lean, que fica como está): o comentário de gauss_Ico escreve Pr(a ≤ e < c) = Φ((c −
+    β)/σ) − Φ((a − β)/σ) sem a condição a ≤ c (para a > c o evento é vazio e a diferença é
+    negativa; o enunciado formal evita isso com ofReal); os comentários de forma_geral e afins
+    falam em probabilidade de acerto onde o enunciado só pede μ s-finita; o comentário de
+    comprimento chama de comprimento uma diferença que pode ser negativa.'
+  nivel: V1
   estado: registrada
+  auditorias:
+  - AU5
   enunciado_formal: https://github.com/farosscience/faros/blob/53971a400c33da8037f5ede6d3eda60cc35572ee/analises/TETO-01/lean/Faros/Teto01.lean
 tentativas:
 - id: T1
@@ -459,6 +471,71 @@ auditorias:
     planilha não vão ao repositório. Segundo voto válido da A5. Sem transcrição (a autorização
     cobre nome e link); nota de conferência em analises/TETO-01/AU4/.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU4
+- id: AU5
+  data: '2026-12-10'
+  texto_votado: bc263ad
+  protocolo: faros-v0.1
+  cega: true
+  operada_pelo_autor: false
+  tipo: leitura_formal
+  auditor: Clara Garcia (amiga do autor; nome publicado com autorização)
+  agente:
+    modelo: GPT-6.2 (declarado na conversa como 'GTP6.2 High'; o agente se diz GPT-6.2, modelo de raciocínio, esforço não informado)
+    provedor: OpenAI
+    declarado: true
+  veredito: confirma
+  resumo: 'Recibo conferido (AUDITAR, item 8). English version: kit da A6 em inglês
+    (analises/TETO-01/kit-auditoria-A6, arquivos *.en.txt; texto_votado bc263ad, o commit da
+    versão em inglês vigente quando ela copiou; AUDITAR, item 9), etapa 1 colada com "Copiar
+    tudo" do site (o link mostra um único anexo, "Texto colado(6).txt"; que ele seja só o
+    colado, o link não prova: vale o recibo, com a limitação abaixo). Etapa 1, veredito confirms ("in full"):
+    acerto_gaussiano_faixa_real e acerto_gaussiano_faixa enunciam a A6 inteira, parte por
+    parte (Δ > 0, n inteiro, β real, σ > 0, uniforme normalizada em [nΔ, nΔ+Δ), grade
+    alinhada em 0, gaussianReal β σ² com variância σ², medida produto, acerto por ⌊(x+e)/Δ⌋ =
+    ⌊x/Δ⌋, valor P*(σ/Δ, β/Δ) com a ordem dos argumentos, sinais e limites conferidos); os
+    outros dois teoremas são o caso n = 0. Etapa 2: manteve o veredito; lista do que fica fora
+    certa e completa para o escopo da A6, sugerindo separar "não enunciado mas segue",
+    "formalizado noutro teorema" e "não formalizado", e acrescentar dependência entre posição
+    e erro, aplicação empírica, frequências observadas e erros não gaussianos; refinou a
+    leitura da etapa 1 em dois pontos (f como posição normalizada é interpretação, não está
+    no enunciado; massa 1 segue, mas não é enunciada), sem mudar o veredito. Observações sobre
+    comentários do .lean (anotadas na evidência da A6, sem mudar o .lean): o comentário de
+    gauss_Ico omite a condição a ≤ c; os de forma_geral e afins falam em probabilidade com μ
+    só s-finita; o de comprimento chama de comprimento uma diferença que pode ser negativa.
+    Conferência do link em 10/12/2026, no navegador do app (itens 2, 6, 8 e 9): três mensagens
+    do usuário, na ordem. A primeira é só o anexo oculto "Texto colado(6).txt" (o colado longo
+    virou anexo; o link mostra só o nome; o número entre parênteses é do ChatGPT e não foi
+    interpretado), sem nenhuma palavra visível. A primeira resposta começa com o bloco RECEIPT,
+    antes da linha VERDICT: código do kit FAROS-TETO-01-A6-EN-6c005faf, código de fim 858626,
+    597 linhas e as 3 linhas seguintes às âncoras, todos iguais aos de scripts/gerar_site.py
+    --recibo TETO-01-A6 en. A segunda mensagem é o texto2.txt em inglês do site (Texto 2 do kit
+    mais as perguntas do fim), idêntico ao gerado localmente desconsiderando formatação e
+    espaços (SHA-256 do texto só com letras e dígitos, NFC: 9ad47b6c…b4e2 nos dois); veredito
+    da etapa 1 dado antes dele. A terceira são as respostas às perguntas do fim. A página mostra
+    "Analisado" na primeira resposta (no ChatGPT, sinal de que a ferramenta de análise rodou,
+    talvez só para ler o anexo; o kit pede execução de código desligada): anotado; a regra de
+    "cega" do PROTOCOLO não trata disso e a etapa que vota é só de leitura. A página não mostra
+    o modelo nem o modo. Limitação do item 8: o recibo não lê o Texto 1 nem o arquivo da
+    afirmação; uma alteração deles que mantenha o aviso e o fim não seria detectada.
+    Declarações na conversa (item 6), palavras dela: 1 = "GTP6.2 High"; 2 = "yes"; 3 = "yes";
+    4 = "A6"; 5 = "yes"; 6 = "off"; 7 = "Clara Garcia"; 8 = "yes". Pergunta 4 (outras
+    auditorias): a resposta literal "A6" contradiz o registro (AUDITORES.md tem para ela RAM-06
+    AU3, RAM-11 AU3 e TETO-01 AU3, da A5, e nenhuma da A6) e, lida ao pé da letra, impediria o
+    voto (item 9: quem já leu a afirmação não vota de novo). O autor informou que mandou a ela
+    o link do kit da A6 pela primeira vez em 10/12/2026 e que ela não lê bem inglês (informação
+    do autor, não verificada). Como o item 6 manda perguntar à pessoa diante de declaração
+    contraditória, o autor perguntou por WhatsApp em 10/12/2026, 14h52: "clarinha na pergunta 4
+    ce colocou A6, mas foi a primeira vez que voce abriu ne? acho q foi errado la"; ela
+    respondeu às 14h53: "sim". Pergunta feita pelo autor, sugerindo a resposta, e que não cita
+    de forma explícita uma leitura anterior da A6 em português (que o item 9 também barra); o print fica
+    com o autor, fora do repositório, sem contatos. Leitura: "A6" era o kit que ela estava
+    fazendo, não uma auditoria anterior. A omissão de RAM-06, RAM-11 e A5 é anotada (constam do
+    registro; nenhuma delas impede este voto: a A5 não mostra o texto nem a evidência da A6).
+    Perguntas 5 e 6: conversa anterior sobre o Faros = yes, memória e histórico = off → cega
+    (item 5). Conta própria, conversa nova e Texto 2 só depois da etapa 1 = yes; conhece o
+    autor = yes; autoriza nome e link. Primeiro voto válido da A6. Sem transcrição (a
+    autorização cobre nome e link); nota de conferência em analises/TETO-01/AU5/.'
+  relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU5
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0
