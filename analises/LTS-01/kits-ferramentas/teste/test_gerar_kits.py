@@ -241,8 +241,10 @@ def main() -> int:
         py_no_repo(raiz, f"import subprocess,sys; subprocess.run([sys.executable,'scripts/gerar_site.py',{str(site)!r}],check=True)")
         ini = (site / "index.html").read_text()
         ok(ini.count("Kit em preparação") == 10 and "kit/LTS-01-A" not in ini,
-           "site: destaque com os 10 itens, \"0 de 3 pessoas\" e \"kit em preparação\", sem Começar")
-        ok(ini.count("0 de 3 pessoas") >= 10, "site: \"x de 3 pessoas\" em cada item")
+           "site: destaque com os 10 itens e \"kit em preparação\", sem Começar")
+        # desde 09/12/2026 (noite): sem contagem por item (um item aberto com 3+ leituras revelaria divergência)
+        ok("0 de 3 pessoas" not in ini and "Leituras registradas até agora nestes 10 itens abertos: 0" in ini,
+           "site: sem \"x de 3 pessoas\" por item; só o total de leituras dos itens abertos")
 
         # 3. montagem completa, com um descarte à mão de um item ativo
         aud = raiz / "analises/LTS-01/kits-auditoria/AUDITORIA-KIT-teste.md"

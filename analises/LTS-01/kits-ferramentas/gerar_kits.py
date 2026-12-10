@@ -53,6 +53,10 @@ import yaml
 
 AQUI = Path(__file__).resolve().parent
 LTS01_REAL = AQUI.parent
+_kc = importlib.util.spec_from_file_location("kits_comum", LTS01_REAL.parent.parent / "scripts" / "kits_comum.py")
+kc = importlib.util.module_from_spec(_kc)
+sys.modules.setdefault("kits_comum", kc)
+_kc.loader.exec_module(kc)
 spec = importlib.util.spec_from_file_location("sorteio_drand", LTS01_REAL / "sorteio-ferramentas" / "sorteio_drand.py")
 sd = importlib.util.module_from_spec(spec)
 sys.modules.setdefault("sorteio_drand", sd)
@@ -81,41 +85,13 @@ PENDENTE = "⟦PENDENTE⟧"
 CAMPOS_ETAPA2 = ("LINK_PAGINA_LTS", "NOTA_REVISAO", "ROUTINE", "LINK_PROVA", "LINK_PR", "SENTIDO", "PONTOS_REFUTA")
 
 
-class Recusa(Exception):
-    """O gerador não pode seguir; nada é gravado."""
-
-
-@dataclasses.dataclass
-class Fonte:
-    """Arquivos de um repositório num commit fixado: ler(rel) -> bytes|None e listar(prefixo) -> [rel]."""
-    repo: str
-    commit: str
-    ler: Callable[[str], bytes | None]
-    listar: Callable[[str], list[str]]
-
-
-def fonte_git(pasta: Path, repo: str, commit: str) -> Fonte:
-    """Existência de arquivo pelo ls-tree (as árvores já estão no clone parcial, sem rede); um arquivo que existe
-    e não pode ser lido (rede, por exemplo) é recusa, nunca "ausente": falha de rede não pode virar descarte."""
-    todos: list[set] = []
-
-    def ler(rel: str) -> bytes | None:
-        if not todos:
-            todos.append(set(listar("")))
-        if rel not in todos[0]:
-            return None
-        r = subprocess.run(["git", "-C", str(pasta), "show", f"{commit}:{rel}"], capture_output=True)
-        if r.returncode != 0:
-            raise Recusa(f"{repo}@{commit[:7]}: {rel} existe mas não pôde ser lido ({r.stderr.decode()[:200]}); tente de novo")
-        return r.stdout
-
-    def listar(prefixo: str) -> list[str]:
-        r = subprocess.run(["git", "-C", str(pasta), "ls-tree", "-r", "--name-only", commit]
-                           + (["--", prefixo] if prefixo else []), capture_output=True, text=True)
-        if r.returncode != 0:
-            raise Recusa(f"git ls-tree falhou em {repo}: {r.stderr.strip()}")
-        return r.stdout.splitlines()
-    return Fonte(repo, commit, ler, listar)
+Recusa = kc.Recusa
+Fonte = kc.Fonte
+fonte_git = kc.fonte_git
+h = kc.h
+citado = kc.citado
+link = kc.link
+preencher = kc.preencher
 
 
 @dataclasses.dataclass
@@ -137,114 +113,19 @@ class Cfg:
         return self.lts / "sorteio"
 
 
-def h(b: bytes) -> str:
-    return hashlib.sha256(b).hexdigest()
-
-
 # ---------------------------------------------------------------- 1. o sorteio arquivado
 
 def verificar_sorteio(cfg: Cfg) -> dict:
-    s, c = cfg.sorteio, cfg.sd_cfg
-    if not s.is_dir():
-        raise Recusa(f"{s.relative_to(cfg.raiz)} não existe: o sorteio ainda não foi feito (workflow lts01-sorteio.yml)")
-    for nome in ("sorteio.txt", "verificacao.txt", "SHA256SUMS"):
-        if not (s / nome).is_file():
-            raise Recusa(f"sorteio/{nome} não existe: o arquivo do sorteio está incompleto")
-    # SHA256SUMS: tudo o que ele lista confere, e todo arquivo da pasta está nele
-    listados = {}
-    for linha in (s / "SHA256SUMS").read_text().splitlines():
-        m = re.fullmatch(r"([0-9a-f]{64})  (\S+)", linha)
-        if not m:
-            raise Recusa(f"SHA256SUMS: linha fora do formato: {linha!r}")
-        listados[m.group(2)] = m.group(1)
-    locais = {p.name for p in s.iterdir() if p.is_file() and p.name != "SHA256SUMS"}
-    if locais != {n for n in listados if "/" not in n}:
-        raise Recusa("SHA256SUMS não lista exatamente os arquivos da pasta sorteio/")
-    alvos = {n: s / n for n in locais}
-    alvos["../sortear.py"] = c.sortear
-    alvos["../sorteio-ferramentas/sorteio_drand.py"] = LTS01_REAL / "sorteio-ferramentas" / "sorteio_drand.py"
-    for rel in ("content/open_review.json", "data/statements.json", "data/catalog.json"):
-        alvos[f"open-math-agents/{rel}"] = c.checkout / rel
-    for nome, caminho in alvos.items():
-        if nome not in listados:
-            raise Recusa(f"SHA256SUMS não traz {nome}")
-        if h(caminho.read_bytes()) != listados[nome]:
-            raise Recusa(f"SHA-256 de {nome} não confere com o SHA256SUMS do sorteio")
-    if listados["../sorteio-ferramentas/sorteio_drand.py"] != cfg.sha256_sorteio_drand:
-        raise Recusa("o sorteio_drand.py usado não é o registrado antes da rodada (587924e9…)")
-    if h(c.sortear.read_bytes()) != c.sha256_sortear:
-        raise Recusa("sortear.py difere do pré-registrado")
-    verif = (s / "verificacao.txt").read_text()
-    if cfg.exigir_main and "GITHUB_REF=refs/heads/main" not in verif.splitlines():
-        raise Recusa("verificacao.txt não mostra o sorteio feito na main (GITHUB_REF=refs/heads/main)")
-    cfg.log.append("SHA256SUMS do sorteio confere (sorteio_drand.py = o registrado antes da rodada)")
-
-    # assinatura BLS, de novo, a partir das respostas brutas arquivadas
-    infos = sorted(s.glob("drand_info_*.json"))
-    rods = sorted(s.glob(f"drand_rodada_{c.rodada}_*.json"))
-    if not infos or len(infos) != len(rods):
-        raise Recusa("sorteio/ sem as respostas brutas do drand")
-    trincas = set()
-    for ia, ra in zip(infos, rods):
-        info, rod = json.loads(ia.read_bytes()), json.loads(ra.read_bytes())
-        if ((info.get("hash") or info.get("chain_hash")) != c.chain_hash or info.get("public_key") != c.chave_publica
-                or info.get("period") != c.periodo or info.get("genesis_time") != c.genese
-                or (info.get("schemeID") or info.get("scheme")) != "pedersen-bls-chained"):
-            raise Recusa(f"{ia.name}: cadeia, chave, período, gênese ou esquema diferentes dos fixados")
-        if rod.get("round") != c.rodada:
-            raise Recusa(f"{ra.name}: rodada {rod.get('round')}, não {c.rodada}")
-        trincas.add((rod.get("signature"), rod.get("previous_signature"), rod.get("randomness")))
-    if len(trincas) != 1:
-        raise Recusa("as respostas arquivadas dos relays não concordam")
-    assinatura, anterior, rnd_campo = trincas.pop()
-    ok_py = sd.verificar_py_ecc(c.chave_publica, assinatura, anterior, c.rodada)
-    ok_of, saida_of = sd.verificar_oficial(c, infos[0], rods[0])
-    falsa_arq = cfg.raiz / ".lts01-rodada-falsa.json"
-    falsa = json.loads(rods[0].read_bytes())
-    falsa["signature"] = sd.trocar_um_bit(assinatura)
-    falsa["randomness"] = h(bytes.fromhex(falsa["signature"]))
-    falsa_arq.write_text(json.dumps(falsa))
-    try:
-        neg_py = sd.verificar_py_ecc(c.chave_publica, falsa["signature"], anterior, c.rodada)
-        neg_of, _ = sd.verificar_oficial(c, infos[0], falsa_arq)
-    finally:
-        falsa_arq.unlink()
-    if not (ok_py and ok_of):
-        raise Recusa(f"assinatura BLS arquivada não verificada (py_ecc {ok_py}, drand-client {ok_of}: {saida_of})")
-    if neg_py or neg_of:
-        raise Recusa("um verificador aceitou a assinatura com 1 bit trocado: verificação não confiável")
-    randomness = h(bytes.fromhex(assinatura))
-    if randomness != rnd_campo:
-        raise Recusa("randomness arquivado difere de SHA-256(assinatura)")
-    cfg.log.append(f"BLS da rodada {c.rodada} verificada de novo (py_ecc e drand-client; controle negativo recusado)")
-
-    # o sortear.py, de novo, tem de dar o mesmo arquivo
-    r = subprocess.run([sys.executable, "-I", str(c.sortear), "sortear", str(c.checkout), randomness],
-                       capture_output=True, text=True, timeout=600)
-    if r.returncode != 0 or r.stdout != (s / "sorteio.txt").read_text():
-        raise Recusa("rodar de novo o sortear.py não reproduz o sorteio.txt arquivado")
-    campos = dict(re.findall(r"^(\w+): (\S+)$", r.stdout, re.M))
-    if campos.get("populacao") != str(c.populacao) or campos.get("sha256_lista_ordenada") != c.sha256_lista:
-        raise Recusa("população ou lista diferentes das pré-registradas")
-    linhas = re.findall(r"^(\d+)\t(amostra|reserva)\t(\S+)$", r.stdout, re.M)
-    ordem = [pid for _, _, pid in linhas]
-    if [t for _, t, _ in linhas] != ["amostra"] * N + ["reserva"] * (len(linhas) - N) or len(ordem) != len(set(ordem)):
-        raise Recusa("sorteio.txt fora do formato (10 de amostra, reserva na ordem)")
-    cfg.log.append(f"sortear.py reproduz o sorteio.txt (semente {campos['semente']})")
-    return {"ordem": ordem, "semente": campos["semente"], "randomness": randomness}
+    c = cfg.sd_cfg
+    meta = {f"open-math-agents/{rel}": c.checkout / rel
+            for rel in ("content/open_review.json", "data/statements.json", "data/catalog.json")}
+    return kc.verificar_sorteio(cfg.raiz, sd, c, cfg.sha256_sorteio_drand,
+                                LTS01_REAL / "sorteio-ferramentas" / "sorteio_drand.py", meta, cfg.exigir_main, N, cfg.log)
 
 
 def ordem_alem(cfg: Cfg, semente: str, ja: list[str]) -> list[str]:
-    """Reserva além do 50º (LEIA-ME do sorteio): a mesma ordem, SHA-256(semente + id), sobre a população
-    calculada pelo próprio sortear.py pré-registrado."""
-    spec2 = importlib.util.spec_from_file_location("sortear_lts01", cfg.sd_cfg.sortear)
-    m = importlib.util.module_from_spec(spec2)
-    spec2.loader.exec_module(m)
-    pop = m.populacao(cfg.sd_cfg.checkout)
-    tudo = sorted(pop, key=lambda pid: h((semente + pid).encode()))
-    if tudo[:len(ja)] != ja:
-        raise Recusa("a continuação da ordem não começa pelos 50 do sorteio.txt")
-    return tudo
+    """Reserva além do 50º (LEIA-ME do sorteio): a mesma ordem, SHA-256(semente + id)."""
+    return kc.ordem_alem(cfg.sd_cfg.sortear, cfg.sd_cfg.checkout, semente, ja)
 
 
 # ---------------------------------------------------------------- 2. o que o gerador acha sozinho
@@ -288,165 +169,48 @@ def provas(cfg: Cfg, pid: str, todas: list[str]) -> list[str]:
     return sorted(_INDICE[id(todas)].get(pid, []))
 
 
-def citado(pid: str, texto: str) -> bool:
-    return re.search(rf"(?<![A-Za-z0-9_.-]){re.escape(pid)}(?![A-Za-z0-9_])", texto) is not None
-
-
-def link(fonte: Fonte, rel: str) -> str:
-    return f"https://github.com/{fonte.repo}/blob/{fonte.commit}/{rel}"
-
-
 # ---------------------------------------------------------------- 3. itens ativos, sem escolha
 
+PERMITIDOS = {"linha", "data_corte", "lean_formal_conjectures", "link_pagina_lts", "link_pr", "sentido",
+              "pontos_refuta", "auditoria_kit"}
+REG_REL = "analises/LTS-01/substituicoes-registro.json"
+
+
 def ler_montagem(cfg: Cfg) -> dict:
-    p = cfg.lts / "montagem.yaml"
-    m = yaml.safe_load(p.read_text(encoding="utf-8")) if p.is_file() else {}
-    m = m or {}
-    if set(m) - {"descartes", "itens"}:
-        raise Recusa(f"montagem.yaml: chaves desconhecidas {sorted(set(m) - {'descartes', 'itens'})}")
-    m.setdefault("descartes", [])
-    m.setdefault("itens", {})
-    for d in m["descartes"] or []:
-        if set(d) != {"id", "motivo", "justificativa", "data"}:
-            raise Recusa(f"montagem.yaml: descarte precisa de id, motivo, justificativa e data: {d}")
-        if d["motivo"] not in MOTIVOS_MANUAIS:
-            raise Recusa(f"montagem.yaml: motivo {d['motivo']!r} não é falha objetiva conferida à mão "
-                         f"({', '.join(MOTIVOS_MANUAIS)}); as outras o gerador confere sozinho")
-        if len(str(d["justificativa"]).strip()) < 20:
-            raise Recusa(f"montagem.yaml: justificativa curta demais no descarte de {d['id']}")
-    permitidos = {"linha", "data_corte", "lean_formal_conjectures", "link_pagina_lts", "link_pr", "sentido",
-                  "pontos_refuta", "auditoria_kit"}
-    for pid, it in (m["itens"] or {}).items():
-        if set(it or {}) - permitidos:
-            raise Recusa(f"montagem.yaml: campos desconhecidos em {pid}: {sorted(set(it) - permitidos)}")
+    m = kc.ler_montagem(cfg.lts / "montagem.yaml", PERMITIDOS, MOTIVOS_MANUAIS)
+    for pid, it in m["itens"].items():
         if (it or {}).get("data_corte") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it["data_corte"])):
             raise Recusa(f"montagem.yaml: data_corte de {pid} fora do formato AAAA-MM-DD")
     return m
 
 
 def registro_antes_da_primeira_leitura(cfg: Cfg) -> list:
-    """Registro de substituições como estava no commit anterior ao primeiro em que entries/LTS-01.yaml teve uma
-    leitura (no git). Sem .git (testes), o registro da cópia de trabalho."""
-    reg = "analises/LTS-01/substituicoes-registro.json"
-    if not (cfg.raiz / ".git").exists():
-        p = cfg.raiz / reg
-        return json.loads(p.read_text()) if p.is_file() else []
-    git = lambda *a: subprocess.run(["git", "-C", str(cfg.raiz), *a], capture_output=True, text=True)
-    # --full-history: um merge não esconde o commit que trouxe a leitura. Para cada commit com leitura, o registro
-    # de cada pai dele que ainda não tinha leitura; vale só o que está em todos (interseção).
-    def tem_leitura(c: str) -> bool:
-        e = yaml.safe_load(git("show", f"{c}:entries/LTS-01.yaml").stdout or "{}") or {}
-        return any(a.get("auditorias") for a in e.get("afirmacoes") or [])
-    comuns = None
-    for c in git("rev-list", "--full-history", "--topo-order", "HEAD", "--", "entries/LTS-01.yaml").stdout.split():
-        if not tem_leitura(c):
-            continue
-        for pai in git("rev-list", "--parents", "-n", "1", c).stdout.split()[1:]:
-            if git("cat-file", "-e", f"{pai}:entries/LTS-01.yaml").returncode == 0 and tem_leitura(pai):
-                continue
-            r = git("show", f"{pai}:{reg}")
-            ids = {x["saiu"] for x in json.loads(r.stdout)} if r.returncode == 0 else set()
-            comuns = ids if comuns is None else comuns & ids
-    if comuns is not None:
-        return [{"saiu": i} for i in sorted(comuns)]
-    p = cfg.raiz / reg
-    return json.loads(p.read_text()) if p.is_file() else []
+    return kc.registro_antes_da_primeira_leitura(cfg.raiz, "entries/LTS-01.yaml", REG_REL)
 
 
 def itens_ativos(cfg: Cfg, sorteio: dict, montagem: dict, entrada: dict, todas_provas: list[str]) -> tuple[list, list]:
-    """Devolve (ativos, substituições). ativos = [(id, afirmação, posição)]; cada substituição registra quem saiu,
-    por quê e quem entrou. Ids de afirmação nunca são reutilizados: os 10 do sorteio são A1–A10, na ordem; quem
-    entra por substituição recebe o próximo número livre."""
-    ordem = list(sorteio["ordem"])
-    com_leitura = {a["id"] for a in entrada.get("afirmacoes", []) if a.get("auditorias")}
-    af_de = {}       # id do problema -> id da afirmação
-    for i, pid in enumerate(ordem[:N], 1):
-        af_de[pid] = f"A{i}"
-    prox = [N + 1]
-    fora: dict[str, tuple[str, str]] = {}
-    subs = []
+    """Os 10 primeiros da ordem menos os descartados (kits_comum.escolher_ativos); descarte automático só por
+    .lean ausente ou prova ausente no commit fixado."""
+    def falha_auto(pid):
+        fonte, rel, obs = caminho_lean(cfg, pid)
+        if obs == "ausente":
+            return "lean_ausente", f"{MOTIVOS_AUTO['lean_ausente']} (statements/{pid}.lean em {OMA_COMMIT[:7]})"
+        if not provas(cfg, pid, todas_provas):
+            return "sem_prova", f"{MOTIVOS_AUTO['sem_prova']} ({OMA_COMMIT[:7]})"
+        return None
 
-    estendida = [False]
-
-    def ativos() -> list[str]:
-        nonlocal ordem
-        out = [pid for pid in ordem if pid not in fora][:N]
-        if len(out) < N and not estendida[0]:
-            ordem = ordem_alem(cfg, sorteio["semente"], sorteio["ordem"])
-            estendida[0] = True
-            return ativos()
-        if len(out) < N:
-            raise Recusa("a população acabou antes de completar 10 itens")
-        return out
-
-    def descartar(pid: str, motivo: str, texto: str):
-        if af_de.get(pid) in com_leitura:
-            raise Recusa(f"{pid} ({af_de[pid]}) já tem leitura registrada: não pode ser descartado")
-        antes = ativos()
-        fora[pid] = (motivo, texto)
-        novo = next(x for x in ativos() if x not in antes)
-        af_de[novo] = f"A{prox[0]}"
-        prox[0] += 1
-        subs.append({"saiu": pid, "afirmacao": af_de[pid], "motivo": motivo, "texto": texto, "entrou": novo,
-                     "afirmacao_nova": af_de[novo], "posicao_nova": ordem.index(novo) + 1})
-
-    def automaticos():
-        while True:
-            falha = None
-            for pid in ativos():
-                fonte, rel, obs = caminho_lean(cfg, pid)
-                if obs == "ausente":
-                    falha = (pid, "lean_ausente", f"{MOTIVOS_AUTO['lean_ausente']} (statements/{pid}.lean em {OMA_COMMIT[:7]})")
-                elif not provas(cfg, pid, todas_provas):
-                    falha = (pid, "sem_prova", f"{MOTIVOS_AUTO['sem_prova']} ({OMA_COMMIT[:7]})")
-                if falha:
-                    break
-            if not falha:
-                return
-            descartar(*falha)
-
-    automaticos()
-    ja = {x["saiu"] for x in registro_antes_da_primeira_leitura(cfg)} if com_leitura else set()
-    for d in montagem["descartes"]:
-        if com_leitura and d["id"] not in ja:
-            raise Recusa(f"descarte de {d['id']}: a seção 5 exige a substituição decidida antes de qualquer leitura, "
-                         "e já há leitura registrada na LTS-01")
+    def conferir_manual(d):
         if d["motivo"] == "lean_ausente_fc" and not d["id"].startswith("OeisA"):
             raise Recusa(f"descarte de {d['id']}: lean_ausente_fc só vale para itens OeisA (os oeis- o gerador confere)")
-        if d["id"] not in ativos():
-            raise Recusa(f"descarte de {d['id']}: só se descarta um item ativo naquele momento "
-                         f"(ativos: {', '.join(ativos())}); não dá para pular a reserva")
-        descartar(d["id"], d["motivo"], f"{MOTIVOS_MANUAIS[d['motivo']]}: {d['justificativa']} ({d['data']})")
-        automaticos()
-    reg = cfg.lts / "substituicoes-registro.json"
-    anteriores = json.loads(reg.read_text()) if reg.is_file() else []
-    chave = lambda x: (x["saiu"], x["motivo"], x["texto"], x["entrou"], x["afirmacao_nova"])
-    versoes = [anteriores]
-    if (cfg.raiz / ".git").exists():  # no Actions o checkout tem o histórico inteiro: toda versão antiga conta
-        rel = "analises/LTS-01/substituicoes-registro.json"
-        hs = subprocess.run(["git", "-C", str(cfg.raiz), "rev-list", "--full-history", "--all", "--", rel],
-                            capture_output=True, text=True).stdout.split()
-        for hh in hs:
-            r = subprocess.run(["git", "-C", str(cfg.raiz), "show", f"{hh}:{rel}"], capture_output=True, text=True)
-            if r.returncode == 0:
-                versoes.append(json.loads(r.stdout))
-    if any([chave(x) for x in subs[:len(v)]] != [chave(x) for x in v] for v in versoes):
-        raise Recusa("as substituições já registradas (substituicoes-registro.json) mudaram ou sumiram: descartes "
-                     "só podem ser acrescentados, nunca retirados nem reordenados")
-    return [(pid, af_de[pid], ordem.index(pid) + 1) for pid in ativos()], subs
+    return kc.escolher_ativos(
+        raiz=cfg.raiz, ordem=sorteio["ordem"], n=N,
+        estender=lambda: ordem_alem(cfg, sorteio["semente"], sorteio["ordem"]),
+        com_leitura={a["id"] for a in entrada.get("afirmacoes", []) if a.get("auditorias")},
+        falha_auto=falha_auto, descartes=montagem["descartes"], motivos_manuais=MOTIVOS_MANUAIS,
+        conferir_manual=conferir_manual, entrada_rel="entries/LTS-01.yaml", reg_rel=REG_REL)
 
 
 # ---------------------------------------------------------------- 4. kits, afirmações, site
-
-def preencher(modelo: str, campos: dict) -> str:
-    out = modelo
-    for k, v in campos.items():
-        out = out.replace("{{" + k + "}}", v)
-    resto = re.findall(r"\{\{[A-Z_]+\}\}", out)
-    if resto:
-        raise Recusa(f"campo do kit-modelo sem valor: {sorted(set(resto))}")
-    return out
-
 
 def cabecalho_lean(fonte: Fonte, rel: str) -> str:
     oeis = "open-math-agents" in fonte.repo
@@ -568,37 +332,9 @@ def gerar(cfg: Cfg) -> dict:
         novo[pasta / "Texto-1b-para-colar.txt"] = t1b.encode()
         novo[pasta / "Texto-2-para-colar.txt"] = t2.encode()
         novo[pasta / "ROTEIRO.md"] = rot.encode()
-        entrou_por, fila = [], [pid]   # a cadeia inteira: quem saiu para este entrar, e quem saiu antes dele
-        while fila:
-            alvo = fila.pop()
-            for x in subs:
-                if x["entrou"] == alvo:
-                    entrou_por.append(x)
-                    fila.append(x["saiu"])
-        novo[pasta / "SUBSTITUICOES.txt"] = ("".join(f"{x['saiu']}\t{x['motivo']}\n" for x in entrou_por)).encode()
-        somas = "".join(f"{h(c)}  {p.name}\n" for p, c in sorted(novo.items()) if p.parent == pasta)
-        novo[pasta / "SHA256SUMS"] = somas.encode()
-
+        entrou_por = kc.cadeia(pid, subs)
         if not it.get("sentido") or not it.get("link_pr"):
             pend.append("sentido do resultado e link do pull request (Texto 2)")
-        # código de auditoria: SHA-256 da lista de hashes de tudo o que o leitor recebe no kit (menos nada)
-        codigo = h(somas.encode())
-        aud = str(it.get("auditoria_kit") or "").strip()
-        if not aud:
-            pend.append(f"auditoria cega do kit (montagem.yaml, auditoria_kit; o relatório cita {kid} e o código {codigo})")
-        elif (not re.fullmatch(r"analises/LTS-01/kits-auditoria/[A-Za-z0-9._-]+\.md", aud) or not (cfg.raiz / aud).is_file()):
-            pend.append(f"auditoria_kit precisa ser um arquivo existente em analises/LTS-01/kits-auditoria/: {aud}")
-        else:
-            rel_aud = (cfg.raiz / aud).read_text(encoding="utf-8")
-            bloco_kit = re.search(rf"^## {re.escape(kid)}[ \t]*$(.*?)(?=^## |\Z)", rel_aud, re.M | re.S)
-            corpo_aud = bloco_kit.group(1) if bloco_kit else ""
-            vereditos = [l.strip() for l in corpo_aud.splitlines() if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
-            if not bloco_kit or codigo not in corpo_aud or vereditos != ["VEREDITO: aprovado"]:
-                pend.append(f"o relatório {aud} não tem a seção '## {kid}' com o código {codigo} e 'VEREDITO: aprovado' "
-                            "numa linha única e exata (o kit mudou depois da auditoria, ou ela não aprovou)")
-            elif any(not citado(x["saiu"], corpo_aud) for x in entrou_por):
-                pend.append(f"a seção '## {kid}' não julga a substituição de {', '.join(x['saiu'] for x in entrou_por)}")
-        pronto = not pend
         base = f"analises/LTS-01/kits/{kid}"
         k = {"id": kid, "entrada": "LTS-01", "afirmacao": af,
              "subtitulo": {"pt": f"OEIS {a or pid}", "en": f"OEIS {a or pid}"},
@@ -611,6 +347,13 @@ def gerar(cfg: Cfg) -> dict:
              "etapa2": {"arquivos": [], "texto": {"arquivo": f"{base}/Texto-2-para-colar.txt"}},
              "voto": {"pt": "O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.",
                       "en": "The vote is the verdict of step 1. Steps 1b and 2 only add remarks."}}
+        # código de auditoria: SHA-256 do SHA256SUMS de tudo o que o leitor recebe, inclusive o cartão do site
+        codigo = kc.montar_pasta_kit(novo, pasta, entrou_por, k)
+        p_aud = kc.pendencia_auditoria(cfg.raiz, "analises/LTS-01/kits-auditoria",
+                                       str(it.get("auditoria_kit") or "").strip(), kid, codigo, entrou_por)
+        if p_aud:
+            pend.append(p_aud)
+        pronto = not pend
         if not pronto:
             k["sem_kit"] = True
         kits_site.append(k)
@@ -629,22 +372,8 @@ def gerar(cfg: Cfg) -> dict:
                           + [f"código de auditoria {codigo}", f"prova: {', '.join(pr) or 'nenhuma'}"]))
 
     # afirmações: as sem leitura são refeitas; as com leitura não podem mudar
-    antigas = {a["id"]: a for a in entrada.get("afirmacoes") or []}
-    novas_ids = {af for af, _ in afirmacoes}
-    for aid, a in antigas.items():
-        if a.get("auditorias") and aid not in novas_ids:
-            raise Recusa(f"{aid} tem leitura registrada e deixaria de existir")
-    lista = []
-    for af, a in afirmacoes:
-        velha = antigas.get(af)
-        if velha and velha.get("auditorias"):
-            if (velha["texto"], velha["fidelidade"]) != (a["texto"], a["fidelidade"]):
-                raise Recusa(f"{af} tem leitura registrada: o texto e a fidelidade não podem mudar")
-            lista.append(velha)
-        else:
-            lista.append(a)
-    lista.sort(key=lambda a: int(a["id"][1:]))
-    entrada["afirmacoes"] = lista
+    txt_novo, entrada = kc.trocar_afirmacoes((cfg.raiz / "entries" / "LTS-01.yaml").read_text(encoding="utf-8"),
+                                             entrada, afirmacoes)
 
     # relatório
     md = ["# LTS-01: itens e kits (gerado por kits-ferramentas/gerar_kits.py; não editar à mão)", "",
@@ -658,19 +387,12 @@ def gerar(cfg: Cfg) -> dict:
            f"(posição {s['posicao_nova']} da ordem), como {s['afirmacao_nova']}." for s in subs] or ["- nenhuma"]
     md += ["", "Ids sorteados (amostra, na ordem): " + ", ".join(sorteio["ordem"][:N]) + "."]
     novo[saida / "ITENS.md"] = ("\n".join(md) + "\n").encode()
-    novo[cfg.lts / "substituicoes-registro.json"] = (json.dumps(
-        [{k: x[k] for k in ("saiu", "afirmacao", "motivo", "texto", "entrou", "afirmacao_nova", "posicao_nova")} for x in subs],
-        ensure_ascii=False, indent=1) + "\n").encode()
+    novo[cfg.lts / "substituicoes-registro.json"] = kc.registro_json(subs)
 
     cab = ("# Gerado por analises/LTS-01/kits-ferramentas/gerar_kits.py (workflow lts01-kits.yml); não editar à mão.\n"
            "# O gerar_site.py junta estes kits aos do site/kits.yaml. sem_kit: true = kit em preparação.\n")
     novo[cfg.raiz / "site" / "kits-lts01.yaml"] = (cab + yaml.safe_dump({"kits": kits_site}, allow_unicode=True,
                                                                          sort_keys=False, width=1000)).encode()
-    txt_entrada = (cfg.raiz / "entries" / "LTS-01.yaml").read_text(encoding="utf-8")
-    bloco = yaml.safe_dump({"afirmacoes": entrada["afirmacoes"]}, allow_unicode=True, sort_keys=False, width=110)
-    txt_novo, n = re.subn(r"^afirmacoes:.*?(?=^[^\s#-])", lambda _: bloco, txt_entrada, count=1, flags=re.M | re.S)
-    if n != 1 or yaml.safe_load(txt_novo) != entrada:
-        raise Recusa("não consegui substituir só o bloco afirmacoes de entries/LTS-01.yaml")
     novo[cfg.raiz / "entries" / "LTS-01.yaml"] = txt_novo.encode()
 
     # gravação: a pasta kits/ é refeita do zero (é inteira gerada)

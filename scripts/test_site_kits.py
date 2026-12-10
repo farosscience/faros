@@ -6,6 +6,7 @@ Rodar: python scripts/test_site_kits.py. Trabalha em cópias temporárias; não 
 from __future__ import annotations
 
 import hashlib
+import json
 import html
 import re
 import shutil
@@ -190,8 +191,16 @@ kit["en"] = {**be, "roteiro": para_kit(be["roteiro"]) if be.get("roteiro") else 
              "etapa1b": {"texto": {"arquivo": para_kit("analises/LTS-01/kit-modelo/Texto-1b-para-colar.en.txt")}},
              "etapa2": {**be["etapa2"], "texto": {"arquivo": para_kit(be["etapa2"]["texto"]["arquivo"])}}}
 kit["en"] = {k: v for k, v in kit["en"].items() if v is not None}
-c2["kits"].append(kit)
+# desde 09/12/2026 (noite) kits da LTS-01/PAP-01 só vêm do arquivo gerado (site/kits-lts01.yaml), e o cartão do
+# site (subtítulo, requisito, tempo, voto, aviso) está no kit como CARTAO.json, portanto no código de auditoria
+c_kits = c2["kits"] + [kit]
+(r / "site" / "kits.yaml").write_text(yaml.safe_dump({**c2, "kits": c_kits}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+rr = subprocess.run([sys.executable, str(r / "scripts" / "gerar_site.py"), str(r / "_no_kits_yaml")], capture_output=True, text=True)
+checar(rr.returncode != 0 and "só pode vir do gerador" in rr.stdout + rr.stderr, "kit da LTS-01 posto à mão no site/kits.yaml: recusado")
 (r / "site" / "kits.yaml").write_text(yaml.safe_dump(c2, allow_unicode=True, sort_keys=False), encoding="utf-8")
+(r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [kit]}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+CAMPOS_CARTAO = ("subtitulo", "requisito", "tempo", "voto", "aviso")
+(kd / "CARTAO.json").write_text(json.dumps({c: kit[c] for c in CAMPOS_CARTAO if c in kit}, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
 somas = "".join(f"{hashlib.sha256(q.read_bytes()).hexdigest()}  {q.name}\n" for q in sorted(kd.iterdir()))
 (kd / "SHA256SUMS").write_text(somas)
 s_sem = r / "_sem_auditoria"
@@ -202,11 +211,44 @@ checar(rr.returncode != 0 and "sem auditoria cega" in rr.stdout + rr.stderr, "LT
     "## LTS-01-A1\n" + hashlib.sha256(somas.encode()).hexdigest() + "\nVEREDITO: aprovado\n")
 s3 = gerar(r)
 pag = (s3 / "index.html").read_text(encoding="utf-8") if (s3 / "index.html").exists() else ""
-checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag and "0 de 3 pessoas" in pag,
-       "LTS-01 com kits: lista os itens com juízes e Começar")
+checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag, "LTS-01 com kits: lista os itens com Começar")
 kp = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8") if (s3 / "kit" / "LTS-01-A1").exists() else ""
 checar('id="texto1b"' in kp and kp.index('id="textotudo"') < kp.index('id="texto1b"') < kp.index('id="texto2"'),
        "kit com etapa 1b: ordem Copiar tudo, 1b, 2")
+# o cartão entra no código: mudar o requisito (ou o subtítulo) no YAML gerado depois da auditoria impede o site
+for campo, novo_val in (("requisito", {"pt": "outro texto", "en": "other"}), ("subtitulo", {"pt": "outro", "en": "other"})):
+    (r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [{**kit, campo: novo_val}]}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    rr = subprocess.run([sys.executable, str(r / "scripts" / "gerar_site.py"), str(r / f"_cartao_{campo}")], capture_output=True, text=True)
+    checar(rr.returncode != 0 and "sem auditoria cega" in rr.stdout + rr.stderr, f"cartão: {campo} mudado depois da auditoria → kit não publica")
+(r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [kit]}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+# vazamento da divergência (09/12/2026, noite): com 0, 3 ou 4 leituras, a lista e a página do kit são iguais
+# (fora o total do bloco, que não identifica o item); nunca "até 5, por divergência" nem "x de 3" por item
+def pagina_com_votos(nv):
+    d2 = yaml.safe_load(ent.read_text(encoding="utf-8"))
+    d2["auditorias"] = [{"id": f"AU{i}", "tipo": "leitura_fidelidade", "data": "2026-12-20"} for i in range(1, nv + 1)]
+    return d2
+import importlib.util
+sys.path.insert(0, str(r / "scripts"))
+_sp = importlib.util.spec_from_file_location("gerar_site_copia", r / "scripts" / "gerar_site.py")
+gs = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(gs)
+gs.RAIZ = r
+cfg_t = gs.carregar_cfg()
+k_t = next(k for k in cfg_t["kits"] if k["id"] == "LTS-01-A1")
+vistos = set()
+for nv in (0, 2, 3, 4):
+    kk = {**k_t, "votos": nv, "lista_votos": [], "fams": ["ChatGPT", "Claude", "Gemini"][:min(nv, 3)], "e": {"id": "LTS-01", "titulo": "t", "en": {"titulo": "t"}}, "ordem": 0}
+    for lang in ("pt", "en"):
+        bl = gs.bloco_lts(lang, cfg_t, [kk], "LTS-01")
+        bl_sem_total = re.sub(r'<p class="mut">(Leituras registradas|Readings recorded)[^<]*</p>', "", bl)
+        pk = gs.texto_falta(kk, lang) + gs.texto_familia(kk, lang)
+        vistos.add((lang, bl_sem_total, pk))
+        checar("divergência)" not in bl and "after disagreement)" not in bl and f"{nv} de 3" not in bl and f"{nv} of 3" not in bl,
+               f"LTS-01, {nv} leituras ({lang}): a lista não mostra a contagem do item")
+checar(len(vistos) == 2, "com 0, 2, 3 ou 4 leituras, o item aparece igual na lista e na página (só o total do bloco muda)")
+kp2 = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8")
+checar('class="barra"' not in kp2 and "0 de 3 votos" not in kp2, "página do kit da LTS-01 sem barra de votos")
 
 # 4. Marca e peso: logo e favicon em todas as páginas, nada carregado de fora.
 for h in saida.rglob("*.html"):

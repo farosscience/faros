@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import re
 import shutil
 import unicodedata
@@ -62,14 +63,30 @@ def caminho_seguro(rel: str, onde: str) -> Path:
     return p
 
 
-def auditoria_lts01_ok(k: dict) -> bool:
-    """Kit da LTS-01 com "Começar" só se: todos os arquivos dele estão em analises/LTS-01/kits/<id>/ e batem com o
-    SHA256SUMS da pasta (recalculado aqui); e exatamente uma seção '## <id>' nos relatórios de
-    analises/LTS-01/kits-auditoria/ traz o código do kit (SHA-256 do SHA256SUMS), cita cada id de SUBSTITUICOES.txt
-    e tem uma única linha de veredito, exatamente 'VEREDITO: aprovado' (desde 09/12/2026)."""
+# Estudos de leitura de fidelidade com kits gerados a partir de um sorteio (desde 09/12/2026: LTS-01; PAP-01).
+ESTUDOS_GERADOS = {
+    "LTS-01": {"yaml": "site/kits-lts01.yaml", "kits": "analises/LTS-01/kits", "aud": "analises/LTS-01/kits-auditoria",
+               "id": re.compile(r"LTS-01-A[1-9][0-9]*"), "cfg": "lts01", "pre": "lts"},
+    "PAP-01": {"yaml": "site/kits-pap01.yaml", "kits": "analises/PAP-01/kits", "aud": "analises/PAP-01/kits-auditoria",
+               "id": re.compile(r"PAP-01-A[1-9][0-9]*"), "cfg": "pap01", "pre": "pap"},
+}
+CAMPOS_CARTAO = ("subtitulo", "requisito", "tempo", "voto", "aviso")  # iguais aos de scripts/kits_comum.py
+
+
+def fidelidade_kit(k: dict) -> bool:
+    return k.get("entrada") in ESTUDOS_GERADOS
+
+
+def auditoria_kit_ok(k: dict) -> bool:
+    """Kit gerado (LTS-01, PAP-01) com "Começar" só se: todos os arquivos dele estão em <kits>/<id>/ e batem com o
+    SHA256SUMS da pasta (recalculado aqui); o CARTAO.json da pasta (que está no código) é igual aos textos do
+    cartão no YAML gerado (subtítulo, requisito, tempo, voto, aviso; desde 09/12/2026, noite); e exatamente uma
+    seção '## <id>' nos relatórios de <kits-auditoria>/ traz o código do kit (SHA-256 do SHA256SUMS), cita cada id
+    de SUBSTITUICOES.txt e tem uma única linha de veredito, exatamente 'VEREDITO: aprovado'."""
     kid = k["id"]
-    pasta = RAIZ / "analises" / "LTS-01" / "kits" / kid
-    base = f"analises/LTS-01/kits/{kid}/"
+    est = ESTUDOS_GERADOS[k["entrada"]]
+    pasta = RAIZ / est["kits"] / kid
+    base = f"{est['kits']}/{kid}/"
     usados = [k["roteiro"].split("#")[0], k["etapa1"]["texto"].get("arquivo", ""), k["etapa2"]["texto"].get("arquivo", ""),
               (k.get("etapa1b") or {}).get("texto", {}).get("arquivo", ""), *k["etapa1"]["arquivos"], *k["etapa2"]["arquivos"]]
     en = k.get("en") or {}  # versão em inglês: os arquivos dela também têm de estar no kit auditado
@@ -83,11 +100,14 @@ def auditoria_lts01_ok(k: dict) -> bool:
                        for p in sorted(pasta.iterdir()) if p.is_file() and p.name != "SHA256SUMS")
     if somas.read_text(encoding="utf-8") != esperado or any(Path(u).name not in esperado for u in usados if u):
         return False
+    cartao = pasta / "CARTAO.json"
+    if not cartao.is_file() or json.loads(cartao.read_text(encoding="utf-8")) != {c: k[c] for c in CAMPOS_CARTAO if c in k}:
+        return False
     codigo = hashlib.sha256(somas.read_bytes()).hexdigest()
     subs = [l.split("\t")[0] for l in (pasta / "SUBSTITUICOES.txt").read_text(encoding="utf-8").splitlines() if l] \
         if (pasta / "SUBSTITUICOES.txt").is_file() else []
     secoes = []
-    for rel in sorted((RAIZ / "analises" / "LTS-01" / "kits-auditoria").glob("*.md")):
+    for rel in sorted((RAIZ / est["aud"]).glob("*.md")):
         secoes += re.findall(rf"^## {re.escape(kid)}[ \t]*$(.*?)(?=^## |\Z)", rel.read_text(encoding="utf-8"), re.M | re.S)
     if len(secoes) != 1:
         return False
@@ -95,6 +115,9 @@ def auditoria_lts01_ok(k: dict) -> bool:
     vered = [l.strip() for l in sec.splitlines() if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
     cita = lambda i: re.search(rf"(?<![A-Za-z0-9_.-]){re.escape(i)}(?![A-Za-z0-9_])", sec) is not None
     return codigo in sec and vered == ["VEREDITO: aprovado"] and all(cita(i) for i in subs)
+
+
+auditoria_lts01_ok = auditoria_kit_ok  # nome antigo
 
 
 def checar_cfg(cfg: dict) -> None:
@@ -111,8 +134,8 @@ def checar_cfg(cfg: dict) -> None:
             raise SystemExit(f"kits.yaml: id de kit inválido: {k.get('id')!r}")
         if k.get("sem_kit"):
             continue
-        if k.get("entrada") == "LTS-01" and not auditoria_lts01_ok(k):
-            raise SystemExit(f"{k['id']}: kit da LTS-01 sem auditoria cega aprovada do conteúdo atual (kits-auditoria/)")
+        if fidelidade_kit(k) and not auditoria_kit_ok(k):
+            raise SystemExit(f"{k['id']}: kit da {k['entrada']} sem auditoria cega aprovada do conteúdo atual (kits-auditoria/)")
         for etapa in ("etapa1", "etapa2"):
             for a in k[etapa]["arquivos"]:
                 caminho_seguro(a, f"{k['id']}/{etapa}")
@@ -667,6 +690,33 @@ document.getElementById('etapa2').hidden=false;btn.hidden=true}).catch(function(
 """
 
 
+# Estudos de fidelidade gerados (09/12/2026, noite): sem contagem por item; destaque da PAP-01.
+T["pt"].update({
+    "fid_total": "Leituras registradas até agora nestes {i} itens abertos: {n}. Cada item precisa de 3 pessoas que concordem (até 5, se elas discordarem). Por item, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
+    "fid_falta": "Cada item precisa de 3 votos cegos iguais; se houver divergência, são precisos mais 2. Por item, o site não mostra quantos votos já há, para não influenciar quem vai ler.",
+    "familia_fid": "Qualquer um dos três assistentes vale. Modelos parecidos tendem a errar juntos, por isso é bom que leitores diferentes usem assistentes diferentes.",
+    "pap_rot": "PAP-01: o teorema provado é o teorema clássico?",
+    "pap_antes": "O PaperLib, uma biblioteca de matemática em Lean escrita por IA (google-deepmind/formal-papers), marca milhares de teoremas como formalizações exatas de resultados clássicos. A pergunta do Faros: o enunciado provado diz mesmo o que o teorema clássico diz? Em 12/12 sorteamos 10 desses teoremas, e cada um precisa de 3 pessoas que confiram com a própria IA.",
+    "pap_antes_simples": "Ninguém refaz a prova: a sua IA compara o enunciado em Lean com o enunciado clássico, transcrito da obra original. Um enunciado diferente não quer dizer que o Lean esteja errado; quer dizer que o nome promete outra coisa. Os kits são em inglês e saem depois do sorteio.",
+    "pap_antes_mut": "“Estes”: os 7.345 teoremas públicos do PaperLib (commit 91adefe) que as anotações do próprio PaperLib dão como exactMatch de um resultado publicado antes de 1980 e que têm a palavra “theorem” no título; a lista sai só de metadados do catálogo de JosiahPark/paper-lib-entire-catalog (commit 34060a3). O sorteio usa um número público (drand) que ninguém conhece antes de 12/12/2026, 15h UTC (12h em Brasília).",
+    "pap_sorteado": "Os 10 teoremas foram sorteados. Os kits (em inglês) estão sendo preparados e conferidos às cegas e aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 pessoas.",
+    "pap_lista": "Os 10 teoremas sorteados. Em cada um, a sua IA confere se o enunciado em Lean diz o mesmo que o teorema clássico. Os textos dos kits são em inglês (é o texto votado).",
+    "pap_tec": "Termos técnicos da PAP-01",
+})
+T["en"].update({
+    "fid_total": "Readings recorded so far on these {i} open items: {n}. Each item needs 3 people who agree (up to 5 if they disagree). Per item, the site does not show how many people have read it, so as not to influence the next reader.",
+    "fid_falta": "Each item needs 3 matching blind votes; if they disagree, 2 more are needed. Per item, the site does not show how many votes there are, so as not to influence the next reader.",
+    "familia_fid": "Any of the three assistants counts. Similar models tend to make the same mistakes, so it helps when different readers use different assistants.",
+    "pap_rot": "PAP-01: is the proved theorem the classical theorem?",
+    "pap_antes": "PaperLib, a Lean maths library written by AI (google-deepmind/formal-papers), marks thousands of theorems as exact formalisations of classical results. The Faros question: does the proved statement really say what the classical theorem says? On 12 Dec we draw 10 of these theorems, and each needs 3 people to check it with their own AI.",
+    "pap_antes_simples": "Nobody redoes the proof: your AI compares the Lean statement with the classical statement, transcribed from the original work. A different statement does not mean the Lean is wrong; it means the name promises something else. The kits are in English and come out after the draw.",
+    "pap_antes_mut": "“These”: the 7,345 public PaperLib theorems (commit 91adefe) that PaperLib's own annotations mark as an exactMatch of a result published before 1980 and that have the word “theorem” in their title; the list comes only from metadata of the JosiahPark/paper-lib-entire-catalog catalogue (commit 34060a3). The draw uses a public number (drand) that nobody knows before 12 Dec 2026, 15:00 UTC.",
+    "pap_sorteado": "The 10 theorems have been drawn. The kits (in English) are being prepared and blind-checked and will appear here once ready. Each will need 3 people.",
+    "pap_lista": "The 10 theorems drawn. For each, your AI checks whether the Lean statement says the same as the classical theorem.",
+    "pap_tec": "PAP-01 technical terms",
+})
+
+
 def pagina(lang: str, prof: int, titulo: str, corpo: str, alt: str, github: bool = True) -> str:
     """prof = quantos níveis abaixo da raiz da língua; alt = caminho da mesma página na outra língua."""
     t = T[lang]
@@ -716,6 +766,8 @@ def nome_kit(k: dict, lang: str) -> str:
 
 def texto_familia(k: dict, lang: str) -> str:
     t = T[lang]
+    if fidelidade_kit(k):  # dizer quais famílias já votaram revelaria quantas leituras o item tem
+        return t["familia_fid"]
     if not k["fams"]:
         return t["familia_nenhuma"]
     outras = [f for f in ("ChatGPT", "Gemini", "Claude") if f not in k["fams"]]
@@ -726,6 +778,8 @@ def texto_familia(k: dict, lang: str) -> str:
 
 def texto_falta(k: dict, lang: str) -> str:
     t = T[lang]
+    if fidelidade_kit(k):  # sem contagem: não revelar divergência a quem vai ler (09/12/2026, noite)
+        return t["fid_falta"]
     falta = max(QUORUM - k["votos"], 1)
     return (t["falta"] if falta == 1 else t["faltam"]).format(k=falta, q=QUORUM)
 
@@ -786,33 +840,38 @@ def cartao_kit(k, lang, sec=True, rotulo="", falta=True):
                 f'<a class="btn{" sec" if sec else ""}" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>')
 
 
-def estado_lts(cfg: dict, kits_lts: list) -> str:
+def estado_lts(cfg: dict, kits_lts: list, chave: str = "lts01") -> str:
     """antes (sorteio não publicado), sorteado (sorteio publicado, kits ainda não) ou lista."""
     if kits_lts:
         return "lista"
-    arq = (cfg.get("lts01") or {}).get("sorteio", "")
+    arq = (cfg.get(chave) or {}).get("sorteio", "")
     return "sorteado" if arq and (RAIZ / arq).is_file() else "antes"
 
 
-def bloco_lts(lang, cfg, kits_lts):
+def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
+    """Destaque de um estudo de fidelidade (LTS-01, PAP-01). Desde 09/12/2026 (noite) a lista NÃO mostra quantas
+    pessoas já leram cada item: um item aberto com 3 leituras ou mais só pode estar em divergência, e o 4º leitor
+    saberia disso antes da etapa 1. Mostra só o total de leituras nos itens abertos (que não identifica o item)."""
     t = T[lang]
-    c = cfg.get("lts01") or {}
-    est = estado_lts(cfg, kits_lts)
-    h = f'<section class="card destaque lts" aria-labelledby="lts"><p class="rot" id="lts">{t["lts_rot"]}</p>'
-    if est == "antes":
-        h += f'<p class="lead">{t["lts_antes"]}</p><p class="mut">{t["lts_antes_simples"]}</p>'
-    elif est == "sorteado":
-        h += f'<p class="lead">{t["lts_sorteado"]}</p>'
+    est = ESTUDOS_GERADOS[ent]
+    pre = est["pre"]
+    c = cfg.get(est["cfg"]) or {}
+    estado = estado_lts(cfg, kits_lts, est["cfg"])
+    h = f'<section class="card destaque {pre}" aria-labelledby="{pre}"><p class="rot" id="{pre}">{t[pre + "_rot"]}</p>'
+    if estado == "antes":
+        h += f'<p class="lead">{t[pre + "_antes"]}</p><p class="mut">{t[pre + "_antes_simples"]}</p>'
+    elif estado == "sorteado":
+        h += f'<p class="lead">{t[pre + "_sorteado"]}</p>'
     else:
-        h += f'<p class="lead">{t["lts_lista"]}</p><div class="grade">'
+        total = sum(k["votos"] for k in kits_lts)
+        h += (f'<p class="lead">{t[pre + "_lista"]}</p>'
+              f'<p class="mut">{t["fid_total"].format(n=total, i=len(kits_lts))}</p><div class="grade">')
         for k in kits_lts:
             h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
-                  f'<div class="prog">{(t["lts_juizes"] if k["votos"] <= 3 else t["lts_juizes_mais"]).format(n=k["votos"])}</div>'
-                  f'<div class="barra" role="img" aria-label="{k["votos"]}/3"><span style="width:{min(100, int(100 * k["votos"] / 3))}%"></span></div>'
                   + (f'<p class="mut">{t["lts_prep"]}</p></div>' if k.get("sem_kit")
                      else f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>'))
         h += '</div>'
-    h += f'<details><summary>{t["lts_tec"]}</summary>' + (f'<p class="mut">{t["lts_antes_mut"]}</p>' if est == "antes" else '')
+    h += f'<details><summary>{t[pre + "_tec"]}</summary>' + (f'<p class="mut">{t[pre + "_antes_mut"]}</p>' if estado == "antes" else '')
     if c.get("prereg"):
         h += f'<p class="mut"><a href="{REPO}/blob/main/{E(c["prereg"])}">{t["lts_prereg"]}</a></p>'
     return h + '</details></section>'
@@ -861,9 +920,9 @@ def texto_movimento(lang, kits, entradas):
 
 def pag_inicio(lang, kits, entradas, cfg):
     t = T[lang]
-    lts_id = (cfg.get("lts01") or {}).get("entrada", "LTS-01")
-    kits_lts = sorted((k for k in kits if k["entrada"] == lts_id), key=lambda k: int(k["afirmacao"][1:]))
-    resto = [k for k in kits if k["entrada"] != lts_id]
+    por_est = {ent: sorted((k for k in kits if k["entrada"] == ent), key=lambda k: int(k["afirmacao"][1:]))
+               for ent in ESTUDOS_GERADOS}
+    resto = [k for k in kits if not fidelidade_kit(k)]
     leitura = [k for k in resto if k.get("colar_tudo") and not k.get("sem_kit")]
     avanc = [k for k in resto if k.get("avancado")]
     outros = [k for k in resto if k not in leitura and k not in avanc]
@@ -871,7 +930,9 @@ def pag_inicio(lang, kits, entradas, cfg):
     corpo += (f'<section class="um" aria-labelledby="um"><h1 id="um">{t["um_min"]}</h1>'
               f'<p>{E(t["um_min_o_que"])}</p><p class="lead">{E(t["um_min_txt"])}</p><p class="mut">{E(t["um_min_piloto"])}</p></section>')
     corpo += bloco_participar(lang, cfg, leitura)
-    corpo += bloco_lts(lang, cfg, kits_lts)
+    corpo += bloco_lts(lang, cfg, por_est["LTS-01"], "LTS-01")
+    if cfg.get("pap01"):
+        corpo += bloco_lts(lang, cfg, por_est["PAP-01"], "PAP-01")
     if leitura:
         corpo += f'<h2>{t["sem_baixar"]}</h2><p>{t["sem_baixar_txt"]}</p>'
         if t["textos_pt"] and any(not tem_en(k) for k in leitura):
@@ -929,7 +990,7 @@ def pag_kit(lang, k, cfg):
     t = T[lang]
     e = k["e"]
     corpo = (f'<p class="rot">{t["rotulo_avancada"]}</p>' if k.get("avancado") else '')
-    corpo += f'<h1>{E(nome_kit(k, lang))}</h1>{barra(k, lang)}'
+    corpo += f'<h1>{E(nome_kit(k, lang))}</h1>' + ("" if fidelidade_kit(k) else barra(k, lang))
     corpo += f'<p><b>{t["tempo"]}:</b> {E(k["tempo"][lang])}.</p><p>{requisito(k, lang)}</p>'
     if t["textos_pt"]:
         corpo += f'<p class="mut">{t["textos_en"] if tem_en(k) else t["textos_pt"]}</p>'
@@ -995,19 +1056,25 @@ def pag_auditores(lang, entradas):
 
 # ---------------------------------------------------------------- saída
 
-KITS_LTS01 = re.compile(r"LTS-01-A[1-9][0-9]*")
+KITS_LTS01 = ESTUDOS_GERADOS["LTS-01"]["id"]
 
 
 def carregar_cfg() -> dict:
-    """site/kits.yaml + os kits da LTS-01 gerados por analises/LTS-01/kits-ferramentas/gerar_kits.py
-    (site/kits-lts01.yaml, se existir; desde 09/12/2026). Do arquivo gerado só entram kits LTS-01-A<n>."""
+    """site/kits.yaml + os kits gerados pelos geradores dos estudos de fidelidade (site/kits-lts01.yaml desde
+    09/12/2026; site/kits-pap01.yaml desde 09/12/2026, noite). De cada arquivo gerado só entram kits do estudo dele;
+    e o site/kits.yaml não pode trazer kit desses estudos (só o gerador os cria)."""
     cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
-    gerado = RAIZ / "site" / "kits-lts01.yaml"
-    if gerado.is_file():
+    for k in cfg["kits"]:
+        if fidelidade_kit(k):
+            raise SystemExit(f"site/kits.yaml: kit {k.get('id')!r} da {k['entrada']} só pode vir do gerador")
+    for ent, est in ESTUDOS_GERADOS.items():
+        gerado = RAIZ / est["yaml"]
+        if not gerado.is_file():
+            continue
         extra = (yaml.safe_load(gerado.read_text(encoding="utf-8")) or {}).get("kits") or []
         for k in extra:
-            if not KITS_LTS01.fullmatch(str(k.get("id", ""))) or k.get("entrada") != "LTS-01":
-                raise SystemExit(f"site/kits-lts01.yaml: kit fora da LTS-01: {k.get('id')!r}")
+            if not est["id"].fullmatch(str(k.get("id", ""))) or k.get("entrada") != ent:
+                raise SystemExit(f"{est['yaml']}: kit fora da {ent}: {k.get('id')!r}")
         cfg["kits"] = list(cfg["kits"]) + extra
     return cfg
 

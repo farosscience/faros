@@ -8,6 +8,7 @@ on:
     paths:
       - "analises/LTS-01/**"
       - "scripts/gerar_site.py"
+      - "scripts/kits_comum.py"
       - "scripts/validate.py"
       - "site/**"
       - "entries/LTS-01.yaml"

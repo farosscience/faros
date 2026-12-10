@@ -103,7 +103,7 @@ auditoria (a linha, a data, o Texto 2, os pontos de outra leitura) muda o códig
 2. Conferir o arquivo (LEIA-ME de `sorteio-ferramentas/`, "Conferência depois do sorteio").
 3. Actions → "LTS-01 kits (gerador)" → Run workflow (main), ou
    `gh workflow run lts01-kits.yml -R farosscience/faros --ref main`. Resultado: o site mostra os 10 itens com
-   "0 de 3 pessoas" e "kit em preparação"; `analises/LTS-01/kits/ITENS.md` diz o que falta em cada um.
+   "kit em preparação" (sem contagem de leituras por item, para não revelar divergência); `analises/LTS-01/kits/ITENS.md` diz o que falta em cada um.
 4. Numa conversa nova com Claude: preencher `montagem.yaml` (linha e data de corte de cada item; descartes só
    pelas falhas objetivas), rodar o gerador, fazer a auditoria cega de cada kit (identificação da conjectura,
    substituições, etapa 1 sem vazamento, atribuição do `.lean`, texto do "Copiar tudo"), anotar `auditoria_kit`
@@ -116,6 +116,6 @@ sorteio, com `sorteio.txt` trocado (com e sem SHA256SUMS refeito), com a assinat
 outro `sorteio_drand.py`, fora da main e com arquivo a mais; os itens ativos e as substituições automáticas;
 descarte à mão de item ativo (entra o 13º como A13); recusa de descarte de item da reserva, com motivo que não é
 falha objetiva, sem justificativa, de item com leitura, de campo para escolher itens e de mudança em afirmação
-com leitura; reserva além do 50º; idempotência; o site (destaque com os 10 itens e "x de 3 pessoas", kits em
+com leitura; reserva além do 50º; idempotência; o site (destaque com os 10 itens, sem contagem por item, kits em
 preparação sem "Começar"); e, para cada kit, que o "Copiar tudo" tem o RECIBO e o `.lean` com atribuição e
 nenhuma das marcas da etapa 2, que a página do kit também não, e que elas estão no `texto2.txt`.
