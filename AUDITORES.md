@@ -37,3 +37,7 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
 - RAM-11 AU5 \(A2; Claude Opus 5.5 \(modo Médio\); veredito\: com\_ressalvas; voto válido\)
 - TETO-01 AU2 \(A5; Claude Opus 5.5 \(modo Médio\); veredito\: confirma; não vota\)
+
+## Victoria Sciorili
+
+- TETO-01 AU6 \(A5; Claude Sonnet 5.5 \(declarado na conversa como 'sonnet 5.5 alto'; o agente se diz Claude Sonnet 5.5, modo não informado\); veredito\: confirma; voto válido\)

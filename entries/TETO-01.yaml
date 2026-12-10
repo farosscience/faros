@@ -25,6 +25,10 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   d4ada26, com compilação verde no mesmo commit (execução 47906672986). Em 09/12/2026 a A5 recebeu
   a segunda leitura cega (AU4, confirma) e continua em V1, com 2 de 3 votos. Em 10/12/2026 a A6
   recebeu a primeira leitura cega (AU5, versão em inglês do kit, confirma) e subiu a V1.
+  Em 10/12/2026 a A5 recebeu a terceira leitura cega (AU6, Claude Sonnet 5.5, confirma) e,
+  com 3 de 3 votos cegos que confirmam, passou a V2 e a confirmada (primeira V2 do Faros).
+  A pergunta continua aberta, porque a A5 é só a parte formal da A1, e o critério de resolução da
+  pergunta não está cumprido por inteiro.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -235,13 +239,29 @@ afirmacoes:
     09/12/2026: a AU4 (ManoGe, GPT, conta própria, a conta não tinha conversado sobre o Faros)
     é a segunda leitura cega: confirma, com as mesmas ressalvas de redação (rótulo "modelo da
     independência"; comentários do .lean). Com 2 de 3 votos cegos, todos confirmando, a A5
-    continua em V1: V2 exige quórum (3 de 3, ou 4 de 5). Falta 1 leitura cega.'
-  nivel: V1
-  estado: registrada
+    continua em V1: V2 exige quórum (3 de 3, ou 4 de 5). Falta 1 leitura cega. Nota de
+    10/12/2026: a AU6 (Victoria Sciorili, Claude Sonnet 5.5, conta própria que não tinha
+    conversado sobre o Faros; recibo conferido, AUDITAR, item 8) é a terceira leitura cega:
+    confirma na etapa 1, mantido na etapa 2. Com AU3, AU4 e AU6, todas cegas, todas
+    confirmando, sobre o mesmo texto_votado (01796c9), o quórum de 3 de 3 está cumprido
+    (PROTOCOLO, "Regras de decisão" e "Afirmações provadas em Lean": V2 com quórum normal,
+    votos de leitura valem). Em 10/12/2026 a A5 passa de V1 a V2 e de registrada a
+    confirmada. Duas famílias de modelos (GPT nas AU3 e AU4, Claude na AU6); as três
+    pessoas conhecem o autor (piloto, declarado). A V3 (quórum mais enunciado_formal) não foi
+    pedida e não é aplicada aqui. Antes da AU6, a mesma pessoa passou pelo kit da A5 no Gemini
+    numa conta institucional, com link que não abre fora da instituição: entrega sem link
+    verificável, não vota nem entra como auditoria (AUDITAR, item 3; ver a AU6 e
+    analises/TETO-01/AU6/CONFERENCIA.md). Ressalvas da AU6 iguais em substância às da AU3 e
+    da AU4 (comentários do .lean; "modelo da independência" como interpretação), mais duas
+    sobre o cabeçalho do .lean ("sai trocando e por e/Δ (ver lema_central_Δ)", que não é
+    o enunciado de lema_central_Δ) e o nome forma_geral (geral só na medida do erro).'
+  nivel: V2
+  estado: confirmada
   auditorias:
   - AU2
   - AU3
   - AU4
+  - AU6
   enunciado_formal: https://github.com/farosscience/faros/blob/d4ada2644e3bc1ba917a35badb3447d00bc4908a/analises/TETO-01/lean/Faros/Teto01.lean
 - id: A6
   texto: 'Para Δ > 0, n inteiro, β real e σ > 0, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e
@@ -536,6 +556,86 @@ auditorias:
     autor = yes; autoriza nome e link. Primeiro voto válido da A6. Sem transcrição (a
     autorização cobre nome e link); nota de conferência em analises/TETO-01/AU5/.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU5
+- id: AU6
+  data: '2026-12-10'
+  texto_votado: 01796c9
+  protocolo: faros-v0.1
+  cega: true
+  operada_pelo_autor: false
+  tipo: leitura_formal
+  auditor: Victoria Sciorili (conhece o autor; nome publicado com autorização)
+  agente:
+    modelo: Claude Sonnet 5.5 (declarado na conversa como 'sonnet 5.5 alto'; o agente se diz Claude Sonnet 5.5, modo não informado)
+    provedor: Anthropic
+    declarado: true
+  veredito: confirma
+  resumo: 'Recibo conferido (AUDITAR, item 8). Kit da A5 em português
+    (analises/TETO-01/kit-auditoria-A5, texto_votado 01796c9; Texto 1, .lean, arquivo da A5 e
+    Texto 2 com os mesmos blobs em 01796c9 e na main de 10/12/2026), etapa 1 colada com
+    "Copiar tudo" do site. Etapa 1, veredito confirma: forma_geral_Δ_faixa, com a definição de
+    unifΔFaixa, enuncia a A5 inteira trecho a trecho (Δ > 0, n inteiro, [SFinite μ], uniforme
+    normalizada em [nΔ, nΔ+Δ), grade alinhada em 0, medida produto, acerto por ⌊(x+e)/Δ⌋ =
+    ⌊x/Δ⌋, valor ∫⁻ ofReal(max 0 (1 − |e|/Δ)) dμ); os outros três teoremas são casos
+    particulares (n = 0, Δ = 1, ou os dois); a A5 fala em medida, e a massa do produto é μ(ℝ).
+    Etapa 2: manteve o veredito; lista do que fica fora certa no essencial (a massa 1 do
+    produto não está enunciada, embora siga), podendo nomear a leitura de x, e e x + e como
+    escolha de modelagem, a posição uniforme como suposição e a faixa aleatória (a A5 diz
+    faixa fixa). Ressalvas, sobre os comentários e não sobre a A5: "probabilidade", "E[…]" e
+    "independentes" nos comentários onde o enunciado só garante uma medida; o cabeçalho diz que
+    Δ "sai trocando e por e/Δ (ver lema_central_Δ)", mas lema_central_Δ dá a medida max 0 (Δ −
+    |e|); o comentário de lema_central_Δ cita a divisão por Δ, que só prob_acertoΔ enuncia; o
+    nome forma_geral é geral só na medida do erro; "modelo da independência" é interpretação.
+    Conferência do link em 10/12/2026, no navegador do app, pelo texto da página e pelo JSON
+    público do snapshot (itens 2, 6 e 8): conversa fora de Projeto (project_uuid nulo),
+    atualizada (up_to_date), seis mensagens, em fila única, na ordem. Primeira mensagem
+    (19:28:04 UTC): texto vazio e um anexo (file_count 1), mostrado só como "Arquivos ocultos
+    ao compartilhar"; nenhuma palavra visível; nenhuma outra mensagem tem anexo. Que o anexo
+    seja só o colado, o link não prova: vale o recibo, com a limitação abaixo. Primeira
+    resposta (19:29:20 UTC) começa com o bloco RECIBO, antes da linha VEREDITO: código do kit
+    FAROS-TETO-01-A5-686f6948, código de fim e69d6b, 366 linhas e as 3 linhas seguintes às
+    âncoras, todos iguais aos de scripts/gerar_site.py --recibo TETO-01-A5; a resposta segue o
+    formato do Texto 1 (os 11 campos, na ordem). Segunda mensagem (19:29:27 UTC) = texto2.txt do
+    site (Texto 2 do kit mais as perguntas do fim, versão de 09/12/2026), idêntico ao gerado
+    localmente desconsiderando formatação e espaços (SHA-256 do texto só com letras e dígitos,
+    NFC: 251e4439…3c9a nos dois, o mesmo da AU4); veredito da etapa 1 dado antes dele. A página
+    não mostra o modelo nem o modo. Limitação do item 8: o recibo não lê o Texto 1 nem o arquivo
+    da afirmação; uma alteração deles que mantenha o aviso e o fim não seria detectada.
+    Declarações na conversa (item 6), palavras dela: 1 = "sonnet 5.5 alto"; 2 = "sim"; 3 =
+    "sim"; 4 = "nao"; 5 = "nao"; 6 = "nao se aplica"; 7 = "Victoria Sciorili"; 8 = "sim"; o
+    bloco DECLARAÇÕES do assistente repete isso. Perguntas 5 e 6: Não + Não se aplica → cega
+    (item 5); o nome não tinha auditoria registrada antes desta. Fato informado pelo autor, que
+    acompanhou (não verificável pelo link): na manhã de 10/12/2026, antes desta conversa, a
+    mesma pessoa passou pelo kit da A5 inteiro (etapas 1 e 2) no Gemini, numa conta
+    institucional (rótulo do modelo na tela: "Hydrogen Alto"), com RECIBO correto e veredito
+    confirma; o link dessa conversa não abre fora da instituição ("O link não existe", testado
+    pelo autor sem login e em janela anônima). Por isso aquela entrega não conta e não entra
+    como auditoria nem na lista de auditores (item 3); o próprio item 3 prevê refazer numa
+    conversa nova, que é esta. Também informado pelo autor: antes desta segunda tentativa, ele
+    e o assistente que coordena o Faros decidiram que ela valeria qualquer que fosse o
+    veredito, e que a primeira seria anotada como entrega sem link verificável, com o veredito
+    anotado; essa decisão não foi publicada antes (o repositório não prova a ordem). A resposta
+    literal "nao" na pergunta 4 contradiz esse fato; a leitura provável é que ela não contou a
+    primeira tentativa, que não valeu, como auditoria. Não se perguntou à pessoa: o registro já
+    parte do fato do autor, a leitura mais restritiva, e a pergunta 4 não muda o voto (a regra
+    de ordem RAM-06/RAM-11 não se aplica à A5; a primeira passagem não vota, então ela vota uma
+    vez só na A5). A passagem anterior pelo kit, inclusive pela etapa 2, foi da pessoa, não
+    desta conta de Claude: o agente rodou sem contexto (PROTOCOLO, "cega", condição 1) e deu o
+    veredito antes do Texto 2 (condição 2); o recibo mostra que o colado chegou como o site o
+    entrega, ao menos no aviso, no fim e nas âncoras. Tensão declarada: em "Traduções" o
+    PROTOCOLO diz que a segunda leitura do mesmo leitor "não é cega"; a letra trata de outra
+    língua, e o item 3 trata exatamente de refazer numa conversa nova; o voto é registrado pelo
+    item 3. Tudo sobre a primeira passagem e a decisão prévia depende só da palavra do autor,
+    parte interessada e única testemunha. Respostas do autor em 10/12/2026, ~19h08, por
+    escrito: "nao tinha nada no historico dela do faros, eu contei sobre ele literalmente hoje";
+    na primeira passagem ajudou só no procedimento (onde clicar) e pegou o link no fim; não disse
+    se esteve presente na segunda. Não se perguntou de novo à pessoa (decisão do autor: a
+    declaração 5 dela cobre isso). Decisão do autor: registrar pelo item 3, com a tensão
+    declarada, porque a primeira passagem não votou, quem vota é a IA da conta dela sem contexto
+    e com a conversa inteira no link, e as duas passagens deram confirma. Auditor cego do
+    registro: aprovado com ressalvas, sem bloqueantes. Terceiro voto válido da A5: com AU3 e AU4,
+    3 de 3 que confirmam, quórum; a A5 passa a V2. Sem transcrição (a autorização cobre nome e
+    link); nota de conferência em analises/TETO-01/AU6/.'
+  relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU6
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0

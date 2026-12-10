@@ -52,6 +52,16 @@ def copia() -> Path:
 cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
 perguntas = (RAIZ / "site" / "perguntas-finais.txt").read_text(encoding="utf-8").strip()
 saida = gerar(copia())
+# Kit cuja afirmação já foi decidida pelo quórum sai do site (filtro em gerar_site.py, pela decisão dos votos;
+# aqui a conferência é pelo campo estado, que o validate.py exige coerente com o quórum). Desde 10/12/2026 a A5 da
+# TETO-01 está confirmada (V2): o kit TETO-01-A5 não tem mais página; os testes de página valem para os publicados.
+publicados = {d.name for d in (saida / "kit").iterdir()}
+_est = {(e["id"], a["id"]): a["estado"] for e in (yaml.safe_load(f.read_text(encoding="utf-8"))
+        for f in (RAIZ / "entries").glob("*.yaml")) for a in e.get("afirmacoes") or []}
+for k in cfg["kits"]:
+    decidido = _est.get((k["entrada"], k["afirmacao"])) in ("confirmada", "refutada", "contestada")
+    if not k.get("sem_kit") and not k["id"].startswith(("LTS-01-", "PAP-01-")):
+        checar((k["id"] in publicados) != decidido, f"{k['id']}: publicado se e só se a afirmação não está decidida")
 
 # 1. "Copiar tudo": Texto 1 inteiro, arquivos inteiros, nada da etapa 1b nem da 2, nada das perguntas.
 leitura = [k for k in cfg["kits"] if k.get("colar_tudo")]
@@ -96,6 +106,8 @@ for k in leitura:
     checar(not any(x.strip().startswith(("--", "/-", "#", "theorem ", "lemma ", "def ")) or y.strip().startswith(("--", "/-", "#"))
                    for _, x, _, y in r["pares"]), f"{k['id']}: âncoras sem comentários, #print nem cabeçalhos")
     for lang, pre in (("pt", ""), ("en", "en/")):
+        if k["id"] not in publicados:
+            break
         pag = (saida / pre / "kit" / k["id"] / "index.html").read_text(encoding="utf-8")
         m = re.search(r'<textarea id="textotudo"[^>]*>(.*?)</textarea>', pag, re.S)
         checar(bool(m) and html.unescape(m.group(1)) == g.texto_tudo(k, lang), f"{k['id']} ({lang}): a página copia exatamente esse texto")
@@ -118,22 +130,24 @@ for k in leitura:
         fora = te.replace((RAIZ / lean).read_text(encoding="utf-8").rstrip("\n"), "")
         checar(not re.search(r"\b(não|você|afirmação|etapa|INÍCIO|RECIBO|anexei|colei)\b", fora),
                f"{k['id']} (en): nada em português no Copiar tudo fora do .lean")
-        t2e = (saida / "arquivos" / k["id"] / "en" / "texto2.txt").read_text(encoding="utf-8")
-        checar(t2e.startswith(g.ler_texto(ke["etapa2"]["texto"])) and "DECLARATIONS:" in t2e and "DECLARAÇÕES" not in t2e,
-               f"{k['id']} (en): texto2 en com as perguntas finais em inglês")
+        if k["id"] in publicados:
+            t2e = (saida / "arquivos" / k["id"] / "en" / "texto2.txt").read_text(encoding="utf-8")
+            checar(t2e.startswith(g.ler_texto(ke["etapa2"]["texto"])) and "DECLARATIONS:" in t2e and "DECLARAÇÕES" not in t2e,
+                   f"{k['id']} (en): texto2 en com as perguntas finais em inglês")
         trad = (RAIZ / Path(ke["roteiro"]).parent / "TRADUCAO.md").read_text(encoding="utf-8")
         orig = list(k["etapa1"]["arquivos"]) + [k["etapa1"]["texto"]["arquivo"], k["etapa2"]["texto"]["arquivo"]]
         trs = list(ke["etapa1"]["arquivos"]) + [ke["etapa1"]["texto"]["arquivo"], ke["etapa2"]["texto"]["arquivo"]]
         for a in sorted(set(orig + trs)) + ["site/perguntas-finais.txt", "site/perguntas-finais.en.txt"]:
             hx = hashlib.sha256((RAIZ / a).read_bytes()).hexdigest()
             checar(f"{hx}  {a}" in trad, f"{k['id']} (en): TRADUCAO.md traz o SHA-256 atual de {a}")
-        checar(not any(ln in html.unescape(pag) for ln in linhas_longas(t2)), f"{k['id']} ({lang}): Texto 2 fora do HTML")
-        checar("chatgpt.com/?q" not in pag and "claude.ai/new?q" not in pag,
-               f"{k['id']} ({lang}): sem botão de conversa preenchida (não confiável no teste de 08/12)")
+        if k["id"] in publicados:
+            checar(not any(ln in html.unescape(pag) for ln in linhas_longas(t2)), f"{k['id']} ({lang}): Texto 2 fora do HTML")
+            checar("chatgpt.com/?q" not in pag and "claude.ai/new?q" not in pag,
+                   f"{k['id']} ({lang}): sem botão de conversa preenchida (não confiável no teste de 08/12)")
 
 # 2. Perguntas finais: no fim do texto da etapa 2 de todo kit, depois do texto original (e do formato do voto).
 for k in cfg["kits"]:
-    if k.get("sem_kit"):
+    if k.get("sem_kit") or k["id"] not in publicados:
         continue
     t2 = g.ler_texto(k["etapa2"]["texto"])
     arq = (saida / "arquivos" / k["id"] / "texto2.txt").read_text(encoding="utf-8")
@@ -149,10 +163,12 @@ checar(inicio.index("Faros em 1 minuto") < inicio.index("Em 14/12") < inicio.ind
        "ordem: 1 minuto, LTS-01, kits")
 checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index("Em 14/12"),
        "ordem: 1 minuto, Como participar, LTS-01")
-checar('<a class="btn grande" href="kit/TETO-01-A5/index.html">Começar</a>' in inicio, "Começar leva ao kit da A5")
+# "Começar": o kit do kits.yaml (participar) se publicado; senão o primeiro kit de leitura publicado
+kpart = cfg["participar"] if cfg["participar"] in publicados else next(k["id"] for k in leitura if k["id"] in publicados)
+checar(f'<a class="btn grande" href="kit/{kpart}/index.html">Começar</a>' in inicio, f"Começar leva ao kit {kpart}")
 checar('<details class="dentro"><summary>Como funciona por dentro</summary>' in inicio and "<details open" not in inicio,
        "regras recolhidas num bloco fechado")
-kp5 = (saida / "kit" / "TETO-01-A5" / "index.html").read_text(encoding="utf-8")
+kp5 = (saida / "kit" / kpart / "index.html").read_text(encoding="utf-8")
 checar(kp5.index("Antes de começar") < kp5.index('<details class="dentro">') < kp5.index("Para o voto contar como cego")
        < kp5.index('id="textotudo"'), "kit de leitura: essencial visível, regras completas recolhidas")
 checar("Fazer o mesmo" not in kp5 and "Use a sua própria conta" in kp5, "kit: regra de memória continua na página")

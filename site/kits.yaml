@@ -22,7 +22,7 @@
 # (ids LTS-01-A1 a LTS-01-A10, cada um com colar_tudo e etapa1b): a lista dos itens com "x de 3 juízes".
 # Kit do botão "Começar" do bloco "Como participar" (página inicial). Se fechar, vale o primeiro
 # kit de leitura (colar_tudo) aberto.
-participar: TETO-01-A5
+participar: TETO-01-A6
 
 lts01:
   entrada: LTS-01
