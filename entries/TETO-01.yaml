@@ -28,7 +28,8 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   Em 10/12/2026 a A5 recebeu a terceira leitura cega (AU6, Claude Sonnet 5.5, confirma) e,
   com 3 de 3 votos cegos que confirmam, passou a V2 e a confirmada (primeira V2 do Faros).
   A pergunta continua aberta, porque a A5 é só a parte formal da A1, e o critério de resolução da
-  pergunta não está cumprido por inteiro.
+  pergunta não está cumprido por inteiro. Em 10/12/2026 a A6 recebeu a segunda leitura cega
+  (AU7, GPT, kit em português, com ressalvas) e continua em V1, com 2 de 3 votos, ambos GPT.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -297,11 +298,20 @@ afirmacoes:
     β)/σ) − Φ((a − β)/σ) sem a condição a ≤ c (para a > c o evento é vazio e a diferença é
     negativa; o enunciado formal evita isso com ofReal); os comentários de forma_geral e afins
     falam em probabilidade de acerto onde o enunciado só pede μ s-finita; o comentário de
-    comprimento chama de comprimento uma diferença que pode ser negativa.'
+    comprimento chama de comprimento uma diferença que pode ser negativa. Nota de
+    10/12/2026: a AU7 (Gustavo R., ChatGPT, declarado "GPT-5.6 Luna", kit da A6 em português,
+    texto_votado fd9056a) é a segunda leitura cega: com_ressalvas (conta como confirma) na
+    etapa 1, mantido na etapa 2. Com 2 de 3 votos cegos, os dois com GPT (AU5 e AU7), a A6
+    continua em V1: V2 exige quórum (3 de 3, ou 4 de 5). Falta 1 leitura cega, de preferência
+    de outra família de modelos. Observação da AU7, sem mudar a A6: a A6 não explicita a
+    diferença entre as duas formas do Lean (a medida produto igual a ENNReal.ofReal (Pstar …)
+    em acerto_gaussiano_faixa, e a medida convertida com toReal igual a Pstar em
+    acerto_gaussiano_faixa_real); "a medida produto … vale P*" fica implícito entre as duas.'
   nivel: V1
   estado: registrada
   auditorias:
   - AU5
+  - AU7
   enunciado_formal: https://github.com/farosscience/faros/blob/53971a400c33da8037f5ede6d3eda60cc35572ee/analises/TETO-01/lean/Faros/Teto01.lean
 tentativas:
 - id: T1
@@ -636,6 +646,63 @@ auditorias:
     3 de 3 que confirmam, quórum; a A5 passa a V2. Sem transcrição (a autorização cobre nome e
     link); nota de conferência em analises/TETO-01/AU6/.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU6
+- id: AU7
+  data: '2026-12-10'
+  texto_votado: fd9056a
+  protocolo: faros-v0.1
+  cega: true
+  operada_pelo_autor: false
+  tipo: leitura_formal
+  auditor: Gustavo R. (conhece o autor; nome publicado com autorização)
+  agente:
+    modelo: GPT (declarado na conversa como 'GPT-5.6 Luna'; na resposta da etapa 1 o agente se diz 'GPT-6'; a página não mostra o modelo)
+    provedor: OpenAI
+    declarado: true
+  veredito: com_ressalvas
+  resumo: 'Recibo conferido (AUDITAR, item 8). Kit da A6 em português
+    (analises/TETO-01/kit-auditoria-A6; texto_votado fd9056a, o commit que criou os textos em
+    português, iguais na main de 10/12/2026), etapa 1 colada com "Copiar tudo" do site (o link
+    mostra um único anexo, "Texto colado(1).txt", e nenhuma palavra visível; que ele seja só
+    o colado, o link não prova: vale o recibo, com a limitação abaixo). Etapa 1, veredito
+    com_ressalvas: os quatro teoremas cobrem a A6 inteira, "matematicamente" (os da faixa,
+    acerto_gaussiano_faixa e acerto_gaussiano_faixa_real, são os centrais), trecho a trecho (Δ > 0, n inteiro, β real, σ > 0, uniforme normalizada em [nΔ, nΔ+Δ),
+    grade alinhada em 0, gaussianReal β σ² com variância σ², medida produto, acerto por
+    ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋, P*(σ/Δ, β/Δ) com argumentos, sinais e limites conferidos); os outros
+    dois são o caso [0, Δ). Ressalva: a A6 não explicita a diferença entre a forma
+    ENNReal.ofReal (Pstar …) e a forma com toReal ("não identifiquei nenhum ponto matemático
+    substantivo em que a A6 afirme mais do que os teoremas demonstram"); disse que, para
+    reproduzir literalmente o Lean, seria preciso explicitar uma das duas representações (não
+    propôs texto novo para a A6). Também apontou: comentários que chamam a medida de probabilidade; o
+    cabeçalho sobre trocar e por e/Δ. Etapa 2: manteve com_ressalvas; lista do que fica fora
+    "parcialmente certa e bastante abrangente" e "essencialmente correta, mas não
+    completamente precisa na classificação", sugerindo separar "não enunciado mas segue", "formalizado noutro
+    teorema" e "não formalizado" (a forma ∫⁻ da esperança está em forma_geral_Δ_faixa; a
+    massa 1 segue das medidas de probabilidade); nenhuma palavra da A6 diz mais que o Lean;
+    "teto" (nome da pergunta) não é provado e a A6 não o afirma. Conferência do link em
+    10/12/2026, no navegador do app (itens 2, 6 e 8): três mensagens do usuário, na ordem:
+    (1) só o anexo oculto; (2) o Texto 2; (3) as respostas às perguntas do fim. A primeira
+    resposta começa com o bloco RECIBO, antes da linha VEREDITO: código do kit
+    FAROS-TETO-01-A6-c0e13760, código de fim db5d91, 597 linhas e as 3 linhas seguintes às
+    âncoras, todos iguais aos de scripts/gerar_site.py --recibo TETO-01-A6; a resposta segue o
+    formato do Texto 1 (os 11 campos, na ordem). A segunda mensagem é o texto2.txt do site
+    (Texto 2 do kit mais as perguntas do fim, versão de 09/12/2026), idêntico ao gerado
+    localmente desconsiderando formatação e espaços (SHA-256 do texto só com letras e dígitos,
+    NFC: a0c76015…5cc3 nos dois); veredito da etapa 1 dado antes dele. A página mostra
+    "Analisado" duas vezes na primeira resposta (no ChatGPT, sinal de que a ferramenta de
+    análise rodou, talvez só para ler o anexo; o ROTEIRO do kit pede execução de código
+    desligada):
+    anotado, como na AU5; a regra de "cega" do PROTOCOLO não trata disso e a etapa que vota é
+    só de leitura. A página não mostra o nome do modelo nem do modo; mostra "Pensou por 23s". Limitação do item 8: o recibo não
+    lê o Texto 1 nem o arquivo da afirmação; uma alteração deles que mantenha o aviso e o fim
+    não seria detectada. Declarações na conversa (item 6), palavras dele: 1 = "MODELO: GPT-5.6 Luna";
+    2 = "Sim/ Sim/ Sim"; 3 = "Sim"; 4 = "Não"; 5 = "Não"; 6 = "Não se aplica"; 7 = "Gustavo
+    R."; 8 = "Autorizo"; o bloco DECLARAÇÕES do assistente repete isso. O modelo declarado
+    ("GPT-5.6 Luna") difere do que o agente diz de si ("GPT-6"); anotado, como no piloto o
+    modelo é declarado, não atestado. Perguntas 5 e 6: Não + Não se aplica → cega (item 5); o
+    nome não tinha auditoria registrada antes desta. Segundo voto válido da A6; com a AU5,
+    2 de 3, ambos GPT; a A6 continua em V1. Sem transcrição (a autorização cobre nome e
+    link); nota de conferência em analises/TETO-01/AU7/.'
+  relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU7
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0

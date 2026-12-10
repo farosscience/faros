@@ -29,6 +29,10 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
 - RAM-06 AU4 \(A4; GPT-6 Astra Pro na etapa 1; GPT-6.2 declarado no memorando; veredito\: com\_ressalvas; voto válido\)
 
+## Gustavo R.
+
+- TETO-01 AU7 \(A6; GPT \(declarado na conversa como 'GPT-5.6 Luna'; na resposta da etapa 1 o agente se diz 'GPT-6'; a página não mostra o modelo\); veredito\: com\_ressalvas; voto válido\)
+
 ## ManoGe
 
 - TETO-01 AU4 \(A5; GPT-6.2 \(declarado no formulário como 'Gpt 6.2 alto modo chat'; o agente se diz GPT-6.2, modo não confirmado\); veredito\: confirma; voto válido\)
