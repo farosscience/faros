@@ -1,15 +1,25 @@
 # Resultado: RAM-06, tentativa T2
 
-> **Nota de 02/12/2026: estado atual.** O texto abaixo da linha é o registro de 28/11 a 01/12/2026 e fica como estava; os trechos superados estão marcados com [SUPERADO], sem apagar nada. Onde a nota e o texto abaixo divergirem, vale a nota.
+> **Nota de 10/12/2026: estado atual.** A nota de 02/12/2026, abaixo, e o texto depois da linha ficam como estavam; o que mudou está marcado com [SUPERADO] ou [RESSALVA de 10/12/2026]. Onde esta nota e o resto divergirem, vale esta nota.
 >
-> - **A pergunta RAM-06 está aberta**, não resolvida. A afirmação A4 está em **V1**, em auditoria, com **2 de 3 votos cegos** válidos (AU3 e AU4, ambas com GPT, ambas "com ressalvas"). Falta uma terceira recomputação cega.
+> - **A afirmação A4 está confirmada, em V2, desde 10/12/2026**, com 3 de 3 votos cegos que confirmam: AU3 e AU4 (GPT) e AU6 (Claude Sonnet 5.5, Victoria Sciorili), todas "com ressalvas". As três pessoas conhecem o autor (piloto). Duas famílias de modelos, mas não as do quórum antigo: a frase sobre "duas famílias de modelos" no parágrafo [SUPERADO] logo abaixo da linha falava de AU3, AU4 e AU5.
+> - **A pergunta RAM-06 continua marcada como aberta**: passar a resolvida é decisão à parte (ver a entrada).
+> - **Ressalvas da AU6**, sem mudar o texto da A4 nem o pré-registro:
+>   1. **Limite do intervalo.** O Ω real = 7 fica exatamente no limite do intervalo de 97,5% dos nulos nas duas leituras da ordem topológica: no limite inferior na leitura A ([7, 8]) e no superior na leitura B ([5, 7]). O "não" depende de tratar o intervalo como fechado (o limite conta como dentro), convenção que o pré-registro não fixa. As três auditorias que votam usaram intervalo fechado.
+>   2. **"Moda e mediana" só na leitura A.** A frase da seção de ressalvas "Ω = 7 é a moda e a mediana… a posição na borda não indica atipicidade" (e "só Ω ≤ 6 ou Ω ≥ 9 rejeitaria") vale só na leitura A. Na leitura B, 7 é o máximo dos nulos (95% abaixo, 5% iguais, nenhum acima), a moda é 6 e só Ω ≤ 4 ou Ω ≥ 8 rejeitaria.
+>   3. **Lições incompletas.** As "lições para os próximos pré-registros", no fim, omitem as duas decisões que mais pesaram: as duas leituras da ordem topológica e a convenção do limite (fechado ou aberto).
+>   4. A AU6 reproduziu os números agregados dos nulos do autor (distribuição de Ω, intervalo e fração de R_b, fecho mediano) com `random.Random` e duas chamadas a `randrange`, e os da variante da AU4 com `sample` (Ω 7 em 71%, R_b [3,100; 3,862]); não conferiu nulo a nulo (não recebeu os nulos).
+>
+> **Nota de 02/12/2026: estado atual.** [SUPERADO em 10/12/2026 no estado da A4: ver a nota acima] O texto abaixo da linha é o registro de 28/11 a 01/12/2026 e fica como estava; os trechos superados estão marcados com [SUPERADO], sem apagar nada. Onde a nota e o texto abaixo divergirem, vale a nota.
+>
+> - **A pergunta RAM-06 está aberta**, não resolvida. [SUPERADO em 10/12/2026: a A4 está em V2, com 3 de 3; ver a nota de 10/12/2026] A afirmação A4 está em **V1**, em auditoria, com **2 de 3 votos cegos** válidos (AU3 e AU4, ambas com GPT, ambas "com ressalvas"). Falta uma terceira recomputação cega.
 > - **A AU5 não conta como voto cego.** Ela completou os nulos (o número decisivo) depois de ver este resultado, na conta Gemini do autor; saiu do quórum na revisão geral de 01/12/2026. Por isso estão superadas, abaixo, as frases que falam em "três auditorias externas cegas", em "V2" e em pergunta "resolvida".
 > - **"Resolvida", se a A4 chegar lá, quer dizer resolvida pelo critério pré-registrado**: estas duas medidas (Ω e R_b), esta raiz, esta regra de árvore e este nulo, que preserva os graus e uma ordem topológica fixa. Não resolve a questão científica geral (se o grafo de imports do Mathlib se ramifica como rios, árvores ou outro sistema), e "não" quer dizer "não detectado", não "igual".
 >
 > Limitações que valem para qualquer voto:
 >
 > - **Sensibilidade à ordem topológica.** O pré-registro admite duas leituras válidas da ordem fixa. Na leitura A (a usada no resultado), 0% dos nulos ficam abaixo do Ω real; na leitura B, 95%. A resposta pelo critério é "não" nas duas, mas a posição do Mathlib na distribuição nula vai de um extremo ao outro (seção "Sensibilidade à ordem topológica", abaixo). Se o resultado vale para nulos sem ordem fixa é a pergunta [RAM-11](../../entries/RAM-11.yaml), criada para isso.
-> - **Poder estatístico não estimado.** Ω é discreto e o intervalo dos nulos é [7, 8]: só Ω ≤ 6 ou Ω ≥ 9 rejeitaria. Não se mediu com que probabilidade o teste detectaria uma diferença real.
+> - **Poder estatístico não estimado.** Ω é discreto e o intervalo dos nulos é [7, 8]: só Ω ≤ 6 ou Ω ≥ 9 rejeitaria. [RESSALVA de 10/12/2026: na leitura A; na B o intervalo é [5, 7]; ver a nota de 10/12/2026] Não se mediu com que probabilidade o teste detectaria uma diferença real.
 > - 100 nulos, uma raiz e uma regra de árvore (ressalvas abaixo).
 
 ---
@@ -48,7 +58,7 @@ A resposta é a mesma, mas a posição do Mathlib na distribuição nula muda de
 
 ## Ressalvas (das auditorias)
 
-- **Ω = 7 é o valor mais comum nos nulos.** Nenhum nulo ficou abaixo de 7, mas 63% empataram com o real (71% na AU4): 7 é a moda e a mediana da distribuição nula, então a posição na borda não indica atipicidade. Como Ω é discreto e o intervalo é [7, 8], só Ω ≤ 6 ou Ω ≥ 9 rejeitaria. Isso descreve a região de rejeição; o poder do teste não foi estimado.
+- **Ω = 7 é o valor mais comum nos nulos.** Nenhum nulo ficou abaixo de 7, mas 63% empataram com o real (71% na AU4): 7 é a moda e a mediana da distribuição nula, então a posição na borda não indica atipicidade. Como Ω é discreto e o intervalo é [7, 8], só Ω ≤ 6 ou Ω ≥ 9 rejeitaria. [RESSALVA de 10/12/2026 (AU6): vale só na leitura A; na leitura B, 7 é o máximo dos nulos e a moda é 6; ver a nota no topo] Isso descreve a região de rejeição; o poder do teste não foi estimado.
 - **Os fechos têm tamanhos diferentes.** A partir da mesma raiz, os nulos alcançam em mediana 5.687 arquivos, cerca de 66% a mais que os 3.420 do Mathlib. As trocas preservam os graus, mas não o que a raiz alcança. Era uma observação exploratória, fora do critério pré-registrado. **A AU5 mostrou que ela não indica localidade**: o contraste inverte de sinal com a outra leitura da ordem topológica (abaixo). Registrada como beco sem saída em RAM-07.
 - **Mistura do nulo.** Com 10 × arestas tentativas e cerca de 19% de aceitação, ~12,5% das arestas originais continuam no lugar. Isso pode aproximar os nulos do grafo real, mas o tamanho desse efeito não foi medido (falta uma análise de convergência).
 - **O nulo tem uma restrição a mais.** Além dos graus, ele preserva uma ordem topológica fixa; a interpretação vale para esse nulo, não para qualquer grafo aleatório.
@@ -79,4 +89,4 @@ Detalhes da AU5 em [AU5/AUDITORIA-AU5.md](AU5/AUDITORIA-AU5.md). A AU5 concluiu 
 
 ## Lições para os próximos pré-registros
 
-A AU3 e a AU4 apontaram que o pré-registro não fixava a ordem inicial das arestas, a forma do sorteio, a indexação das sementes nem o método de percentil. Isso deixou os nulos reproduzíveis só em distribuição, não número a número, e a forma do sorteio acabou sendo a causa de toda a diferença. Os próximos pré-registros devem fixar esses detalhes, inclusive a chamada exata ao gerador (por exemplo, `rng.sample(range(m), 2)`).
+A AU3 e a AU4 apontaram que o pré-registro não fixava a ordem inicial das arestas, a forma do sorteio, a indexação das sementes nem o método de percentil. Isso deixou os nulos reproduzíveis só em distribuição, não número a número, e a forma do sorteio acabou sendo a causa de toda a diferença. Os próximos pré-registros devem fixar esses detalhes, inclusive a chamada exata ao gerador (por exemplo, `rng.sample(range(m), 2)`). [RESSALVA de 10/12/2026 (AU6): faltam nesta lista as duas que mais pesaram: qual leitura da ordem topológica e se o limite do intervalo conta como dentro; ver a nota no topo]

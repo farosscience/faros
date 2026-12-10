@@ -22,7 +22,13 @@ nota_de_estado: >-
   procedimento simplificado: auditores convidados pelo autor, sem sorteio
   por drand nem commit-reveal. A AU5 mostrou que o resultado
   depende da ordem topológica fixa do nulo; a generalização para nulos sem
-  ordem fixa é a pergunta RAM-11.
+  ordem fixa é a pergunta RAM-11. Em 10/12/2026 a A4 recebeu a terceira
+  recomputação cega (AU6, Claude Sonnet 5.5, com ressalvas) e, com 3 de 3
+  votos cegos que confirmam (AU3, AU4 e AU6), passou a V2 e a confirmada. A
+  pergunta continua marcada como aberta: passar a resolvida (o critério diz
+  "intervalo de 95%" e não fixa se o limite do intervalo conta como dentro,
+  convenção da qual o "não" depende nas duas leituras da ordem topológica)
+  fica para uma decisão própria, registrada à parte.
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
@@ -90,11 +96,32 @@ afirmacoes:
       acima de 95% dos nulos (analises/RAM-06/sensibilidade/; RAM-11 A1). Reproduzida por duas
       auditorias externas cegas (AU3, AU4, ambas GPT). A AU5 (Gemini)
       reproduziu os mesmos números, mas completou os nulos depois de ver o
-      resultado e não conta como voto cego.
-    nivel: V1
-    estado: em_auditoria
+      resultado e não conta como voto cego. Nota de 10/12/2026: a AU6
+      (Victoria Sciorili, Claude Sonnet 5.5, conta própria; a conta já tinha
+      conversado sobre o Faros, com memória e histórico desligados) é a
+      terceira recomputação cega: etapa 1 completa (grafo real, DFS e os 100
+      nulos) antes do Texto 2, veredito com_ressalvas na etapa 2 (conta como
+      confirma). Com AU3, AU4 e AU6, todas cegas, todas com_ressalvas, o
+      quórum de 3 de 3 está cumprido (PROTOCOLO, "Regras de decisão"); a A4
+      passa de V1 a V2 e de em_auditoria a confirmada em 10/12/2026. Duas
+      famílias de modelos (GPT nas AU3 e AU4, Claude na AU6); as três pessoas
+      conhecem o autor (piloto, declarado). Os votos foram dados sobre
+      textos de datas diferentes (89eebb2, 78cc6bb e ac12f30); o texto atual
+      só restringe o escopo dos anteriores, o que mantém os votos (PROTOCOLO,
+      "Voto válido"). Ressalvas da AU6, registradas sem mudar o texto da A4:
+      o Ω real = 7 fica exatamente no limite do intervalo dos nulos nas duas
+      leituras da ordem topológica (inferior na A, superior na B), e o "não"
+      depende de tratar o intervalo como fechado, convenção que o
+      pré-registro não fixa; a frase do RESULTADO.md "Ω = 7 é a moda e a
+      mediana / a borda não indica atipicidade" vale só na leitura A (na B, 7
+      é o máximo dos nulos e a moda é 6); as "lições do pré-registro" omitem
+      as duas leituras da ordem topológica e a convenção do limite; o texto
+      [SUPERADO] sobre "duas famílias de modelos" continua no corpo do
+      RESULTADO.md. Nota datada no topo do RESULTADO.md.
+    nivel: V2
+    estado: confirmada
     tentativa: T2
-    auditorias: [AU2, AU3, AU4, AU5]
+    auditorias: [AU2, AU3, AU4, AU5, AU6]
 tentativas:
   - id: T1
     data: "2026-11-23"
@@ -244,6 +271,72 @@ auditorias:
       e deixou de votar. Achou a ambiguidade da direção de Kahn, confirmada
       pelo autor.
     relatorio: https://github.com/farosscience/faros/blob/main/analises/RAM-06/AU5/AUDITORIA-AU5.md
+  - id: AU6
+    data: "2026-12-10"
+    texto_votado: ac12f30
+    protocolo: faros-v0.1
+    tipo: recomputacao
+    cega: true
+    operada_pelo_autor: false
+    auditor: Victoria Sciorili (conhece o autor; nome publicado com autorização)
+    agente: {modelo: "Claude Sonnet 5.5 (declarado na conversa como 'sonnet 5.5 high'; o agente se diz claude-sonnet-5-5; a página não mostra o modelo)", provedor: Anthropic, declarado: true}
+    veredito: com_ressalvas
+    numeros_recomputados:
+      - 23.949 arestas, 8.742 nós; Ω = 7; N_k = 1647, 372, 103, 26, 6, 2, 1; R_b = 3,5551; fecho = 3.420; DFS Ω = 7, R_b = 3,4500
+      - "nulos (numpy PCG64, sementes 20261128 + i, i = 0..99): intervalo de Ω [7; 8]; de R_b [3,098; 3,850]; fração abaixo do real 0,00 (Ω) e 0,30 (R_b); resposta \"não\""
+      - "variante com random.Random, já na etapa 1 (na etapa 2 o agente diz que usou duas chamadas a randrange): Ω 63/37, R_b [3,100; 3,840], 0,41 abaixo, iguais aos do autor"
+    resumo: >-
+      Kit da RAM-06 (AUDITAR.md, seção T2; texto_votado ac12f30, primeiro
+      commit com os Textos 1 e 2 atuais, iguais na main de 10/12/2026). Etapa
+      1 com os dois arquivos num anexo .zip (oculto no link; o agente diz que
+      extraiu o zip e conferiu o SHA-256 do grafo.tsv); grafo real, DFS e os
+      100 nulos calculados antes do Texto 2; resposta "não", com 13
+      ambiguidades declaradas, inclusive a convenção de intervalo fechado.
+      Etapa 2 (RESULTADO.md anexado, oculto): veredito com_ressalvas;
+      reproduziu os números agregados dos nulos do autor (distribuição de Ω,
+      intervalo e fração de R_b, fecho mediano) com random.Random e duas
+      chamadas a randrange, e os da variante da AU4 com sample (Ω 71/29, R_b
+      [3,100; 3,862]); não conferiu nulo a nulo (não recebeu os nulos); refez a
+      leitura B da ordem topológica e reproduziu os números do autor.
+      Ressalvas: Ω real no limite do intervalo nas duas leituras (inferior em
+      A, superior em B), e o "não" depende de o intervalo ser fechado,
+      convenção que o pré-registro não fixa; a frase "moda e mediana / a borda
+      não indica atipicidade" vale só na leitura A; as lições do pré-registro
+      omitem as duas leituras e a convenção; o texto [SUPERADO] sobre "duas
+      famílias de modelos" continua no corpo do RESULTADO.md; fechos dos
+      nulos de tamanho muito diferente do real; mistura do nulo não
+      analisada. Conferência do link em 10/12/2026 (AUDITAR, itens 2 e 6),
+      no navegador do app, pelo texto da página e pelo JSON público do
+      snapshot: conversa fora de Projeto (project_uuid nulo), atualizada
+      (up_to_date), sete mensagens em fila única. A primeira é do assistente
+      (23:06:59 UTC), antes de qualquer mensagem da pessoa: a linha "Set up
+      for this session" (ferramenta prepare_session, com entrada e resultado
+      vazios no JSON público); provavelmente a preparação do ambiente de
+      execução de código da conversa (as chamadas Bash e Read das mensagens 2
+      e 4 vêm com integration_name "Claude Code", e o agente cita scripts num
+      scratchpad em /tmp), o que não dá para confirmar pelo link,
+      nem o que ela carregou. Texto 1 (23:07:36 UTC, um anexo) e Texto 2
+      (23:11:13 UTC, um anexo) visíveis e idênticos aos do kit e ao
+      texto2.txt do site, desconsiderando formatação e espaços (SHA-256 do
+      texto só com letras e dígitos, NFC: dc4fa4fc…13ed2 e c8e7e2ef…56235,
+      iguais na página e no gerado localmente); sem palavra a mais. O link
+      não mostra o conteúdo dos anexos nem as células de código (como na
+      AU3); a execução é sustentada pela concordância exata, já na etapa 1,
+      com números que o agente não tinha recebido (os sete N_k, o fecho e a
+      distribuição dos nulos do autor na variante randrange). Declarações na
+      conversa (item 6), palavras dela: 1 = "sonnet 5.5 high"; 2 = "sim"; 3
+      = "sim"; 4 = "sim, A5"; 5 = "sim"; 6 = "sim, estavam desligados"; 7 =
+      "Victoria Sciorili"; 8 = "autorizo"; o bloco DECLARAÇÕES do assistente
+      aparece no link depois das respostas e repete isso. Perguntas 5 e 6:
+      Sim + desligados → cega (item 5). É a mesma pessoa da AU6 da TETO-01
+      (A5, 10/12/2026, mesma conta), o que explica a conversa anterior; ela
+      não fez a RAM-11, então a ordem RAM-06 → RAM-11 está respeitada.
+      Terceiro voto válido da A4: com AU3 e AU4 (esta sem link da conversa,
+      registrada antes da regra de 02/12/2026 e verificada pela reexecução do
+      código), quórum de 3 de 3; a A4
+      passa a V2. Sem transcrição (a autorização cobre nome e link); nota de
+      conferência em analises/RAM-06/AU6/.
+    relatorio: https://github.com/farosscience/faros/tree/main/analises/RAM-06/AU6
 relacionadas: [RAM-07, RAM-08, RAM-10, RAM-11]
 licenca: CC-BY-4.0
 en:

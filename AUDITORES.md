@@ -40,4 +40,5 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
 ## Victoria Sciorili
 
+- RAM-06 AU6 \(A4; Claude Sonnet 5.5 \(declarado na conversa como 'sonnet 5.5 high'; o agente se diz claude-sonnet-5-5; a página não mostra o modelo\); veredito\: com\_ressalvas; voto válido\)
 - TETO-01 AU6 \(A5; Claude Sonnet 5.5 \(declarado na conversa como 'sonnet 5.5 alto'; o agente se diz Claude Sonnet 5.5, modo não informado\); veredito\: confirma; voto válido\)
