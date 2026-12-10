@@ -277,9 +277,9 @@ def main() -> int:
         ok(len(prontos()) == 10 and (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").is_file(),
            "pontos de um refuta acrescentados depois: o kit continua aberto (não revela o refuta) e o ponto vai à parte")
         r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0,'scripts'); import gerar_site as g; c=g.carregar_cfg(); "
-                            "k=[k for k in c['kits'] if k['id']=='PAP-01-A1'][0]; print(g.texto_ultimo(k,'en')); print('====='); print(g.texto_tudo(k,'en'))"],
+                            "k=[k for k in c['kits'] if k['id']=='PAP-01-A1'][0]; print(g.texto_ultimo(k,'en')); print('@@SEPARADOR-TESTE@@'); print(g.texto_tudo(k,'en'))"],
                            cwd=raiz, capture_output=True, text=True)
-        t2x, tudox = r.stdout.split("=====")
+        t2x, tudox = r.stdout.split("@@SEPARADOR-TESTE@@")
         ok("CANARIO-REFUTA2" in t2x and "CANARIO-REFUTA2" not in tudox, "o ponto do refuta só aparece no texto da etapa 2")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         gk.gerar(cfg())
