@@ -872,7 +872,7 @@ def estado_lts(cfg: dict, kits_lts: list, chave: str = "lts01") -> str:
 def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
     """Destaque de um estudo de fidelidade (LTS-01, PAP-01). Desde 09/12/2026 (noite) a lista NÃO mostra quantas
     pessoas já leram cada item: um item aberto com 3 leituras ou mais só pode estar em divergência, e o 4º leitor
-    saberia disso antes da etapa 1. Mostra só o total de leituras nos itens abertos (que não identifica o item)."""
+    saberia disso antes da etapa 1. Também não mostra o total (com um item aberto, o total seria a contagem dele)."""
     t = T[lang]
     est = ESTUDOS_GERADOS[ent]
     pre = est["pre"]
