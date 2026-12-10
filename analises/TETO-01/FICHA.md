@@ -152,7 +152,7 @@ A parte formal do caso gaussiano tem afirmação própria desde 03/12/2026, a **
 - **A3: não coberta.** É empírica (falha de agregação em Singapura e Kuala Lumpur).
 - **A4: não coberta.** É empírica (caudas pesadas em Madrid, São Paulo e Tóquio).
 
-**Nível de verificação:** a **A5** está em **V1** desde 04/12/2026 (compilação no Actions mais a AU3, leitura cega que confirma; 1 de 3 leituras cegas); as outras seguem em **V0**. Pelo protocolo, V1 exige um auditor que
+**Nível de verificação:** a **A5** está em **V1** desde 04/12/2026 (compilação no Actions mais a AU3, leitura cega que confirma); desde 09/12/2026, com a AU4, 2 de 3 leituras cegas, todas confirmando, e continua em V1 até o quórum; as outras seguem em **V0**. Pelo protocolo, V1 exige um auditor que
 reproduza o resultado, V2 exige quórum e V3 vem depois disso. Além do mais, a prova em Lean
 cobre só uma parte da A1 (falta a forma espectral). O Lean entra como evidência da forma geral
 e do caso gaussiano, à espera de auditoria externa; a prova do caso gaussiano ainda não foi

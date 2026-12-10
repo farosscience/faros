@@ -1,0 +1,16 @@
+# TETO-01 AU4: conferência da conversa (leitura do Lean, kit da A5)
+
+- **Conversa compartilhada:** https://chatgpt.com/share/6b19dc76-de6c-83e9-bcfe-8c5860ee0a3d
+- **Auditor:** ManoGe (conhece o autor; apelido publicado com autorização). Nenhuma auditoria registrada antes desta com esse crédito.
+- **Agente:** GPT-6.2, declarado no formulário como "Gpt 6.2 alto modo chat"; o agente se diz GPT-6.2 e não confirma o modo. A página não mostra o modelo nem o modo.
+- **Kit:** `analises/TETO-01/kit-auditoria-A5/` (commit 01796c9), versão em português, etapa 1 colada com "Copiar tudo" (nenhum arquivo anexado). `texto_votado` = 01796c9.
+- **Conferido em 09/12/2026, no navegador do app** (AUDITAR, "Como uma entrega é registrada", itens 2, 6 e 8):
+  - o colado aparece no link (vale o item 2, comparação de texto). A primeira mensagem (09/12/2026 22:53:42 UTC) é o "Copiar tudo" da A5 como o site o entrega: aviso do recibo, Texto 1 e os dois arquivos da etapa 1, terminando em `===== FIM DO TEXTO COLADO (código de fim: e69d6b) =====`. Nenhuma palavra antes do colado;
+  - comparação desconsiderando formatação e espaços: SHA-256 do texto reduzido a letras e dígitos (NFC), calculado na página e no site gerado localmente (`scripts/gerar_site.py`, função `texto_tudo`): `fd25b3c34ce5f79e8ebf1008e41d7c099c646360f596a7ba8ced8d49d2c3819e` nos dois. Texto 1 e arquivos do kit iguais aos de 01796c9 (`git diff 01796c9 HEAD` na pasta do kit só mostra o ROTEIRO e os arquivos em inglês);
+  - a segunda mensagem é o `texto2.txt` do site para TETO-01-A5 (Texto 2 do kit mais as perguntas do fim, versão de 09/12): `251e4439a480a0732af66f7ce0d11d61041bd5c037541577ba339cdfe2073c9a` nos dois;
+  - só essas duas mensagens do usuário, na ordem; a resposta da etapa 1 traz o bloco RECIBO e o veredito **confirma** (A5 "inteira") antes do Texto 2, no formato pedido; a etapa 2 mantém o veredito.
+- **Recibo (só anotado, porque o colado está visível):** código do kit FAROS-TETO-01-A5-686f6948 e código de fim e69d6b iguais aos esperados; as 3 linhas seguintes às âncoras iguais às de `python scripts/gerar_site.py --recibo TETO-01-A5` (linhas 63, 170 e 266); 366 linhas declaradas, igual ao esperado.
+- **Declarações:** as perguntas do fim aparecem no link, sem resposta; a conversa compartilhada termina nas perguntas, e não há bloco DECLARAÇÕES. Pelo item 6, valem as respostas do formulário, transcritas pelo autor (planilha e contatos fora do repositório): kit TETO-01-A5; crédito ManoGe; modelo e modo "Gpt 6.2 alto modo chat"; conta própria, conversa nova e Texto 2 só depois da etapa 1 = Sim; conhece o autor = Sim; outra auditoria da RAM-06 ou da RAM-11 antes = Não; a conta já tinha conversado sobre o Faros com o assistente = Não; memória = Não se aplica; autoriza publicar nome e link.
+- **Leitura da regra:** Não + Não se aplica = cega (item 5). Voto válido: veredito decisivo com o ponto exato (forma_geral_Δ_faixa com unifΔFaixa enuncia a A5 trecho a trecho), sobre o texto identificado.
+- **Efeito:** segundo voto válido da A5 (AU3 e AU4, ambos confirmam, ambos GPT). A A5 continua em **V1**: V2 exige quórum (3 de 3, ou 4 de 5; PROTOCOLO, "Afirmações provadas em Lean"). Falta 1 leitura cega.
+- **Transcrição:** não arquivada (a autorização cobre nome e link). O resumo e as ressalvas estão em `entries/TETO-01.yaml`, AU4.

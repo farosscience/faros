@@ -28,6 +28,10 @@ Para entrar nesta lista, veja [AUDITAR.md](AUDITAR.md).
 
 - RAM-06 AU4 \(A4; GPT-6 Astra Pro na etapa 1; GPT-6.2 declarado no memorando; veredito\: com\_ressalvas; voto válido\)
 
+## ManoGe
+
+- TETO-01 AU4 \(A5; GPT-6.2 \(declarado no formulário como 'Gpt 6.2 alto modo chat'; o agente se diz GPT-6.2, modo não confirmado\); veredito\: confirma; voto válido\)
+
 ## Pedro Lenhaioli
 
 - RAM-11 AU5 \(A2; Claude Opus 5.5 \(modo Médio\); veredito\: com\_ressalvas; voto válido\)

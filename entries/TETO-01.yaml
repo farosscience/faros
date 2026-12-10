@@ -22,7 +22,8 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   cega que confirma); as outras afirmações seguem em V0. Em 07/12/2026 a evidência da A5
   ganhou uma cópia de reserva do enunciado_formal na main (d4ada26, mesmo blob; ver a nota
   datada na A5). Ainda em 07/12/2026, o enunciado_formal da A5 e o da entrada passaram para
-  d4ada26, com compilação verde no mesmo commit (execução 47906672986).
+  d4ada26, com compilação verde no mesmo commit (execução 47906672986). Em 09/12/2026 a A5 recebeu
+  a segunda leitura cega (AU4, confirma) e continua em V1, com 2 de 3 votos.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -229,12 +230,17 @@ afirmacoes:
     [SUPERADO]. O arquivo é o mesmo (blob 1231ee27, igual ao da cópia do kit), por isso o
     texto da A5 e o voto da AU3 (texto_votado 01796c9) não mudam. Trechos dos logs das
     execuções 47906672986, 46549155094 e 46792659095 arquivados em
-    analises/TETO-01/execucoes-lean/, porque os logs do Actions expiram.'
+    analises/TETO-01/execucoes-lean/, porque os logs do Actions expiram. Nota de
+    09/12/2026: a AU4 (ManoGe, GPT, conta própria, a conta não tinha conversado sobre o Faros)
+    é a segunda leitura cega: confirma, com as mesmas ressalvas de redação (rótulo "modelo da
+    independência"; comentários do .lean). Com 2 de 3 votos cegos, todos confirmando, a A5
+    continua em V1: V2 exige quórum (3 de 3, ou 4 de 5). Falta 1 leitura cega.'
   nivel: V1
   estado: registrada
   auditorias:
   - AU2
   - AU3
+  - AU4
   enunciado_formal: https://github.com/farosscience/faros/blob/d4ada2644e3bc1ba917a35badb3447d00bc4908a/analises/TETO-01/lean/Faros/Teto01.lean
 - id: A6
   texto: 'Para Δ > 0, n inteiro, β real e σ > 0, com a posição do valor real uniforme na faixa fixa [nΔ, nΔ+Δ) (grade alinhada em 0) e o erro e
@@ -405,6 +411,54 @@ auditorias:
     a memória, sem ajudar no conteúdo. Primeiro voto válido da A5. Transcrição arquivada com
     autorização em analises/TETO-01/AU3/, com o link da conversa compartilhada.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU3
+- id: AU4
+  data: '2026-12-09'
+  texto_votado: 01796c9
+  protocolo: faros-v0.1
+  cega: true
+  operada_pelo_autor: false
+  tipo: leitura_formal
+  auditor: ManoGe (conhece o autor; apelido publicado com autorização)
+  agente:
+    modelo: GPT-6.2 (declarado no formulário como 'Gpt 6.2 alto modo chat'; o agente se diz GPT-6.2, modo não confirmado)
+    provedor: OpenAI
+    declarado: true
+  veredito: confirma
+  resumo: 'Kit da A5 (analises/TETO-01/kit-auditoria-A5, commit 01796c9), etapa 1 colada com
+    "Copiar tudo" do site (nenhum arquivo anexado). Etapa 1, veredito confirma: forma_geral_Δ_faixa,
+    com a definição de unifΔFaixa, enuncia a A5 inteira trecho a trecho (Δ > 0, n inteiro,
+    uniforme normalizada em [nΔ, nΔ+Δ), grade alinhada em 0, μ s-finita, medida produto, acerto
+    por ⌊(x+e)/Δ⌋ = ⌊x/Δ⌋, valor ∫⁻ ofReal(max(0, 1 − |e|/Δ)) dμ); os outros três teoremas são
+    casos particulares; a A5 fala em medida, não em probabilidade, e o Lean não exige que μ
+    tenha massa 1. Etapa 2: manteve o veredito; lista do que fica fora certa e suficientemente
+    completa, sugerindo detalhar no terceiro item a identificação do evento de acerto no espaço
+    de probabilidade original com o conjunto de acerto pela distribuição conjunta. Ressalvas:
+    "(modelo da independência)" no texto da A5 pede no máximo ressalva interpretativa, não a
+    torna falsa; os comentários do .lean falam em "probabilidade" e "E[…]" onde o enunciado só
+    garante uma medida (exemplo: μ = 2δ₀ dá 2); o comentário de comprimento chama de
+    comprimento uma diferença que pode ser negativa; o comentário de lema_central_Δ cita a
+    probabilidade que só prob_acertoΔ enuncia. Conferência do link em 09/12/2026, no navegador
+    (AUDITAR, "Como uma entrega é registrada", itens 2, 6 e 8): o texto colado aparece no link
+    (item 2, comparação de texto). Primeira mensagem (09/12/2026 22:53:42 UTC) = o "Copiar tudo"
+    da A5 como o site o entrega (aviso do recibo, Texto 1 e os dois arquivos da etapa 1),
+    idêntico ao gerado de site/kits.yaml desconsiderando formatação e espaços (SHA-256 do texto
+    só com letras e dígitos igual na página e no site gerado localmente: fd25b3c3…819e); Texto
+    1 e arquivos iguais aos de 01796c9; nenhuma palavra antes do colado. Segunda mensagem =
+    texto2.txt do site (Texto 2 do kit mais as perguntas do fim, versão de 09/12), idêntico do
+    mesmo modo (251e4439…3c9a). Só essas duas mensagens, na ordem; veredito da etapa 1 dado
+    antes do Texto 2. Recibo, só anotado (o colado está visível): código do kit
+    FAROS-TETO-01-A5-686f6948, código de fim e69d6b e as 3 linhas seguintes às âncoras iguais
+    às de scripts/gerar_site.py --recibo TETO-01-A5; 366 linhas declaradas (o esperado é 366).
+    A página não mostra o modelo nem o modo. As perguntas do fim aparecem no link sem resposta:
+    não há resposta na conversa (o link termina nas perguntas), e o bloco DECLARAÇÕES não existe. Por
+    isso valem as respostas do formulário (item 6), transcritas pelo autor: kit TETO-01-A5;
+    conta própria, conversa nova, Texto 2 só depois da etapa 1 = Sim; conhece o autor = Sim;
+    outra auditoria da RAM-06 ou da RAM-11 antes = Não; a conta já tinha conversado sobre o
+    Faros com o assistente = Não; memória = Não se aplica; autoriza publicar nome e link. Item 5:
+    Não + Não se aplica = cega; o apelido não tinha auditoria registrada antes desta. Contatos e
+    planilha não vão ao repositório. Segundo voto válido da A5. Sem transcrição (a autorização
+    cobre nome e link); nota de conferência em analises/TETO-01/AU4/.'
+  relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU4
 relacionadas:
 - FAR-01
 licenca: CC-BY-4.0
