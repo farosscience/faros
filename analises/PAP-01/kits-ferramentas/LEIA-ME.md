@@ -69,7 +69,13 @@ descartes:
 
 O kit só ganha "Começar" com tudo preenchido e uma seção única `## PAP-01-A<n>` em
 `analises/PAP-01/kits-auditoria/` com o código de auditoria do kit (no `ITENS.md`), a linha exata
-`VEREDITO: aprovado` e cada id que saiu na cadeia até ele. O código inclui o cartão do site (`CARTAO.json`).
+`VEREDITO: aprovado` e cada id que saiu na cadeia até ele. O código inclui o kit inteiro como o site o lê
+(`CARTAO.json`: cartão, regras extras, arquivos) e o `REGRA-DA-FONTE.md` (candidatas, puladas, passo).
+
+**Pontos de um refuta** (`pontos_refuta`, seção 8) ficam fora do kit e do código: o gerador os grava em
+`analises/PAP-01/pontos-refuta/<kit>.txt` e o site os acrescenta só ao texto da etapa 2. Assim o kit não fecha no
+meio das leituras (o que revelaria o refuta). Pela mesma razão, enquanto as leituras estão abertas o site não mostra
+contagem de leituras por item, nem total, nem quem leu qual item (vale também para a LTS-01).
 
 ## Idiomas
 

@@ -214,13 +214,15 @@ def achar_declaracao(texto: str, decl: str, linha: int) -> int | None:
     return None
 
 
-def sem_comentarios(txt: str) -> str:
+def sem_comentarios(txt: str, estrito: bool = False) -> str:
     out, i, prof = [], 0, 0
     while i < len(txt):
         if txt.startswith("/-", i):
             prof += 1
             i += 2
-        elif prof and txt.startswith("-/", i):
+        elif txt.startswith("-/", i) and (prof or estrito):
+            if not prof:
+                raise Recusa("trecho começa dentro de um comentário (há '-/' sem '/-'): escolha linhas fora de comentários")
             prof -= 1
             i += 2
         elif prof:
@@ -246,6 +248,8 @@ def enunciado(texto: str, num: int) -> str | None:
         elif ch in fecha:
             prof -= 1
         elif prof == 0 and resto.startswith(":=", i):
+            if re.search(r"(?<![\w.])(let|have|show|fun|λ)(?![\w.])", resto[:i]):
+                return None   # um := de let/have no tipo: o corte automático não é confiável (pendência; R1, rodada 2)
             return resto[:i].rstrip() + " := by\n  -- (proof left out of this kit: it is in step 2)"
         elif prof == 0 and resto.startswith("\n  |", i):
             return None
@@ -267,17 +271,24 @@ def docstring(texto: str, num: int) -> str:
 def cabecalho_original(texto: str) -> list[str]:
     """Comentário inicial do arquivo (aviso de copyright/licença, se houver), copiado sem mudança."""
     linhas, out = texto.split("\n"), []
-    if linhas and linhas[0].lstrip().startswith("/-") and not linhas[0].lstrip().startswith("/--"):
+    if linhas and linhas[0].lstrip().startswith("/-") and not linhas[0].lstrip().startswith(("/--", "/-!")):
         for l in linhas[:60]:
             out.append(l)
             if "-/" in l:
-                return out
-        return []
-    for l in linhas[:60]:
-        if l.startswith("--"):
-            out.append(l)
+                break
         else:
-            break
+            out = []
+    else:
+        for l in linhas[:60]:
+            if l.startswith("--"):
+                out.append(l)
+            else:
+                break
+    # só um aviso de copyright/licença curto; qualquer outra coisa (descrição do arquivo, do teorema) não vai (B1, rodada 2)
+    txt = "\n".join(out)
+    if not re.search(r"copyright|license|licensed|spdx", txt, re.I) or len(out) > 15 \
+            or re.search(r"theorem|lemma|prove|statement|result", txt, re.I):
+        return []
     return out
 
 
@@ -292,7 +303,10 @@ def trecho(fp: Fonte, spec: str) -> tuple[str, str]:
     linhas = corpo.decode("utf-8").split("\n")
     if b > len(linhas):
         raise Recusa(f"montagem.yaml: trecho {spec} passa do fim do arquivo")
-    return m.group(1), sem_comentarios("\n".join(linhas[a - 1:b]))
+    corpo_t = "\n".join(linhas[a - 1:b])
+    if corpo_t.count("/-") != corpo_t.count("-/"):
+        raise Recusa(f"montagem.yaml: trecho {spec} corta um comentário ao meio: escolha linhas fora de comentários")
+    return m.group(1), sem_comentarios(corpo_t, estrito=True)
 
 
 # ---------------------------------------------------------------- gerar
@@ -448,7 +462,10 @@ def gerar(cfg: Cfg) -> dict:
                    "TEMPO_ESTIMADO": TEMPO["en"]}
         campos2 = {"COMMIT_CAT": CAT_COMMIT[:7], "ARQUIVO_RESULTS": f"fields/{item.campo}/data/results.jsonl.gz",
                    "ANOTACAO": anot, "DOCSTRING": doc, "LINK_PROVA": f"{lk}#L{num}" if num else PENDENTE,
-                   "AXIOMAS": str(it.get("axiomas") or PENDENTE), "PONTOS_REFUTA": str(it.get("pontos_refuta") or "none")}
+                   "AXIOMAS": str(it.get("axiomas") or PENDENTE),
+                   "PONTOS_REFUTA": "if there are any, they are at the end of this text"}
+        if str(it.get("pontos_refuta") or "").strip():   # fora do kit e do código (o site acrescenta à etapa 2)
+            novo[cfg.pap / "pontos-refuta" / f"{kid}.txt"] = (str(it["pontos_refuta"]).strip() + "\n").encode()
         t1 = kc.preencher((modelo / "Text-1-to-paste.txt").read_text(encoding="utf-8"), campos1)
         t2 = kc.preencher((modelo / "Text-2-to-paste.txt").read_text(encoding="utf-8"), {**campos1, **campos2})
         guia = kc.preencher((modelo / "GUIDE.md").read_text(encoding="utf-8"), campos1)
@@ -531,7 +548,9 @@ def gerar(cfg: Cfg) -> dict:
         md.append(f"| {af} | {pid} | {pos} | {'pronto' if pronto else 'em preparação'} | {'; '.join(pend) or '—'} |")
     md += ["", "## Por item: nome (passo 0), obras candidatas da regra da fonte e código de auditoria", ""]
     for af, pid, pos, pronto, pend, codigo, nome, item in relatorio:
-        md += [f"### PAP-01-{af}: {pid}", "", f"- Título no catálogo: {item.titulo!r}; nome pela regra 0: {nome!r} (a auditoria confere).",
+        md += [f"### PAP-01-{af}: {pid}", "", f"- Declaração achada pelo gerador: {arquivo_do_modulo(item.modulo)}, linha "
+               f"{(achar_declaracao(textos.get(pid) or '', item.decl, item.linha) or 'não achada / formal-papers ausente')} (a auditoria confere que é a declaração certa).",
+               f"- Título no catálogo: {item.titulo!r}; nome pela regra 0: {nome!r} (a auditoria confere).",
                f"- Arquivo: {arquivo_do_modulo(item.modulo)}, linha {item.linha} do catálogo; campo {item.campo}.",
                f"- Código de auditoria do kit: {codigo}", "- Obras candidatas, na ordem (passo 1, depois o recurso do passo 4):"]
         md += [f"  {i}. `{c['obra']}` (passo {c['passo']}): {descrever_obra(item.obras.get(c['obra']) or {})}"
@@ -554,8 +573,9 @@ def gerar(cfg: Cfg) -> dict:
            "# O gerar_site.py junta estes kits aos do site/kits.yaml. sem_kit: true = kit em preparação.\n")
     novo[cfg.raiz / "site" / "kits-pap01.yaml"] = (cab + yaml.safe_dump({"kits": kits_site}, allow_unicode=True,
                                                                          sort_keys=False, width=1000)).encode()
-    if saida.exists():
-        shutil.rmtree(saida)
+    for d in (saida, cfg.pap / "pontos-refuta"):
+        if d.exists():
+            shutil.rmtree(d)
     for p, c in novo.items():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(c)

@@ -214,7 +214,7 @@ def main() -> int:
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()
         ok(sum(f"kit/PAP-01-A" in ini for _ in [0]) and ini.count("kit/PAP-01-A") >= 10, "site: os 10 itens da PAP-01 com Começar")
-        ok("0 de 3 pessoas" not in ini and ini.count("Leituras registradas até agora nestes 10 itens abertos: 0") == 1, "site: sem contagem por item na PAP-01")
+        ok("0 de 3 pessoas" not in ini and ini.count("o site não mostra quantas pessoas já leram") == 1 and "Leituras registradas" not in ini, "site: sem contagem por item na PAP-01")
         r = subprocess.run([sys.executable, "-c", "import json,sys; sys.path.insert(0,'scripts'); import gerar_site as g; "
                             "c=g.carregar_cfg(); print(json.dumps({k['id']: [g.texto_tudo(k), g.texto_tudo(k, 'en')] for k in c['kits'] if k['id'].startswith('PAP-01-')}))"],
                            cwd=raiz, capture_output=True, text=True)
@@ -270,6 +270,21 @@ def main() -> int:
         ok("PAP-01-A1" not in prontos(), "mudar o passo da regra da fonte depois da auditoria: o kit volta a 'em preparação' (REGRA-DA-FONTE.md no código)")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         gk.gerar(cfg())
+        m2 = json.loads(json.dumps(mont))
+        m2["itens"][ordem[0]]["pontos_refuta"] = "CANARIO-REFUTA2 a hipótese h falta no Lean"
+        mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+        gk.gerar(cfg())
+        ok(len(prontos()) == 10 and (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").is_file(),
+           "pontos de um refuta acrescentados depois: o kit continua aberto (não revela o refuta) e o ponto vai à parte")
+        r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0,'scripts'); import gerar_site as g; c=g.carregar_cfg(); "
+                            "k=[k for k in c['kits'] if k['id']=='PAP-01-A1'][0]; print(g.texto_ultimo(k,'en')); print('====='); print(g.texto_tudo(k,'en'))"],
+                           cwd=raiz, capture_output=True, text=True)
+        t2x, tudox = r.stdout.split("=====")
+        ok("CANARIO-REFUTA2" in t2x and "CANARIO-REFUTA2" not in tudox, "o ponto do refuta só aparece no texto da etapa 2")
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        gk.gerar(cfg())
+        ok(not (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").exists() or "CANARIO-REFUTA2" not in (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").read_text(),
+           "pontos-refuta/ é refeito pelo gerador")
         kp = raiz / "site/kits-pap01.yaml"
         bom = kp.read_text()
         kp.write_text(bom.replace("Não roda código", "Não roda código e é fácil", 1))
@@ -329,6 +344,19 @@ def main() -> int:
         (raiz / gk.ENT_REL).write_text(txt_e)
         mp.write_text(mp.read_text().replace("descartes:", "escolhidos: []\ndescartes:"))
         recusa(cfg(), "chaves desconhecidas", "montagem.yaml com campo para escolher itens")
+
+        # B1/R1/R2 da rodada 2
+        ok(gk.cabecalho_original("/-! # Arquivo\nThis file proves foo, exactly Banach's theorem. Copyright x -/\ntheorem a : True := trivial") == [],
+           "docstring de módulo (/-!) não vai ao kit, mesmo com 'Copyright'")
+        ok(gk.cabecalho_original("/-\nCopyright (c) 2026 Google LLC. All rights reserved.\nReleased under Apache 2.0 license.\n-/\nimport Mathlib") != [],
+           "aviso de copyright curto do arquivo é copiado")
+        ok(gk.cabecalho_original("/-\nCopyright 2026. This file proves the main theorem.\n-/") == [], "cabeçalho que descreve o teorema não vai")
+        ok(gk.enunciado("theorem foo (x : Nat) : let n := x + 1; n > x := by\n  simp\n", 1) is None, "let no tipo: enunciado vira pendência, não corte errado")
+        try:
+            gk.sem_comentarios("texto dentro -/\ndef a := 1", estrito=True)
+            ok(False, "trecho que começa dentro de comentário deveria ser recusado")
+        except gk.Recusa:
+            ok(True, "trecho que começa dentro de comentário → recusa")
 
         # modo real fora do Actions
         r = subprocess.run([sys.executable, "-I", str(FERR / "gerar_kits.py"), "--catalogo", str(tmp)],

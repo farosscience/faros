@@ -214,7 +214,22 @@ def texto_ultimo(k: dict, lang: str = "pt") -> str:
     """Texto da última etapa (a 2) com as perguntas de declaração no fim, depois do formato de resposta."""
     kk = kl(k, lang)
     pf = PERGUNTAS_FINAIS_EN if (lang == "en" and tem_en(k)) else PERGUNTAS_FINAIS
-    return ler_texto(kk["etapa2"]["texto"]) + "\n\n" + pf.read_text(encoding="utf-8").rstrip("\n")
+    return ler_texto(kk["etapa2"]["texto"]) + pontos_refuta(k, lang) + "\n\n" + pf.read_text(encoding="utf-8").rstrip("\n")
+
+
+def pontos_refuta(k: dict, lang: str) -> str:
+    """Estudos gerados: os pontos de um refuta válido (pré-registro, seção 8) vão só no texto da etapa 2, a partir de
+    analises/<estudo>/pontos-refuta/<kit>.txt, que o gerador escreve e que fica FORA do código de auditoria do kit:
+    acrescentá-los não pode fechar o kit no meio das leituras, o que revelaria o refuta (09/12/2026, noite)."""
+    if not fidelidade_kit(k):
+        return ""
+    p = RAIZ / "analises" / k["entrada"] / "pontos-refuta" / f"{k['id']}.txt"
+    if not p.is_file():
+        return ""
+    cab = ("Points raised by an earlier reading of this item (after a valid refutation): say whether each one holds, and why. "
+           "Your step-1 verdict does not change.") if (lang == "en" or k["entrada"] == "PAP-01") else \
+          "Pontos apontados por uma leitura anterior deste item (depois de um refuta válido): diga se cada um procede, e por quê. O seu veredito da etapa 1 não muda."
+    return "\n\n" + cab + "\n" + p.read_text(encoding="utf-8").strip()
 
 
 def _arquivos_etapa1(k: dict) -> list[tuple[str, str]]:
@@ -692,7 +707,7 @@ document.getElementById('etapa2').hidden=false;btn.hidden=true}).catch(function(
 # Estudos de fidelidade gerados (09/12/2026, noite): sem contagem por item; destaque da PAP-01.
 T["pt"].update({
     "item_oculto": "item não mostrado enquanto as leituras estão abertas",
-    "fid_total": "Leituras registradas até agora nestes {i} itens abertos: {n}. Cada item precisa de 3 pessoas que concordem (até 5, se elas discordarem). Por item, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
+    "fid_total": "Cada item precisa de 3 pessoas que concordem (até 5, se elas discordarem). Enquanto as leituras estão abertas, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
     "fid_falta": "Cada item precisa de 3 votos cegos iguais; se houver divergência, são precisos mais 2. Por item, o site não mostra quantos votos já há, para não influenciar quem vai ler.",
     "familia_fid": "Qualquer um dos três assistentes vale. Modelos parecidos tendem a errar juntos, por isso é bom que leitores diferentes usem assistentes diferentes.",
     "pap_rot": "PAP-01: o teorema provado é o teorema clássico?",
@@ -705,7 +720,7 @@ T["pt"].update({
 })
 T["en"].update({
     "item_oculto": "item not shown while readings are open",
-    "fid_total": "Readings recorded so far on these {i} open items: {n}. Each item needs 3 people who agree (up to 5 if they disagree). Per item, the site does not show how many people have read it, so as not to influence the next reader.",
+    "fid_total": "Each item needs 3 people who agree (up to 5 if they disagree). While readings are open, the site does not show how many people have read it, so as not to influence the next reader.",
     "fid_falta": "Each item needs 3 matching blind votes; if they disagree, 2 more are needed. Per item, the site does not show how many votes there are, so as not to influence the next reader.",
     "familia_fid": "Any of the three assistants counts. Similar models tend to make the same mistakes, so it helps when different readers use different assistants.",
     "pap_rot": "PAP-01: is the proved theorem the classical theorem?",
@@ -869,9 +884,8 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
     elif estado == "sorteado":
         h += f'<p class="lead">{t[pre + "_sorteado"]}</p>'
     else:
-        total = sum(k["votos"] for k in kits_lts)
         h += (f'<p class="lead">{t[pre + "_lista"]}</p>'
-              f'<p class="mut">{t["fid_total"].format(n=total, i=len(kits_lts))}</p><div class="grade">')
+              f'<p class="mut">{t["fid_total"]}</p><div class="grade">')
         for k in kits_lts:
             h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
                   + (f'<p class="mut">{t["lts_prep"]}</p></div>' if k.get("sem_kit")
@@ -908,11 +922,13 @@ def texto_movimento(lang, kits, entradas):
     recente, e o aviso de que nenhuma pergunta está resolvida enquanto for verdade. Tudo sai dos YAML."""
     t = T[lang]
     abertas = len({k["entrada"] for k in kits if not k.get("sem_kit")})
-    votos = [(e["id"], a) for e in entradas.values() for a in v.votos_validos_da_entrada(e)]
+    # estudos de fidelidade abertos ficam fora das contagens (contá-los revelaria leituras por item; 09/12/2026, noite)
+    fora_cont = {i for i, e in entradas.items() if i in ESTUDOS_GERADOS and e.get("estado") != "resolvida"}
+    votos = [(e["id"], a) for e in entradas.values() if e["id"] not in fora_cont for a in v.votos_validos_da_entrada(e)]
     n_perg = len({i for i, _ in votos})
     datas = sorted(str(a.get("data")) for _, a in votos if a.get("data"))
     txt = t["mov"].format(a=abertas, v=len(votos), p=n_perg)
-    nos_kits = sum(k["votos"] for k in kits if not k.get("sem_kit"))
+    nos_kits = sum(k["votos"] for k in kits if not k.get("sem_kit") and k["entrada"] not in fora_cont)
     extra = [t["mov_fora"].format(n=len(votos) - nos_kits)] if nos_kits < len(votos) else []
     if datas:
         y, m, d = datas[-1].split("-")

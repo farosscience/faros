@@ -119,3 +119,15 @@ falha objetiva, sem justificativa, de item com leitura, de campo para escolher i
 com leitura; reserva além do 50º; idempotência; o site (destaque com os 10 itens, sem contagem por item, kits em
 preparação sem "Começar"); e, para cada kit, que o "Copiar tudo" tem o RECIBO e o `.lean` com atribuição e
 nenhuma das marcas da etapa 2, que a página do kit também não, e que elas estão no `texto2.txt`.
+
+## Mudanças de 09/12/2026 (noite), com o gerador da PAP-01
+
+- As partes comuns (verificação do sorteio, reserva, escolha dos ativos, registro só de acréscimo, porta da
+  auditoria, código do kit) passaram para `scripts/kits_comum.py`; o comportamento e os testes da LTS-01 são os
+  mesmos, salvo o que segue.
+- O kit inteiro como o site o lê (cartão, requisito, subtítulo, regras extras, arquivos) vai para `CARTAO.json` na
+  pasta do kit, e por isso entra no código de auditoria; o site recusa se o YAML gerado divergir dele.
+- `pontos_refuta` sai do Texto 2 do kit: vai para `analises/LTS-01/pontos-refuta/<kit>.txt`, fora do código, e o
+  site o acrescenta só ao texto da etapa 2 (acrescentar não fecha o kit nem revela o refuta).
+- O site não mostra mais "x de 3 pessoas" por item, nem total de leituras, nem quem leu qual item, enquanto a
+  pergunta está aberta (o 4º leitor saberia da divergência antes da etapa 1).

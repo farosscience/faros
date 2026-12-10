@@ -89,7 +89,8 @@ jobs:
         run: |
           git config user.name "L. Z. C."
           git config user.email "zuimleo@users.noreply.github.com"
-          git add analises/PAP-01/kits analises/PAP-01/substituicoes-registro.json site/kits-pap01.yaml entries/PAP-01.yaml CATALOGO.md CATALOG.en.md AUDITORES.md
+          git add -A analises/PAP-01/pontos-refuta 2>/dev/null || true  # só existe depois de um refuta
+          git add -A analises/PAP-01/kits analises/PAP-01/substituicoes-registro.json site/kits-pap01.yaml entries/PAP-01.yaml CATALOGO.md CATALOG.en.md AUDITORES.md
           if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
           BASE=$(git rev-parse HEAD)
           git commit -q -m "PAP-01: kits gerados a partir do sorteio (execução ${GITHUB_RUN_ID})" \

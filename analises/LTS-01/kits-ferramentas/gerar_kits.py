@@ -310,7 +310,7 @@ def gerar(cfg: Cfg) -> dict:
             "LINK_PROVA": " ; ".join(link(cfg.oma, p) for p in pr) or "não encontrada",
             "LINK_PR": it.get("link_pr") or (f"não identificado automaticamente; histórico: https://github.com/{OMA_REPO}/commits/{OMA_COMMIT}/{pr[0]}" if pr else "não identificado"),
             "SENTIDO": it.get("sentido") or "a conferir na prova (não preenchido)",
-            "PONTOS_REFUTA": it.get("pontos_refuta") or "",
+            "PONTOS_REFUTA": "",   # desde 09/12/2026 (noite): fora do kit e do código (site: pontos-refuta/<kit>.txt)
         }
         t1 = preencher((modelo / "Texto-1-para-colar.txt").read_text(encoding="utf-8"), campos1)
         t1b = preencher((modelo / "Texto-1b-para-colar.txt").read_text(encoding="utf-8"), campos1)
@@ -328,6 +328,8 @@ def gerar(cfg: Cfg) -> dict:
             for sinal in sinais + (genericos if nome in ("Texto 1", "ROTEIRO") else []):
                 if sinal and sinal in txt:
                     raise Recusa(f"{kid}: {nome} contém material da etapa 2 ({sinal[:60]!r})")
+        if str(it.get("pontos_refuta") or "").strip():
+            novo[cfg.lts / "pontos-refuta" / f"{kid}.txt"] = (str(it["pontos_refuta"]).strip() + "\n").encode()
         novo[pasta / "Texto-1-para-colar.txt"] = t1.encode()
         novo[pasta / "Texto-1b-para-colar.txt"] = t1b.encode()
         novo[pasta / "Texto-2-para-colar.txt"] = t2.encode()
@@ -396,8 +398,9 @@ def gerar(cfg: Cfg) -> dict:
     novo[cfg.raiz / "entries" / "LTS-01.yaml"] = txt_novo.encode()
 
     # gravação: a pasta kits/ é refeita do zero (é inteira gerada)
-    if saida.exists():
-        shutil.rmtree(saida)
+    for d in (saida, cfg.lts / "pontos-refuta"):
+        if d.exists():
+            shutil.rmtree(d)
     for p, c in novo.items():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(c)
