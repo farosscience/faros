@@ -10,7 +10,7 @@ on:
   # site logo depois, para o destaque da LTS-01 sair de "Em 14/12" (só lê a main). O mesmo vale para o
   # commit do gerador dos kits da LTS-01 (desde 09/12/2026).
   workflow_run:
-    workflows: ["LTS-01 sorteio (drand 6727646)", "LTS-01 kits (gerador)"]
+    workflows: ["LTS-01 sorteio (drand 6727646)", "LTS-01 kits (gerador)", "PAP-01 sorteio (drand 6721886)", "PAP-01 kits (gerador)"]
     types: [completed]
 
 permissions:

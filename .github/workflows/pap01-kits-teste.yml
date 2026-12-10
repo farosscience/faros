@@ -1,0 +1,41 @@
+name: PAP-01 kits (testes)
+
+# Testa o gerar_kits.py com um sorteio falso (rodada 1000 do drand e a lista de mentira do teste do
+# sorteio), num diretório temporário. Nunca usa a rodada 6727646 nem a lista real.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "analises/PAP-01/**"
+      - "scripts/gerar_site.py"
+      - "scripts/kits_comum.py"
+      - "scripts/validate.py"
+      - "site/**"
+      - "entries/PAP-01.yaml"
+      - ".github/workflows/pap01-kits*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Dependências fixadas
+        run: |
+          pip install --require-hashes --only-binary=:all: -r analises/PAP-01/sorteio-ferramentas/requirements.txt
+          pip install -r requirements.txt
+          cd analises/PAP-01/sorteio-ferramentas && npm ci
+      - name: Testes do gerador
+        run: python3 -I analises/PAP-01/kits-ferramentas/teste/test_gerar_kits.py

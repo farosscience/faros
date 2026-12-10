@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Testes do gerar_kits.py da PAP-01 com um sorteio FALSO, num diretório temporário.
+
+Não usa a rodada 6721886 nem o catálogo real: o sorteio falso é feito pelo próprio sorteio_drand.executar com a
+rodada 1000 e o catálogo de mentira do teste do sorteio (sorteio-ferramentas/teste/test_sorteio.py: 30 campos,
+60 itens PaperLib.Falso<c>.A::entra<c> e ::entra_b<c>). Os arquivos Lean do formal-papers são inventados aqui
+(com marcas CANARIO no docstring e na prova). O repositório é copiado para a pasta temporária (sem .git).
+
+Confere: recusa sem sorteio e com sorteio adulterado; itens ativos = 10 primeiros menos descartes; descarte
+automático só por (a), e nunca sem o formal-papers; descarte à mão só de item ativo, com motivo (b)–(e), (c) só
+com todas as obras candidatas puladas, nunca de item com leitura, e só de acréscimo; a obra tem de ser a da regra
+da fonte; o enunciado em Lean sai sem prova, docstring nem comentários; nada da etapa 2 no "Copiar tudo" nem na
+página; kits só com "Começar" depois da auditoria cega; o cartão entra no código; o site da LTS-01 continua igual.
+
+Uso: python3 -I test_gerar_kits.py   (exige py_ecc, pyyaml, jsonschema e `npm ci` em sorteio-ferramentas/)
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+TESTE = Path(__file__).resolve().parent
+FERR = TESTE.parent
+PAP01 = FERR.parent
+REPO = PAP01.parent.parent
+SDT = PAP01 / "sorteio-ferramentas" / "teste"
+
+spec = importlib.util.spec_from_file_location("gerar_kits_pap01", FERR / "gerar_kits.py")
+gk = importlib.util.module_from_spec(spec)
+sys.modules["gerar_kits_pap01"] = gk
+spec.loader.exec_module(gk)
+spec2 = importlib.util.spec_from_file_location("test_sorteio_pap01", SDT / "test_sorteio.py")
+ts = importlib.util.module_from_spec(spec2)
+sys.modules["test_sorteio_pap01"] = ts
+spec2.loader.exec_module(ts)
+import yaml  # noqa: E402
+
+falhas: list[str] = []
+
+
+def ok(cond: bool, nome: str) -> None:
+    print(("ok    " if cond else "FALHA ") + nome)
+    if not cond:
+        falhas.append(nome)
+
+
+def h(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def arvore(raiz: Path) -> str:
+    hs = hashlib.sha256()
+    for p in sorted(raiz.rglob("*")):
+        if p.is_file():
+            hs.update(str(p.relative_to(raiz)).encode() + b"\0" + p.read_bytes())
+    return hs.hexdigest()
+
+
+def recusa(cfg, trecho: str, nome: str) -> None:
+    antes = arvore(cfg.raiz)
+    try:
+        gk.gerar(cfg)
+    except gk.Recusa as e:
+        ok(trecho in str(e) and arvore(cfg.raiz) == antes, f"{nome} → recusado, nada gravado ({str(e)[:140]})")
+        return
+    ok(False, f"{nome} → deveria ter sido recusado")
+
+
+def lean_falso(c: int, sem=()) -> bytes:
+    linhas = ["import Mathlib", "", "namespace Ns", ""]
+    for d in (f"entra{c}", f"entra_b{c}"):
+        if d in sem:
+            continue
+        linhas += [f"/-- **Fulano Theorem** CANARIO-DOC docstring de {d} que diz o que o teorema e -/",
+                   f"theorem {d} (n : Nat) -- CANARIO-COMENTARIO",
+                   "    (h : 0 < n) : 0 < n * (n + 0) := by",
+                   "  -- CANARIO-PROVA",
+                   "  simpa using Nat.mul_pos h h", ""]
+    linhas += ["def ajuda (n : Nat) : Nat := n + 1 -- CANARIO-DEF", "", "end Ns", ""]
+    return "\n".join(linhas).encode()
+
+
+def fp_falso(sem=()) -> "gk.Fonte":
+    arqs = {f"PaperLib/Falso{c}/A.lean": lean_falso(c, sem) for c in range(30)}
+    return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(p for p in arqs if p.startswith(pre)))
+
+
+CANARIOS = ("CANARIO-DOC", "CANARIO-COMENTARIO", "CANARIO-PROVA", "CANARIO-DEF", "CANARIO-AXIOMAS", "CANARIO-REFUTA",
+            "exactMatch", "simpa using", "PaperLib's annotation")
+
+
+def main() -> int:
+    with tempfile.TemporaryDirectory() as t:
+        tmp = Path(t)
+        raiz = tmp / "repo"
+        shutil.copytree(REPO, raiz, ignore=shutil.ignore_patterns(".git", "node_modules", "_site", "__pycache__"))
+        for velho in ("analises/PAP-01/sorteio", "analises/PAP-01/kits", "site/kits-pap01.yaml", "analises/PAP-01/montagem.yaml",
+                      "analises/PAP-01/substituicoes-registro.json"):
+            p = raiz / velho
+            shutil.rmtree(p) if p.is_dir() else (p.unlink() if p.exists() else None)
+        c = ts.config(tmp / "sd")
+        c.saida = raiz / "analises/PAP-01/sorteio"
+        sha_sd = h((PAP01 / "sorteio-ferramentas/sorteio_drand.py").read_bytes())
+        ok(sha_sd == gk.SHA256_SORTEIO_DRAND, "o gerador fixa o SHA-256 do sorteio_drand.py da seção 12 do pré-registro")
+
+        def cfg(**mud):
+            base = dict(raiz=raiz, sd_cfg=c, sha256_sorteio_drand=sha_sd, exigir_main=False, fp=fp_falso())
+            base.update(mud)
+            return gk.Cfg(**base)
+
+        recusa(cfg(), "não existe", "sem analises/PAP-01/sorteio/")
+        salvo = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GITHUB_")}
+        try:
+            ts.sd.executar(c)
+        finally:
+            os.environ.update(salvo)
+        st = (c.saida / "sorteio.txt").read_text()
+        ordem = re.findall(r"^\d+\t\w+\t(\S+)$", st, re.M)
+        ok(st == (SDT / "esperado_sorteio.txt").read_text(), "sorteio falso = esperado_sorteio.txt do teste do sorteio")
+
+        # adulterações
+        copia = tmp / "sorteio-ok"
+        shutil.copytree(c.saida, copia)
+        restaurar = lambda: (shutil.rmtree(c.saida), shutil.copytree(copia, c.saida))
+        (c.saida / "sorteio.txt").write_text(st.replace(ordem[0], "XXX").replace(ordem[11], ordem[0]).replace("XXX", ordem[11]))
+        recusa(cfg(), "SHA-256 de sorteio.txt", "sorteio.txt trocado (reserva na amostra)")
+        restaurar()
+        recusa(cfg(sha256_sorteio_drand="0" * 64), "registrado antes da rodada", "sorteio_drand.py diferente do registrado")
+        recusa(cfg(exigir_main=True), "GITHUB_REF=refs/heads/main", "sorteio feito fora da main")
+        w = c.checkout / "fields/Campo00/data/works.csv"
+        w_ok = w.read_bytes()
+        w.write_bytes(w_ok + b"w-extra,X,1900,Y,Z,book,,,1\n")
+        recusa(cfg(), "não confere", "catálogo alterado depois do sorteio (works.csv)")
+        w.write_bytes(w_ok)
+
+        # sem o formal-papers: nada é descartado, tudo pendente
+        res = gk.gerar(cfg(fp=None))
+        ok([p for p, _, _ in res["ativos"]] == ordem[:10] and not res["substituicoes"],
+           "sem o formal-papers: os 10 primeiros, nenhum descarte (pendentes)")
+        # descarte automático (a): declaração ausente
+        (raiz / gk.REG_REL).unlink()
+        alvo = ordem[1]
+        mod, dec = alvo.split("::")
+        cnum = int(re.search(r"Falso(\d+)", mod).group(1))
+        sem = {dec}
+
+        def fp2():
+            f = fp_falso()
+            arqs = {p: f.ler(p) for p in f.listar("")}
+            arqs[f"PaperLib/Falso{cnum}/A.lean"] = lean_falso(cnum, sem)
+            return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(p for p in arqs if p.startswith(pre)))
+        res = gk.gerar(cfg(fp=fp2()))
+        ok([(x["saiu"], x["motivo"], x["entrou"], x["afirmacao_nova"]) for x in res["substituicoes"]]
+           == [(alvo, "declaracao_ausente", ordem[10], "A11")], "falha (a): declaração ausente sai, entra o 11º como A11")
+        kl = yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"]
+        ok(len(kl) == 10 and all(k.get("sem_kit") for k in kl), "sem montagem: os 10 kits em preparação")
+        itens = (raiz / "analises/PAP-01/kits/ITENS.md").read_text()
+        ok("Obras candidatas" in itens and "w-velha-" in itens and "declaracao_ausente" in itens, "ITENS.md com as obras candidatas e a substituição")
+        site = tmp / "site1"
+        subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
+        ini = (site / "index.html").read_text()
+        ok(ini.count("Kit em preparação") == 10 and "kit/PAP-01-A" not in ini and "PAP-01: o teorema provado" in ini,
+           "site: destaque da PAP-01 com os 10 itens em preparação, sem Começar")
+        ok("LTS-01: a IA provou" in ini and "kit/LTS-01-A" not in ini, "site: o destaque da LTS-01 continua (antes do sorteio dela)")
+
+        # montagem completa
+        (raiz / gk.REG_REL).unlink()
+        aud = raiz / "analises/PAP-01/kits-auditoria/AUDITORIA-KIT-teste.md"
+        aud.parent.mkdir(parents=True, exist_ok=True)
+        aud.write_text("relatório de teste\n")
+        itens_m = {}
+        for pid in ordem:
+            cc = int(re.search(r"Falso(\d+)", pid).group(1))
+            itens_m[pid] = {"obra": f"w-velha-{cc}", "obras_puladas": [], "passo": "ii",
+                            "enunciado_classico": f"For every natural number n > 0, n·n > 0 (inventado, {pid}).",
+                            "referencia": "Autor, Livro, Ed, 1950, Theorem 1", "trechos_extra": [f"PaperLib/Falso{cc}/A.lean:3-3"],
+                            "axiomas": "[propext, Classical.choice, Quot.sound] CANARIO-AXIOMAS https://github.com/x/actions/runs/1",
+                            "pontos_refuta": "CANARIO-REFUTA ponto de outra leitura", "auditoria_kit": str(aud.relative_to(raiz))}
+        mont = {"descartes": [], "itens": itens_m}
+        mp = raiz / "analises/PAP-01/montagem.yaml"
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        res = gk.gerar(cfg())
+
+        def rel_aprovando(res):
+            out = ["# Auditoria cega dos kits (teste)"]
+            for af, pid, pos, pronto, pend, codigo, *_ in res["relatorio"]:
+                subs = " ".join(f"substituição de {x['saiu']}: procede." for x in res["substituicoes"])
+                out += [f"## PAP-01-{af}", f"código {codigo}. {subs}", "VEREDITO: aprovado", ""]
+            return "\n".join(out) + "\n"
+        aud.write_text(rel_aprovando(res))
+        res = gk.gerar(cfg())
+        kl = yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"]
+        ok(not any(k.get("sem_kit") for k in kl), "com montagem e auditoria do kit: os 10 kits prontos")
+        ent = yaml.safe_load((raiz / gk.ENT_REL).read_text())
+        ok(len(ent["afirmacoes"]) == 10 and all(a["fidelidade"]["prazo"] == "2027-06-30" and a["nivel"] == "V0"
+                                                and a["fidelidade"]["formal"].startswith(f"https://github.com/{gk.FP_REPO}/blob/{gk.FP_COMMIT}/")
+                                                for a in ent["afirmacoes"]), "10 afirmações de fidelidade, V0, prazo 30/06/2027, Lean fixado em 91adefe")
+        r = subprocess.run([sys.executable, "scripts/validate.py"], cwd=raiz, capture_output=True, text=True)
+        ok(r.returncode == 0, f"validate.py aceita a entrada gerada ({(r.stdout + r.stderr).strip()[-200:]})")
+        lean = (raiz / f"analises/PAP-01/kits/PAP-01-A1/PAP-01-A1-lean-statement.lean.txt").read_text()
+        ok("theorem entra" in lean and "(h : 0 < n) : 0 < n * (n + 0) := by" in lean and "namespace Ns" in lean and "def ajuda" not in lean,
+           "enunciado copiado do arquivo até a prova, com o trecho extra (namespace)")
+        ok("CANARIO" not in lean and "simpa" not in lean and "Apache License 2.0" in lean and "Google LLC" in lean,
+           "Lean do kit: sem docstring, comentários e prova; com a atribuição Apache-2.0")
+        site = tmp / "site2"
+        subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
+        ini = (site / "index.html").read_text()
+        ok(sum(f"kit/PAP-01-A" in ini for _ in [0]) and ini.count("kit/PAP-01-A") >= 10, "site: os 10 itens da PAP-01 com Começar")
+        ok("0 de 3 pessoas" not in ini and ini.count("Leituras registradas até agora nestes 10 itens abertos: 0") == 1, "site: sem contagem por item na PAP-01")
+        r = subprocess.run([sys.executable, "-c", "import json,sys; sys.path.insert(0,'scripts'); import gerar_site as g; "
+                            "c=g.carregar_cfg(); print(json.dumps({k['id']: [g.texto_tudo(k), g.texto_tudo(k, 'en')] for k in c['kits'] if k['id'].startswith('PAP-01-')}))"],
+                           cwd=raiz, capture_output=True, text=True)
+        tudo = json.loads(r.stdout)
+        ok(len(tudo) == 10, "Copiar tudo gerado para os 10 kits")
+        for kid, (tp, te) in tudo.items():
+            vaz = [x for x in CANARIOS if x in tp or x in te]
+            if os.environ.get("DEPURAR"):
+                print("RECIBO" in tp, "RECEIPT" in te, "VERDICT:" in tp, gk.PENDENTE not in tp, "Classical statement of" in tp, "not under the cc by 4.0" in tp.lower())
+            ok(not vaz and "RECIBO" in tp and "RECEIPT" in te and "VERDICT:" in tp and gk.PENDENTE not in tp
+               and "Classical statement of" in tp and "not under the cc by 4.0" in tp.lower(),
+               f"{kid}: Copiar tudo (pt e en) com RECIBO, enunciado clássico com a nota de citação, sem nada da etapa 2 {vaz}")
+            t2 = (site / "arquivos" / kid / "texto2.txt").read_text()
+            ok("CANARIO-DOC" in t2 and "CANARIO-AXIOMAS" in t2 and "CANARIO-REFUTA" in t2 and "exactMatch" in t2,
+               f"{kid}: docstring, anotação, axiomas e pontos de outra leitura só no texto2.txt")
+            for lang_dir in ("", "en/"):
+                pag = (site / lang_dir / "kit" / kid / "index.html").read_text()
+                if os.environ.get("DEPURAR"):
+                    print([x for x in CANARIOS if x in pag], 'class="barra"' in pag)
+                ok(not [x for x in CANARIOS if x in pag and x != "exactMatch"] and 'class="barra"' not in pag, f"{kid} ({lang_dir or 'pt'}): página sem etapa 2 e sem contagem")
+        antes = arvore(raiz)
+        gk.gerar(cfg())
+        ok(arvore(raiz) == antes, "rodar de novo com a mesma montagem não muda nada")
+
+        # regra da fonte e cartão
+        prontos = lambda: [k["id"] for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if not k.get("sem_kit")]
+        m2 = json.loads(json.dumps(mont))
+        m2["itens"][ordem[0]]["obra"] = "w-nova-0"
+        mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+        recusa(cfg(), "regra da fonte", "obra que não é a primeira candidata não pulada")
+        m2 = json.loads(json.dumps(mont))
+        m2["itens"][ordem[0]]["obras_puladas"] = [{"obra": "w-nova-0", "motivo": "nao_obtida", "registro": "tentativas registradas em x"}]
+        mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+        recusa(cfg(), "ordem da regra da fonte", "pular obra que não é candidata")
+        m2 = json.loads(json.dumps(mont))
+        m2["itens"][ordem[0]]["enunciado_classico"] = "outro enunciado, escolhido depois da auditoria"
+        mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+        gk.gerar(cfg())
+        ok("PAP-01-A1" not in prontos() and len(prontos()) == 9, "mudar a transcrição depois da auditoria: o kit volta a 'em preparação'")
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        gk.gerar(cfg())
+        kp = raiz / "site/kits-pap01.yaml"
+        bom = kp.read_text()
+        kp.write_text(bom.replace("Não roda código", "Não roda código e é fácil", 1))
+        r = subprocess.run([sys.executable, "scripts/gerar_site.py", str(tmp / "site3")], cwd=raiz, capture_output=True, text=True)
+        ok(r.returncode != 0 and "sem auditoria cega" in r.stdout + r.stderr, "cartão (requisito) mudado à mão depois da auditoria → o site recusa")
+        kp.write_text(bom)
+
+        # descartes à mão
+        at = [p for p, _, _ in gk.gerar(cfg())["ativos"]]
+        for d, trecho, nome in (
+            ({"id": ordem[25], "motivo": "axiomas_extra"}, "só se descarta um item ativo", "descartar item da reserva antes da vez"),
+            ({"motivo": "dificil"}, "não é falha objetiva", "motivo que não está na seção 5"),
+            ({"motivo": "declaracao_ausente"}, "não é falha objetiva", "à mão com o motivo automático (a)"),
+            ({"motivo": "sem_enunciado"}, "todas as obras candidatas", "(c) sem pular todas as obras candidatas"),
+            ({"justificativa": "curta"}, "justificativa curta", "sem justificativa"),
+        ):
+            m3 = json.loads(json.dumps(mont))
+            m3["descartes"].append({"id": at[0], "motivo": "axiomas_extra", "justificativa": "log do #print axioms mostra sorryAx, link x",
+                                    "data": "2026-12-12", **d})
+            mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+            recusa(cfg(), trecho, nome)
+        m3 = json.loads(json.dumps(mont))
+        m3["descartes"].append({"id": at[0], "motivo": "axiomas_extra", "justificativa": "log do #print axioms mostra sorryAx, link x", "data": "2026-12-12"})
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        res3 = gk.gerar(cfg())
+        ok(res3["substituicoes"][-1]["saiu"] == at[0] and res3["substituicoes"][-1]["afirmacao_nova"] == "A11"
+           and res3["substituicoes"][-1]["entrou"] == ordem[10],
+           "(b) à mão: sai o item ativo, entra o 11º da ordem como A11")
+        cc0 = int(re.search(r"Falso(\d+)", at[1]).group(1))
+        m3["itens"][at[1]]["obras_puladas"] = [{"obra": f"w-velha-{cc0}", "motivo": "sem_enunciado", "registro": "a obra não traz enunciado com o nome; procurado em x"}]
+        del m3["itens"][at[1]]["obra"]
+        m3["descartes"].append({"id": at[1], "motivo": "sem_enunciado", "justificativa": "todas as candidatas puladas, ver obras_puladas", "data": "2026-12-12"})
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        res4 = gk.gerar(cfg())
+        ok(res4["substituicoes"][-1]["saiu"] == at[1], "(c) aceito depois de pular todas as obras candidatas")
+        m5 = json.loads(json.dumps(m3))
+        m5["descartes"] = m5["descartes"][1:]
+        mp.write_text(yaml.safe_dump(m5, allow_unicode=True))
+        recusa(cfg(), "nunca retirados", "retirar um descarte já registrado")
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        gk.gerar(cfg())
+        # leitura registrada: sem descarte depois, e a afirmação não muda
+        txt_e = (raiz / gk.ENT_REL).read_text()
+        e = yaml.safe_load(txt_e)
+        e["afirmacoes"][0]["auditorias"] = ["AU1"]
+        (raiz / gk.ENT_REL).write_text(yaml.safe_dump(e, allow_unicode=True, sort_keys=False))
+        m6 = json.loads(json.dumps(m3))
+        ativos_agora = [p for p, _, _ in res4["ativos"]]
+        m6["descartes"].append({"id": ativos_agora[-1], "motivo": "obra_nao_conferida", "justificativa": "o auditor não achou a obra, registro x", "data": "2026-12-20"})
+        mp.write_text(yaml.safe_dump(m6, allow_unicode=True))
+        recusa(cfg(), "antes de qualquer", "descarte depois de haver leitura")
+        m7 = json.loads(json.dumps(m3))
+        pid_a1 = next(p for p, af, _ in res4["ativos"] if af == e["afirmacoes"][0]["id"])
+        m7["itens"][pid_a1]["referencia"] = "outra referência"
+        mp.write_text(yaml.safe_dump(m7, allow_unicode=True))
+        recusa(cfg(), "não podem mudar", "mudar a referência de um item com leitura")
+        (raiz / gk.ENT_REL).write_text(txt_e)
+        mp.write_text(mp.read_text().replace("descartes:", "escolhidos: []\ndescartes:"))
+        recusa(cfg(), "chaves desconhecidas", "montagem.yaml com campo para escolher itens")
+
+        # modo real fora do Actions
+        r = subprocess.run([sys.executable, "-I", str(FERR / "gerar_kits.py"), "--catalogo", str(tmp)],
+                           capture_output=True, text=True, env={k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")})
+        ok(r.returncode != 0 and "RECUSADO" in r.stderr, "modo real fora do Actions/main → recusado")
+    print(f"\n{len(falhas)} falha(s).")
+    return 1 if falhas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

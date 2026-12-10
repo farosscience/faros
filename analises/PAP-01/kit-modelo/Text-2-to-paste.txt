@@ -1,0 +1,15 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for {{DECLARACAO}} (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit {{COMMIT_CAT}}, file {{ARQUIVO_RESULTS}}:
+{{ANOTACAO}}
+
+2. The docstring of the declaration in the Lean file:
+{{DOCSTRING}}
+
+3. The proof: {{LINK_PROVA}}
+
+4. Result of #print axioms for the declaration at commit {{COMMIT_FP}}: {{AXIOMAS}}
+
+5. Points raised by an earlier reading of this item (if any): {{PONTOS_REFUTA}}
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

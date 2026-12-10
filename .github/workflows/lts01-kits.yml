@@ -100,7 +100,7 @@ jobs:
             git pull -q --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main || { sleep 10; continue; }
             # se as entradas do gerador mudaram na main enquanto ele rodava, os kits estão velhos: rodar de novo
             if ! git diff --quiet "$BASE" HEAD~1 -- analises/LTS-01/montagem.yaml analises/LTS-01/sorteio analises/LTS-01/kit-modelo \
-                 analises/LTS-01/kits-ferramentas analises/LTS-01/kits-auditoria entries/LTS-01.yaml analises/LTS-01/substituicoes-registro.json; then
+                 analises/LTS-01/kits-ferramentas analises/LTS-01/kits-auditoria entries/LTS-01.yaml analises/LTS-01/substituicoes-registro.json scripts/kits_comum.py; then
               echo "::error::a montagem, o sorteio, o kit-modelo ou a entrada mudaram na main durante a execução; rode o workflow de novo"
               exit 1
             fi

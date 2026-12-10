@@ -1,0 +1,23 @@
+I need you to read carefully a theorem statement written in Lean 4 and say whether it states the same as a classical theorem, whose statement is transcribed below from the original work. There is no need to run Lean or code, nor to prove anything: the question is only whether the two statements say the same thing.
+
+THE LEAN STATEMENT: the declaration {{DECLARACAO}} in {{ARQUIVO_LEAN_FP}} (google-deepmind/formal-papers, commit {{COMMIT_FP}}). {{NOTA_ANEXO}} The copy contains the statement and the definitions of the library that it uses and that are not in Mathlib, with comments and docstrings removed and the proof left out.
+THE CLASSICAL THEOREM: "{{NOME}}", as stated in {{REFERENCIA}}. The transcription is in {{ARQUIVO_CLASSICO}}, pasted at the end of this message.
+
+Rules for this step:
+1. Use only these two materials. You may use your knowledge of Lean and of Mathlib (and Mathlib's documentation). Do not open the formal-papers repository, the PaperLib annotations, any catalogue of PaperLib or the proof, and do not search the web for this theorem or for discussions of it.
+2. Compare the Lean with the classical statement as it is in the work cited, including its notation and conventions, and not with what the Lean names or comments suggest. When a definition of the library differs from the classical one, that counts: the comparison is of the whole statement, with the definitions it uses.
+3. Decide by structural implication: one statement implies the other when this holds for any objects and parameters, by a short argument that only uses the definitions, without using that either of the two is true. Examples (made up): the classical theorem holds for every finite group and the Lean only for finite abelian groups: WEAKER. The classical theorem assumes continuity and the Lean assumes only measurability, with the same conclusion: STRONGER. The Lean totalises a function with value 0 outside its domain and only uses it inside the domain: FAITHFUL. The classical theorem is about the number of divisors and the Lean about their sum: DIFFERENT PROBLEM.
+
+Do, in this order:
+(a) Write the classical theorem in your own words, with all objects defined.
+(b) Explain what the Lean states, in words, including what each definition used means.
+(c) Term-by-term correspondence: hypotheses, objects (and their definitions), quantifiers, conclusion. Point out any degenerate case that makes the Lean empty or trivial (for example, a hypothesis that can never hold).
+(d) FIDELITY VERDICT, one of these:
+   - FAITHFUL: each implies the other; differences only of notation or of a standard convention stated in the Lean.
+   - WEAKER: the classical theorem implies the Lean, but not the converse.
+   - STRONGER: the Lean implies the classical theorem, but not the converse.
+   - DIFFERENT PROBLEM: neither implication holds.
+   If it is FAITHFUL, the correspondence in (c) is mandatory. If it is not FAITHFUL, point out the exact point (the hypothesis, the definition, the case) that anyone can check, preferably with a concrete example. If it is FAITHFUL with remarks that do not change what is stated, say "FAITHFUL, WITH CAVEATS" and list the remarks. If you cannot decide, say "DON'T KNOW" and why.
+
+End with one line exactly like this:
+VERDICT: <FAITHFUL | FAITHFUL, WITH CAVEATS | WEAKER | STRONGER | DIFFERENT PROBLEM | DON'T KNOW>

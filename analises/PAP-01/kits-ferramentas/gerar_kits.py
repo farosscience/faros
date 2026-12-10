@@ -1,0 +1,535 @@
+#!/usr/bin/env python3
+"""PAP-01: monta os kits de leitura a partir do sorteio arquivado (pré-registro v0.2, seções 3, 5, 6, 7 e 8).
+
+Escrito em 09/12/2026, antes do sorteio (rodada 6721886 do drand, 12/12/2026 15h00 UTC). Só roda no Actions, na
+main (workflow pap01-kits.yml); os testes usam um sorteio falso (rodada 1000, catálogo de mentira) num diretório
+temporário. As partes comuns com a LTS-01 estão em scripts/kits_comum.py.
+
+O que faz, nesta ordem, e para no primeiro problema sem escrever nada:
+  1. confere o sorteio arquivado em analises/PAP-01/sorteio/ (recusa se a pasta não existir): SHA256SUMS de
+     todos os arquivos (inclusive os 120 do catálogo), o sorteio_drand.py com o SHA-256 da seção 12 do
+     pré-registro, GITHUB_REF=refs/heads/main, a assinatura BLS de novo (py_ecc e drand-client, com o controle
+     negativo) e o sortear.py pré-registrado rodado de novo dando o sorteio.txt idêntico;
+  2. itens ativos SEM escolha: os 10 primeiros da ordem menos os descartados; cada descarte puxa o próximo.
+     Descarte automático só pela falha (a) da seção 5: a declaração não existe no commit 91adefe do formal-papers
+     a partir da linha indicada pelo catálogo (sem o formal-papers nesta execução, o item fica pendente, nunca é
+     descartado). Descarte à mão só pelas falhas (b) a (e), com justificativa e data, só de item ativo e antes de
+     qualquer leitura; (c) só depois de esgotadas, no montagem.yaml, todas as obras candidatas da regra da fonte;
+  3. regra da fonte (seção 5, passos 1, 3 e 4): o gerador calcula, só com o catálogo, a lista ordenada de obras
+     candidatas de cada item; a obra do kit tem de ser a primeira candidata que o montagem.yaml não pulou com
+     motivo e registro (nenhuma escolha livre de fonte). O passo 2 (qual enunciado da obra) e a transcrição são
+     de quem monta, e a auditoria cega do kit refaz;
+  4. o enunciado em Lean sai do próprio arquivo no commit 91adefe: da linha da declaração até o início da prova,
+     sem comentários; contexto e definições do PaperLib que o enunciado usa vêm de trechos (arquivo:linhas) que
+     quem monta aponta no montagem.yaml e o gerador copia sem comentários. Etapa 2: a anotação do PaperLib, o
+     docstring, o link da prova e o #print axioms;
+  5. kit em inglês (texto votado; seção 6); confere que nada da etapa 2 está no Texto 1, no GUIDE nem nos dois
+     arquivos colados; gera site/kits-pap01.yaml (itens "em preparação" até a auditoria cega de cada kit) e as
+     afirmações de fidelidade em entries/PAP-01.yaml.
+
+Uso (só no Actions):
+  python3 -I gerar_kits.py --catalogo <checkout do catálogo em 34060a3> [--fp <clone parcial do formal-papers em 91adefe>]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import dataclasses
+import gzip
+import importlib.util
+import io
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+
+AQUI = Path(__file__).resolve().parent
+PAP01_REAL = AQUI.parent
+_kc = importlib.util.spec_from_file_location("kits_comum", PAP01_REAL.parent.parent / "scripts" / "kits_comum.py")
+kc = importlib.util.module_from_spec(_kc)
+sys.modules.setdefault("kits_comum", kc)
+_kc.loader.exec_module(kc)
+_sp = importlib.util.spec_from_file_location("sorteio_drand_pap01", PAP01_REAL / "sorteio-ferramentas" / "sorteio_drand.py")
+sd = importlib.util.module_from_spec(_sp)
+sys.modules.setdefault("sorteio_drand_pap01", sd)
+_sp.loader.exec_module(sd)
+Recusa, Fonte, h = kc.Recusa, kc.Fonte, kc.h
+
+# ---- Fixado antes da rodada (pré-registro, seção 12) ----
+SHA256_SORTEIO_DRAND = "897fce1fc9957e421e58207a8a404edd3dcd6ff1f5e0096520dc1fa6b256b558"
+FP_REPO = "google-deepmind/formal-papers"
+FP_COMMIT = "91adefe6461210c45db016e24d90cbff62062886"
+CAT_REPO = "JosiahPark/paper-lib-entire-catalog"
+CAT_COMMIT = "34060a3040eb41b76d30f5290d466fb0accf1d4e"
+PRAZO = "2027-06-30"   # seção 8 (também no validate.py)
+N = 10
+ANO_LIMITE = 1980
+TIPOS_NAO_TEOREMA = {"definition", "structure", "class", "inductive", "conjecture", "example", "exposition",
+                     "authority", "algorithm"}  # seção 4, critério 4 (iguais aos do sortear.py)
+MAX_PALAVRAS = 150     # seção 3
+MOTIVOS_AUTO = {"declaracao_ausente": "(a) a declaração não existe no commit 91adefe a partir da linha indicada pelo catálogo"}
+MOTIVOS_MANUAIS = {
+    "axiomas_extra": "(b) #print axioms no commit 91adefe mostra axioma além de propext, Classical.choice e Quot.sound",
+    "sem_enunciado": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte",
+    "sem_fonte_citavel": "(d) o enunciado clássico não pode ser dado ao leitor por nenhuma fonte citável",
+    "obra_nao_conferida": "(e) a auditoria cega do kit não consegue a obra escolhida para conferir a transcrição",
+}
+PERMITIDOS = {"obra", "obras_puladas", "passo", "identificacao_cega", "enunciado_classico", "referencia", "edicao",
+              "nota_notacao", "fonte_aberta", "original", "trechos_extra", "axiomas", "pontos_refuta", "auditoria_kit"}
+TEMPO = {"pt": "não medido (os textos são em inglês)", "en": "not measured"}
+PENDENTE = "⟦PENDING⟧"
+REG_REL = "analises/PAP-01/substituicoes-registro.json"
+ENT_REL = "entries/PAP-01.yaml"
+
+
+@dataclasses.dataclass
+class Cfg:
+    raiz: Path
+    sd_cfg: "sd.Config"
+    sha256_sorteio_drand: str
+    exigir_main: bool
+    fp: Fonte | None              # formal-papers em 91adefe (None: itens pendentes, nunca descartados)
+    log: list[str] = dataclasses.field(default_factory=list)
+
+    @property
+    def pap(self) -> Path:
+        return self.raiz / "analises" / "PAP-01"
+
+
+# ---------------------------------------------------------------- catálogo (só metadados)
+
+@dataclasses.dataclass
+class Item:
+    pid: str
+    modulo: str
+    decl: str
+    campo: str
+    titulo: str
+    linha: int
+    exatos: list[dict]       # registros exactMatch de tipo teorema que listam a declaração, na ordem do arquivo
+    candidatas: list[dict]   # obras da regra da fonte, na ordem (passo 1, depois o recurso do passo 4)
+    obras: dict              # works.csv do campo
+
+
+def ler_catalogo(checkout: Path, pids: list[str]) -> dict[str, Item]:
+    quer = {}
+    for pid in pids:
+        mod, dec = pid.split("::", 1)
+        quer.setdefault(mod, set()).add(dec)
+    out = {}
+    for d in sorted((checkout / "fields").glob("*/data")):
+        nomeados = [r for r in csv.DictReader(gzip.open(d / "named_results.csv.gz", "rt", encoding="utf-8"))
+                    if r["module"] in quer and r["declaration"] in quer[r["module"]] and r["kind"] == "theorem"]
+        if not nomeados:
+            continue
+        obras = {w["id"]: w for w in csv.DictReader(io.open(d / "works.csv", encoding="utf-8"))}
+        regs = {}
+        for linha in gzip.open(d / "results.jsonl.gz", "rt", encoding="utf-8"):
+            r = json.loads(linha)
+            if r.get("module") in quer:
+                regs.setdefault(r["module"], []).append(r)
+        for r in nomeados:
+            mod, dec = r["module"], r["declaration"]
+            pid = f"{mod}::{dec}"
+            if pid in out:
+                continue
+            todos = regs.get(mod, [])
+            exatos = [g for g in todos if g.get("relation") == "exactMatch" and g.get("kind") not in TIPOS_NAO_TEOREMA
+                      and any(x == dec or x.endswith("." + dec) for x in g.get("declarations", []))]
+            out[pid] = Item(pid, mod, dec, d.parent.name, r["title"], int(r["line"] or 0), exatos,
+                            candidatas(exatos, todos, obras), obras)
+    falta = set(pids) - set(out)
+    if falta:
+        raise Recusa(f"itens do sorteio que o catálogo não tem: {sorted(falta)[:3]}")
+    return out
+
+
+def _ano(obras: dict, wid: str) -> int | None:
+    y = str((obras.get(wid) or {}).get("year") or "")
+    return int(y) if y.isdigit() else None
+
+
+def candidatas(exatos: list[dict], todos: list[dict], obras: dict) -> list[dict]:
+    """Regra da fonte, passos 1 e 3: obras `proves` anteriores a 1980 dos registros exactMatch, da mais antiga para
+    a mais nova (empate: a primeira na ordem dos registros e, dentro deles, da lista works); obras sem ano não
+    entram. Passo 4 (recurso): obras com type = book, anteriores a 1980, citadas com papel proves ou states em
+    qualquer registro do mesmo módulo, na ordem dos registros e das listas works."""
+    vistos, p1 = set(), []
+    for i, g in enumerate(exatos):
+        for j, w in enumerate(g.get("works", [])):
+            a = _ano(obras, w.get("id"))
+            if w.get("role") == "proves" and a is not None and a < ANO_LIMITE and w["id"] not in vistos:
+                vistos.add(w["id"])
+                p1.append((a, i, j, w["id"]))
+    lista = [{"obra": wid, "passo": 1} for *_, wid in sorted(p1)]
+    for g in todos:
+        for w in g.get("works", []):
+            o = obras.get(w.get("id")) or {}
+            a = _ano(obras, w.get("id"))
+            if (w.get("role") in ("proves", "states") and o.get("type") == "book" and a is not None and a < ANO_LIMITE
+                    and w["id"] not in vistos):
+                vistos.add(w["id"])
+                lista.append({"obra": w["id"], "passo": 4})
+    return lista
+
+
+def nome_teorema(titulo: str) -> str:
+    """Passo 0: o título do docstring sem a palavra "theorem" e sem numeração (marcas de negrito tiradas)."""
+    t = titulo.replace("*", "").replace("_", " ")
+    t = re.sub(r"\btheorem\b", " ", t, flags=re.I)
+    t = re.sub(r"\(\s*[0-9][0-9.]*[a-z]?\s*\)|(?<![\w])[0-9]+(?:\.[0-9]+)*[a-z]?(?![\w])", " ", t)
+    return re.sub(r"\s+", " ", t).strip(" .:,;-") or titulo.strip()
+
+
+def descrever_obra(o: dict) -> str:
+    partes = [o.get("authors") or "?", o.get("title") or "?", o.get("venue") or "", str(o.get("year") or "?"),
+              o.get("type") or ""] + ([f"doi:{o['doi']}"] if o.get("doi") else []) + ([o["link"]] if o.get("link") else [])
+    return "; ".join(p for p in partes if p)
+
+
+# ---------------------------------------------------------------- o arquivo Lean em 91adefe
+
+DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)")
+
+
+def arquivo_do_modulo(modulo: str) -> str:
+    return modulo.replace(".", "/") + ".lean"
+
+
+def achar_declaracao(texto: str, decl: str, linha: int) -> int | None:
+    """Número (1-based) da linha `theorem`/`lemma` que declara `decl`, procurando a partir da linha do catálogo
+    (até 200 linhas adiante)."""
+    linhas = texto.split("\n")
+    ini = max(linha - 1, 0)
+    for i in range(ini, min(len(linhas), ini + 200)):
+        m = DECL.match(linhas[i])
+        if m:
+            nm = m.group(1)
+            if nm == decl or nm.endswith("." + decl) or decl.endswith("." + nm):
+                return i + 1
+    return None
+
+
+def sem_comentarios(txt: str) -> str:
+    out, i, prof = [], 0, 0
+    while i < len(txt):
+        if txt.startswith("/-", i):
+            prof += 1
+            i += 2
+        elif prof and txt.startswith("-/", i):
+            prof -= 1
+            i += 2
+        elif prof:
+            i += 1
+        elif txt.startswith("--", i):
+            j = txt.find("\n", i)
+            i = len(txt) if j < 0 else j
+        else:
+            out.append(txt[i])
+            i += 1
+    linhas = [l.rstrip() for l in "".join(out).split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(linhas)).strip("\n")
+
+
+def enunciado(texto: str, num: int) -> str | None:
+    """Da linha da declaração até o `:=` que abre a prova (profundidade 0 de parênteses), sem comentários."""
+    resto = sem_comentarios("\n".join(texto.split("\n")[num - 1:num + 119]))
+    prof = 0
+    abre, fecha = "([{⟨⦃", ")]}⟩⦄"
+    for i, ch in enumerate(resto):
+        if ch in abre:
+            prof += 1
+        elif ch in fecha:
+            prof -= 1
+        elif prof == 0 and resto.startswith(":=", i):
+            return resto[:i].rstrip() + " := by\n  -- (proof left out of this kit: it is in step 2)"
+        elif prof == 0 and resto.startswith("\n  |", i):
+            return None
+    return None
+
+
+def docstring(texto: str, num: int) -> str:
+    """O docstring /-- … -/ logo antes da declaração (pulando linhas de atributo e em branco)."""
+    linhas = texto.split("\n")[:num - 1]
+    while linhas and (not linhas[-1].strip() or linhas[-1].strip().startswith("@[")):
+        linhas.pop()
+    bloco = "\n".join(linhas)
+    if not bloco.rstrip().endswith("-/"):
+        return "(no docstring)"
+    ini = bloco.rfind("/--")
+    return bloco[ini:].strip() if ini >= 0 else "(no docstring)"
+
+
+def trecho(fp: Fonte, spec: str) -> tuple[str, str]:
+    m = re.fullmatch(r"(PaperLib/[A-Za-z0-9_/.]+\.lean):([0-9]+)-([0-9]+)", str(spec))
+    if not m or ".." in m.group(1):
+        raise Recusa(f"montagem.yaml: trecho_extra fora do formato PaperLib/<arquivo>.lean:<início>-<fim>: {spec!r}")
+    a, b = int(m.group(2)), int(m.group(3))
+    corpo = fp.ler(m.group(1))
+    if corpo is None or not (1 <= a <= b) or b - a > 300:
+        raise Recusa(f"montagem.yaml: trecho {spec} não existe em {FP_COMMIT[:7]} (ou tem mais de 300 linhas)")
+    linhas = corpo.decode("utf-8").split("\n")
+    if b > len(linhas):
+        raise Recusa(f"montagem.yaml: trecho {spec} passa do fim do arquivo")
+    return m.group(1), sem_comentarios("\n".join(linhas[a - 1:b]))
+
+
+# ---------------------------------------------------------------- gerar
+
+def verificar_sorteio(cfg: Cfg) -> dict:
+    c = cfg.sd_cfg
+    meta = {f"catalogo/{p.relative_to(c.checkout)}": p for p in sorted((c.checkout / "fields").glob("*/data/*"))
+            if p.name in ("named_results.csv.gz", "results.jsonl.gz", "works.csv", "megatheorems.csv")}
+    return kc.verificar_sorteio(cfg.raiz, sd, c, cfg.sha256_sorteio_drand, PAP01_REAL / "sorteio-ferramentas" / "sorteio_drand.py",
+                                meta, cfg.exigir_main, N, cfg.log)
+
+
+def gerar(cfg: Cfg) -> dict:
+    sorteio = verificar_sorteio(cfg)
+    montagem = kc.ler_montagem(cfg.pap / "montagem.yaml", PERMITIDOS, MOTIVOS_MANUAIS)
+    entrada = yaml.safe_load((cfg.raiz / ENT_REL).read_text(encoding="utf-8"))
+    estender = lambda: kc.ordem_alem(cfg.sd_cfg.sortear, cfg.sd_cfg.checkout, sorteio["semente"], sorteio["ordem"])
+    toda = estender()
+    cat = ler_catalogo(cfg.sd_cfg.checkout, toda)
+    if cfg.fp is None:
+        cfg.log.append("aviso: formal-papers não disponível nesta execução; os itens ficam pendentes (nunca descartados)")
+    textos: dict[str, str | None] = {}
+
+    def texto_lean(pid: str) -> str | None:
+        if pid not in textos:
+            b = cfg.fp.ler(arquivo_do_modulo(cat[pid].modulo)) if cfg.fp else None
+            textos[pid] = b.decode("utf-8") if b is not None else None
+        return textos[pid]
+
+    def falha_auto(pid):
+        if cfg.fp is None:
+            return None
+        t = texto_lean(pid)
+        if t is None or achar_declaracao(t, cat[pid].decl, cat[pid].linha) is None:
+            return "declaracao_ausente", (f"{MOTIVOS_AUTO['declaracao_ausente']} ({arquivo_do_modulo(cat[pid].modulo)}, "
+                                          f"linha {cat[pid].linha} do catálogo)")
+        return None
+
+    def conferir_manual(d):
+        if d["motivo"] == "sem_enunciado":
+            it = montagem["itens"].get(d["id"]) or {}
+            puladas = [x.get("obra") for x in it.get("obras_puladas") or [] if isinstance(x, dict)]
+            if puladas != [x["obra"] for x in cat[d["id"]].candidatas]:
+                raise Recusa(f"descarte de {d['id']} por (c): antes, todas as obras candidatas da regra da fonte têm de "
+                             "estar puladas, na ordem, com motivo e registro, em montagem.yaml (obras_puladas)")
+
+    ativos, subs = kc.escolher_ativos(
+        raiz=cfg.raiz, ordem=sorteio["ordem"], n=N, estender=estender,
+        com_leitura={a["id"] for a in entrada.get("afirmacoes") or [] if a.get("auditorias")},
+        falha_auto=falha_auto, descartes=montagem["descartes"], motivos_manuais=MOTIVOS_MANUAIS,
+        conferir_manual=conferir_manual, entrada_rel=ENT_REL, reg_rel=REG_REL)
+
+    modelo = cfg.pap / "kit-modelo"
+    saida = cfg.pap / "kits"
+    novo: dict[Path, bytes] = {}
+    kits_site, afirmacoes, relatorio = [], [], []
+    for pid, af, pos in ativos:
+        item = cat[pid]
+        it = montagem["itens"].get(pid) or {}
+        kid = f"PAP-01-{af}"
+        pasta = saida / kid
+        base = f"analises/PAP-01/kits/{kid}"
+        pend, nome = [], nome_teorema(item.titulo)
+        rel_fp = arquivo_do_modulo(item.modulo)
+        lk = kc.link(Fonte(FP_REPO, FP_COMMIT, None, None), rel_fp)
+
+        # Lean
+        t = texto_lean(pid)
+        num = achar_declaracao(t, item.decl, item.linha) if t else None
+        enun = enunciado(t, num) if num else None
+        if cfg.fp is None:
+            pend.append("formal-papers não baixado nesta execução: rode de novo")
+        elif enun is None:
+            pend.append(f"o gerador não conseguiu separar o enunciado da prova em {rel_fp}:{num} (montagem à mão não "
+                        "está prevista: decidir com auditoria cega e desvio datado)")
+        extras = []
+        if cfg.fp is not None:
+            for spec in it.get("trechos_extra") or []:
+                extras.append((spec, *trecho(cfg.fp, spec)))
+        if "trechos_extra" not in it:
+            pend.append("trechos_extra (contexto e definições do PaperLib que o enunciado usa e não estão na Mathlib; "
+                        "lista vazia se não houver) em montagem.yaml")
+        arq_lean = f"{kid}-lean-statement.lean.txt"
+        lean_txt = "\n".join([
+            f"-- Statement of {item.decl} (module {item.modulo}) from {FP_REPO}, commit {FP_COMMIT},",
+            f"-- file {rel_fp}" + (f", line {num}" if num else "") + f": {lk}" + (f"#L{num}" if num else ""),
+            "-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0",
+            "-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.",
+            ""] + [f"-- Context or definition used by the statement: {s}\n{body}\n" for s, _, body in extras]
+            + [enun or PENDENTE]) + "\n"
+        # obra (regra da fonte)
+        cands = item.candidatas
+        puladas = it.get("obras_puladas") or []
+        if not isinstance(puladas, list) or any(not isinstance(x, dict) or set(x) != {"obra", "motivo", "registro"}
+                                                or x["motivo"] not in ("sem_enunciado", "nao_obtida")
+                                                or len(str(x["registro"]).strip()) < 20 for x in puladas):
+            raise Recusa(f"montagem.yaml: {pid}: obras_puladas = lista de {{obra, motivo (sem_enunciado|nao_obtida), registro}}")
+        ids_p = [x["obra"] for x in puladas]
+        if ids_p != [c["obra"] for c in cands[:len(ids_p)]]:
+            raise Recusa(f"montagem.yaml: {pid}: obras_puladas tem de seguir a ordem da regra da fonte "
+                         f"({', '.join(c['obra'] for c in cands)})")
+        devida = cands[len(ids_p)]["obra"] if len(ids_p) < len(cands) else None
+        obra = it.get("obra")
+        if obra is not None and obra != devida:
+            raise Recusa(f"montagem.yaml: {pid}: a obra pela regra da fonte é {devida!r} (a primeira candidata não "
+                         f"pulada), não {obra!r}")
+        enc = str(it.get("enunciado_classico") or "").strip()
+        ref = str(it.get("referencia") or "").strip()
+        passo = str(it.get("passo") or "")
+        if not obra:
+            pend.append("obra (regra da fonte): " + (f"a devida é {devida}" if devida else "candidatas esgotadas: falha (c)"))
+        if not enc or not ref:
+            pend.append("enunciado_classico e referencia (autor, título, ano, número do enunciado ou página)")
+        if passo not in ("i", "ii", "iii"):
+            pend.append("passo (i, ii ou iii) da regra da fonte, passo 2")
+        elif passo == "iii" and len(str(it.get("identificacao_cega") or "").strip()) < 20:
+            pend.append("identificacao_cega (passo iii: quem identificou o enunciado vendo só o nome e a obra, e onde está o registro)")
+        longo = len(enc.split()) > MAX_PALAVRAS
+        if longo and not str(it.get("fonte_aberta") or "").startswith("https://"):
+            pend.append(f"enunciado com mais de {MAX_PALAVRAS} palavras: o kit dá só a referência e precisa de fonte_aberta (https)")
+        arq_cl = f"{kid}-classical-statement.txt"
+        cl_txt = (f'Classical statement of "{nome}", quoted from: {ref or PENDENTE}'
+                  + (f" (edition: {it['edicao']})" if it.get("edicao") else "") + "\n"
+                  "(Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; "
+                  "fair use in the US. Not under the CC BY 4.0 of the Faros documents.)\n\n"
+                  + (f"The statement is longer than about {MAX_PALAVRAS} words; read it in the source: {it.get('fonte_aberta')}\n"
+                     if longo else (enc or PENDENTE) + "\n")
+                  + (f"\n[Notation note added by the kit, not part of the quotation and without interpretation: {it['nota_notacao']}]\n"
+                     if it.get("nota_notacao") else ""))
+        # etapa 2
+        anot = json.dumps([{**{k: g.get(k) for k in ("relation", "kind", "note", "declarations")},
+                            "works": [{**w, "work": descrever_obra(item.obras.get(w.get("id")) or {})} for w in g.get("works", [])]}
+                           for g in item.exatos], ensure_ascii=False, indent=1)
+        doc = docstring(t, num) if (t and num) else PENDENTE
+        if not str(it.get("axiomas") or "").strip():
+            pend.append("axiomas (resultado de #print axioms no commit 91adefe, com o link do log)")
+        campos1 = {"ITEM": af, "DECLARACAO": item.decl, "ARQUIVO_LEAN_FP": rel_fp, "COMMIT_FP": FP_COMMIT[:7],
+                   "NOTA_ANEXO": f"The statement is pasted at the end of this message, as {arq_lean} (if attached instead, it is the same file).",
+                   "NOME": nome, "REFERENCIA": ref or PENDENTE, "ARQUIVO_CLASSICO": arq_cl, "LINK_LEAN": lk,
+                   "TEMPO_ESTIMADO": TEMPO["en"]}
+        campos2 = {"COMMIT_CAT": CAT_COMMIT[:7], "ARQUIVO_RESULTS": f"fields/{item.campo}/data/results.jsonl.gz",
+                   "ANOTACAO": anot, "DOCSTRING": doc, "LINK_PROVA": f"{lk}#L{num}" if num else PENDENTE,
+                   "AXIOMAS": str(it.get("axiomas") or PENDENTE), "PONTOS_REFUTA": str(it.get("pontos_refuta") or "none")}
+        t1 = kc.preencher((modelo / "Text-1-to-paste.txt").read_text(encoding="utf-8"), campos1)
+        t2 = kc.preencher((modelo / "Text-2-to-paste.txt").read_text(encoding="utf-8"), {**campos1, **campos2})
+        guia = kc.preencher((modelo / "GUIDE.md").read_text(encoding="utf-8"), campos1)
+        sinais = [x for x in (doc if doc not in ("(no docstring)", PENDENTE) else "",
+                              *[str(g.get("note") or "") for g in item.exatos], str(it.get("axiomas") or ""),
+                              str(it.get("pontos_refuta") or "")) if len(x) >= 12]
+        sinais += [x.strip() for x in doc.split("\n") if len(x.strip()) >= 25 and doc not in ("(no docstring)", PENDENTE)]
+        sinais += ["exactMatch", "closeMatch"]
+        kc.sinais_vazamento([("Text 1", t1), ("GUIDE", guia), (".lean colado", lean_txt), ("enunciado clássico", cl_txt)],
+                            sinais, kid)
+        novo[pasta / "Text-1-to-paste.txt"] = t1.encode()
+        novo[pasta / "Text-2-to-paste.txt"] = t2.encode()
+        novo[pasta / "GUIDE.md"] = guia.encode()
+        novo[pasta / arq_lean] = lean_txt.encode()
+        novo[pasta / arq_cl] = cl_txt.encode()
+        cadeia = kc.cadeia(pid, subs)
+        sub = {"pt": nome[:80], "en": nome[:80]}
+        k = {"id": kid, "entrada": "PAP-01", "afirmacao": af, "subtitulo": sub, "tempo": TEMPO, "python": False,
+             "colar_tudo": True,
+             "requisito": {"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e um enunciado clássico transcrito da obra e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar.",
+                           "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and a classical statement transcribed from the work and says whether they say the same thing. Search and code execution off until step 1 ends."},
+             "roteiro": f"{base}/GUIDE.md",
+             "etapa1": {"arquivos": [f"{base}/{arq_lean}", f"{base}/{arq_cl}"], "texto": {"arquivo": f"{base}/Text-1-to-paste.txt"}},
+             "etapa2": {"arquivos": [], "texto": {"arquivo": f"{base}/Text-2-to-paste.txt"}},
+             "voto": {"pt": "O voto é o veredito da etapa 1. A etapa 2 só acrescenta observações.",
+                      "en": "The vote is the verdict of step 1. Step 2 only adds remarks."}}
+        k["en"] = {"roteiro": k["roteiro"], "etapa1": json.loads(json.dumps(k["etapa1"])), "etapa2": json.loads(json.dumps(k["etapa2"]))}
+        codigo = kc.montar_pasta_kit(novo, pasta, cadeia, k)
+        p_aud = kc.pendencia_auditoria(cfg.raiz, "analises/PAP-01/kits-auditoria", str(it.get("auditoria_kit") or "").strip(),
+                                       kid, codigo, cadeia)
+        if p_aud:
+            pend.append(p_aud)
+        pronto = not pend
+        if not pronto:
+            k["sem_kit"] = True
+        kits_site.append(k)
+        if num and enun and obra and enc and ref:
+            orig = str(it.get("original") or "") or (f"https://github.com/{CAT_REPO}/blob/{CAT_COMMIT}/fields/{item.campo}/data/works.csv")
+            afirmacoes.append((af, {
+                "id": af,
+                "texto": f"O enunciado de `{item.decl}` em `{item.modulo}` no commit 91adefe diz o que o {nome} ({ref}) diz.",
+                "evidencia": (f"Item {pid}, posição {pos} do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em {base}/. "
+                              "Decidida só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade)."),
+                "nivel": "V0", "estado": "registrada", "auditorias": [],
+                "fidelidade": {"formal": lk, "original": orig, "trecho": f"linha {num} do .lean; {ref}", "prazo": PRAZO},
+            }))
+        relatorio.append((af, pid, pos, pronto, pend, codigo, nome, item))
+
+    txt_novo, entrada = kc.trocar_afirmacoes((cfg.raiz / ENT_REL).read_text(encoding="utf-8"), entrada, afirmacoes)
+    novo[cfg.raiz / ENT_REL] = txt_novo.encode()
+
+    md = ["# PAP-01: itens e kits (gerado por kits-ferramentas/gerar_kits.py; não editar à mão)", "",
+          f"Sorteio: analises/PAP-01/sorteio/ (semente {sorteio['semente']}), conferido de novo nesta execução:", ""]
+    md += [f"- {x}" for x in cfg.log] + ["", "## Itens ativos", "",
+                                          "| Afirmação | Item (módulo::declaração) | Posição | Kit no site | Pendências |", "|---|---|---|---|---|"]
+    for af, pid, pos, pronto, pend, codigo, nome, item in relatorio:
+        md.append(f"| {af} | {pid} | {pos} | {'pronto' if pronto else 'em preparação'} | {'; '.join(pend) or '—'} |")
+    md += ["", "## Por item: nome (passo 0), obras candidatas da regra da fonte e código de auditoria", ""]
+    for af, pid, pos, pronto, pend, codigo, nome, item in relatorio:
+        md += [f"### PAP-01-{af}: {pid}", "", f"- Título no catálogo: {item.titulo!r}; nome pela regra 0: {nome!r} (a auditoria confere).",
+               f"- Arquivo: {arquivo_do_modulo(item.modulo)}, linha {item.linha} do catálogo; campo {item.campo}.",
+               f"- Código de auditoria do kit: {codigo}", "- Obras candidatas, na ordem (passo 1, depois o recurso do passo 4):"]
+        md += [f"  {i}. `{c['obra']}` (passo {c['passo']}): {descrever_obra(item.obras.get(c['obra']) or {})}"
+               for i, c in enumerate(item.candidatas, 1)] or ["  (nenhuma: falha (c))"]
+        md.append("")
+    md += ["## Campos que o pré-registro deixa para quem monta (montagem.yaml) e que a auditoria cega do kit confere", "",
+           "- `passo` e a escolha do enunciado dentro da obra (passo 2: i, ii ou iii), `identificacao_cega` no passo iii;",
+           "- `enunciado_classico` (transcrição), `referencia`, `edicao` (se não for a do `year`), `nota_notacao` (opcional);",
+           "- `obras_puladas` (obra, motivo `sem_enunciado` ou `nao_obtida`, registro das tentativas);",
+           "- `trechos_extra` (contexto e definições do PaperLib usados pelo enunciado; o gerador copia sem comentários);",
+           "- `axiomas` (#print axioms no commit 91adefe, com o link do log) e `original` (DOI ou link da obra; sem ele, o works.csv);",
+           "- `pontos_refuta` (etapa 2, depois de um refuta válido) e `auditoria_kit`.", "",
+           "## Substituições (seção 5; a auditoria cega do kit julga cada uma)", ""]
+    md += [f"- {s['afirmacao']} {s['saiu']} saiu: {s['texto']} [motivo `{s['motivo']}`]. Entrou {s['entrou']} "
+           f"(posição {s['posicao_nova']} da ordem), como {s['afirmacao_nova']}." for s in subs] or ["- nenhuma"]
+    md += ["", "Ids sorteados (amostra, na ordem): " + ", ".join(sorteio["ordem"][:N]) + "."]
+    novo[saida / "ITENS.md"] = ("\n".join(md) + "\n").encode()
+    novo[cfg.raiz / REG_REL] = kc.registro_json(subs)
+    cab = ("# Gerado por analises/PAP-01/kits-ferramentas/gerar_kits.py (workflow pap01-kits.yml); não editar à mão.\n"
+           "# O gerar_site.py junta estes kits aos do site/kits.yaml. sem_kit: true = kit em preparação.\n")
+    novo[cfg.raiz / "site" / "kits-pap01.yaml"] = (cab + yaml.safe_dump({"kits": kits_site}, allow_unicode=True,
+                                                                         sort_keys=False, width=1000)).encode()
+    if saida.exists():
+        shutil.rmtree(saida)
+    for p, c in novo.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(c)
+    return {"ativos": ativos, "substituicoes": subs, "relatorio": relatorio, "log": cfg.log}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--catalogo", required=True, type=Path)
+    ap.add_argument("--fp", type=Path)
+    args = ap.parse_args()
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_REF") != "refs/heads/main":
+        sys.exit("RECUSADO: o gerador real só roda no GitHub Actions, na main (os testes usam um sorteio falso)")
+    raiz = PAP01_REAL.parent.parent
+    fp = kc.fonte_git(args.fp, FP_REPO, FP_COMMIT) if args.fp else None
+    cfg = Cfg(raiz, sd.config_real(args.catalogo.resolve()), SHA256_SORTEIO_DRAND, True, fp)
+    try:
+        res = gerar(cfg)
+    except Recusa as e:
+        print("\n".join(cfg.log))
+        sys.exit(f"RECUSADO: {e}")
+    print("\n".join(res["log"]))
+    for af, pid, pos, pronto, pend, *_ in res["relatorio"]:
+        print(f"{af}\t{pid}\tposição {pos}\t{'pronto' if pronto else 'em preparação: ' + '; '.join(pend)}")
+    for s in res["substituicoes"]:
+        print(f"substituição: {s['saiu']} → {s['entrou']} ({s['motivo']})")
+
+
+if __name__ == "__main__":
+    main()
