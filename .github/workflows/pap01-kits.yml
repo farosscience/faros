@@ -96,7 +96,7 @@ jobs:
           git commit -q -m "PAP-01: kits gerados a partir do sorteio (execução ${GITHUB_RUN_ID})" \
             -m "Feito pelo workflow pap01-kits.yml no commit ${GITHUB_SHA}; sorteio conferido de novo (SHA256SUMS, BLS, sortear.py). Itens e pendências em analises/PAP-01/kits/ITENS.md."
           for i in 1 2 3 4 5; do
-            git pull -q --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main || { sleep 10; continue; }
+            git pull -q --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main || { git rebase --abort 2>/dev/null || true; sleep 10; continue; }
             # se as entradas do gerador mudaram na main enquanto ele rodava, os kits estão velhos: rodar de novo
             if ! git diff --quiet "$BASE" HEAD~1 -- analises/PAP-01/montagem.yaml analises/PAP-01/sorteio analises/PAP-01/kit-modelo \
                  analises/PAP-01/kits-ferramentas analises/PAP-01/kits-auditoria entries/PAP-01.yaml analises/PAP-01/substituicoes-registro.json scripts/kits_comum.py; then

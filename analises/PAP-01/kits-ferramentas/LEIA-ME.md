@@ -39,7 +39,9 @@ Workflow `.github/workflows/pap01-kits.yml` ("PAP-01 kits (gerador)"): só manua
   das tentativas.
 - **Qual Lean:** o enunciado sai do próprio arquivo, da linha da declaração até o `:=` que abre a prova, sem
   comentários nem docstring. Contexto (`namespace`, `variable`, `open`) e definições do PaperLib que o enunciado
-  usa e não estão na Mathlib entram por `trechos_extra` (arquivo:linhas em `91adefe`), copiados sem comentários.
+  usa e não estão na Mathlib entram por `trechos_extra` (arquivo:linhas em `91adefe`), copiados sem comentários;
+  o gerador recusa trecho que chegue à declaração, que corte um comentário ao meio ou que tenha theorem, lemma,
+  example, instance ou `by` (prova).
 - **Nome:** o título do catálogo sem a palavra "theorem", sem numeração e sem negrito (passo 0); o `ITENS.md`
   mostra título e nome lado a lado para a auditoria conferir.
 
@@ -53,6 +55,7 @@ itens:
     obra: w-…                     # a primeira candidata não pulada (o gerador recusa outra)
     obras_puladas: []             # [{obra, motivo: sem_enunciado|nao_obtida, registro: "tentativas…"}]
     passo: ii                     # passo 2: i (nota da anotação), ii (nome na obra) ou iii (identificação cega)
+    por_que_nao_passos_anteriores: "…"   # nos passos ii e iii: por que i (e ii) não serviram
     identificacao_cega: "…"       # só no passo iii: quem identificou vendo só nome e obra, e onde está o registro
     enunciado_classico: "…"       # transcrição, até ~150 palavras (acima disso, fonte_aberta: https://… e só a referência)
     referencia: "Autor, Título, ano, Teorema 3, p. 12"

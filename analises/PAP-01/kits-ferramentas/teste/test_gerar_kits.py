@@ -179,7 +179,7 @@ def main() -> int:
         itens_m = {}
         for pid in ordem:
             cc = int(re.search(r"Falso(\d+)", pid).group(1))
-            itens_m[pid] = {"obra": f"w-velha-{cc}", "obras_puladas": [], "passo": "ii",
+            itens_m[pid] = {"obra": f"w-velha-{cc}", "obras_puladas": [], "passo": "ii", "por_que_nao_passos_anteriores": "a anotação do registro não localiza o enunciado (teste)",
                             "enunciado_classico": f"For every natural number n > 0, n·n > 0 (inventado, {pid}).",
                             "referencia": "Autor, Livro, Ed, 1950, Theorem 1", "trechos_extra": [f"PaperLib/Falso{cc}/A.lean:3-3"],
                             "axiomas": "[propext, Classical.choice, Quot.sound] CANARIO-AXIOMAS https://github.com/x/actions/runs/1",
@@ -257,7 +257,7 @@ def main() -> int:
         cc_a = int(re.search(r"Falso(\d+)", ordem[0]).group(1))
         for spec, trecho_r, nome in ((f"PaperLib/Falso{cc_a}/A.lean:3-9", "chega à linha da declaração", "trecho_extra que cobre a declaração e a prova"),
                                      (f"PaperLib/Falso{cc_a}/A.lean:5-11", "chega à linha", "trecho_extra que começa no docstring e pega a prova"),
-                                     (f"PaperLib/Falso{(cc_a + 1) % 30}/A.lean:5-9", "contém um theorem", "trecho_extra com um theorem de outro arquivo")):
+                                     (f"PaperLib/Falso{(cc_a + 1) % 30}/A.lean:5-9", "contém theorem/lemma", "trecho_extra com um theorem de outro arquivo")):
             m2 = json.loads(json.dumps(mont))
             m2["itens"][ordem[0]]["trechos_extra"] = [spec]
             mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
@@ -344,6 +344,21 @@ def main() -> int:
         (raiz / gk.ENT_REL).write_text(txt_e)
         mp.write_text(mp.read_text().replace("descartes:", "escolhidos: []\ndescartes:"))
         recusa(cfg(), "chaves desconhecidas", "montagem.yaml com campo para escolher itens")
+
+        # rodada 3: example/instance/prova por `by` em trecho_extra
+        cc_b = int(re.search(r"Falso(\d+)", ordem[0]).group(1))
+        for corpo_x, nome_x in (("example (n : Nat) : n + 0 = n := by simp", "example"), ("instance : Inhabited Nat := ⟨by exact 0⟩", "instance"),
+                                ("def p : 1 = 1 := by rfl", "def com prova by")):
+            def fp3(corpo_x=corpo_x):
+                f = fp_falso()
+                arqs = {q: f.ler(q) for q in f.listar("")}
+                arqs["PaperLib/Extra.lean"] = ("import Mathlib\n" + corpo_x + "\n").encode()
+                return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
+            m2 = json.loads(json.dumps(m3))
+            m2["itens"][[p for p, _, _ in res4["ativos"]][0]]["trechos_extra"] = ["PaperLib/Extra.lean:2-2"]
+            mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+            recusa(cfg(fp=fp3()), "uma prova", f"trecho_extra com {nome_x}")
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
 
         # B1/R1/R2 da rodada 2
         ok(gk.cabecalho_original("/-! # Arquivo\nThis file proves foo, exactly Banach's theorem. Copyright x -/\ntheorem a : True := trivial") == [],

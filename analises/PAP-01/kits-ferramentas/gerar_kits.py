@@ -78,7 +78,7 @@ MOTIVOS_MANUAIS = {
     "sem_fonte_citavel": "(d) o enunciado clássico não pode ser dado ao leitor por nenhuma fonte citável",
     "obra_nao_conferida": "(e) a auditoria cega do kit não consegue a obra escolhida para conferir a transcrição",
 }
-PERMITIDOS = {"obra", "obras_puladas", "passo", "identificacao_cega", "enunciado_classico", "referencia", "edicao",
+PERMITIDOS = {"obra", "obras_puladas", "passo", "por_que_nao_passos_anteriores", "identificacao_cega", "enunciado_classico", "referencia", "edicao",
               "nota_notacao", "fonte_aberta", "original", "trechos_extra", "axiomas", "pontos_refuta", "auditoria_kit"}
 TEMPO = {"pt": "não medido (os textos são em inglês)", "en": "not measured"}
 PENDENTE = "⟦PENDING⟧"
@@ -391,8 +391,10 @@ def gerar(cfg: Cfg) -> dict:
                 if arq_t == rel_fp and num and fim_t >= num:
                     raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} chega à linha da declaração ({num}) ou passa dela: "
                                  "o enunciado sai do próprio gerador e a prova não pode ir à etapa 1")
-                if re.search(r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*(?:theorem|lemma)\b", corpo_t):
-                    raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} contém um theorem/lemma (só contexto e definições)")
+                if re.search(r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|scoped)\s+)*(?:theorem|lemma|example|instance|abbrev\s+\S+\s*:\s*Prop)\b", corpo_t) \
+                        or re.search(r":=\s*by\b|\bby\s*$|⟨\s*by\b", corpo_t, re.M):
+                    raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} contém theorem/lemma/example/instance ou uma prova "
+                                 "(`by`): só contexto e definições")
                 extras.append((spec, arq_t, corpo_t))
         if len(extras) > 12:
             raise Recusa(f"montagem.yaml: {pid}: mais de 12 trechos_extra")
@@ -435,6 +437,8 @@ def gerar(cfg: Cfg) -> dict:
             pend.append("enunciado_classico e referencia (autor, título, ano, número do enunciado ou página)")
         if passo not in ("i", "ii", "iii"):
             pend.append("passo (i, ii ou iii) da regra da fonte, passo 2")
+        elif passo in ("ii", "iii") and len(str(it.get("por_que_nao_passos_anteriores") or "").strip()) < 20:
+            pend.append("por_que_nao_passos_anteriores (passo 2 vai na ordem i, ii, iii: por que os anteriores não serviram)")
         elif passo == "iii" and len(str(it.get("identificacao_cega") or "").strip()) < 20:
             pend.append("identificacao_cega (passo iii: quem identificou o enunciado vendo só o nome e a obra, e onde está o registro)")
         longo = len(enc.split()) > MAX_PALAVRAS
@@ -498,6 +502,7 @@ def gerar(cfg: Cfg) -> dict:
         rf += [f"{i}. `{c['obra']}` (passo {c['passo']}): {descrever_obra(item.obras.get(c['obra']) or {})}" for i, c in enumerate(cands, 1)] or ["(nenhuma)"]
         rf += ["", "Puladas (montagem.yaml):"] + [f"- `{x['obra']}`: {x['motivo']}; registro: {x['registro']}" for x in puladas] + (["- nenhuma"] if not puladas else [])
         rf += ["", f"Obra do kit: `{obra or PENDENTE}`. Passo 2 usado: {passo or PENDENTE}."
+               + (f" Por que não os passos anteriores: {it.get('por_que_nao_passos_anteriores')}" if passo in ("ii", "iii") else "")
                + (f" Identificação cega (passo iii): {it.get('identificacao_cega')}" if passo == "iii" else ""),
                f"Referência: {ref or PENDENTE}. Edição: {it.get('edicao') or 'a do year'}. Original: {it.get('original') or '(ver a afirmação)'}.", ""]
         novo[pasta / "REGRA-DA-FONTE.md"] = ("\n".join(rf) + "\n").encode()
