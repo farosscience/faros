@@ -1,7 +1,7 @@
 name: PAP-01 kits (testes)
 
 # Testa o gerar_kits.py com um sorteio falso (rodada 1000 do drand e a lista de mentira do teste do
-# sorteio), num diretório temporário. Nunca usa a rodada 6727646 nem a lista real.
+# sorteio), num diretório temporário. Nunca usa a rodada 6721886 nem o catálogo real.
 on:
   push:
     branches: [main]

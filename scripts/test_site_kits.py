@@ -200,7 +200,7 @@ checar(rr.returncode != 0 and "só pode vir do gerador" in rr.stdout + rr.stderr
 (r / "site" / "kits.yaml").write_text(yaml.safe_dump(c2, allow_unicode=True, sort_keys=False), encoding="utf-8")
 (r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [kit]}, allow_unicode=True, sort_keys=False), encoding="utf-8")
 CAMPOS_CARTAO = ("subtitulo", "requisito", "tempo", "voto", "aviso")
-(kd / "CARTAO.json").write_text(json.dumps({c: kit[c] for c in CAMPOS_CARTAO if c in kit}, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
+(kd / "CARTAO.json").write_text(json.dumps(kit, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
 somas = "".join(f"{hashlib.sha256(q.read_bytes()).hexdigest()}  {q.name}\n" for q in sorted(kd.iterdir()))
 (kd / "SHA256SUMS").write_text(somas)
 s_sem = r / "_sem_auditoria"
@@ -216,7 +216,8 @@ kp = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8") if (s
 checar('id="texto1b"' in kp and kp.index('id="textotudo"') < kp.index('id="texto1b"') < kp.index('id="texto2"'),
        "kit com etapa 1b: ordem Copiar tudo, 1b, 2")
 # o cartão entra no código: mudar o requisito (ou o subtítulo) no YAML gerado depois da auditoria impede o site
-for campo, novo_val in (("requisito", {"pt": "outro texto", "en": "other"}), ("subtitulo", {"pt": "outro", "en": "other"})):
+for campo, novo_val in (("requisito", {"pt": "outro texto", "en": "other"}), ("subtitulo", {"pt": "outro", "en": "other"}),
+                        ("cego_extra", {"pt": "regra nova", "en": "new rule"}), ("afirmacao", "A2")):
     (r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [{**kit, campo: novo_val}]}, allow_unicode=True, sort_keys=False), encoding="utf-8")
     rr = subprocess.run([sys.executable, str(r / "scripts" / "gerar_site.py"), str(r / f"_cartao_{campo}")], capture_output=True, text=True)
     checar(rr.returncode != 0 and "sem auditoria cega" in rr.stdout + rr.stderr, f"cartão: {campo} mudado depois da auditoria → kit não publica")
@@ -248,6 +249,16 @@ for nv in (0, 2, 3, 4):
                f"LTS-01, {nv} leituras ({lang}): a lista não mostra a contagem do item")
 checar(len(vistos) == 2, "com 0, 2, 3 ou 4 leituras, o item aparece igual na lista e na página (só o total do bloco muda)")
 kp2 = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8")
+# quem leu qual item: nem na página do kit nem na de auditores, enquanto a pergunta está aberta
+e_t = {**yaml.safe_load(ent.read_text(encoding="utf-8")), "estado": "aberta"}
+e_t["auditorias"] = [{"id": f"AU{i}", "tipo": "leitura_fidelidade", "data": "2026-12-20", "auditor": f"Leitor {i}",
+                      "operada_pelo_autor": False, "protocolo": "faros-v0.1", "cega": True, "veredito": "confirma", "agente": {"modelo": "m", "provedor": "openai"}} for i in (1, 2, 3)]
+e_t["afirmacoes"] = [{**e_t["afirmacoes"][0], "auditorias": ["AU1", "AU2", "AU3"]}]
+try:
+    cr = gs.creditos(e_t, "pt") + gs.creditos(e_t, "en")
+    checar("(A1" not in cr and "item não mostrado" in cr and "item not shown" in cr, "créditos da LTS-01 aberta não dizem qual item cada pessoa leu")
+except Exception as ex:  # se a função mudar de assinatura, o teste tem de falhar visivelmente
+    checar(False, f"créditos da LTS-01 aberta: {ex}")
 checar('class="barra"' not in kp2 and "0 de 3 votos" not in kp2, "página do kit da LTS-01 sem barra de votos")
 
 # 4. Marca e peso: logo e favicon em todas as páginas, nada carregado de fora.

@@ -254,6 +254,20 @@ def main() -> int:
         mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
         gk.gerar(cfg())
         ok("PAP-01-A1" not in prontos() and len(prontos()) == 9, "mudar a transcrição depois da auditoria: o kit volta a 'em preparação'")
+        cc_a = int(re.search(r"Falso(\d+)", ordem[0]).group(1))
+        for spec, trecho_r, nome in ((f"PaperLib/Falso{cc_a}/A.lean:3-9", "chega à linha da declaração", "trecho_extra que cobre a declaração e a prova"),
+                                     (f"PaperLib/Falso{cc_a}/A.lean:5-11", "chega à linha", "trecho_extra que começa no docstring e pega a prova"),
+                                     (f"PaperLib/Falso{(cc_a + 1) % 30}/A.lean:5-9", "contém um theorem", "trecho_extra com um theorem de outro arquivo")):
+            m2 = json.loads(json.dumps(mont))
+            m2["itens"][ordem[0]]["trechos_extra"] = [spec]
+            mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+            recusa(cfg(), trecho_r, nome)
+        m2 = json.loads(json.dumps(mont))
+        m2["itens"][ordem[0]]["obras_puladas"] = []
+        m2["itens"][ordem[0]]["passo"] = "i"
+        mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
+        gk.gerar(cfg())
+        ok("PAP-01-A1" not in prontos(), "mudar o passo da regra da fonte depois da auditoria: o kit volta a 'em preparação' (REGRA-DA-FONTE.md no código)")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         gk.gerar(cfg())
         kp = raiz / "site/kits-pap01.yaml"

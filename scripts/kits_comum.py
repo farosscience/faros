@@ -353,12 +353,9 @@ def preencher(modelo: str, campos: dict) -> str:
     return out
 
 
-CAMPOS_CARTAO = ("subtitulo", "requisito", "tempo", "voto", "aviso")
-
-
 def cartao_json(k: dict) -> bytes:
-    """Os textos do cartão e da página do kit no site, que o leitor lê antes de colar; entram no código do kit."""
-    return (json.dumps({c: k[c] for c in CAMPOS_CARTAO if c in k}, ensure_ascii=False, sort_keys=True, indent=1)
+    """O kit inteiro como o site o lê (cartão, página, arquivos, regras extras), menos sem_kit; entra no código."""
+    return (json.dumps({c: x for c, x in k.items() if c != "sem_kit"}, ensure_ascii=False, sort_keys=True, indent=1)
             + "\n").encode()
 
 

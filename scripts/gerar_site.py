@@ -70,7 +70,6 @@ ESTUDOS_GERADOS = {
     "PAP-01": {"yaml": "site/kits-pap01.yaml", "kits": "analises/PAP-01/kits", "aud": "analises/PAP-01/kits-auditoria",
                "id": re.compile(r"PAP-01-A[1-9][0-9]*"), "cfg": "pap01", "pre": "pap"},
 }
-CAMPOS_CARTAO = ("subtitulo", "requisito", "tempo", "voto", "aviso")  # iguais aos de scripts/kits_comum.py
 
 
 def fidelidade_kit(k: dict) -> bool:
@@ -79,8 +78,8 @@ def fidelidade_kit(k: dict) -> bool:
 
 def auditoria_kit_ok(k: dict) -> bool:
     """Kit gerado (LTS-01, PAP-01) com "Começar" só se: todos os arquivos dele estão em <kits>/<id>/ e batem com o
-    SHA256SUMS da pasta (recalculado aqui); o CARTAO.json da pasta (que está no código) é igual aos textos do
-    cartão no YAML gerado (subtítulo, requisito, tempo, voto, aviso; desde 09/12/2026, noite); e exatamente uma
+    SHA256SUMS da pasta (recalculado aqui); o CARTAO.json da pasta (que está no código) é igual ao kit inteiro no
+    YAML gerado, menos sem_kit (subtítulo, requisito, tempo, voto, cego_extra, arquivos…; desde 09/12/2026, noite); e exatamente uma
     seção '## <id>' nos relatórios de <kits-auditoria>/ traz o código do kit (SHA-256 do SHA256SUMS), cita cada id
     de SUBSTITUICOES.txt e tem uma única linha de veredito, exatamente 'VEREDITO: aprovado'."""
     kid = k["id"]
@@ -101,7 +100,7 @@ def auditoria_kit_ok(k: dict) -> bool:
     if somas.read_text(encoding="utf-8") != esperado or any(Path(u).name not in esperado for u in usados if u):
         return False
     cartao = pasta / "CARTAO.json"
-    if not cartao.is_file() or json.loads(cartao.read_text(encoding="utf-8")) != {c: k[c] for c in CAMPOS_CARTAO if c in k}:
+    if not cartao.is_file() or json.loads(cartao.read_text(encoding="utf-8")) != {c: x for c, x in k.items() if c != "sem_kit"}:
         return False
     codigo = hashlib.sha256(somas.read_bytes()).hexdigest()
     subs = [l.split("\t")[0] for l in (pasta / "SUBSTITUICOES.txt").read_text(encoding="utf-8").splitlines() if l] \
@@ -692,6 +691,7 @@ document.getElementById('etapa2').hidden=false;btn.hidden=true}).catch(function(
 
 # Estudos de fidelidade gerados (09/12/2026, noite): sem contagem por item; destaque da PAP-01.
 T["pt"].update({
+    "item_oculto": "item não mostrado enquanto as leituras estão abertas",
     "fid_total": "Leituras registradas até agora nestes {i} itens abertos: {n}. Cada item precisa de 3 pessoas que concordem (até 5, se elas discordarem). Por item, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
     "fid_falta": "Cada item precisa de 3 votos cegos iguais; se houver divergência, são precisos mais 2. Por item, o site não mostra quantos votos já há, para não influenciar quem vai ler.",
     "familia_fid": "Qualquer um dos três assistentes vale. Modelos parecidos tendem a errar juntos, por isso é bom que leitores diferentes usem assistentes diferentes.",
@@ -704,6 +704,7 @@ T["pt"].update({
     "pap_tec": "Termos técnicos da PAP-01",
 })
 T["en"].update({
+    "item_oculto": "item not shown while readings are open",
     "fid_total": "Readings recorded so far on these {i} open items: {n}. Each item needs 3 people who agree (up to 5 if they disagree). Per item, the site does not show how many people have read it, so as not to influence the next reader.",
     "fid_falta": "Each item needs 3 matching blind votes; if they disagree, 2 more are needed. Per item, the site does not show how many votes there are, so as not to influence the next reader.",
     "familia_fid": "Any of the three assistants counts. Similar models tend to make the same mistakes, so it helps when different readers use different assistants.",
@@ -809,8 +810,13 @@ def creditos(e: dict, lang: str) -> str:
     t = T[lang]
     validos = v.votos_validos_da_entrada(e)
     itens = []
+    # estudos de fidelidade abertos: dizer qual item cada pessoa leu revelaria, ao próximo leitor, quantas leituras
+    # (e divergência) o item tem antes da etapa 1 (09/12/2026, noite); os itens aparecem quando a pergunta fechar
+    oculto = e["id"] in ESTUDOS_GERADOS and e.get("estado") != "resolvida"
     for a in externas(e):
         afs = [f["id"] for f in e["afirmacoes"] if a["id"] in f.get("auditorias", [])]
+        if oculto:
+            afs = [t["item_oculto"]]
         modelo = modelo_lang((a.get("agente") or {}).get("modelo", ""), lang)
         nome = v.nome_auditor(a)
         if lang == "en" and nome == v.ANONIMO:

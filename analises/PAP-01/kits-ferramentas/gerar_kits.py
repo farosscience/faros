@@ -264,6 +264,23 @@ def docstring(texto: str, num: int) -> str:
     return bloco[ini:].strip() if ini >= 0 else "(no docstring)"
 
 
+def cabecalho_original(texto: str) -> list[str]:
+    """Comentário inicial do arquivo (aviso de copyright/licença, se houver), copiado sem mudança."""
+    linhas, out = texto.split("\n"), []
+    if linhas and linhas[0].lstrip().startswith("/-") and not linhas[0].lstrip().startswith("/--"):
+        for l in linhas[:60]:
+            out.append(l)
+            if "-/" in l:
+                return out
+        return []
+    for l in linhas[:60]:
+        if l.startswith("--"):
+            out.append(l)
+        else:
+            break
+    return out
+
+
 def trecho(fp: Fonte, spec: str) -> tuple[str, str]:
     m = re.fullmatch(r"(PaperLib/[A-Za-z0-9_/.]+\.lean):([0-9]+)-([0-9]+)", str(spec))
     if not m or ".." in m.group(1):
@@ -354,7 +371,17 @@ def gerar(cfg: Cfg) -> dict:
         extras = []
         if cfg.fp is not None:
             for spec in it.get("trechos_extra") or []:
-                extras.append((spec, *trecho(cfg.fp, spec)))
+                arq_t, corpo_t = trecho(cfg.fp, spec)
+                ini_t = int(str(spec).rsplit(":", 1)[1].split("-")[0])
+                fim_t = int(str(spec).rsplit("-", 1)[1])
+                if arq_t == rel_fp and num and fim_t >= num:
+                    raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} chega à linha da declaração ({num}) ou passa dela: "
+                                 "o enunciado sai do próprio gerador e a prova não pode ir à etapa 1")
+                if re.search(r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*(?:theorem|lemma)\b", corpo_t):
+                    raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} contém um theorem/lemma (só contexto e definições)")
+                extras.append((spec, arq_t, corpo_t))
+        if len(extras) > 12:
+            raise Recusa(f"montagem.yaml: {pid}: mais de 12 trechos_extra")
         if "trechos_extra" not in it:
             pend.append("trechos_extra (contexto e definições do PaperLib que o enunciado usa e não estão na Mathlib; "
                         "lista vazia se não houver) em montagem.yaml")
@@ -364,7 +391,8 @@ def gerar(cfg: Cfg) -> dict:
             f"-- file {rel_fp}" + (f", line {num}" if num else "") + f": {lk}" + (f"#L{num}" if num else ""),
             "-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0",
             "-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.",
-            ""] + [f"-- Context or definition used by the statement: {s}\n{body}\n" for s, _, body in extras]
+            ] + ([f"-- Original header of {rel_fp}, unchanged:"] + cabecalho_original(t) if t and cabecalho_original(t) else [])
+            + [""] + [f"-- Context or definition used by the statement: {s}\n{body}\n" for s, _, body in extras]
             + [enun or PENDENTE]) + "\n"
         # obra (regra da fonte)
         cands = item.candidatas
@@ -382,6 +410,8 @@ def gerar(cfg: Cfg) -> dict:
         if obra is not None and obra != devida:
             raise Recusa(f"montagem.yaml: {pid}: a obra pela regra da fonte é {devida!r} (a primeira candidata não "
                          f"pulada), não {obra!r}")
+        if it.get("original") and not str(it["original"]).startswith("https://"):
+            raise Recusa(f"montagem.yaml: {pid}: original precisa ser um link https (DOI ou página da obra)")
         enc = str(it.get("enunciado_classico") or "").strip()
         ref = str(it.get("referencia") or "").strip()
         passo = str(it.get("passo") or "")
@@ -427,6 +457,13 @@ def gerar(cfg: Cfg) -> dict:
                               str(it.get("pontos_refuta") or "")) if len(x) >= 12]
         sinais += [x.strip() for x in doc.split("\n") if len(x.strip()) >= 25 and doc not in ("(no docstring)", PENDENTE)]
         sinais += ["exactMatch", "closeMatch"]
+        if t and num and enun:   # a prova: linhas depois do := até a próxima declaração (no máximo 80)
+            depois = t.split("\n")[num:num + 80]
+            for l in depois:
+                if DECL.match(l):
+                    break
+                if len(l.strip()) >= 20 and l.strip() not in enun:
+                    sinais.append(l.strip())
         kc.sinais_vazamento([("Text 1", t1), ("GUIDE", guia), (".lean colado", lean_txt), ("enunciado clássico", cl_txt)],
                             sinais, kid)
         novo[pasta / "Text-1-to-paste.txt"] = t1.encode()
@@ -434,6 +471,19 @@ def gerar(cfg: Cfg) -> dict:
         novo[pasta / "GUIDE.md"] = guia.encode()
         novo[pasta / arq_lean] = lean_txt.encode()
         novo[pasta / arq_cl] = cl_txt.encode()
+        notice = cfg.fp.ler("NOTICE") if cfg.fp else None
+        if notice is not None:
+            novo[pasta / "NOTICE-formal-papers.txt"] = notice
+        # regra da fonte, passo 5: o kit registra as obras candidatas, o que foi pulado e por quê, o passo usado
+        rf = [f"# PAP-01-{af}: regra da fonte (pré-registro, seção 5), registro do kit", "",
+              f"Item: {pid}. Título no catálogo: {item.titulo!r}. Nome pela regra 0: {nome!r}.", "",
+              "Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pelo gerador só com o catálogo:"]
+        rf += [f"{i}. `{c['obra']}` (passo {c['passo']}): {descrever_obra(item.obras.get(c['obra']) or {})}" for i, c in enumerate(cands, 1)] or ["(nenhuma)"]
+        rf += ["", "Puladas (montagem.yaml):"] + [f"- `{x['obra']}`: {x['motivo']}; registro: {x['registro']}" for x in puladas] + (["- nenhuma"] if not puladas else [])
+        rf += ["", f"Obra do kit: `{obra or PENDENTE}`. Passo 2 usado: {passo or PENDENTE}."
+               + (f" Identificação cega (passo iii): {it.get('identificacao_cega')}" if passo == "iii" else ""),
+               f"Referência: {ref or PENDENTE}. Edição: {it.get('edicao') or 'a do year'}. Original: {it.get('original') or '(ver a afirmação)'}.", ""]
+        novo[pasta / "REGRA-DA-FONTE.md"] = ("\n".join(rf) + "\n").encode()
         cadeia = kc.cadeia(pid, subs)
         sub = {"pt": nome[:80], "en": nome[:80]}
         k = {"id": kid, "entrada": "PAP-01", "afirmacao": af, "subtitulo": sub, "tempo": TEMPO, "python": False,
@@ -456,14 +506,17 @@ def gerar(cfg: Cfg) -> dict:
             k["sem_kit"] = True
         kits_site.append(k)
         if num and enun and obra and enc and ref:
-            orig = str(it.get("original") or "") or (f"https://github.com/{CAT_REPO}/blob/{CAT_COMMIT}/fields/{item.campo}/data/works.csv")
+            ob = item.obras.get(obra) or {}
+            orig = (str(it.get("original") or "") or (f"https://doi.org/{ob['doi']}" if ob.get("doi") else "")
+                    or (ob.get("link") if str(ob.get("link") or "").startswith("https://") else "")
+                    or f"https://github.com/{CAT_REPO}/blob/{CAT_COMMIT}/fields/{item.campo}/data/works.csv")
             afirmacoes.append((af, {
                 "id": af,
                 "texto": f"O enunciado de `{item.decl}` em `{item.modulo}` no commit 91adefe diz o que o {nome} ({ref}) diz.",
                 "evidencia": (f"Item {pid}, posição {pos} do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em {base}/. "
                               "Decidida só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade)."),
                 "nivel": "V0", "estado": "registrada", "auditorias": [],
-                "fidelidade": {"formal": lk, "original": orig, "trecho": f"linha {num} do .lean; {ref}", "prazo": PRAZO},
+                "fidelidade": {"formal": lk, "original": orig, "trecho": f"linha {num} do .lean; {ref}; edição: {it.get('edicao') or 'a do ano no catálogo'}", "prazo": PRAZO},
             }))
         relatorio.append((af, pid, pos, pronto, pend, codigo, nome, item))
 
