@@ -60,11 +60,19 @@ jobs:
             PaperLib.Analysis.CStarAlgebra.KleineckeShirokov \
             PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne \
             PaperLib.GroupTheory.Solvable.ResiduallySolvable \
-            PaperLib.Computability.TuringDegree.DeltaTwo 2>&1 | tail -40
+            PaperLib.Computability.TuringDegree.DeltaTwo \
+            PaperLib.RingTheory.Noncommutative.VRing \
+            PaperLib.NumberTheory.ArithmeticFunction.ErdosKac 2>&1 | tail -40
       - name: "#print axioms"
         working-directory: fp
         run: |
           sha256sum ../faros/analises/PAP-01/axiomas/Axiomas.lean
           cp ../faros/analises/PAP-01/axiomas/Axiomas.lean ./PAP01Axiomas.lean
+          # 12/12/2026: a execução 49028716389 saiu verde com "itens: 0" (VRing.olean não compilado; o erro do lean
+          # se perdia no pipe). Agora falha se o lean falhar ou se o número de ITEM não for o de #axiomas_item.
+          set -o pipefail
           lake env lean PAP01Axiomas.lean 2>&1 | tee axiomas.log
-          echo "itens: $(grep -c '^.*ITEM ' axiomas.log)  com axiomas: $(grep -c 'depends on axioms' axiomas.log)  padrão: $(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axiomas.log)"
+          esperado=$(grep -c '^#axiomas_item ' PAP01Axiomas.lean)
+          n=$(grep -c '^.*ITEM ' axiomas.log || true)
+          echo "itens: $n (esperado $esperado)  com axiomas: $(grep -c 'depends on axioms' axiomas.log || true)  padrão: $(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axiomas.log || true)"
+          test "$n" = "$esperado"
