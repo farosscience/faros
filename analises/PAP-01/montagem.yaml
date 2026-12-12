@@ -8,6 +8,24 @@ itens:
       - obra: 10.2140/pjm.1967.21.343
         motivo: sem_enunciado
         registro: "Obra obtida (PDF aberto, msp.org). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum dos três enunciados próprios (THEOREM p. 344, LEMMA 1 e 2 p. 345) traz o nome. Passo iii: identificação cega por agente sem contexto (só nome e obra): NENHUM. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md"
+  PaperLib.RingTheory.Filtration.BrodmannStability::associatedPrimes_gradedPiece_eventually_constant:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.Combinatorics.Digraph.MeynielExt::hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.RingTheory.DifferenceRing.RittRaudenbush::exists_finset_perfectClosure_eq:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.Analysis.CStarAlgebra.KleineckeShirokov::isQuasinilpotent_lie_of_lie_lie_eq_zero:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne::pillai_isBorelNormalBase_iff:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
 descartes:
   - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
     motivo: sem_enunciado
