@@ -544,7 +544,9 @@ def gerar(cfg: Cfg) -> dict:
         if t and num and enun:   # a prova: linhas depois do := até a próxima declaração (no máximo 80)
             depois = t.split("\n")[num:num + 80]
             for l in depois:
-                if DECL.match(l):
+                # a prova acaba na próxima declaração ou na primeira linha de nível 0 depois dela (end/section/variable…:
+                # contexto, que pode ir nos trechos_extra; 12/12/2026)
+                if DECL.match(l) or (l[:1].strip() and not l.startswith(("·", "|", "<;>"))):
                     break
                 if len(l.strip()) >= 20 and l.strip() not in enun:
                     sinais.append(l.strip())

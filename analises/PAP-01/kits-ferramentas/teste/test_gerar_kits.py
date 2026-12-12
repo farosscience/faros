@@ -251,6 +251,24 @@ def main() -> int:
             md_t["itens"][pid0]["trechos_extra"] = [spec_d]
             mp.write_text(yaml.safe_dump(md_t, allow_unicode=True))
             recusa(cfg(fp=fp_man(), deps=deps_d), trecho_d, f"D2: {nome_d} → recusa")
+        # 12/12/2026: linha de contexto (nível 0) que se repete depois da prova não é "prova" para o detector de vazamento
+        cc0 = int(re.search(r"Falso(\d+)", pid0).group(1))
+
+        def fp_ctx():
+            f = fp_falso()
+            arqs = {q: f.ler(q) for q in f.listar("")}
+            arqs[f"PaperLib/Falso{cc0}/A.lean"] = arqs[f"PaperLib/Falso{cc0}/A.lean"].replace(
+                b"namespace Ns\n", b"namespace Ns\nvariable (kk : Nat) in\n").replace(
+                b"  simpa using Nat.mul_pos h h\n", b"  simpa using Nat.mul_pos h h\nvariable (kk : Nat) in\n", 1)
+            return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
+        md_c = json.loads(json.dumps(mont))
+        md_c["itens"][pid0]["trechos_extra"] = [f"PaperLib/Falso{cc0}/A.lean:3-4"]
+        mp.write_text(yaml.safe_dump(md_c, allow_unicode=True))
+        try:
+            gk.gerar(cfg(fp=fp_ctx()))
+            ok(True, "linha de contexto de nível 0 repetida depois da prova não dispara o detector de vazamento")
+        except gk.Recusa as e:
+            ok(False, f"linha de contexto repetida depois da prova não deveria ser recusada ({e})")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         res = gk.gerar(cfg())
         site = tmp / "site2"

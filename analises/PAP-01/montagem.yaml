@@ -5,124 +5,167 @@
 itens:
   PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix:
     obras_puladas:
-      - obra: 10.2140/pjm.1967.21.343
-        motivo: sem_enunciado
-        registro: "Obra obtida (PDF aberto, msp.org). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum dos três enunciados próprios (THEOREM p. 344, LEMMA 1 e 2 p. 345) traz o nome. Passo iii: identificação cega por agente sem contexto (só nome e obra): NENHUM. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md"
+    - obra: 10.2140/pjm.1967.21.343
+      motivo: sem_enunciado
+      registro: 'Obra obtida (PDF aberto, msp.org). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum dos três enunciados próprios (THEOREM p. 344, LEMMA 1 e 2 p. 345) traz o nome. Passo iii: identificação cega por agente sem contexto (só nome e obra): NENHUM. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md'
   PaperLib.RingTheory.Filtration.BrodmannStability::associatedPrimes_gradedPiece_eventually_constant:
     obra: 10.2307/2042097
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a1'
     enunciado_classico: 'Let R be a noetherian ring, I an ideal of R and M a finitely generated R-module. Let A be the map from N into the subsets of Spec(R) defined by A(n) = Ass_R(M/I^nM). We shall prove:
-    
+
       (1) For n sufficiently large, A(n) is independent of n.
-    
+
       [...]
-    
+
       In the notations
-    
+
       M_n = I^nM/I^{n+1}M, B(n) = Ass_R(M_n) (n ≥ 0)
-    
+
       [...]
-    
+
       Using B(n) ⊆ A(n + 1) and the fact that B(n) is increasing for large n we also see that B has an asymptotic value B*.'
     referencia: 'M. Brodmann, Asymptotic stability of Ass(M/I^nM), Proceedings of the American Mathematical Society 74 (1979), no. 1, 16–18: Abstract (p. 16), notations before (3) (p. 16) and the unnumbered statement after (7) (p. 17)'
     nota_notacao: Superscripts are written with ^ and subscripts with _; N is the set of natural numbers as in the source. The source's own proof sentences between the quoted parts are omitted ([...]).
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    trechos_extra:
+    - PaperLib/RingTheory/Filtration/Basic.lean:107-115
+    - PaperLib/RingTheory/Filtration/Basic.lean:176-183
+    - PaperLib/RingTheory/Filtration/Basic.lean:195-196
+    - PaperLib/RingTheory/Filtration/BrodmannStability.lean:48-49
+    - PaperLib/RingTheory/Filtration/BrodmannStability.lean:80-80
+    - PaperLib/RingTheory/Filtration/BrodmannStability.lean:151-151
   PaperLib.Combinatorics.Digraph.MeynielExt::hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition:
     obra: 10.1016/0095-8956(73)90057-9
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a3'
     enunciado_classico: 'THÉORÈME. Soit G = (X, U) un 1-graphe fortement connexe à n sommets vérifiant la condition (1).
-  
+
       (1) pour deux sommets quelconques non adjacents x et y
-  
+
       d⁺(x) + d⁻(x) + d⁺(y) + d⁻(y) ⩾ 2n − 1.
-  
+
       G est hamiltonien.
-  
-      [Définitions et notations, pp. 137–138:] [...] Rappelons qu''un 1-graphe G est un couple (X, U) d''ensembles.
-  
+
+      [Définitions et notations, pp. 137–138:] [...] Rappelons qu''un 1-graphe G est un couplet (X, U) d''ensembles.
+
       Les éléments de X sont appelés sommets de G. U est contenu dans X × X (produit cartésien de X par lui-même) et constitue l''ensemble des arcs.
-  
+
       Un arc noté (x, y); x est l''origine de l''arc, y est l''extrémité, G est fini si X est fini, sans boucles s''il ne contient pas d''arcs du type (x, x). Dans la suite, nous ne considérerons que des 1-graphes finis sans boucles.
-  
+
       On notera Γ_G⁻(x) l''ensemble des sommets y tels que (y, x) appartienne à U, Γ_G⁺(x) l''ensemble des sommets y tels que (x, y) appartienne à U, d⁺(x) = |Γ_G⁺(x)| cardinal de l''ensemble Γ_G⁺(x) et d⁻(x) = |Γ_G⁻(x)|.
-  
+
       [...]
-  
+
       Un chemin est un ensemble ordonné d''arcs tel que l''extrémité de chacun soit l''origine du suivant.
-  
+
       Un circuit est un chemin dont l''origine du premier arc et l''extrémité du dernier sont confondues.
-  
+
       Un chemin ou un circuit est élémentaire s''il contient une fois et une seule chacun de ses sommets comme origine ou extrémité d''arc.
-  
+
       Un chemin ou un circuit est hamiltonien s''il contient tous les sommets de G et s''il est élémentaire.
-  
-      Deux sommets x, y sont adjacents si l''un des arc (x, y) ou (y, x) appartient à U. Un graphe est fortement connexe si pour tout couple x, y de sommets, il existe un chemin d''origine x, d''extrémité y.'
+
+      Deux sommets x, y sont adjacents si l''un des arc (x, y) ou (y, x) appartient à U. Un graphe est fortement connexe si pour tout couple x, y de sommets, il existe un chemin d''origine x, d''extrémité y.
+
+
+      [...]'
     referencia: 'M. Meyniel, Une condition suffisante d''existence d''un circuit hamiltonien dans un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from ''Définitions et notations'', pp. 137–138'
-    nota_notacao: Subscripts are written with _. 'l'un des arc' is as printed.
+    nota_notacao: Subscripts are written with _. 'couplet' and 'l'un des arc' are as printed.
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    trechos_extra:
+    - PaperLib/Combinatorics/Digraph/Basic.lean:62-66
+    - PaperLib/Combinatorics/Digraph/Basic.lean:212-213
+    - PaperLib/Combinatorics/Digraph/Basic.lean:760-763
+    - PaperLib/Combinatorics/Digraph/Basic.lean:778-781
+    - PaperLib/Combinatorics/Digraph/RobustExpander.lean:59-70
+    - PaperLib/Combinatorics/Digraph/Connectivity.lean:60-60
+    - PaperLib/Combinatorics/Digraph/Connectivity.lean:131-132
+    - PaperLib/Combinatorics/Digraph/Connectivity.lean:142-144
+    - PaperLib/Combinatorics/HypergraphRegularity/AbsorbingHamiltonicity.lean:433-439
+    - PaperLib/Combinatorics/HypergraphRegularity/AbsorbingHamiltonicity.lean:565-569
+    - PaperLib/Combinatorics/Digraph/MeynielExt.lean:55-63
+    - PaperLib/Combinatorics/Digraph/MeynielExt.lean:154-158
+    fonte_aberta: https://doi.org/10.1016/0095-8956(73)90057-9
   PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
     obra: 10.1007/bf02786969
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a4'
     enunciado_classico: 'A matrix A = ||a_ij|| is called k-times positive, in symbols A ∈ P_k, provided that for every integer ν, with 1 ≦ ν ≦ k, all its minors of order ν are non-negative. [...] If A is k-times positive for every k not exceeding the least dimension of A, then A is called totally positive or in symbols: A ∈ TP. Finally we say that A is strictly totally positive, or A ∈ STP, provided all its minors, of all orders, are positive.
-    
+
       [...]
-    
+
       Theorem 1. Given a totally positive matrix A = ||a_ij|| and a number ε > 0, a strictly totally positive matrix B = ||b_ij|| can be found such that
-    
+
       (1) 0 ≦ b_ij − a_ij < ε, for all i and j.'
     referencia: 'A. M. Whitney, A reduction theorem for totally positive matrices, Journal d''Analyse Mathématique 2 (1952), 88–92: Theorem 1, pp. 88–89; definitions in §1, p. 88'
     nota_notacao: Subscripts are written with _.
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    trechos_extra:
+    - PaperLib/Analysis/TotalPositivity/Basic.lean:47-61
+    - PaperLib/Analysis/TotalPositivity/Basic.lean:77-82
+    - PaperLib/Analysis/TotalPositivity/Density.lean:58-61
   PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso:
     obra: 10.2307/2371086
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado da p. 150 traz o nome (só a p. 150 da obra estava disponível; o resto da obra não foi visto).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Limite: só a p. 150 da obra (print de página) foi vista; o Theorem 1 está inteiro nela. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a5'
     enunciado_classico: '1. Congruent graphs. For a definition, see N, 7.‡ In this section we consider no graphs containing 1- or 2-circuits; that is, each arc joins two distinct vertices, and any two vertices are joined by at most a single arc.
-  
+
+
       THEOREM 1. Let G and G'' be two connected graphs, neither of which consists of three arcs of the form ab, ac, ad. Let there be a 1-1 correspondence between their arcs so that to any two arcs having a common vertex in one graph correspond two arcs having a common vertex in the other. Then G and G'' are congruent.
-  
-      [Footnote ‡:] P, 3. We formerly used the term homeomorphic.'
-    referencia: 'Hassler Whitney, Congruent graphs and the connectivity of graphs, American Journal of Mathematics 54 (1932), first page 150: Theorem 1, p. 150, with the convention of §1 and footnote ‡ on the same page'
-    nota_notacao: '''N'' is the author''s paper ''Non-separable and planar graphs'' and ''P'' its outline in the Proceedings of the National Academy, Vol. 17 (1931), pp. 125–127 (introduction and footnote † of the source, p. 150); the definition of ''congruent'' is in those works and is not quoted here.'
+
+
+      [N, §7:] Definitions. Given two graphs G and G'', if we can rename the vertices and arcs of one, giving distinct vertices and distinct arcs different names, so that it becomes identical with the other, we say the two graphs are congruent. (We used formerly the word "homeomorphic.")'
+    referencia: 'Hassler Whitney, Congruent graphs and the connectivity of graphs, American Journal of Mathematics 54 (1932), 150–168: Theorem 1, p. 150, with the convention of §1 on the same page; definition of ''congruent'' from N = Hassler Whitney, Non-separable and planar graphs, Transactions of the American Mathematical Society 34 (1932), 339–362, §7, p. 350'
+    nota_notacao: '''N'' is the author''s paper ''Non-separable and planar graphs'' (introduction of the source, p. 150, which says its definitions and results are used constantly). The footnote marker ‡ is kept as printed and the other footnote markers are omitted; footnote ‡ of p. 150 (''P, 3. We formerly used the term homeomorphic.'') is omitted, its content being repeated in N, §7. The definitions of ''graph'' and ''connected'' are in N, §1, and are not quoted here.'
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    trechos_extra:
+    - PaperLib/Combinatorics/SimpleGraph/LineGraphIsomorphism.lean:59-59
   PaperLib.RingTheory.DifferenceRing.RittRaudenbush::exists_finset_perfectClosure_eq:
     obra: 10.1090/s0002-9947-1939-0000605-4
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a6'
     enunciado_classico: 'THEOREM. For any difference field 𝒥, the ring of difference polynomials in the unknowns y_1, ···, y_n is a difference ring with a basis theorem.
-  
+
       [§1, pp. 445–446:] Let ℜ denote a commutative ring possessing a unit element. Let us suppose that, for every element a of ℜ, ℜ contains a unique element a_1, called the transform of a, the correspondence between elements and their transforms being such that:
-  
+
       (α) the transform of unity is unity;
-  
+
       (β) for every a and b in ℜ, (a+b)_1 = a_1+b_1 and (ab)_1 = a_1b_1.
-  
+
       We shall, under these circumstances, call ℜ a difference ring. If ℜ, in addition to being a ring, is a field, we shall call ℜ a difference field.
-  
+
       [§3, p. 446:] An ideal π contained in ℜ will be called a difference ideal if, given any element a in ℜ, the presence in π of either of a and a_1, where a_1 is the transform of a, implies the presence in π of the other.
-  
+
       [§4, p. 446:] A difference ideal π will be called perfect if, whenever a is such that some product of positive integral powers of transforms of a is contained in π, a is also contained in π. [...] Henceforth, unless other indications are given, ideal will mean difference ideal.
-  
+
       [§5, p. 447:] Let σ be any set of elements in ℜ. There exist perfect ideals in ℜ, for instance ℜ itself, which contain σ. The intersection of all such perfect ideals is a perfect ideal which contains σ. We denote this intersection by {σ} and call it the perfect ideal generated by σ.
-  
+
       [§7, p. 448:] Let σ be a system of elements in ℜ. A finite subset φ of σ will be called a basis of σ if {φ} contains σ. A finite system of elements is a basis for itself. If every infinite system of elements in ℜ has a basis, we shall call ℜ a difference ring with a basis theorem.
-  
+
       [§9, p. 449:] Let n be any positive integer. We consider n symbols y_1(x), ···, y_n(x). If j is any nonnegative integer, we shall call the symbol y_i(x+j) the jth transform of y_i(x).
-  
+
       Let 𝒥 be a given difference field. By a difference polynomial we shall mean a polynomial in a certain (eo ipso finite) number of the y_i(x+j), with coefficients in 𝒥. [...] By the transform of a form A, we mean the form obtained when x is replaced by (x+1) in the y_i(x+j) appearing in A, and when the coefficients in A are replaced by their transforms. Transforms of higher order are defined similarly. [...]
-  
+
       The totality of forms with coefficients in 𝒥 is a difference ring, which we shall call the ring of forms in the unknowns y_1, ···, y_n.'
     referencia: 'J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and algebraic difference equations, Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem of §10 (unnumbered), p. 449; definitions in §§4, 5 and 7, pp. 446–448'
     nota_notacao: Subscripts are written with _. 𝒥 and ℜ stand for the source's script J and script R. Footnote markers of the source are omitted.
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    trechos_extra:
+    - PaperLib/RingTheory/DifferenceRing/Ideal.lean:88-97
+    - PaperLib/RingTheory/DifferenceRing/Ideal.lean:684-694
+    - PaperLib/RingTheory/DifferenceRing/Polynomial.lean:68-68
+    - PaperLib/RingTheory/DifferenceRing/Polynomial.lean:127-134
+    - PaperLib/RingTheory/DifferenceRing/WellMixed.lean:131-131
+    - PaperLib/RingTheory/DifferenceRing/WellMixed.lean:385-387
+    - PaperLib/RingTheory/DifferenceRing/WellMixed.lean:406-409
+    - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:309-309
+    - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:1131-1131
+    fonte_aberta: https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4
   PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den:
     obras_puladas:
     - obra: 10.1007/bf01206656
@@ -131,7 +174,7 @@ itens:
     - obra: 10.1017/s030500410002171x
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (Theorems 1–12 de dimensão de Hausdorff; §§23–24 tratam da média geométrica de q_n só para quocientes 1 e 2, parte sob hipótese não provada; Lévy e Khintchine só citados). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a7-good'
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.Analysis.CStarAlgebra.KleineckeShirokov::isQuasinilpotent_lie_of_lie_lie_eq_zero:
     obras_puladas:
     - obra: 10.1007/bf01362370
@@ -142,25 +185,33 @@ itens:
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a8'
     enunciado_classico: '(1) Suppose A and T are elements of a Banach algebra and suppose Q is the commutator of A and T,
-    
+
       Q = AT − TA.
-    
+
       Further, if Q commutes with A,
-    
+
       QA = AQ,
-    
+
       then Q is quasi-nilpotent, that is,
-    
+
       lim_{n→∞} ||Q^n||^{1/n} = 0.'
     referencia: 'David C. Kleinecke, On operator commutators, Proceedings of the American Mathematical Society 8 (1957), 535–536: statement (1), p. 535'
     nota_notacao: Superscripts are written with ^ and the limit subscript with _{n→∞}.
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    trechos_extra:
+    - PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:50-51
+    - PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:67-75
+    - PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:76-79
+    - PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:404-406
   PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne::pillai_isBorelNormalBase_iff:
     obras_puladas:
     - obra: 10.1007/bf03019651
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (o §12, pp. 260–261, define ''normal'' com x e os produtos 10^m x simplement normaux; não enuncia que a condição se reduz às bases b^k). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a9-borel'
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    - obra: 10.1007/bf01475864
+      motivo: sem_enunciado
+      registro: 'Obra obtida (PDF escaneado, 40 pp., 313–352). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome (obra anterior a Pillai; sem camada de texto, lida como imagem). Passo iii: identificação cega (só nome e obra): NENHUM (nada sobre números normais ou dígitos; o Satz 21, pp. 348–349, é equidistribuição métrica de λ_n x). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada2.md#a9-weyl'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex:
     obras_puladas:
     - obra: 10.1112/plms/s3-7.1.29
@@ -168,17 +219,31 @@ itens:
       registro: 'Obra obtida (PDF). Passos i e ii não dão enunciado. Passo iii: a identificação cega da montagem apontou o Lemma 1.5 (p. 33), com ressalva; a identificação cega refeita pela auditoria do kit (12/12/2026) deu NENHUM (o Lemma 1.5 é para 𝒫 geral; a obra não enuncia a versão índice finito + quociente solúvel). As identificações divergem: pela regra, a obra não serve. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a10'
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges:
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    obras_puladas:
+    - obra: 10.2307/1970028
+      motivo: sem_enunciado
+      registro: 'Obra obtida (prints do JSTOR das pp. 644–653, artigo inteiro). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (o Theorem 2, p. 647, é o passo único d → d'', para funções; não há forma iterada nem versão para conjuntos). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada2.md#a11-shoenfield'
+  PaperLib.NumberTheory.ArithmeticFunction.ErdosKac::tendsto_erdosKac_cardDistinctFactors:
+    obra: 10.2307/2371483
+    passo: iii
+    por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado da obra traz o nome literalmente (o único Theorem não tem nome; a p. 742 não foi vista).
+    identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o Theorem (sem número) da p. 739, com as hipóteses e notações do §1, p. 738; o caso particular para ν(m) da p. 738 é apresentado como consequência dele (regra: vale o principal). Limite: pp. 738–741 vistas, a p. 742 não. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada2.md#a13'
+    enunciado_classico: "1. In what follows p will denote a prime and ω will denote a real number.\n\nLet f(m) be an additive number-theoretic function, so that f(mn) = f(m) + f(n) if (m, n) = 1. Suppose that f(p^α) = f(p) and |f(p)| ≦ 1. Obviously\n\n  f(m) = Σ_{p|m} f(p).\n\nFurthermore put Σ_{p<n} p^{-1} f(p) = A_n and (Σ_{p<n} p^{-1} f²(p))^{1/2} = B_n. Then our main theorem may be stated as follows:\n\nTHEOREM. If B_n → ∞ as n → ∞, and K_n denotes the number of integers m from 1 up to n for which\n\n  f(m) < A_n + ω√2 B_n\n\nthen\n\n  lim_{n→∞} K_n/n = π^{-1/2} ∫_{-∞}^{ω} exp(−u²) du = D(ω)."
+    referencia: 'P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics (1940), first page 738: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738'
+    nota_notacao: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}. The source's footnote markers are omitted.
+    trechos_extra:
+    - PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean:43-46
 descartes:
-  - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
-    motivo: sem_enunciado
-    justificativa: "Falha (c): a única obra candidata (Sinkhorn e Knopp 1967; o recurso do passo 4 não tem livro anterior a 1980 no módulo) não dá enunciado identificável pelo nome 'Integer Birkhoff–von Neumann' (passos i, ii e iii; identificação cega NENHUM). Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md"
-    data: "2026-12-12"
-  - id: PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den
-    motivo: sem_enunciado
-    justificativa: "Falha (c): as duas obras candidatas (Hurwitz 1891 e Good 1941; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome 'Khinchin–Lévy (logarithmic form)' (passos i, ii e iii; identificação cega NENHUM nas duas). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md"
-    data: "2026-12-12"
-  - id: PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex
-    motivo: sem_enunciado
-    justificativa: 'Falha (c): a única obra candidata (Gruenberg 1957) não dá enunciado identificável pelo nome ''Finite-index solvable-quotient extension'': a identificação cega da montagem (Lemma 1.5, com ressalva) e a refeita pela auditoria cega do kit (NENHUM) divergem, e pelo passo 2 (iii) a obra não serve; não há recurso do passo 4. Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md'
-    data: '2026-12-12'
+- id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
+  motivo: sem_enunciado
+  justificativa: 'Falha (c): a única obra candidata (Sinkhorn e Knopp 1967; o recurso do passo 4 não tem livro anterior a 1980 no módulo) não dá enunciado identificável pelo nome ''Integer Birkhoff–von Neumann'' (passos i, ii e iii; identificação cega NENHUM). Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md'
+  data: '2026-12-12'
+- id: PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den
+  motivo: sem_enunciado
+  justificativa: 'Falha (c): as duas obras candidatas (Hurwitz 1891 e Good 1941; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome ''Khinchin–Lévy (logarithmic form)'' (passos i, ii e iii; identificação cega NENHUM nas duas). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md'
+  data: '2026-12-12'
+- id: PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex
+  motivo: sem_enunciado
+  justificativa: 'Falha (c): a única obra candidata (Gruenberg 1957) não dá enunciado identificável pelo nome ''Finite-index solvable-quotient extension'': a identificação cega da montagem (Lemma 1.5, com ressalva) e a refeita pela auditoria cega do kit (NENHUM) divergem, e pelo passo 2 (iii) a obra não serve; não há recurso do passo 4. Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md'
+  data: '2026-12-12'

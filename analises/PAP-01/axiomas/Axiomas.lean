@@ -13,6 +13,9 @@ import PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChamper
 import PaperLib.GroupTheory.Solvable.ResiduallySolvable
 -- 12/12/2026: o item da posição 11, que entrou como A11 no lugar do item da posição 2
 import PaperLib.Computability.TuringDegree.DeltaTwo
+-- 12/12/2026 (rodada 2): os itens das posições 12 e 13, que entraram como A12 e A13
+import PaperLib.RingTheory.Noncommutative.VRing
+import PaperLib.NumberTheory.ArithmeticFunction.ErdosKac
 
 open Lean Elab Command in
 elab "#axiomas_item " m:ident s:str : command => do
@@ -41,3 +44,5 @@ elab "#axiomas_item " m:ident s:str : command => do
 #axiomas_item PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne "pillai_isBorelNormalBase_iff"
 #axiomas_item PaperLib.GroupTheory.Solvable.ResiduallySolvable "isResiduallyFiniteSolvable_of_normal_finiteIndex"
 #axiomas_item PaperLib.Computability.TuringDegree.DeltaTwo "turingReducible_iterate_jump_iff_exists_iterConverges"
+#axiomas_item PaperLib.RingTheory.Noncommutative.VRing "ideal_jacobson_eq_self"
+#axiomas_item PaperLib.NumberTheory.ArithmeticFunction.ErdosKac "tendsto_erdosKac_cardDistinctFactors"
