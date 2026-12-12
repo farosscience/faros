@@ -1,0 +1,40 @@
+-- PAP-01: #print axioms dos 10 itens sorteados, no formal-papers em 91adefe (12/12/2026).
+-- Nomes completos tirados dos arquivos (namespace + declaração). A segunda parte procura, só no módulo do
+-- item, toda constante cujo nome termina na declaração do catálogo, para não depender do namespace.
+import PaperLib.RingTheory.Filtration.BrodmannStability
+import PaperLib.LinearAlgebra.Matrix.MagicMatrix
+import PaperLib.Combinatorics.Digraph.MeynielExt
+import PaperLib.Analysis.TotalPositivity.Density
+import PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism
+import PaperLib.RingTheory.DifferenceRing.RittRaudenbush
+import PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz
+import PaperLib.Analysis.CStarAlgebra.KleineckeShirokov
+import PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne
+import PaperLib.GroupTheory.Solvable.ResiduallySolvable
+
+open Lean Elab Command in
+elab "#axiomas_item " m:ident s:str : command => do
+  let env ← getEnv
+  let sfx := s.getString
+  let mut achados : Array Name := #[]
+  for (n, _) in env.constants.map₁.toList do
+    match env.getModuleIdxFor? n with
+    | some i =>
+      if env.header.moduleNames[i.toNat]! == m.getId then
+        let t := n.toString (escape := false)
+        if t == sfx || t.endsWith ("." ++ sfx) then achados := achados.push n
+    | none => pure ()
+  logInfo m!"ITEM {m.getId}::{sfx} -> {achados}"
+  for n in achados do
+    elabCommand (← `(#print axioms $(mkIdent n)))
+
+#axiomas_item PaperLib.RingTheory.Filtration.BrodmannStability "associatedPrimes_gradedPiece_eventually_constant"
+#axiomas_item PaperLib.LinearAlgebra.Matrix.MagicMatrix "IsNatMagic.exists_eq_sum_permMatrix"
+#axiomas_item PaperLib.Combinatorics.Digraph.MeynielExt "hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition"
+#axiomas_item PaperLib.Analysis.TotalPositivity.Density "IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto"
+#axiomas_item PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism "iso_of_lineGraph_iso"
+#axiomas_item PaperLib.RingTheory.DifferenceRing.RittRaudenbush "exists_finset_perfectClosure_eq"
+#axiomas_item PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz "levy_ae_tendsto_log_convergent_den"
+#axiomas_item PaperLib.Analysis.CStarAlgebra.KleineckeShirokov "isQuasinilpotent_lie_of_lie_lie_eq_zero"
+#axiomas_item PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne "pillai_isBorelNormalBase_iff"
+#axiomas_item PaperLib.GroupTheory.Solvable.ResiduallySolvable "isResiduallyFiniteSolvable_of_normal_finiteIndex"

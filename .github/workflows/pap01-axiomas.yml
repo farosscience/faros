@@ -1,0 +1,60 @@
+name: PAP-01 axiomas (formal-papers 91adefe)
+
+# #print axioms dos itens da PAP-01 no commit 91adefe do formal-papers (pré-registro, seção 5, falha (b)).
+# Só manual. Não escreve nada no repositório: o resultado fica no log, cujo trecho é arquivado à mão.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axiomas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: faros
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-papers
+          ref: 91adefe6461210c45db016e24d90cbff62062886
+          persist-credentials: false
+          path: fp
+      - name: Instalar elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Commit e toolchain
+        working-directory: fp
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 91adefe6461210c45db016e24d90cbff62062886
+          cat lean-toolchain
+          df -h . | tail -1
+      - name: Cache (lake exe cache get do próprio formal-papers)
+        working-directory: fp
+        run: lake exe cache get || echo "cache get falhou; segue compilando"
+      - name: Compilar só os módulos dos itens (e o que eles importam)
+        working-directory: fp
+        run: |
+          lake build \
+            PaperLib.RingTheory.Filtration.BrodmannStability \
+            PaperLib.LinearAlgebra.Matrix.MagicMatrix \
+            PaperLib.Combinatorics.Digraph.MeynielExt \
+            PaperLib.Analysis.TotalPositivity.Density \
+            PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism \
+            PaperLib.RingTheory.DifferenceRing.RittRaudenbush \
+            PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz \
+            PaperLib.Analysis.CStarAlgebra.KleineckeShirokov \
+            PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne \
+            PaperLib.GroupTheory.Solvable.ResiduallySolvable 2>&1 | tail -40
+      - name: "#print axioms"
+        working-directory: fp
+        run: |
+          sha256sum ../faros/analises/PAP-01/axiomas/Axiomas.lean
+          cp ../faros/analises/PAP-01/axiomas/Axiomas.lean ./PAP01Axiomas.lean
+          lake env lean PAP01Axiomas.lean 2>&1 | tee axiomas.log
+          echo "itens: $(grep -c '^.*ITEM ' axiomas.log)  com axiomas: $(grep -c 'depends on axioms' axiomas.log)  padrão: $(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axiomas.log)"
