@@ -35,17 +35,35 @@ itens:
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a3'
     enunciado_classico: 'THÉORÈME. Soit G = (X, U) un 1-graphe fortement connexe à n sommets vérifiant la condition (1).
-    
+  
       (1) pour deux sommets quelconques non adjacents x et y
-    
+  
       d⁺(x) + d⁻(x) + d⁺(y) + d⁻(y) ⩾ 2n − 1.
-    
+  
       G est hamiltonien.
-    
-      [Définitions et notations, pp. 137–138:] Dans la suite, nous ne considérerons que des 1-graphes finis sans boucles. On notera Γ_G⁻(x) l''ensemble des sommets y tels que (y, x) appartienne à U, Γ_G⁺(x) l''ensemble des sommets y tels que (x, y) appartienne à U, d⁺(x) = |Γ_G⁺(x)| [...] et d⁻(x) = |Γ_G⁻(x)|. [...] Un chemin ou un circuit est hamiltonien s''il contient tous les sommets de G et s''il est élémentaire. Deux sommets x, y sont adjacents si l''un des arc (x, y) ou (y, x) appartient à U. Un graphe est fortement connexe si pour tout couple x, y de sommets, il existe un chemin d''origine x, d''extrémité y.'
+  
+      [Définitions et notations, pp. 137–138:] [...] Rappelons qu''un 1-graphe G est un couple (X, U) d''ensembles.
+  
+      Les éléments de X sont appelés sommets de G. U est contenu dans X × X (produit cartésien de X par lui-même) et constitue l''ensemble des arcs.
+  
+      Un arc noté (x, y); x est l''origine de l''arc, y est l''extrémité, G est fini si X est fini, sans boucles s''il ne contient pas d''arcs du type (x, x). Dans la suite, nous ne considérerons que des 1-graphes finis sans boucles.
+  
+      On notera Γ_G⁻(x) l''ensemble des sommets y tels que (y, x) appartienne à U, Γ_G⁺(x) l''ensemble des sommets y tels que (x, y) appartienne à U, d⁺(x) = |Γ_G⁺(x)| cardinal de l''ensemble Γ_G⁺(x) et d⁻(x) = |Γ_G⁻(x)|.
+  
+      [...]
+  
+      Un chemin est un ensemble ordonné d''arcs tel que l''extrémité de chacun soit l''origine du suivant.
+  
+      Un circuit est un chemin dont l''origine du premier arc et l''extrémité du dernier sont confondues.
+  
+      Un chemin ou un circuit est élémentaire s''il contient une fois et une seule chacun de ses sommets comme origine ou extrémité d''arc.
+  
+      Un chemin ou un circuit est hamiltonien s''il contient tous les sommets de G et s''il est élémentaire.
+  
+      Deux sommets x, y sont adjacents si l''un des arc (x, y) ou (y, x) appartient à U. Un graphe est fortement connexe si pour tout couple x, y de sommets, il existe un chemin d''origine x, d''extrémité y.'
     referencia: 'M. Meyniel, Une condition suffisante d''existence d''un circuit hamiltonien dans un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from ''Définitions et notations'', pp. 137–138'
     nota_notacao: Subscripts are written with _. 'l'un des arc' is as printed.
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
     obra: 10.1007/bf02786969
     passo: iii
@@ -64,31 +82,47 @@ itens:
   PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso:
     obra: 10.2307/2371086
     passo: iii
-    por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
+    por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado da p. 150 traz o nome (só a p. 150 da obra estava disponível; o resto da obra não foi visto).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Limite: só a p. 150 da obra (print de página) foi vista; o Theorem 1 está inteiro nela. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a5'
     enunciado_classico: '1. Congruent graphs. For a definition, see N, 7.‡ In this section we consider no graphs containing 1- or 2-circuits; that is, each arc joins two distinct vertices, and any two vertices are joined by at most a single arc.
-    
+  
       THEOREM 1. Let G and G'' be two connected graphs, neither of which consists of three arcs of the form ab, ac, ad. Let there be a 1-1 correspondence between their arcs so that to any two arcs having a common vertex in one graph correspond two arcs having a common vertex in the other. Then G and G'' are congruent.
-    
+  
       [Footnote ‡:] P, 3. We formerly used the term homeomorphic.'
     referencia: 'Hassler Whitney, Congruent graphs and the connectivity of graphs, American Journal of Mathematics 54 (1932), first page 150: Theorem 1, p. 150, with the convention of §1 and footnote ‡ on the same page'
     nota_notacao: '''N'' is the author''s paper ''Non-separable and planar graphs'' and ''P'' its outline in the Proceedings of the National Academy, Vol. 17 (1931), pp. 125–127 (introduction and footnote † of the source, p. 150); the definition of ''congruent'' is in those works and is not quoted here.'
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.RingTheory.DifferenceRing.RittRaudenbush::exists_finset_perfectClosure_eq:
     obra: 10.1090/s0002-9947-1939-0000605-4
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a6'
     enunciado_classico: 'THEOREM. For any difference field 𝒥, the ring of difference polynomials in the unknowns y_1, ···, y_n is a difference ring with a basis theorem.
-    
-      [§7, p. 448:] Let σ be a system of elements in ℜ. A finite subset φ of σ will be called a basis of σ if {φ} contains σ. If every infinite system of elements in ℜ has a basis, we shall call ℜ a difference ring with a basis theorem.
-    
-      [§5, p. 447:] The intersection of all such perfect ideals is a perfect ideal which contains σ. We denote this intersection by {σ} and call it the perfect ideal generated by σ.
-    
-      [§4, p. 446:] A difference ideal π will be called perfect if, whenever a is such that some product of positive integral powers of transforms of a is contained in π, a is also contained in π.'
+  
+      [§1, pp. 445–446:] Let ℜ denote a commutative ring possessing a unit element. Let us suppose that, for every element a of ℜ, ℜ contains a unique element a_1, called the transform of a, the correspondence between elements and their transforms being such that:
+  
+      (α) the transform of unity is unity;
+  
+      (β) for every a and b in ℜ, (a+b)_1 = a_1+b_1 and (ab)_1 = a_1b_1.
+  
+      We shall, under these circumstances, call ℜ a difference ring. If ℜ, in addition to being a ring, is a field, we shall call ℜ a difference field.
+  
+      [§3, p. 446:] An ideal π contained in ℜ will be called a difference ideal if, given any element a in ℜ, the presence in π of either of a and a_1, where a_1 is the transform of a, implies the presence in π of the other.
+  
+      [§4, p. 446:] A difference ideal π will be called perfect if, whenever a is such that some product of positive integral powers of transforms of a is contained in π, a is also contained in π. [...] Henceforth, unless other indications are given, ideal will mean difference ideal.
+  
+      [§5, p. 447:] Let σ be any set of elements in ℜ. There exist perfect ideals in ℜ, for instance ℜ itself, which contain σ. The intersection of all such perfect ideals is a perfect ideal which contains σ. We denote this intersection by {σ} and call it the perfect ideal generated by σ.
+  
+      [§7, p. 448:] Let σ be a system of elements in ℜ. A finite subset φ of σ will be called a basis of σ if {φ} contains σ. A finite system of elements is a basis for itself. If every infinite system of elements in ℜ has a basis, we shall call ℜ a difference ring with a basis theorem.
+  
+      [§9, p. 449:] Let n be any positive integer. We consider n symbols y_1(x), ···, y_n(x). If j is any nonnegative integer, we shall call the symbol y_i(x+j) the jth transform of y_i(x).
+  
+      Let 𝒥 be a given difference field. By a difference polynomial we shall mean a polynomial in a certain (eo ipso finite) number of the y_i(x+j), with coefficients in 𝒥. [...] By the transform of a form A, we mean the form obtained when x is replaced by (x+1) in the y_i(x+j) appearing in A, and when the coefficients in A are replaced by their transforms. Transforms of higher order are defined similarly. [...]
+  
+      The totality of forms with coefficients in 𝒥 is a difference ring, which we shall call the ring of forms in the unknowns y_1, ···, y_n.'
     referencia: 'J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and algebraic difference equations, Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem of §10 (unnumbered), p. 449; definitions in §§4, 5 and 7, pp. 446–448'
-    nota_notacao: Subscripts are written with _. 𝒥 and ℜ stand for the source's script J and script R. In §5 'such perfect ideals' refers to the perfect ideals of ℜ which contain σ (preceding sentence of the source).
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    nota_notacao: Subscripts are written with _. 𝒥 and ℜ stand for the source's script J and script R. Footnote markers of the source are omitted.
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den:
     obras_puladas:
     - obra: 10.1007/bf01206656
@@ -128,20 +162,11 @@ itens:
       registro: 'Obra obtida (PDF). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (o §12, pp. 260–261, define ''normal'' com x e os produtos 10^m x simplement normaux; não enuncia que a condição se reduz às bases b^k). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a9-borel'
     axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
   PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex:
-    obra: 10.1112/plms/s3-7.1.29
-    passo: iii
-    por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
-    identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a10'
-    enunciado_classico: 'From any group property 𝒫 it is possible to construct a new one, to be called ''residually 𝒫'', in the following way: A given group G shall be called residually 𝒫 if, to each non-unit element g in G, there corresponds a homomorphism taking G onto a group having the property 𝒫 and g onto a non-unit element of this image group.
-    
-      [...]
-    
-      (3) if G ≥ H ≥ K ≥ 1 is a series of subgroups, each normal in its predecessor, and G/H, H/K are 𝒫, then K contains a subgroup L, normal in G, such that G/L is 𝒫.
-    
-      LEMMA 1.5. If 𝒫 is any property satisfying (3), and H is a normal subgroup of G such that G/H is 𝒫 and H is residually 𝒫, then G is residually 𝒫.'
-    referencia: 'K. W. Gruenberg, Residual properties of infinite soluble groups, Proceedings of the London Mathematical Society (3) 7 (1957), 29–62: Lemma 1.5, p. 33; condition (3), p. 33; definition of ''residually 𝒫'', p. 29'
-    nota_notacao: 𝒫 stands for the source's script P.
-    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+    obras_puladas:
+    - obra: 10.1112/plms/s3-7.1.29
+      motivo: sem_enunciado
+      registro: 'Obra obtida (PDF). Passos i e ii não dão enunciado. Passo iii: a identificação cega da montagem apontou o Lemma 1.5 (p. 33), com ressalva; a identificação cega refeita pela auditoria do kit (12/12/2026) deu NENHUM (o Lemma 1.5 é para 𝒫 geral; a obra não enuncia a versão índice finito + quociente solúvel). As identificações divergem: pela regra, a obra não serve. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a10'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges:
     axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
 descartes:
@@ -153,3 +178,7 @@ descartes:
     motivo: sem_enunciado
     justificativa: "Falha (c): as duas obras candidatas (Hurwitz 1891 e Good 1941; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome 'Khinchin–Lévy (logarithmic form)' (passos i, ii e iii; identificação cega NENHUM nas duas). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md"
     data: "2026-12-12"
+  - id: PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex
+    motivo: sem_enunciado
+    justificativa: 'Falha (c): a única obra candidata (Gruenberg 1957) não dá enunciado identificável pelo nome ''Finite-index solvable-quotient extension'': a identificação cega da montagem (Lemma 1.5, com ressalva) e a refeita pela auditoria cega do kit (NENHUM) divergem, e pelo passo 2 (iii) a obra não serve; não há recurso do passo 4. Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md'
+    data: '2026-12-12'

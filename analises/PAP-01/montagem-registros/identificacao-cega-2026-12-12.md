@@ -98,6 +98,9 @@ Obra pulada (`sem_enunciado`). A obra seguinte (Weyl 1916) não foi obtida nesta
 quociente solúvel"; ela sai do lema com 𝒫 = "finito e solúvel" (a obra lista solubilidade e finitude como root properties,
 não a conjunção). Considerados: observação da p. 38 (caso 𝒫 = finito, derivada do lema).
 
+**Depois:** a auditoria cega refez a identificação e deu NENHUM; as identificações divergem e, pelo passo 2 (iii), a obra
+não serve. Gruenberg 1957 pulada; falha (c) e descarte do item (ver `auditoria-regra-da-fonte-2026-12-12.md`).
+
 ### A11
 "Iterated Shoenfield Limit for sets", Shoenfield 1959, **só a p. 647** (print). **NENHUM pelo que se vê:** o Theorem 2
 (p. 647) é o lema do limite relativizado, de um passo (α de grau ≤ d' sse limite de sequência uniformemente de grau ≤ d,
