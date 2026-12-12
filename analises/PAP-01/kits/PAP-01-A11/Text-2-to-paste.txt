@@ -43,7 +43,7 @@ limit of a uniformly `Z`-computable family `f : StageParams n → ℕ → ℕ`. 
 
 3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Computability/TuringDegree/DeltaTwo.lean#L863
 
-4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+4. Result of #print axioms for the declaration at commit 91adefe: [propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md
 
 5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
 
