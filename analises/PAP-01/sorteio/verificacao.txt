@@ -1,0 +1,27 @@
+PAP-01: verificação do sorteio (sorteio_drand.py)
+cadeia 8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce, período 30 s, gênese 1595431050
+chave pública 868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31
+rodada 6721886
+assinatura b066458f6493c39164f5be8f93175cfb7efa0463b26141d88a96ccedc9baa3f0778e3ee4ba40dfaace3fffc694239e60191fea57e27c4a4c91310c3b037029953c863330caf48250ca0481d6ecfcdf6bd0872cef49b1127741ab3a4c12a53320
+assinatura_anterior aec5089f8bf27b21ea885307ddae7556ab818d1254f32786d6e221798d6c62d1b207affc1fbeab96c11ca8d4d5667ae40a2e427353b8b3233abe7e4ff50173649ad1b0d7c4f41043e678638a7ab1ed0b748ed32ba37f9de56dd02dc00e60b65e
+mensagem SHA-256(assinatura_anterior || rodada) = f4e22fddafd564d11a003e7cbab7a239c12d24c2df82c3a218b9f4bce2521367
+semente publicada bb1b8fe603d8a677e279cafca23c6487
+
+sortear.py SHA-256 af4875b6deba523c8011d6d2c12737bf50735563772120bf996250640db64f4b (igual ao pré-registrado)
+hora da rodada 6721886: 2026-12-12T15:00:00+00:00; agora 2026-12-12T15:04:24.347119+00:00
+relay https://api.drand.sh: respondeu (/info 372 bytes, rodada 520 bytes)
+relay https://api2.drand.sh: respondeu (/info 372 bytes, rodada 520 bytes)
+relay https://api3.drand.sh: respondeu (/info 372 bytes, rodada 520 bytes)
+relay https://drand.cloudflare.com: respondeu (/info 373 bytes, rodada 520 bytes)
+BLS py_ecc G2Basic: válida
+BLS drand-client (oficial): válida [VALIDO]
+controle (assinatura com 1 bit trocado): py_ecc recusou, drand-client recusou [INVALIDO: Cannot find square root]
+randomness = SHA-256(assinatura) = 2644fa9f8c9ce7cb78636a4c60d5ad778ef8c907d4f1efb92b1f76b422d3dfc3
+população 7345, SHA-256 da lista 75ea1359f01940319c0d7013467bc62743e37927e97dc58a348b7cf9879dfbcf (iguais aos pré-registrados)
+semente final = SHA-256(semente_publicada + randomness) = 5814ac05991d6adf31944cd0151b4190fc1f8d2d17a096bafc153bfcf6cd2b13
+
+GITHUB_SHA=3242f19554084f959787ffaaa7d8ce479be76660
+GITHUB_REF=refs/heads/main
+GITHUB_RUN_ID=48989097577
+GITHUB_RUN_ATTEMPT=1
+python 3.12.16
