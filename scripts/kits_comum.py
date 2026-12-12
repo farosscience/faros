@@ -25,6 +25,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import unicodedata
 import subprocess
 import sys
 from pathlib import Path
@@ -372,9 +373,22 @@ def secoes_auditoria(texto: str, kid: str) -> list[str]:
     return re.findall(rf"^## {re.escape(kid)}[ \t]*$(.*?)(?=^## |\Z)", texto, re.M | re.S)
 
 
+# Desde 12/12/2026 (ressalva (b) da auditoria do gerador da PAP-01): a porta não olha só as linhas com
+# "veredito/verdict". Uma seção aprovada não pode ter outra linha de conclusão ("Conclusão: reprovado",
+# "Resultado: …", "Decisão: …", "Status: …", "Parecer: …") nem palavra de reprovação em lugar nenhum.
+_CONCLUSAO = re.compile(r"^\W*(conclus\w*|resultado|result|decis\w*|decision|status|parecer|outcome|veredit\w*|verdict)\W*:", re.I)
+_REPROVA = re.compile(r"reprova|rejeita|recusad|rejected|reject\b|not\s+approved|n[ãa]o\s+aprovad|failed\b|\bfail\b", re.I)
+
+
 def veredito_ok(sec: str) -> bool:
-    vered = [l.strip() for l in sec.splitlines() if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
-    return vered == ["VEREDITO: aprovado"]
+    linhas = [l.strip() for l in sec.splitlines()]
+    vered = [l for l in linhas if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
+    if vered != ["VEREDITO: aprovado"]:
+        return False
+    outras = [l for l in linhas if _CONCLUSAO.search(unicodedata.normalize("NFKC", l)) and l != "VEREDITO: aprovado"]
+    if outras:
+        return False
+    return not _REPROVA.search(unicodedata.normalize("NFKC", sec))
 
 
 def pendencia_auditoria(raiz: Path, pasta_aud_rel: str, aud: str, kid: str, codigo: str, subs_cadeia: list[dict]) -> str | None:

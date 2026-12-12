@@ -587,6 +587,7 @@ T["pt"].update({
     "lts_juizes": "{n} de 3 pessoas",
     "lts_juizes_mais": "{n} pessoas (até 5, por divergência)",
     "lts_prep": "Kit em preparação: ele passa por uma conferência cega antes de abrir.",
+    "fid_encerrado": "Leituras deste item encerradas.",
     "lts_tec": "Termos técnicos da LTS-01",
     "dentro": "Como funciona por dentro",
     "dentro_votos": "Cada conferência é um voto. Uma afirmação precisa de 3 votos cegos (dados sem ver a resposta do autor): três votos iguais decidem; se houver divergência, são precisos mais 2. Para o voto contar como cego, as condições estão na página de cada kit.",
@@ -622,6 +623,7 @@ T["en"].update({
     "lts_juizes": "{n} of 3 people",
     "lts_juizes_mais": "{n} people (up to 5, after disagreement)",
     "lts_prep": "Kit being prepared: it goes through a blind check before it opens.",
+    "fid_encerrado": "Readings for this item are closed.",
     "lts_tec": "LTS-01 technical terms",
     "dentro": "How it works inside",
     "dentro_votos": "Each check is a vote. A claim needs 3 blind votes (cast without seeing the author's answer): three matching votes decide; if they disagree, 2 more are needed. The conditions for a vote to count as blind are on each kit page.",
@@ -788,6 +790,26 @@ def montar(entradas: dict, cfg: dict) -> list[dict]:
     return sorted(abertos, key=lambda k: (k.get("sem_kit", False), -k["votos"], k["ordem"]))
 
 
+def decididos_fid(entradas: dict, cfg: dict) -> list[dict]:
+    """Itens decididos dos estudos de fidelidade gerados (LTS-01, PAP-01), enquanto a pergunta não está resolvida
+    (desde 12/12/2026, ressalva (a) da auditoria do gerador da PAP-01): continuam na lista do destaque, marcados
+    "leituras encerradas", sem veredito e sem botão. Antes, um item decidido sumia ("Os 10…" com 9), e com os 10
+    decididos o destaque voltava a "kits em preparação". Fora do destaque nada muda (montar() segue só com abertos)."""
+    out = []
+    for i, k in enumerate(cfg["kits"]):
+        if not fidelidade_kit(k) or k.get("sem_kit"):
+            continue
+        e = entradas[k["entrada"]]
+        if e.get("estado") == "resolvida":
+            continue
+        auds = {a["id"]: a for a in e["auditorias"]}
+        af = next((a for a in e["afirmacoes"] if a["id"] == k["afirmacao"]), None)
+        votos = v.votos_validos(af, auds) if af else []
+        if af is not None and v.decisao(votos) is not None:
+            out.append({**k, "ordem": i, "e": e, "votos": len(votos), "lista_votos": votos, "decidido": True})
+    return out
+
+
 def nome_kit(k: dict, lang: str) -> str:
     e = k["e"]
     tit = e["en"]["titulo"] if lang == "en" else e["titulo"]
@@ -905,6 +927,7 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
         for k in kits_lts:
             h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
                   + (f'<p class="mut">{t["lts_prep"]}</p></div>' if k.get("sem_kit")
+                     else f'<p class="mut">{t["fid_encerrado"]}</p></div>' if k.get("decidido")
                      else f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>'))
         h += '</div>'
     h += f'<details><summary>{t[pre + "_tec"]}</summary>' + (f'<p class="mut">{t[pre + "_antes_mut"]}</p>' if estado == "antes" else '')
@@ -959,7 +982,8 @@ def texto_movimento(lang, kits, entradas):
 
 def pag_inicio(lang, kits, entradas, cfg):
     t = T[lang]
-    por_est = {ent: sorted((k for k in kits if k["entrada"] == ent), key=lambda k: int(k["afirmacao"][1:]))
+    dec = decididos_fid(entradas, cfg)
+    por_est = {ent: sorted((k for k in list(kits) + dec if k["entrada"] == ent), key=lambda k: int(k["afirmacao"][1:]))
                for ent in ESTUDOS_GERADOS}
     resto = [k for k in kits if not fidelidade_kit(k)]
     leitura = [k for k in resto if k.get("colar_tudo") and not k.get("sem_kit")]

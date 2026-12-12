@@ -277,6 +277,30 @@ except Exception as ex:  # se a função mudar de assinatura, o teste tem de fal
     checar(False, f"créditos da LTS-01 aberta: {ex}")
 checar('class="barra"' not in kp2 and "0 de 3 votos" not in kp2, "página do kit da LTS-01 sem barra de votos")
 
+# ressalva (a) da auditoria do gerador da PAP-01 (12/12/2026): item decidido não some da lista ("Os 10…" com 9) e,
+# com todos decididos, o destaque não volta a "kits em preparação"
+_dv, _vv = gs.v.decisao, gs.v.votos_validos
+try:
+    gs.v.votos_validos = lambda af, auds: [{"id": "AUx"}] * 3
+    gs.v.decisao = lambda votos: "confirmada"
+    ents = gs.carregar_entradas()
+    ents["LTS-01"] = e_t
+    cfg_d = gs.carregar_cfg()
+    dec = gs.decididos_fid(ents, cfg_d)
+    checar([k["id"] for k in dec] == ["LTS-01-A1"], "decididos_fid: o item com quórum aparece como decidido")
+    abertos_d = gs.montar(ents, cfg_d)
+    checar("LTS-01-A1" not in [k["id"] for k in abertos_d], "montar(): o item decidido continua fora das auditorias abertas")
+    for lang, lista, enc in (("pt", "Os 10 problemas sorteados", "Leituras deste item encerradas"),
+                             ("en", "The 10 problems drawn", "Readings for this item are closed")):
+        pg = gs.pag_inicio(lang, abertos_d, ents, cfg_d)
+        checar(lista in pg and enc in pg and "kit/LTS-01-A1/index.html" not in pg.split(gs.T[lang]["lts_rot"])[1].split("</section>")[0],
+               f"todos decididos ({lang}): o destaque continua na lista, com 'encerradas' e sem botão")
+        checar(gs.T[lang]["lts_sorteado"] not in pg, f"todos decididos ({lang}): não volta a 'kits em preparação'")
+    ents["LTS-01"] = {**e_t, "estado": "resolvida"}
+    checar(gs.decididos_fid(ents, cfg_d) == [], "pergunta resolvida: decididos_fid não acrescenta nada")
+finally:
+    gs.v.decisao, gs.v.votos_validos = _dv, _vv
+
 # 4. Marca e peso: logo e favicon em todas as páginas, nada carregado de fora.
 for h in saida.rglob("*.html"):
     t = h.read_text(encoding="utf-8")

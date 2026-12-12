@@ -285,6 +285,20 @@ def main() -> int:
         gk.gerar(cfg())
         ok(not (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").exists() or "CANARIO-REFUTA2" not in (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").read_text(),
            "pontos-refuta/ é refeito pelo gerador")
+        # ressalva (b), 12/12/2026: a porta não lê só a linha VEREDITO
+        rel_bom = aud.read_text()
+        for extra, nome in (("Conclusão: reprovado", "'Conclusão: reprovado' abaixo do VEREDITO"),
+                            ("Resultado: não aprovado", "'Resultado: não aprovado' abaixo"),
+                            ("O kit foi reprovado pela conferência da transcrição.", "frase de reprovação solta na seção"),
+                            ("Final decision: rejected", "conclusão em inglês ('rejected')")):
+            aud.write_text(rel_bom.replace("VEREDITO: aprovado", "VEREDITO: aprovado\n" + extra, 1))
+            gk.gerar(cfg())
+            ok("PAP-01-A1" not in prontos() and len(prontos()) == 9, f"porta da auditoria: {nome} → o kit não abre")
+        aud.write_text(rel_bom.replace("VEREDITO: aprovado", "Observação: nada a corrigir.\nVEREDITO: aprovado", 1))
+        gk.gerar(cfg())
+        ok(len(prontos()) == 10, "porta da auditoria: observação neutra junto do VEREDITO não fecha o kit")
+        aud.write_text(rel_bom)
+        gk.gerar(cfg())
         kp = raiz / "site/kits-pap01.yaml"
         bom = kp.read_text()
         kp.write_text(bom.replace("Não roda código", "Não roda código e é fácil", 1))

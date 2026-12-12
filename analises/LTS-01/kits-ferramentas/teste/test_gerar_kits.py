@@ -240,7 +240,9 @@ def main() -> int:
         site = tmp / "site1"
         py_no_repo(raiz, f"import subprocess,sys; subprocess.run([sys.executable,'scripts/gerar_site.py',{str(site)!r}],check=True)")
         ini = (site / "index.html").read_text()
-        ok(ini.count("Kit em preparação") == 10 and "kit/LTS-01-A" not in ini,
+        # só o destaque da LTS-01 (desde 12/12/2026 o da PAP-01 também tem itens em preparação)
+        bl_lts = ini.split('id="lts"', 1)[1].split("</section>", 1)[0] if 'id="lts"' in ini else ""
+        ok(bl_lts.count("Kit em preparação") == 10 and "kit/LTS-01-A" not in ini,
            "site: destaque com os 10 itens e \"kit em preparação\", sem Começar")
         # desde 09/12/2026 (noite): sem contagem por item (um item aberto com 3+ leituras revelaria divergência)
         ok("0 de 3 pessoas" not in ini and "o site não mostra quantas pessoas já leram" in ini and "Leituras registradas" not in ini,
