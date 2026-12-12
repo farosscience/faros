@@ -273,6 +273,7 @@ itens:
     nota_notacao: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}. The source's footnote markers are omitted.
     trechos_extra:
     - PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean:43-46
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49032596317.md'
 descartes:
 - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
   motivo: sem_enunciado
