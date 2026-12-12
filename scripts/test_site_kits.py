@@ -287,7 +287,10 @@ try:
     ents["LTS-01"] = e_t
     cfg_d = gs.carregar_cfg()
     dec = gs.decididos_fid(ents, cfg_d)
-    checar([k["id"] for k in dec] == ["LTS-01-A1"], "decididos_fid: o item com quórum aparece como decidido")
+    # 12/12/2026: o votos_validos simulado vale para toda afirmação de fidelidade; com kits da PAP-01 abertos (gerador),
+    # eles também aparecem "decididos". O teste é da LTS-01: olha só os itens dela.
+    so_lts = lambda ks: [k["id"] for k in ks if k["id"].startswith("LTS-01-")]
+    checar(so_lts(dec) == ["LTS-01-A1"], "decididos_fid: o item com quórum aparece como decidido")
     abertos_d = gs.montar(ents, cfg_d)
     checar("LTS-01-A1" not in [k["id"] for k in abertos_d], "montar(): o item decidido continua fora das auditorias abertas")
     for lang, lista, enc in (("pt", "Os 10 problemas sorteados", "Leituras deste item encerradas"),
@@ -298,7 +301,7 @@ try:
         checar(gs.T[lang]["lts_sorteado"] not in pg, f"todos decididos ({lang}): não volta a 'kits em preparação'")
     ents["LTS-01"] = {**e_t, "estado": "resolvida"}
     pg = gs.pag_inicio("pt", gs.montar(ents, cfg_d), ents, cfg_d)
-    checar([k["id"] for k in gs.decididos_fid(ents, cfg_d)] == ["LTS-01-A1"] and gs.T["pt"]["lts_sorteado"] not in pg
+    checar(so_lts(gs.decididos_fid(ents, cfg_d)) == ["LTS-01-A1"] and gs.T["pt"]["lts_sorteado"] not in pg
            and "Leituras deste item encerradas" in pg, "pergunta resolvida e todos decididos: não volta a 'kits em preparação'")
 finally:
     gs.v.decisao, gs.v.votos_validos = _dv, _vv
