@@ -11,6 +11,8 @@ import PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreH
 import PaperLib.Analysis.CStarAlgebra.KleineckeShirokov
 import PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne
 import PaperLib.GroupTheory.Solvable.ResiduallySolvable
+-- 12/12/2026: o item da posição 11, que entrou como A11 no lugar do item da posição 2
+import PaperLib.Computability.TuringDegree.DeltaTwo
 
 open Lean Elab Command in
 elab "#axiomas_item " m:ident s:str : command => do
@@ -38,3 +40,4 @@ elab "#axiomas_item " m:ident s:str : command => do
 #axiomas_item PaperLib.Analysis.CStarAlgebra.KleineckeShirokov "isQuasinilpotent_lie_of_lie_lie_eq_zero"
 #axiomas_item PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne "pillai_isBorelNormalBase_iff"
 #axiomas_item PaperLib.GroupTheory.Solvable.ResiduallySolvable "isResiduallyFiniteSolvable_of_normal_finiteIndex"
+#axiomas_item PaperLib.Computability.TuringDegree.DeltaTwo "turingReducible_iterate_jump_iff_exists_iterConverges"

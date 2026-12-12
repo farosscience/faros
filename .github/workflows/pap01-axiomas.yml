@@ -59,7 +59,8 @@ jobs:
             PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz \
             PaperLib.Analysis.CStarAlgebra.KleineckeShirokov \
             PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne \
-            PaperLib.GroupTheory.Solvable.ResiduallySolvable 2>&1 | tail -40
+            PaperLib.GroupTheory.Solvable.ResiduallySolvable \
+            PaperLib.Computability.TuringDegree.DeltaTwo 2>&1 | tail -40
       - name: "#print axioms"
         working-directory: fp
         run: |
