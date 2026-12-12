@@ -66,10 +66,33 @@ jobs:
           git fetch -q --depth 1 --filter=blob:none origin 91adefe6461210c45db016e24d90cbff62062886
           test "$(git rev-parse FETCH_HEAD)" = 91adefe6461210c45db016e24d90cbff62062886
           echo "ok=1" >> "$GITHUB_OUTPUT"
+      - name: Dependências fixadas no lake-manifest.json de 91adefe citadas em trechos_extra (desvio D2; clone parcial no rev do manifesto)
+        if: steps.fp.outputs.ok
+        run: |
+          mkdir -p "$RUNNER_TEMP/deps"
+          git -C "$RUNNER_TEMP/fp" show 91adefe6461210c45db016e24d90cbff62062886:lake-manifest.json > "$RUNNER_TEMP/manifest.json"
+          python3 -I - "$RUNNER_TEMP/manifest.json" analises/PAP-01/montagem.yaml > "$RUNNER_TEMP/deps.txt" <<'PY'
+          import json, re, sys, yaml
+          man = {str(p["name"]).strip("«»"): p for p in json.load(open(sys.argv[1]))["packages"]}
+          m = yaml.safe_load(open(sys.argv[2], encoding="utf-8")) or {}
+          vistos = set()
+          for it in (m.get("itens") or {}).values():
+              for spec in (it or {}).get("trechos_extra") or []:
+                  r = re.fullmatch(r"([A-Za-z0-9_-]+)@([0-9a-f]{40}):.*", str(spec))
+                  if r and r.group(1) in man and man[r.group(1)]["rev"] == r.group(2) and r.group(1) not in vistos:
+                      vistos.add(r.group(1))
+                      print(r.group(1), man[r.group(1)]["url"], r.group(2))
+          PY
+          while read -r nome url rev; do
+            git init -q "$RUNNER_TEMP/deps/$nome"
+            git -C "$RUNNER_TEMP/deps/$nome" remote add origin "$url"
+            git -C "$RUNNER_TEMP/deps/$nome" fetch -q --depth 1 --filter=blob:none origin "$rev"
+            test "$(git -C "$RUNNER_TEMP/deps/$nome" rev-parse FETCH_HEAD)" = "$rev"
+          done < "$RUNNER_TEMP/deps.txt"
       - name: Gerar os kits (confere o sorteio de novo antes de qualquer coisa)
         run: |
           args=(--catalogo "$RUNNER_TEMP/cat")
-          if [ -n "${{ steps.fp.outputs.ok }}" ]; then args+=(--fp "$RUNNER_TEMP/fp"); fi
+          if [ -n "${{ steps.fp.outputs.ok }}" ]; then args+=(--fp "$RUNNER_TEMP/fp" --deps "$RUNNER_TEMP/deps"); fi
           python3 -I analises/PAP-01/kits-ferramentas/gerar_kits.py "${args[@]}"
       - name: Validar, catálogo e site
         run: |

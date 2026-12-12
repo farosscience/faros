@@ -61,7 +61,8 @@ itens:
     referencia: "Autor, Título, ano, Teorema 3, p. 12"
     edicao: "…"                   # se não for a do year
     nota_notacao: "…"             # opcional, marcada como nota do kit
-    trechos_extra: ["PaperLib/X/Y.lean:10-14"]   # contexto e definições; [] se não houver
+    trechos_extra: ["PaperLib/X/Y.lean:10-14"]   # contexto e definições; [] se não houver; desde o desvio D2 (12/12/2026)
+                                  # também "<pacote>@<rev do lake-manifest em 91adefe>:<arquivo>.lean:a-b" (só Apache-2.0)
     axiomas: "[propext, Classical.choice, Quot.sound], log: https://…"   # #print axioms em 91adefe (etapa 2)
     original: "https://doi.org/…" # opcional; sem ele, o link do works.csv no catálogo
     pontos_refuta: "…"            # etapa 2, depois de um refuta válido

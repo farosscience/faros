@@ -210,6 +210,48 @@ def main() -> int:
            "enunciado copiado do arquivo até a prova, com o trecho extra (namespace)")
         ok("CANARIO" not in lean and "simpa" not in lean and "Apache License 2.0" in lean and "Google LLC" in lean,
            "Lean do kit: sem docstring, comentários e prova; com a atribuição Apache-2.0")
+        # D4 (12/12/2026): sem `edicao`/`original`, o REGRA-DA-FONTE.md não diz "a do year" nem "(ver a afirmação)"
+        rfm = (raiz / "analises/PAP-01/kits/PAP-01-A1/REGRA-DA-FONTE.md").read_text()
+        ok("a do year" not in rfm and "(ver a afirmação)" not in rfm and "nenhuma registrada à parte" in rfm
+           and "a afirmação usa https://" in rfm, "D4: REGRA-DA-FONTE.md diz que não há edição registrada e qual original a afirmação usa")
+        # D2 (12/12/2026): trechos_extra de dependência fixada no lake-manifest.json de 91adefe
+        rev_t = "d" * 40
+        apache = b"                                 Apache License\n                           Version 2.0, January 2004\n"
+        man_t = json.dumps({"packages": [{"name": "TauCeti", "url": "https://github.com/TauCetiProject/TauCeti", "rev": rev_t},
+                                         {"name": "Outra", "url": "https://github.com/x/Outra.git", "rev": "e" * 40}]}).encode()
+
+        def fp_man():
+            f = fp_falso()
+            arqs = {q: f.ler(q) for q in f.listar("")}
+            arqs["lake-manifest.json"] = man_t
+            return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
+
+        def dep_falsa(nome, rev, lic=apache):
+            arqs = {"LICENSE": lic, "TauCeti/Def.lean": b"import Mathlib\n/-- doc CANARIO-DEP -/\ndef tauFoo (n : Nat) : Nat := n + 2\n\ntheorem t : True := trivial\n"}
+            return gk.Fonte(nome, rev, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
+        pid0 = ordem[0]
+        md_t = json.loads(json.dumps(mont))
+        md_t["itens"][pid0]["trechos_extra"] = [f"TauCeti@{rev_t}:TauCeti/Def.lean:2-3"]
+        mp.write_text(yaml.safe_dump(md_t, allow_unicode=True))
+        res_d = gk.gerar(cfg(fp=fp_man(), deps={"TauCeti": dep_falsa("TauCeti", rev_t)}))
+        af0 = next(af for af, pid, *_ in res_d["relatorio"] if pid == pid0)
+        lean_d = (raiz / f"analises/PAP-01/kits/PAP-01-{af0}/PAP-01-{af0}-lean-statement.lean.txt").read_text()
+        ok("def tauFoo (n : Nat) : Nat := n + 2" in lean_d and "CANARIO-DEP" not in lean_d
+           and f"https://github.com/TauCetiProject/TauCeti/blob/{rev_t}/TauCeti/Def.lean#L2-L3" in lean_d
+           and "dependency TauCeti" in lean_d and "Apache License 2.0, per the LICENSE" in lean_d,
+           "D2: trecho de dependência fixada entra com link no commit dela, linhas e licença lida do LICENSE")
+        for spec_d, deps_d, trecho_d, nome_d in (
+                (f"TauCeti@{'f' * 40}:TauCeti/Def.lean:2-3", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "fixado no lake-manifest", "commit diferente do manifesto"),
+                (f"Nada@{rev_t}:TauCeti/Def.lean:2-3", {}, "não está no lake-manifest", "pacote fora do manifesto"),
+                (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-3", {}, "não foi baixada", "dependência não baixada"),
+                (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-3", {"TauCeti": dep_falsa("TauCeti", rev_t, b"MIT License")}, "não é Apache-2.0", "licença que não é Apache-2.0"),
+                (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-5", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "theorem/lemma", "theorem em trecho de dependência"),
+                (f"TauCeti@{rev_t}:../x.lean:1-1", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "fora do formato", "caminho com ..")):
+            md_t["itens"][pid0]["trechos_extra"] = [spec_d]
+            mp.write_text(yaml.safe_dump(md_t, allow_unicode=True))
+            recusa(cfg(fp=fp_man(), deps=deps_d), trecho_d, f"D2: {nome_d} → recusa")
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        res = gk.gerar(cfg())
         site = tmp / "site2"
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()

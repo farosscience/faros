@@ -94,6 +94,7 @@ class Cfg:
     exigir_main: bool
     fp: Fonte | None              # formal-papers em 91adefe (None: itens pendentes, nunca descartados)
     log: list[str] = dataclasses.field(default_factory=list)
+    deps: dict = dataclasses.field(default_factory=dict)   # D2: pacote -> Fonte da dependência no rev do lake-manifest
 
     @property
     def pap(self) -> Path:
@@ -298,21 +299,72 @@ def cabecalho_original(texto: str) -> list[str]:
     return out
 
 
-def trecho(fp: Fonte, spec: str) -> tuple[str, str]:
+def manifesto(fp: Fonte) -> dict[str, dict]:
+    """Pacotes do lake-manifest.json do formal-papers em 91adefe: nome (sem «») -> {rev, url}."""
+    b = fp.ler("lake-manifest.json")
+    if b is None:
+        raise Recusa(f"lake-manifest.json não existe em {FP_COMMIT[:7]}")
+    return {str(p["name"]).strip("«»"): {"rev": p.get("rev"), "url": str(p.get("url") or "")}
+            for p in json.loads(b.decode("utf-8")).get("packages", [])}
+
+
+def link_dep(url: str, commit: str, rel: str) -> str:
+    base = url[:-4] if url.endswith(".git") else url
+    return f"{base}/blob/{commit}/{rel}"
+
+
+def licenca_dep(dep: Fonte, nome: str) -> str:
+    """D2: só Apache-2.0, lida do LICENSE da própria dependência no commit fixado."""
+    lic = None
+    for cand in ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING"):
+        lic = dep.ler(cand)
+        if lic is not None:
+            break
+    if lic is None or not re.search(r"Apache License\s*\n?\s*Version 2\.0", lic.decode("utf-8", "replace")):
+        raise Recusa(f"montagem.yaml: dependência {nome}: LICENSE não é Apache-2.0 (ou não existe) no commit fixado; "
+                     "outra licença exige decisão nova (desvio D2)")
+    return "Apache License 2.0"
+
+
+def trecho(fp: Fonte, spec: str, deps: dict | None = None) -> tuple[str, str, str]:
+    """-> (arquivo, corpo sem comentários, cabeçalho da linha do kit). Formas: PaperLib/<arq>.lean:a-b (formal-papers em
+    91adefe) e, desde o desvio D2, <pacote>@<commit>:<arq>.lean:a-b (dependência fixada no lake-manifest.json em 91adefe)."""
     m = re.fullmatch(r"(PaperLib/[A-Za-z0-9_/.]+\.lean):([0-9]+)-([0-9]+)", str(spec))
-    if not m or ".." in m.group(1):
-        raise Recusa(f"montagem.yaml: trecho_extra fora do formato PaperLib/<arquivo>.lean:<início>-<fim>: {spec!r}")
-    a, b = int(m.group(2)), int(m.group(3))
-    corpo = fp.ler(m.group(1))
+    md = re.fullmatch(r"([A-Za-z0-9_-]+)@([0-9a-f]{40}):([A-Za-z0-9_][A-Za-z0-9_/.-]*\.lean):([0-9]+)-([0-9]+)", str(spec))
+    if m and ".." not in m.group(1):
+        rel, a, b = m.group(1), int(m.group(2)), int(m.group(3))
+        corpo, onde = fp.ler(rel), FP_COMMIT[:7]
+        cab = f"-- Context or definition used by the statement: {spec}"
+    elif md and ".." not in md.group(3):
+        nome, commit, rel, a, b = md.group(1), md.group(2), md.group(3), int(md.group(4)), int(md.group(5))
+        man = manifesto(fp)
+        if nome not in man:
+            raise Recusa(f"montagem.yaml: trecho {spec}: {nome} não está no lake-manifest.json de {FP_COMMIT[:7]} "
+                         f"(pacotes: {', '.join(sorted(man))})")
+        if man[nome]["rev"] != commit:
+            raise Recusa(f"montagem.yaml: trecho {spec}: o commit de {nome} fixado no lake-manifest.json de {FP_COMMIT[:7]} "
+                         f"é {man[nome]['rev']}, não {commit}")
+        dep = (deps or {}).get(nome)
+        if dep is None or dep.commit != commit:
+            raise Recusa(f"montagem.yaml: trecho {spec}: a dependência {nome}@{commit[:7]} não foi baixada nesta execução; "
+                         "rode de novo (o workflow baixa as dependências citadas em trechos_extra)")
+        corpo, onde = dep.ler(rel), f"{nome}@{commit[:7]}"
+        lic = licenca_dep(dep, nome)
+        cab = (f"-- Context or definition used by the statement: {spec}\n"
+               f"-- (dependency {nome}, pinned in lake-manifest.json of {FP_REPO} at {FP_COMMIT[:7]}: "
+               f"{link_dep(man[nome]['url'], commit, rel)}#L{a}-L{b}; {lic}, per the LICENSE of that repository)")
+    else:
+        raise Recusa(f"montagem.yaml: trecho_extra fora do formato PaperLib/<arquivo>.lean:<início>-<fim> ou "
+                     f"<pacote>@<commit>:<arquivo>.lean:<início>-<fim>: {spec!r}")
     if corpo is None or not (1 <= a <= b) or b - a > 300:
-        raise Recusa(f"montagem.yaml: trecho {spec} não existe em {FP_COMMIT[:7]} (ou tem mais de 300 linhas)")
+        raise Recusa(f"montagem.yaml: trecho {spec} não existe em {onde} (ou tem mais de 300 linhas)")
     linhas = corpo.decode("utf-8").split("\n")
     if b > len(linhas):
         raise Recusa(f"montagem.yaml: trecho {spec} passa do fim do arquivo")
     corpo_t = "\n".join(linhas[a - 1:b])
     if corpo_t.count("/-") != corpo_t.count("-/"):
         raise Recusa(f"montagem.yaml: trecho {spec} corta um comentário ao meio: escolha linhas fora de comentários")
-    return m.group(1), sem_comentarios(corpo_t, estrito=True)
+    return rel, sem_comentarios(corpo_t, estrito=True), cab
 
 
 # ---------------------------------------------------------------- gerar
@@ -392,17 +444,16 @@ def gerar(cfg: Cfg) -> dict:
         extras = []
         if cfg.fp is not None:
             for spec in it.get("trechos_extra") or []:
-                arq_t, corpo_t = trecho(cfg.fp, spec)
-                ini_t = int(str(spec).rsplit(":", 1)[1].split("-")[0])
+                arq_t, corpo_t, cab_t = trecho(cfg.fp, spec, cfg.deps)
                 fim_t = int(str(spec).rsplit("-", 1)[1])
-                if arq_t == rel_fp and num and fim_t >= num:
+                if "@" not in str(spec) and arq_t == rel_fp and num and fim_t >= num:
                     raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} chega à linha da declaração ({num}) ou passa dela: "
                                  "o enunciado sai do próprio gerador e a prova não pode ir à etapa 1")
                 if re.search(r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|scoped)\s+)*(?:theorem|lemma|example|instance|abbrev\s+\S+\s*:\s*Prop)\b", corpo_t) \
                         or re.search(r":=\s*by\b|\bby\s*$|⟨\s*by\b", corpo_t, re.M):
                     raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} contém theorem/lemma/example/instance ou uma prova "
                                  "(`by`): só contexto e definições")
-                extras.append((spec, arq_t, corpo_t))
+                extras.append((cab_t, arq_t, corpo_t))
         if len(extras) > 12:
             raise Recusa(f"montagem.yaml: {pid}: mais de 12 trechos_extra")
         if "trechos_extra" not in it:
@@ -415,7 +466,7 @@ def gerar(cfg: Cfg) -> dict:
             "-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0",
             "-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.",
             ] + ([f"-- Original header of {rel_fp}, unchanged:"] + cabecalho_original(t) if t and cabecalho_original(t) else [])
-            + [""] + [f"-- Context or definition used by the statement: {s}\n{body}\n" for s, _, body in extras]
+            + [""] + [f"{cab}\n{body}\n" for cab, _, body in extras]
             + [enun or PENDENTE]) + "\n"
         # obra (regra da fonte)
         cands = item.candidatas
@@ -509,10 +560,20 @@ def gerar(cfg: Cfg) -> dict:
               "Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pelo gerador só com o catálogo:"]
         rf += [f"{i}. `{c['obra']}` (passo {c['passo']}): {descrever_obra(item.obras.get(c['obra']) or {})}" for i, c in enumerate(cands, 1)] or ["(nenhuma)"]
         rf += ["", "Puladas (montagem.yaml):"] + [f"- `{x['obra']}`: {x['motivo']}; registro: {x['registro']}" for x in puladas] + (["- nenhuma"] if not puladas else [])
+        ob_rf = item.obras.get(obra) or {} if obra else {}
+        orig_rf = (str(it.get("original") or "") or (f"https://doi.org/{ob_rf['doi']}" if ob_rf.get("doi") else "")
+                   or (ob_rf.get("link") if str(ob_rf.get("link") or "").startswith("https://") else "")
+                   or (f"https://github.com/{CAT_REPO}/blob/{CAT_COMMIT}/fields/{item.campo}/data/works.csv" if obra else ""))
+        ed_rf = (f"Edição registrada: {it['edicao']}." if it.get("edicao") else
+                 "Edição: nenhuma registrada à parte (campo `edicao` vazio; pela seção 5, passo 2, vale a do ano no catálogo"
+                 + (f", {ob_rf.get('year')}" if ob_rf.get("year") else "") + "; a auditoria cega do kit confere).")
+        or_rf = (f"Original (campo `original`): {it['original']}." if it.get("original") else
+                 f"Original: campo `original` vazio; a afirmação usa {orig_rf or PENDENTE} (cálculo da seção 8).")
         rf += ["", f"Obra do kit: `{obra or PENDENTE}`. Passo 2 usado: {passo or PENDENTE}."
                + (f" Por que não os passos anteriores: {it.get('por_que_nao_passos_anteriores')}" if passo in ("ii", "iii") else "")
                + (f" Identificação cega (passo iii): {it.get('identificacao_cega')}" if passo == "iii" else ""),
-               f"Referência: {ref or PENDENTE}. Edição: {it.get('edicao') or 'a do year'}. Original: {it.get('original') or '(ver a afirmação)'}.", ""]
+               f"Referência: {ref or PENDENTE}. {ed_rf} {or_rf}"
+               + (f" Fonte aberta para o leitor (enunciado acima de {MAX_PALAVRAS} palavras): {it['fonte_aberta']}." if longo and it.get("fonte_aberta") else ""), ""]
         novo[pasta / "REGRA-DA-FONTE.md"] = ("\n".join(rf) + "\n").encode()
         cadeia = kc.cadeia(pid, subs)
         sub = {"pt": nome[:80], "en": nome[:80]}
@@ -609,12 +670,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--catalogo", required=True, type=Path)
     ap.add_argument("--fp", type=Path)
+    ap.add_argument("--deps", type=Path, help="pasta com um clone parcial por dependência citada em trechos_extra (D2)")
     args = ap.parse_args()
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_REF") != "refs/heads/main":
         sys.exit("RECUSADO: o gerador real só roda no GitHub Actions, na main (os testes usam um sorteio falso)")
     raiz = PAP01_REAL.parent.parent
     fp = kc.fonte_git(args.fp, FP_REPO, FP_COMMIT) if args.fp else None
     cfg = Cfg(raiz, sd.config_real(args.catalogo.resolve()), SHA256_SORTEIO_DRAND, True, fp)
+    if fp and args.deps and args.deps.is_dir():
+        man = manifesto(fp)
+        for d in sorted(args.deps.iterdir()):
+            if d.name in man and man[d.name]["rev"]:
+                cfg.deps[d.name] = kc.fonte_git(d, d.name, man[d.name]["rev"])
     try:
         res = gerar(cfg)
     except Recusa as e:
