@@ -36,6 +36,7 @@ itens:
     - PaperLib/RingTheory/Filtration/BrodmannStability.lean:48-49
     - PaperLib/RingTheory/Filtration/BrodmannStability.lean:80-80
     - PaperLib/RingTheory/Filtration/BrodmannStability.lean:151-151
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
   PaperLib.Combinatorics.Digraph.MeynielExt::hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition:
     obra: 10.1016/0095-8956(73)90057-9
     passo: iii
@@ -88,6 +89,7 @@ itens:
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:55-63
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:154-158
     fonte_aberta: https://doi.org/10.1016/0095-8956(73)90057-9
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
   PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
     obra: 10.1007/bf02786969
     passo: iii
@@ -107,6 +109,7 @@ itens:
     - PaperLib/Analysis/TotalPositivity/Basic.lean:47-61
     - PaperLib/Analysis/TotalPositivity/Basic.lean:77-82
     - PaperLib/Analysis/TotalPositivity/Density.lean:58-61
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
   PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso:
     obra: 10.2307/2371086
     passo: iii
@@ -203,6 +206,7 @@ itens:
     - PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:67-75
     - PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:76-79
     - PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:404-406
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
   PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne::pillai_isBorelNormalBase_iff:
     obras_puladas:
     - obra: 10.1007/bf03019651
