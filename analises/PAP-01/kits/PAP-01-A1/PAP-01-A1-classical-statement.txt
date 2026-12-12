@@ -1,4 +1,12 @@
-Classical statement of "Brodmann's for associated graded pieces", quoted from: ⟦PENDING⟧
+Classical statement of "Brodmann's for associated graded pieces", quoted from: M. Brodmann, Asymptotic stability of Ass(M/I^nM), Proceedings of the American Mathematical Society 74 (1979), no. 1, 16–18: Abstract (p. 16), notations before (3) (p. 16) and the unnumbered statement after (7) (p. 17)
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-⟦PENDING⟧
+Let R be a noetherian ring, I an ideal of R and M a finitely generated R-module. Let A be the map from N into the subsets of Spec(R) defined by A(n) = Ass_R(M/I^nM). We shall prove:
+(1) For n sufficiently large, A(n) is independent of n.
+[...]
+In the notations
+M_n = I^nM/I^{n+1}M, B(n) = Ass_R(M_n) (n ≥ 0)
+[...]
+Using B(n) ⊆ A(n + 1) and the fact that B(n) is increasing for large n we also see that B has an asymptotic value B*.
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Superscripts are written with ^ and subscripts with _; N is the set of natural numbers as in the source. The source's own proof sentences between the quoted parts are omitted ([...]).]

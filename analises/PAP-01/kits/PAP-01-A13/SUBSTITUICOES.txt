@@ -1,0 +1,1 @@
+PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex	sem_enunciado

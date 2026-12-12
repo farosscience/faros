@@ -1,0 +1,55 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for tendsto_erdosKac_cardDistinctFactors (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/NumberTheory/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Proves the classical Erdos-Kac central limit theorem for omega(n) and the Gaussian limit law for the log-log prime-divisor sum L(n).",
+  "declarations": [
+   "ArithmeticFunction.tendsto_erdosKac_cardDistinctFactors",
+   "ArithmeticFunction.logLogPrimeSum_def",
+   "ArithmeticFunction.logLogPrimeSum_zero",
+   "ArithmeticFunction.logLogPrimeSum_one",
+   "ArithmeticFunction.logLogPrimeSum_prime",
+   "ArithmeticFunction.logLogPrimeSum_two",
+   "ArithmeticFunction.logLogPrimeSum_mul_of_coprime",
+   "ArithmeticFunction.tendsto_erdosKac_logLogPrimeSum"
+  ],
+  "works": [
+   {
+    "id": "10.2307/2371483",
+    "role": "proves",
+    "work": "Erdős, P.; Kac, M.; The Gaussian Law of Errors in the Theory of Additive Number Theoretic Functions; American Journal of Mathematics; 1940; article-journal; doi:10.2307/2371483; https://doi.org/10.2307/2371483"
+   },
+   {
+    "id": "10.4064/aa-4-1-71-84",
+    "role": "proves",
+    "work": "Rényi, A.; Turán, P.; On a theorem of Erdős-Kac; Acta Arithmetica; 1958; article-journal; doi:10.4064/aa-4-1-71-84; https://doi.org/10.4064/aa-4-1-71-84"
+   },
+   {
+    "id": "10.1017/s0305004109002412",
+    "role": "proves",
+    "work": "Harper, Adam J.; Two new proofs of the Erdős-Kac Theorem, with bound on the rate of convergence, by Stein's method for distributional approximations; Mathematical Proceedings of the Cambridge Philosophical Society; 2009; article-journal; doi:10.1017/s0305004109002412; https://doi.org/10.1017/s0305004109002412"
+   },
+   {
+    "id": "10.1090/mmono/011",
+    "role": "proves",
+    "work": "Kubilius, J.; Probabilistic Methods in the Theory of Numbers; American Mathematical Society; 1964; book; doi:10.1090/mmono/011; https://doi.org/10.1090/mmono/011"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Classical Erdős–Kac central limit theorem**: for every real threshold `a`, the proportion of
+integers `1 ≤ n ≤ x` with `ω(n) - log log x ≤ a * √(log log x)` converges as `x → ∞` to
+`Φ(a) = cdf (gaussianReal 0 1) a`. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean#L165
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

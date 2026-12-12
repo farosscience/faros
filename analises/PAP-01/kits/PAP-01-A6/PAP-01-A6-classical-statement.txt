@@ -1,4 +1,6 @@
-Classical statement of "Ritt–Raudenbush Basis", quoted from: ⟦PENDING⟧
+Classical statement of "Ritt–Raudenbush Basis", quoted from: J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and algebraic difference equations, Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem of §10 (unnumbered), p. 449; definitions in §§4, 5 and 7, pp. 446–448
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-⟦PENDING⟧
+The statement is longer than about 150 words; read it in the source: None
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Subscripts are written with _. 𝒥 and ℜ stand for the source's script J and script R. Footnote markers of the source are omitted.]

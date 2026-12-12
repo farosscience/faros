@@ -1,4 +1,9 @@
-Classical statement of "Whitney's density (sequential rectangular form, )", quoted from: ⟦PENDING⟧
+Classical statement of "Whitney's density (sequential rectangular form, )", quoted from: A. M. Whitney, A reduction theorem for totally positive matrices, Journal d'Analyse Mathématique 2 (1952), 88–92: Theorem 1, pp. 88–89; definitions in §1, p. 88
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-⟦PENDING⟧
+A matrix A = ||a_ij|| is called k-times positive, in symbols A ∈ P_k, provided that for every integer ν, with 1 ≦ ν ≦ k, all its minors of order ν are non-negative. [...] If A is k-times positive for every k not exceeding the least dimension of A, then A is called totally positive or in symbols: A ∈ TP. Finally we say that A is strictly totally positive, or A ∈ STP, provided all its minors, of all orders, are positive.
+[...]
+Theorem 1. Given a totally positive matrix A = ||a_ij|| and a number ε > 0, a strictly totally positive matrix B = ||b_ij|| can be found such that
+(1) 0 ≦ b_ij − a_ij < ε, for all i and j.
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Subscripts are written with _.]

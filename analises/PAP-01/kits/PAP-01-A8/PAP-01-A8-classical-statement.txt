@@ -1,4 +1,11 @@
-Classical statement of "Kleinecke–Shirokov for inner commutators", quoted from: ⟦PENDING⟧
+Classical statement of "Kleinecke–Shirokov for inner commutators", quoted from: David C. Kleinecke, On operator commutators, Proceedings of the American Mathematical Society 8 (1957), 535–536: statement (1), p. 535
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-⟦PENDING⟧
+(1) Suppose A and T are elements of a Banach algebra and suppose Q is the commutator of A and T,
+Q = AT − TA.
+Further, if Q commutes with A,
+QA = AQ,
+then Q is quasi-nilpotent, that is,
+lim_{n→∞} ||Q^n||^{1/n} = 0.
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Superscripts are written with ^ and the limit subscript with _{n→∞}.]

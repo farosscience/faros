@@ -1,0 +1,12 @@
+-- Statement of tendsto_erdosKac_cardDistinctFactors (module PaperLib.NumberTheory.ArithmeticFunction.ErdosKac) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean, line 165: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean#L165
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem tendsto_erdosKac_cardDistinctFactors (a : ℝ) :
+    Tendsto (fun x : ℝ ↦
+      (((Finset.Icc 1 ⌊x⌋₊).filter (fun n ↦
+        (ArithmeticFunction.cardDistinctFactors n : ℝ) - Real.log (Real.log x) ≤
+          a * Real.sqrt (Real.log (Real.log x)))).card : ℝ) / x)
+      atTop (𝓝 (cdf (gaussianReal 0 1) a)) := by
+  -- (proof left out of this kit: it is in step 2)

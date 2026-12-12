@@ -8,8 +8,8 @@ Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pe
 3. `10.2748/tmj/1178244484` (passo 1): Sakai, Shôichirô; On a conjecture of Kaplansky; Tohoku Mathematical Journal; 1960; article-journal; doi:10.2748/tmj/1178244484; https://doi.org/10.2748/tmj/1178244484
 
 Puladas (montagem.yaml):
-- nenhuma
+- `10.1007/bf01362370`: sem_enunciado; registro: Obra obtida (PDF). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (o Corollary 1.1, p. 261, pede [a,b] na álgebra fechada gerada por a e 1, hipótese mais forte). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a8-singer-wermer
 
-Obra do kit: `⟦PENDING⟧`. Passo 2 usado: ⟦PENDING⟧.
-Referência: ⟦PENDING⟧. Edição: a do year. Original: (ver a afirmação).
+Obra do kit: `10.1090/s0002-9939-1957-0087914-4`. Passo 2 usado: iii. Por que não os passos anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados). Identificação cega (passo iii): Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a8
+Referência: David C. Kleinecke, On operator commutators, Proceedings of the American Mathematical Society 8 (1957), 535–536: statement (1), p. 535. Edição: a do year. Original: (ver a afirmação).
 

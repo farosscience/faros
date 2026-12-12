@@ -7,5 +7,23 @@
   "entrou": "PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges",
   "afirmacao_nova": "A11",
   "posicao_nova": 11
+ },
+ {
+  "saiu": "PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den",
+  "afirmacao": "A7",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): as duas obras candidatas (Hurwitz 1891 e Good 1941; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome 'Khinchin–Lévy (logarithmic form)' (passos i, ii e iii; identificação cega NENHUM nas duas). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md (2026-12-12)",
+  "entrou": "PaperLib.RingTheory.Noncommutative.VRing::ideal_jacobson_eq_self",
+  "afirmacao_nova": "A12",
+  "posicao_nova": 12
+ },
+ {
+  "saiu": "PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex",
+  "afirmacao": "A10",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): a única obra candidata (Gruenberg 1957) não dá enunciado identificável pelo nome 'Finite-index solvable-quotient extension': a identificação cega da montagem (Lemma 1.5, com ressalva) e a refeita pela auditoria cega do kit (NENHUM) divergem, e pelo passo 2 (iii) a obra não serve; não há recurso do passo 4. Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md (2026-12-12)",
+  "entrou": "PaperLib.NumberTheory.ArithmeticFunction.ErdosKac::tendsto_erdosKac_cardDistinctFactors",
+  "afirmacao_nova": "A13",
+  "posicao_nova": 13
  }
 ]

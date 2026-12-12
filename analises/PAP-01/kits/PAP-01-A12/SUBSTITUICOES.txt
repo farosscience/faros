@@ -1,0 +1,1 @@
+PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den	sem_enunciado

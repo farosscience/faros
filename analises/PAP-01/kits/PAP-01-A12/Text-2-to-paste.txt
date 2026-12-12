@@ -1,0 +1,56 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for ideal_jacobson_eq_self (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/RingTheory/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Michler-Villamayor left-ideal radical identity and Jacobson radical vanishing, equivalence with left GV-rings at zero socle, McCoy's matrix VNR recursion, and self-injectivity / non-simplicity of full linear rings.",
+  "declarations": [
+   "PaperLib.RingTheory.Noncommutative.IsLeftVRing.ideal_jacobson_eq_self",
+   "PaperLib.RingTheory.Noncommutative.IsLeftVRing.jacobson_eq_bot",
+   "PaperLib.RingTheory.Noncommutative.isLeftVRing_iff_isLeftGVRing_of_socle_eq_bot",
+   "PaperLib.RingTheory.Noncommutative.not_isLeftVRing_int",
+   "PaperLib.RingTheory.Noncommutative.mul_add_mul_one_sub_eq",
+   "PaperLib.RingTheory.Noncommutative.Matrix.isVonNeumannRegular_fin_two_pow",
+   "PaperLib.RingTheory.Noncommutative.Matrix.isVonNeumannRegular_of_embedding",
+   "PaperLib.RingTheory.Noncommutative.IsLeftFullLinear.isVonNeumannRegular",
+   "PaperLib.RingTheory.Noncommutative.IsLeftFullLinear.isLeftSelfInjective",
+   "PaperLib.RingTheory.Noncommutative.not_isLeftFullLinear_of_isSimpleRing"
+  ],
+  "works": [
+   {
+    "id": "10.1016/0021-8693(73)90088-4",
+    "role": "proves",
+    "work": "Michler, Gerhard O.; Villamayor, Orlando E.; On rings whose simple modules are injective; Journal of Algebra; 1973; article-journal; doi:10.1016/0021-8693(73)90088-4; https://doi.org/10.1016/0021-8693(73)90088-4"
+   },
+   {
+    "id": "vonneumannregularrings1979",
+    "role": "proves",
+    "work": "Goodearl, Ken R.; Von Neumann Regular Rings; Pitman; 1979; book; https://openalex.org/W1603686988"
+   },
+   {
+    "id": "10.1007/978-1-4612-0525-8",
+    "role": "proves",
+    "work": "Lam, T. Y.; Lectures on Modules and Rings; Springer New York, NY; 1999; book; doi:10.1007/978-1-4612-0525-8; https://doi.org/10.1007/978-1-4612-0525-8"
+   },
+   {
+    "id": "10.5948/9781614440086",
+    "role": "proves",
+    "work": "McCoy, Neal H.; Rings and Ideals; Mathematical Association of America; 1948; book; doi:10.5948/9781614440086; https://doi.org/10.5948/9781614440086"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Michler–Villamayor intersection theorem**: over a left V-ring `R`, every left ideal `I`
+coincides with the intersection `I.jacobson` of all maximal left ideals containing `I`. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/Noncommutative/VRing.lean#L159
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

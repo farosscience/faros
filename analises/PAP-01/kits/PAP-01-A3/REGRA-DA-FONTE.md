@@ -10,6 +10,6 @@ Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pe
 Puladas (montagem.yaml):
 - nenhuma
 
-Obra do kit: `⟦PENDING⟧`. Passo 2 usado: ⟦PENDING⟧.
-Referência: ⟦PENDING⟧. Edição: a do year. Original: (ver a afirmação).
+Obra do kit: `10.1016/0095-8956(73)90057-9`. Passo 2 usado: iii. Por que não os passos anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados). Identificação cega (passo iii): Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a3
+Referência: M. Meyniel, Une condition suffisante d'existence d'un circuit hamiltonien dans un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from 'Définitions et notations', pp. 137–138. Edição: a do year. Original: (ver a afirmação).
 

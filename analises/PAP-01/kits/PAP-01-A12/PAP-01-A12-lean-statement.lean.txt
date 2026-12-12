@@ -1,0 +1,8 @@
+-- Statement of ideal_jacobson_eq_self (module PaperLib.RingTheory.Noncommutative.VRing) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/RingTheory/Noncommutative/VRing.lean, line 159: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/Noncommutative/VRing.lean#L159
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem ideal_jacobson_eq_self {R : Type u} [Ring R] (hR : IsLeftVRing R) (I : Ideal R) :
+    I.jacobson = I := by
+  -- (proof left out of this kit: it is in step 2)

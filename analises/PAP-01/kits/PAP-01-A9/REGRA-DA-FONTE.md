@@ -10,7 +10,7 @@ Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pe
 5. `10.2140/pjm.1952.2.23` (passo 1): Maxfield, John; A short proof of Pillai’s theorem on normal numbers; Pacific Journal of Mathematics; 1952; article-journal; doi:10.2140/pjm.1952.2.23; https://doi.org/10.2140/pjm.1952.2.23
 
 Puladas (montagem.yaml):
-- nenhuma
+- `10.1007/bf03019651`: sem_enunciado; registro: Obra obtida (PDF). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (o §12, pp. 260–261, define 'normal' com x e os produtos 10^m x simplement normaux; não enuncia que a condição se reduz às bases b^k). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a9-borel
 
 Obra do kit: `⟦PENDING⟧`. Passo 2 usado: ⟦PENDING⟧.
 Referência: ⟦PENDING⟧. Edição: a do year. Original: (ver a afirmação).
