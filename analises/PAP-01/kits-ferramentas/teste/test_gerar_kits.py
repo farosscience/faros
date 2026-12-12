@@ -227,25 +227,26 @@ def main() -> int:
             return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
 
         def dep_falsa(nome, rev, lic=apache):
-            arqs = {"LICENSE": lic, "TauCeti/Def.lean": b"import Mathlib\n/-- doc CANARIO-DEP -/\ndef tauFoo (n : Nat) : Nat := n + 2\n\ntheorem t : True := trivial\n"}
+            arqs = {"LICENSE": lic, "TauCeti/Def.lean": b"import Mathlib\n/-- doc CANARIO-DEP -/\ndef tauFoo (n : Nat) : Nat := n + 2\nnoncomputable def g (n : Nat) : Nat := by\n  classical exact n\n\ntheorem t : True := trivial\n"}
             return gk.Fonte(nome, rev, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
         pid0 = ordem[0]
         md_t = json.loads(json.dumps(mont))
-        md_t["itens"][pid0]["trechos_extra"] = [f"TauCeti@{rev_t}:TauCeti/Def.lean:2-3"]
+        md_t["itens"][pid0]["trechos_extra"] = [f"TauCeti@{rev_t}:TauCeti/Def.lean:2-5"]
         mp.write_text(yaml.safe_dump(md_t, allow_unicode=True))
         res_d = gk.gerar(cfg(fp=fp_man(), deps={"TauCeti": dep_falsa("TauCeti", rev_t)}))
         af0 = next(af for af, pid, *_ in res_d["relatorio"] if pid == pid0)
         lean_d = (raiz / f"analises/PAP-01/kits/PAP-01-{af0}/PAP-01-{af0}-lean-statement.lean.txt").read_text()
         ok("def tauFoo (n : Nat) : Nat := n + 2" in lean_d and "CANARIO-DEP" not in lean_d
-           and f"https://github.com/TauCetiProject/TauCeti/blob/{rev_t}/TauCeti/Def.lean#L2-L3" in lean_d
+           and f"https://github.com/TauCetiProject/TauCeti/blob/{rev_t}/TauCeti/Def.lean#L2-L5" in lean_d
+           and "classical exact n" in lean_d
            and "dependency TauCeti" in lean_d and "Apache License 2.0, per the LICENSE" in lean_d,
-           "D2: trecho de dependência fixada entra com link no commit dela, linhas e licença lida do LICENSE")
+           "D2: trecho de dependência fixada entra com link no commit dela, linhas e licença lida do LICENSE (e def com corpo `by classical exact` é aceita)")
         for spec_d, deps_d, trecho_d, nome_d in (
                 (f"TauCeti@{'f' * 40}:TauCeti/Def.lean:2-3", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "fixado no lake-manifest", "commit diferente do manifesto"),
                 (f"Nada@{rev_t}:TauCeti/Def.lean:2-3", {}, "não está no lake-manifest", "pacote fora do manifesto"),
                 (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-3", {}, "não foi baixada", "dependência não baixada"),
                 (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-3", {"TauCeti": dep_falsa("TauCeti", rev_t, b"MIT License")}, "não é Apache-2.0", "licença que não é Apache-2.0"),
-                (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-5", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "theorem/lemma", "theorem em trecho de dependência"),
+                (f"TauCeti@{rev_t}:TauCeti/Def.lean:2-7", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "theorem/lemma", "theorem em trecho de dependência"),
                 (f"TauCeti@{rev_t}:../x.lean:1-1", {"TauCeti": dep_falsa("TauCeti", rev_t)}, "fora do formato", "caminho com ..")):
             md_t["itens"][pid0]["trechos_extra"] = [spec_d]
             mp.write_text(yaml.safe_dump(md_t, allow_unicode=True))
@@ -421,14 +422,16 @@ def main() -> int:
         # rodada 3: example/instance/prova por `by` em trecho_extra
         cc_b = int(re.search(r"Falso(\d+)", ordem[0]).group(1))
         for corpo_x, nome_x in (("example (n : Nat) : n + 0 = n := by simp", "example"), ("instance : Inhabited Nat := ⟨by exact 0⟩", "instance"),
-                                ("def p : 1 = 1 := by rfl", "def com prova by")):
+                                ("def p : 1 = 1 := by rfl", "def com prova by"),
+                                ("noncomputable def q (n : Nat) : Nat := by\n  classical exact n\nlemma r : True := trivial", "def by classical exact seguida de lemma"),
+                                ("noncomputable def q (n : Nat) : Nat := by\n  classical exact n\ndef s : 1 = 1 := by\n  rfl", "def by classical exact seguida de def com prova")):
             def fp3(corpo_x=corpo_x):
                 f = fp_falso()
                 arqs = {q: f.ler(q) for q in f.listar("")}
                 arqs["PaperLib/Extra.lean"] = ("import Mathlib\n" + corpo_x + "\n").encode()
                 return gk.Fonte(gk.FP_REPO, gk.FP_COMMIT, lambda rel: arqs.get(rel), lambda pre: sorted(q for q in arqs if q.startswith(pre)))
             m2 = json.loads(json.dumps(m3))
-            m2["itens"][[p for p, _, _ in res4["ativos"]][0]]["trechos_extra"] = ["PaperLib/Extra.lean:2-2"]
+            m2["itens"][[p for p, _, _ in res4["ativos"]][0]]["trechos_extra"] = [f"PaperLib/Extra.lean:2-{1 + corpo_x.count(chr(10)) + 1}"]
             mp.write_text(yaml.safe_dump(m2, allow_unicode=True))
             recusa(cfg(fp=fp3()), "uma prova", f"trecho_extra com {nome_x}")
         mp.write_text(yaml.safe_dump(m3, allow_unicode=True))

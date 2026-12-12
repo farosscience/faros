@@ -449,8 +449,12 @@ def gerar(cfg: Cfg) -> dict:
                 if "@" not in str(spec) and arq_t == rel_fp and num and fim_t >= num:
                     raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} chega à linha da declaração ({num}) ou passa dela: "
                                  "o enunciado sai do próprio gerador e a prova não pode ir à etapa 1")
+                # 12/12/2026: uma definição de dado cujo corpo é só `by classical exact <termo>` (cabeçalho numa linha,
+                # `def`/`noncomputable def`) não é prova; qualquer outro `by` continua recusado
+                corpo_chk = re.sub(r"(?m)^(\s*(?:@\[[^\]]*\]\s*)*(?:noncomputable\s+)?def\s[^\n]*?):=\s*by\s*\n?\s*classical\s+exact\b",
+                                   r"\1:=", corpo_t)
                 if re.search(r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|scoped)\s+)*(?:theorem|lemma|example|instance|abbrev\s+\S+\s*:\s*Prop)\b", corpo_t) \
-                        or re.search(r":=\s*by\b|\bby\s*$|⟨\s*by\b", corpo_t, re.M):
+                        or re.search(r":=\s*by\b|\bby\s*$|⟨\s*by\b", corpo_chk, re.M):
                     raise Recusa(f"montagem.yaml: {pid}: trecho_extra {spec} contém theorem/lemma/example/instance ou uma prova "
                                  "(`by`): só contexto e definições")
                 extras.append((cab_t, arq_t, corpo_t))
