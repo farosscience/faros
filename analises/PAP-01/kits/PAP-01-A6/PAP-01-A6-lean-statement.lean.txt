@@ -1,0 +1,12 @@
+-- Statement of exists_finset_perfectClosure_eq (module PaperLib.RingTheory.DifferenceRing.RittRaudenbush) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean, line 1137: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean#L1137
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem exists_finset_perfectClosure_eq (σ : K →+* K)
+    {P : Ideal (MvPolynomial (ι × ℕ) K)}
+    (hP : P.IsPerfectDifference (differenceEndo ι σ)) :
+    ∃ E : Finset (MvPolynomial (ι × ℕ) K),
+      (E : Set (MvPolynomial (ι × ℕ) K)) ⊆ P ∧
+        P = Ideal.perfectClosure (differenceEndo ι σ) (E : Set (MvPolynomial (ι × ℕ) K)) := by
+  -- (proof left out of this kit: it is in step 2)

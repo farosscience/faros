@@ -1,0 +1,56 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for pillai_isBorelNormalBase_iff (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/NumberTheory/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Proves Pillai's characterization of Borel normality, Borel's theorem that Lebesgue-almost every real number is absolutely normal, and Wall's characterization via equidistribution of b^n x mod 1.",
+  "declarations": [
+   "PaperLib.NumberTheory.NormalMoreauKakutani.pillai_isBorelNormalBase_iff",
+   "PaperLib.NumberTheory.NormalMoreauKakutani.borel_almostEveryReal_normalAllBases",
+   "PaperLib.NumberTheory.NormalMoreauKakutani.borel_almostEveryReal_isAbsolutelyNormal",
+   "PaperLib.NumberTheory.NormalMoreauKakutani.wallTheorem_normal_iff_bPowX_equidistributed",
+   "PaperLib.NumberTheory.NormalMoreauKakutani.wallTheorem_normal_iff_weylSum_tendsto",
+   "PaperLib.NumberTheory.NormalMoreauKakutani.exists_isAbsolutelyNormal_Ioo"
+  ],
+  "works": [
+   {
+    "id": "10.1007/bf03019651",
+    "role": "proves",
+    "work": "Borel, Émile; Les probabilités dénombrables et leurs applications arithmétiques; Rendiconti del Circolo Matematico di Palermo; 1909; article-journal; doi:10.1007/bf03019651; https://doi.org/10.1007/bf03019651"
+   },
+   {
+    "id": "10.1007/bf01475864",
+    "role": "proves",
+    "work": "Weyl, Hermann; Über die Gleichverteilung von Zahlen mod. Eins; Mathematische Annalen; 1916; article-journal; doi:10.1007/bf01475864; https://doi.org/10.1007/bf01475864"
+   },
+   {
+    "id": "10.1007/bf03173913",
+    "role": "proves",
+    "work": "Pillai, S. S.; On normal numbers; Proceedings of the Indian Academy of Sciences - Section A; 1940; article-journal; doi:10.1007/bf03173913; https://doi.org/10.1007/bf03173913"
+   },
+   {
+    "id": "10.2140/pjm.1951.1.103",
+    "role": "proves",
+    "work": "Niven, Ivan; Zuckerman, H.; On the definition of normal numbers; Pacific Journal of Mathematics; 1951; article-journal; doi:10.2140/pjm.1951.1.103; https://doi.org/10.2140/pjm.1951.1.103"
+   },
+   {
+    "id": "10.2140/pjm.1952.2.23",
+    "role": "proves",
+    "work": "Maxfield, John; A short proof of Pillai’s theorem on normal numbers; Pacific Journal of Mathematics; 1952; article-journal; doi:10.2140/pjm.1952.2.23; https://doi.org/10.2140/pjm.1952.2.23"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Pillai's Theorem**: `IsBorelNormalBase b x` iff `1 < b` and simple in all `b ^ k`. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean#L927
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

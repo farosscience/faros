@@ -1,0 +1,46 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for exists_finset_perfectClosure_eq (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/RingTheory/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": null,
+  "note": "Characteristic-free Ritt–Raudenbush basis theorem and ACC for perfect difference ideals in K{y₁, …, yₙ} and its quotients, plus failure of ordinary Noetherianity and of ACC for infinitely many indeterminates.",
+  "declarations": [
+   "Ideal.isPerfectDifference_annihilator",
+   "Ideal.wellFoundedGT_isPerfectDifference_iff",
+   "MvPolynomial.exists_finset_perfectClosure_eq",
+   "MvPolynomial.wellFoundedGT_perfectDifference",
+   "MvPolynomial.exists_perfectDifference_chain_stabilizes",
+   "Ideal.Quotient.exists_finset_perfectClosure_eq",
+   "MvPolynomial.not_fg_span_range_jet_fin_one",
+   "MvPolynomial.not_wellFoundedGT_perfectDifference_nat_rat"
+  ],
+  "works": [
+   {
+    "id": "10.1090/s0002-9947-1939-0000605-4",
+    "role": "proves",
+    "work": "Ritt, J. F.; Raudenbush, H. W., Jr.; Ideal Theory and Algebraic Difference Equations; Transactions of the American Mathematical Society; 1939; article-journal; doi:10.1090/s0002-9947-1939-0000605-4; https://doi.org/10.1090/s0002-9947-1939-0000605-4"
+   },
+   {
+    "id": "10.1007/978-1-4020-6947-5",
+    "role": "proves",
+    "work": "Levin, Alexander; Difference Algebra; Springer, Dordrecht; 2008; book; doi:10.1007/978-1-4020-6947-5; https://doi.org/10.1007/978-1-4020-6947-5"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **The Ritt–Raudenbush Basis Theorem** (characteristic-free): over any difference field
+$(K, \sigma)$ (`[Field K]`, `σ : K →+* K`) and any finite index type `[Finite ι]`, every perfect
+difference ideal $P$ of `MvPolynomial (ι × ℕ) K` admits a finite subset $E \subseteq P$ such that
+$P = \mathrm{perfectClosure}\,(\mathrm{differenceEndo}\,\iota\,\sigma)\,E$. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean#L1137
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

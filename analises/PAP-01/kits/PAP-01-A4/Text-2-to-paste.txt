@@ -1,0 +1,58 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/Analysis/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Whitney's topological density theorem and Koteljanskii's submultiplicative principal-minor inequality with Fischer-Fan and Hadamard specializations.",
+  "declarations": [
+   "Matrix.gaussianSmoothing_def",
+   "Matrix.gaussianSmoothing_apply",
+   "Matrix.isTotallyPositive_gaussianSmoothing",
+   "Matrix.isTotallyNonneg_gaussianSmoothing",
+   "Matrix.tendsto_gaussianSmoothing_atTop",
+   "Matrix.IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto",
+   "Matrix.IsTotallyNonnegRect.mem_closure_isTotallyPositive",
+   "Matrix.isClosed_isTotallyNonnegRect",
+   "Matrix.closure_isTotallyPositive_eq_isTotallyNonnegRect",
+   "Matrix.IsTotallyNonneg.exists_seq_isTotallyPositive_tendsto",
+   "Matrix.IsTotallyNonneg.mem_closure_isTotallyPositive",
+   "Matrix.isClosed_isTotallyNonneg",
+   "Matrix.closure_isTotallyPositive_square_eq_isTotallyNonneg",
+   "Matrix.IsTotallyNonneg.det_union_mul_det_inter_le",
+   "Matrix.IsTotallyNonneg.det_le_det_mul_det_compl",
+   "Matrix.IsTotallyNonneg.det_le_prod_diag",
+   "Matrix.exists_strict_koteljanskii_finThree"
+  ],
+  "works": [
+   {
+    "id": "10.1007/bf02786969",
+    "role": "proves",
+    "work": "Whitney, A. M.; A reduction theorem for totally positive matrices; Journal d'Analyse Mathématique; 1952; journal-article; doi:10.1007/bf02786969; https://doi.org/10.1007/bf02786969"
+   },
+   {
+    "id": "subadditivefunctionsonadistributivelatticeandanextensionofszszsinequality1967",
+    "role": "proves",
+    "work": "Fan, Ky; Subadditive functions on a distributive lattice and an extension of Szász's inequality; Journal of Mathematical Analysis and Applications; 1967; article-journal; https://doi.org/10.1016/0022-247x(67)90056-x"
+   },
+   {
+    "id": "aninequalityforsubadditivefunctionsonadistributivelatticewithapplicationtodeterminantalinequalities1968",
+    "role": "proves",
+    "work": "Fan, Ky; An inequality for subadditive functions on a distributive lattice, with application to determinantal inequalities; Linear Algebra and its Applications; 1968; article-journal; https://doi.org/10.1016/0024-3795(68)90045-1"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Whitney's density theorem (sequential rectangular form, 1952)**: every totally nonnegative
+`m × n` real matrix is the limit of a sequence of totally positive `m × n` real matrices. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/TotalPositivity/Density.lean#L321
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

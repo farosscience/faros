@@ -1,0 +1,78 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for isQuasinilpotent_lie_of_lie_lie_eq_zero (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/Analysis/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Proves the Kleinecke-Shirokov theorem for bounded derivations, Singer-Wermer quasinilpotence, Jacobson semisimplicity of C*-algebras, and Sakai's automatic continuity theorem.",
+  "declarations": [
+   "PaperLib.AddMonoidHom.iterate_map_mul_of_leibniz",
+   "PaperLib.AddMonoidHom.iterate_map_pow_eq_zero_of_lt",
+   "PaperLib.AddMonoidHom.iterate_map_pow_eq_factorial_smul",
+   "PaperLib.LinearMap.iterate_map_mul_of_derivation",
+   "PaperLib.LinearMap.iterate_map_pow_eq_zero_of_lt",
+   "PaperLib.LinearMap.iterate_map_pow_eq_factorial_smul",
+   "PaperLib.iterate_lie_mul",
+   "PaperLib.iterate_lie_pow_eq_zero_of_lt",
+   "PaperLib.iterate_lie_pow_eq_factorial_smul",
+   "PaperLib.ContinuousLinearMap.factorial_mul_norm_pow_apply_le_of_derivation",
+   "PaperLib.ContinuousLinearMap.isQuasinilpotent_apply_of_derivation_apply_eq_zero",
+   "PaperLib.ContinuousLinearMap.gelfandRadius_apply_eq_zero_of_derivation_apply_eq_zero",
+   "PaperLib.ContinuousLinearMap.spectralRadius_apply_eq_zero_of_derivation_apply_eq_zero",
+   "PaperLib.ContinuousLinearMap.spectrum_apply_subset_singleton_zero_of_derivation_apply_eq_zero",
+   "PaperLib.ContinuousLinearMap.spectrum_apply_eq_singleton_zero_of_derivation_apply_eq_zero",
+   "PaperLib.isQuasinilpotent_lie_of_lie_lie_eq_zero",
+   "PaperLib.gelfandRadius_lie_eq_zero_of_lie_lie_eq_zero",
+   "PaperLib.spectralRadius_lie_eq_zero_of_lie_lie_eq_zero",
+   "PaperLib.spectrum_lie_subset_singleton_zero_of_lie_lie_eq_zero",
+   "PaperLib.spectrum_lie_eq_singleton_zero_of_lie_lie_eq_zero",
+   "PaperLib.CStarAlgebra.jacobson_eq_bot",
+   "PaperLib.NonUnitalCStarAlgebra.nonUnitalJacobson_eq_bot",
+   "PaperLib.LinearMap.continuous_of_derivation_of_nonUnitalCStarAlgebra",
+   "PaperLib.LinearMap.isQuasinilpotent_apply_of_derivation_apply_eq_zero",
+   "PaperLib.LinearMap.eq_zero_of_derivation_of_nonUnitalCommCStarAlgebra",
+   "PaperLib.LinearMap.eq_zero_of_derivation_of_commCStarAlgebra",
+   "PaperLib.Ring.three_nsmul_lie_lie_eq",
+   "PaperLib.Submodule.lie_lie_eq_zero_of_sub_eq_zero",
+   "PaperLib.Submodule.lie_lie_eq_zero_of_sub_eq_zero_of_charZero",
+   "PaperLib.IsSelfAdjoint.commute_of_lie_lie_eq_zero",
+   "PaperLib.CStarAlgebra.mul_comm_of_forall_isStrictlyPositive_lie_lie_eq_zero",
+   "PaperLib.CStarAlgebra.mul_comm_iff_forall_isStrictlyPositive_lie_lie_eq_zero",
+   "PaperLib.Matrix.lie_lie_single_eq_zero_and_isQuasinilpotent_and_lie_ne_zero",
+   "PaperLib.Matrix.exists_isStrictlyPositive_lie_lie_ne_zero",
+   "PaperLib.TrivSqZeroExt.inr_one_mem_jacobson",
+   "PaperLib.TrivSqZeroExt.jacobson_ne_bot"
+  ],
+  "works": [
+   {
+    "id": "10.1090/s0002-9939-1957-0087914-4",
+    "role": "proves",
+    "work": "Kleinecke, David C.; On Operator Commutators; Proceedings of the American Mathematical Society; 1957; article-journal; doi:10.1090/s0002-9939-1957-0087914-4; https://doi.org/10.1090/s0002-9939-1957-0087914-4"
+   },
+   {
+    "id": "10.1007/bf01362370",
+    "role": "proves",
+    "work": "Singer, Isadore M.; Wermer, John; Derivations on commutative normed algebras; Mathematische Annalen; 1955; article-journal; doi:10.1007/bf01362370; https://doi.org/10.1007/bf01362370"
+   },
+   {
+    "id": "10.2748/tmj/1178244484",
+    "role": "proves",
+    "work": "Sakai, Shôichirô; On a conjecture of Kaplansky; Tohoku Mathematical Journal; 1960; article-journal; doi:10.2748/tmj/1178244484; https://doi.org/10.2748/tmj/1178244484"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Kleinecke--Shirokov theorem for inner commutators**: in any normed ring `A` carrying a real
+normed vector space structure (including every real or complex normed algebra), if `x, y : A`
+satisfy `⁅⁅x, y⁆, y⁆ = 0`, then the commutator `⁅x, y⁆ = x * y - y * x` is quasinilpotent. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean#L411
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

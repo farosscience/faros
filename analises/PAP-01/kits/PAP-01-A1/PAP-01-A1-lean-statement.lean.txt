@@ -1,0 +1,17 @@
+-- Statement of associatedPrimes_gradedPiece_eventually_constant (module PaperLib.RingTheory.Filtration.BrodmannStability) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/RingTheory/Filtration/BrodmannStability.lean, line 558: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/RingTheory/Filtration/BrodmannStability.lean#L558
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+-- Original header of PaperLib/RingTheory/Filtration/BrodmannStability.lean, unchanged:
+/-
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The PaperLib contributors
+-/
+
+theorem associatedPrimes_gradedPiece_eventually_constant [IsNoetherianRing R] [Module.Finite R M]
+    (I : Ideal R) :
+    ∃ N : ℕ, ∀ n ≥ N,
+      associatedPrimes R ((I.adicFiltration M).GradedPiece n) =
+        associatedPrimes R ((I.adicFiltration M).GradedPiece N) := by
+  -- (proof left out of this kit: it is in step 2)

@@ -1,0 +1,13 @@
+# PAP-01-A1: regra da fonte (pré-registro, seção 5), registro do kit
+
+Item: PaperLib.RingTheory.Filtration.BrodmannStability::associatedPrimes_gradedPiece_eventually_constant. Título no catálogo: "Brodmann's theorem for associated graded pieces". Nome pela regra 0: "Brodmann's for associated graded pieces".
+
+Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pelo gerador só com o catálogo:
+1. `10.2307/2042097` (passo 1): Brodmann, M.; Asymptotic stability of Ass(M/I^n M); Proceedings of the American Mathematical Society; 1979; article-journal; doi:10.2307/2042097; https://doi.org/10.2307/2042097
+
+Puladas (montagem.yaml):
+- nenhuma
+
+Obra do kit: `⟦PENDING⟧`. Passo 2 usado: ⟦PENDING⟧.
+Referência: ⟦PENDING⟧. Edição: a do year. Original: (ver a afirmação).
+

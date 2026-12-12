@@ -1,0 +1,10 @@
+-- Statement of hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition (module PaperLib.Combinatorics.Digraph.MeynielExt) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/Combinatorics/Digraph/MeynielExt.lean, line 1322: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/Digraph/MeynielExt.lean#L1322
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition [Fintype V]
+    {D : Digraph V} (hloop : D.IsLoopless) (hcard : 2 ≤ Fintype.card V)
+    (hstrong : D.IsStronglyConnected) (hmey : D.HasMeynielCondition 1) :
+    D.HasDirectedHamiltonCycle := by
+  -- (proof left out of this kit: it is in step 2)

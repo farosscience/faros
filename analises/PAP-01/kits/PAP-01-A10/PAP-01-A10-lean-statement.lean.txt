@@ -1,0 +1,10 @@
+-- Statement of isResiduallyFiniteSolvable_of_normal_finiteIndex (module PaperLib.GroupTheory.Solvable.ResiduallySolvable) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/GroupTheory/Solvable/ResiduallySolvable.lean, line 662: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/GroupTheory/Solvable/ResiduallySolvable.lean#L662
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem isResiduallyFiniteSolvable_of_normal_finiteIndex {G : Type*} [Group G] (K : Subgroup G)
+    [K.Normal] [K.FiniteIndex] [_root_.Group.IsSolvable (G ⧸ K)] [IsResiduallyFiniteSolvable K] :
+    IsResiduallyFiniteSolvable G where
+  exists_normal_finite_isSolvable_notMem {g} hg := by
+  -- (proof left out of this kit: it is in step 2)

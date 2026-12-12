@@ -1,0 +1,10 @@
+-- Statement of IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto (module PaperLib.Analysis.TotalPositivity.Density) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/Analysis/TotalPositivity/Density.lean, line 321: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/TotalPositivity/Density.lean#L321
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto {m n : ℕ}
+    {A : Matrix (Fin m) (Fin n) ℝ} (hA : A.IsTotallyNonnegRect) :
+    ∃ B : ℕ → Matrix (Fin m) (Fin n) ℝ,
+      (∀ k, (B k).IsTotallyPositive) ∧ Tendsto B atTop (𝓝 A) := by
+  -- (proof left out of this kit: it is in step 2)

@@ -1,0 +1,71 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/Combinatorics/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": null,
+  "note": "Structural, extremal, and algorithmic digraph theorems proved in `PaperLib.Combinatorics.Digraph.MeynielExt` covering restricted total degrees, Meyniel's condition M_k, Haggkvist-Thomassen cycle insertion, Bondy-Thomassen path insertion, and Meyniel's Hamilton cycle and path theorems.",
+  "declarations": [
+   "Digraph.degreeOn_def",
+   "Digraph.degreeOn_eq_card_filter",
+   "Digraph.degreeOn_empty",
+   "Digraph.degreeOn_reverse",
+   "Digraph.degreeOn_mono",
+   "Digraph.degreeOn_mono_set",
+   "Digraph.degreeOn_le_of_imp",
+   "Digraph.degreeOn_union_disjoint",
+   "Digraph.degreeOn_le_two_mul_card_sub_one",
+   "Digraph.degreeOn_le_two_mul_card",
+   "Digraph.totalDegree_eq_degreeOn_univ",
+   "Digraph.totalDegree_eq_degreeOn_add_compl",
+   "Digraph.hasMeynielCondition_def",
+   "Digraph.hasMeynielCondition_iff",
+   "Digraph.HasMeynielCondition.mono_int",
+   "Digraph.HasMeynielCondition.mono",
+   "Digraph.hasMeynielCondition_reverse_iff",
+   "Digraph.hasMeynielCondition_two_of_forall_totalDegree_ge",
+   "Digraph.hasMeynielCondition_zero_of_forall_totalDegree_ge",
+   "Digraph.hasMeynielCondition_zero_of_minTotalDegree",
+   "Digraph.exists_isDirectedCycle_length_mem_of_degreeOn",
+   "Digraph.exists_insert_into_directedPath_of_degreeOn",
+   "Digraph.insert_into_directedPathFromTo",
+   "Digraph.exists_non_adj_totalDegree_add_le_of_not_hasDirectedHamiltonCycle",
+   "Digraph.hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition",
+   "Digraph.hasDirectedHamiltonPath_of_hasMeynielCondition",
+   "Digraph.hasMeynielCondition_top_loopless_fin4",
+   "Digraph.not_hasDirectedHamiltonCycle_meyniel_zero_fin3",
+   "Digraph.not_hasDirectedHamiltonPath_meyniel_neg_two_fin4"
+  ],
+  "works": [
+   {
+    "id": "10.1016/0095-8956(73)90057-9",
+    "role": "proves",
+    "work": "Meyniel, M; Une condition suffisante d'existence d'un circuit hamiltonien dans un graphe oriente; Journal of Combinatorial Theory, Series B; 1973; article-journal; doi:10.1016/0095-8956(73)90057-9; https://doi.org/10.1016/0095-8956(73)90057-9"
+   },
+   {
+    "id": "10.1016/0012-365x(77)90034-6",
+    "role": "proves",
+    "work": "Bondy, J.A.; Thomassen, C.; A short proof of Meyniel's theorem; Discrete Mathematics; 1977; article-journal; doi:10.1016/0012-365x(77)90034-6; https://doi.org/10.1016/0012-365x(77)90034-6"
+   },
+   {
+    "id": "10.1016/0095-8956(76)90063-0",
+    "role": "proves",
+    "work": "Häggkvist, Roland; Thomassen, Carsten; On pancyclic digraphs; Journal of Combinatorial Theory, Series B; 1976; article-journal; doi:10.1016/0095-8956(76)90063-0; https://doi.org/10.1016/0095-8956(76)90063-0"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Meyniel's Theorem** (J. Combin. Theory Ser. B 14 (1973), 137–147): every loopless strongly
+connected finite digraph `D` on `2 ≤ Fintype.card V` vertices satisfying Meyniel's condition `M_1`
+contains a directed Hamilton cycle. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/Digraph/MeynielExt.lean#L1322
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

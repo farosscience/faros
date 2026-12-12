@@ -1,0 +1,66 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for IsNatMagic.exists_eq_sum_permMatrix (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/LinearAlgebra/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Proves row-sum equals column-sum invariance, existence of positive-diagonal permutations via Hall's theorem, and integer, conical, and doubly stochastic Birkhoff–von Neumann decompositions.",
+  "declarations": [
+   "PaperLib.Matrix.isNatMagic_def",
+   "PaperLib.Matrix.isNonnegMagic_def",
+   "PaperLib.Matrix.IsNonnegMagic.nonneg",
+   "PaperLib.Matrix.isNatMagic_zero",
+   "PaperLib.Matrix.isNonnegMagic_zero",
+   "PaperLib.Matrix.IsNatMagic.add",
+   "PaperLib.Matrix.IsNonnegMagic.add",
+   "PaperLib.Matrix.IsNonnegMagic.smul",
+   "PaperLib.Matrix.isNatMagic_transpose_iff",
+   "PaperLib.Matrix.isNonnegMagic_transpose_iff",
+   "PaperLib.Matrix.isNatMagic_permMatrix",
+   "PaperLib.Matrix.isNonnegMagic_permMatrix",
+   "PaperLib.Matrix.IsNatMagic.toNonnegMagic",
+   "PaperLib.Matrix.mem_doublyStochastic_toNonnegMagic",
+   "PaperLib.Matrix.row_sum_eq_col_sum_of_nonempty_nat",
+   "PaperLib.Matrix.IsNatMagic.row_sum_eq_col_sum",
+   "PaperLib.Matrix.IsNatMagic.exists_common_sum",
+   "PaperLib.Matrix.row_sum_eq_col_sum_of_nonempty_real",
+   "PaperLib.Matrix.IsNonnegMagic.row_sum_eq_col_sum",
+   "PaperLib.Matrix.IsNonnegMagic.exists_common_sum",
+   "PaperLib.Matrix.IsNonnegMagic.exists_perm_pos",
+   "PaperLib.Matrix.IsNatMagic.exists_perm_pos",
+   "PaperLib.Matrix.IsNatMagic.exists_eq_sum_permMatrix",
+   "PaperLib.Matrix.isNatMagic_iff_exists_eq_sum_permMatrix",
+   "PaperLib.Matrix.IsNonnegMagic.exists_eq_sum_smul_permMatrix",
+   "PaperLib.Matrix.isNonnegMagic_iff_exists_eq_sum_smul_permMatrix",
+   "PaperLib.Matrix.exists_eq_convex_sum_permMatrix_of_mem_doublyStochastic",
+   "PaperLib.Matrix.exists_isNatMagic_ne_zero_finThree",
+   "PaperLib.Matrix.exists_not_isNatMagic_finTwo",
+   "PaperLib.Matrix.exists_not_isNonnegMagic_constantSums_finTwo"
+  ],
+  "works": [
+   {
+    "id": "10.1017/cbo9780511529979",
+    "role": "proves",
+    "work": "Bapat, R. B.; Raghavan, T. E. S.; Nonnegative Matrices and Applications; Cambridge University Press; 1997; book; doi:10.1017/cbo9780511529979; https://doi.org/10.1017/cbo9780511529979"
+   },
+   {
+    "id": "10.2140/pjm.1967.21.343",
+    "role": "proves",
+    "work": "Sinkhorn, Richard; Knopp, Paul; Concerning nonnegative matrices and doubly stochastic matrices; Pacific Journal of Mathematics; 1967; article-journal; doi:10.2140/pjm.1967.21.343; https://doi.org/10.2140/pjm.1967.21.343"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Integer Birkhoff–von Neumann theorem**: every `ℕ`-magic matrix is a finite sum of
+permutation matrices. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/LinearAlgebra/Matrix/MagicMatrix.lean#L417
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

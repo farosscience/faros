@@ -1,0 +1,15 @@
+-- Statement of pillai_isBorelNormalBase_iff (module PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean, line 927: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean#L927
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+-- Original header of PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean, unchanged:
+/-
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The PaperLib contributors
+-/
+
+theorem pillai_isBorelNormalBase_iff (b : ℕ) (x : ℝ) :
+    IsBorelNormalBase b x ↔
+      1 < b ∧ ∀ k : ℕ, 0 < k → IsSimplyNormalBase (b ^ k) x := by
+  -- (proof left out of this kit: it is in step 2)
