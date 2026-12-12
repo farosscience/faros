@@ -1,0 +1,1 @@
+PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix	sem_enunciado

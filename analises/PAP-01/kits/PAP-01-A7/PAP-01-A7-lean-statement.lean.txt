@@ -9,4 +9,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The PaperLib contributors
 -/
 
-⟦PENDING⟧
+theorem levy_ae_tendsto_log_convergent_den :
+    ∀ᵐ α ∂(MeasureTheory.volume.restrict (Set.Ico (0 : ℝ) 1)),
+      Filter.Tendsto (fun n : ℕ ↦ Real.log ((α.convergent n).den : ℝ) / (n : ℝ))
+        Filter.atTop (nhds GenContFract.levyConstant) := by
+  -- (proof left out of this kit: it is in step 2)

@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "saiu": "PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix",
+  "afirmacao": "A2",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): a única obra candidata (Sinkhorn e Knopp 1967; o recurso do passo 4 não tem livro anterior a 1980 no módulo) não dá enunciado identificável pelo nome 'Integer Birkhoff–von Neumann' (passos i, ii e iii; identificação cega NENHUM). Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md (2026-12-12)",
+  "entrou": "PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges",
+  "afirmacao_nova": "A11",
+  "posicao_nova": 11
+ }
+]
