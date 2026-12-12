@@ -285,6 +285,16 @@ def main() -> int:
         gk.gerar(cfg())
         ok(not (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").exists() or "CANARIO-REFUTA2" not in (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").read_text(),
            "pontos-refuta/ é refeito pelo gerador")
+        # 12/12/2026: ITENS.md declara os itens perto da borda das ~150 palavras
+        itens_md = (raiz / "analises/PAP-01/kits/ITENS.md").read_text()
+        ok("## Limite de ~150 palavras (seção 3)" in itens_md, "ITENS.md tem a seção do limite de ~150 palavras")
+        m3 = json.loads(json.dumps(mont))
+        m3["itens"][ordem[0]]["enunciado_classico"] = " ".join(["w"] * 130)
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        gk.gerar(cfg())
+        ok("PAP-01-A1: 130 palavras" in (raiz / "analises/PAP-01/kits/ITENS.md").read_text(), "item com 130 palavras declarado perto da borda")
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        gk.gerar(cfg())
         # ressalva (b), 12/12/2026: a porta não lê só a linha VEREDITO
         rel_bom = aud.read_text()
         for extra, nome in (("Conclusão: reprovado", "'Conclusão: reprovado' abaixo do VEREDITO"),

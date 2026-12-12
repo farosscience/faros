@@ -369,6 +369,7 @@ def gerar(cfg: Cfg) -> dict:
     saida = cfg.pap / "kits"
     novo: dict[Path, bytes] = {}
     kits_site, afirmacoes, relatorio = [], [], []
+    contagem: dict[str, int | None] = {}   # palavras do enunciado clássico por kit (ITENS.md, seção "Limite de ~150 palavras")
     for pid, af, pos in ativos:
         item = cat[pid]
         it = montagem["itens"].get(pid) or {}
@@ -447,6 +448,7 @@ def gerar(cfg: Cfg) -> dict:
             pend.append("por_que_nao_passos_anteriores (passo 2 vai na ordem i, ii, iii: por que os anteriores não serviram)")
         elif passo == "iii" and len(str(it.get("identificacao_cega") or "").strip()) < 20:
             pend.append("identificacao_cega (passo iii: quem identificou o enunciado vendo só o nome e a obra, e onde está o registro)")
+        contagem[kid] = len(enc.split()) if enc else None
         longo = len(enc.split()) > MAX_PALAVRAS
         if longo and not str(it.get("fonte_aberta") or "").startswith("https://"):
             pend.append(f"enunciado com mais de {MAX_PALAVRAS} palavras: o kit dá só a referência e precisa de fonte_aberta (https)")
@@ -574,7 +576,17 @@ def gerar(cfg: Cfg) -> dict:
            "- `trechos_extra` (contexto e definições do PaperLib usados pelo enunciado; o gerador copia sem comentários);",
            "- `axiomas` (#print axioms no commit 91adefe, com o link do log) e `original` (DOI ou link da obra; sem ele, o works.csv);",
            "- `pontos_refuta` (etapa 2, depois de um refuta válido) e `auditoria_kit`.", "",
-           "## Substituições (seção 5; a auditoria cega do kit julga cada uma)", ""]
+           "## Limite de ~150 palavras (seção 3)", "",
+           "O pré-registro diz \"~150 palavras\" sem fixar a borda nem a regra de contagem. Contagem usada pelo gerador desde 09/12/2026: "
+           "sequências separadas por espaço em branco no `enunciado_classico` (fórmulas e números contam como as palavras em que o "
+           "espaço as divide); acima de 150, o kit dá só a referência e pede `fonte_aberta`. Nenhum item sai por isso sem decisão "
+           "explícita registrada. Itens com transcrição entre 120 e 180 palavras (perto da borda) ficam declarados aqui:", ""]
+    perto = [(k, n) for k, n in contagem.items() if n is not None and 120 <= n <= 180]
+    md += [f"- {k}: {n} palavras ({'acima de 150: só referência + fonte_aberta' if n > MAX_PALAVRAS else 'até 150: transcrito no kit'}; "
+           "perto da borda, declarado)" for k, n in perto] or [
+        "- nenhum" + (" (nenhum item tem transcrição ainda: " + ", ".join(k for k, n in contagem.items() if n is None) + ")"
+                      if any(n is None for n in contagem.values()) else "")]
+    md += ["", "## Substituições (seção 5; a auditoria cega do kit julga cada uma)", ""]
     md += [f"- {s['afirmacao']} {s['saiu']} saiu: {s['texto']} [motivo `{s['motivo']}`]. Entrou {s['entrou']} "
            f"(posição {s['posicao_nova']} da ordem), como {s['afirmacao_nova']}." for s in subs] or ["- nenhuma"]
     md += ["", "Ids sorteados (amostra, na ordem): " + ", ".join(sorteio["ordem"][:N]) + "."]
