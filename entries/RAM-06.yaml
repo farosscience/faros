@@ -28,7 +28,21 @@ nota_de_estado: >-
   pergunta continua marcada como aberta: passar a resolvida (o critério diz
   "intervalo de 95%" e não fixa se o limite do intervalo conta como dentro,
   convenção da qual o "não" depende nas duas leituras da ordem topológica)
-  fica para uma decisão própria, registrada à parte.
+  fica para uma decisão própria, registrada à parte. Nota de 11/12/2026
+  (decisão do autor, depois de auditoria cega): a pergunta NÃO passa a
+  resolvida com o que estava escrito antes do resultado, e continua aberta.
+  Motivos: (1) o critério da entrada diz "intervalo de 95%" e o
+  pré-registro usa intervalos de 97,5% (Bonferroni), sem texto anterior ao
+  resultado que ligue os dois nem desvio declarado, e o PROTOCOLO não dá
+  precedência ao pré-registro na RAM-06; (2) nem a entrada nem o
+  pré-registro dizem se o limite do intervalo conta como dentro, e o Ω real
+  = 7 cai no limite (intervalo fechado dá "não", aberto dá "sim", nas duas
+  leituras da ordem topológica); (3) o PROTOCOLO exige o critério cumprido
+  por inteiro e não diz quem resolve uma ambiguidade descoberta depois do
+  resultado. Nada se decide depois do resultado. A A4 continua confirmada,
+  em V2 (o quórum foi sobre o texto dela, com a ressalva do limite já
+  registrada), e isso não resolve a pergunta. Ver HISTORICO, "RAM-06: a
+  pergunta não fecha pelo critério escrito antes (11/12/2026)".
 area: matemática formal
 tags: [ramificação, Mathlib, Lean, Horton-Strahler, modelo nulo]
 registrada_em: "2026-11-28"
