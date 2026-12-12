@@ -300,13 +300,20 @@ def main() -> int:
         for extra, nome in (("Conclusão: reprovado", "'Conclusão: reprovado' abaixo do VEREDITO"),
                             ("Resultado: não aprovado", "'Resultado: não aprovado' abaixo"),
                             ("O kit foi reprovado pela conferência da transcrição.", "frase de reprovação solta na seção"),
-                            ("Final decision: rejected", "conclusão em inglês ('rejected')")):
+                            ("Final decision: rejected", "conclusão em inglês ('rejected')"),
+                            ("Rejeito o kit.", "'Rejeito'"), ("Não aprovo a transcrição.", "'Não aprovo'"),
+                            ("Recuso a transcrição.", "'Recuso'"), ("O kit não deve abrir.", "'não deve abrir'"),
+                            ("Há falha (e).", "'falha (e)'"), ("BLOQUEANTES: 1. a transcrição diverge", "BLOQUEANTES com conteúdo"),
+                            ("BLOQUEANTES:\n- a transcrição diverge", "BLOQUEANTES com lista")):
             aud.write_text(rel_bom.replace("VEREDITO: aprovado", "VEREDITO: aprovado\n" + extra, 1))
             gk.gerar(cfg())
             ok("PAP-01-A1" not in prontos() and len(prontos()) == 9, f"porta da auditoria: {nome} → o kit não abre")
         aud.write_text(rel_bom.replace("VEREDITO: aprovado", "Observação: nada a corrigir.\nVEREDITO: aprovado", 1))
         gk.gerar(cfg())
         ok(len(prontos()) == 10, "porta da auditoria: observação neutra junto do VEREDITO não fecha o kit")
+        aud.write_text(rel_bom.replace("VEREDITO: aprovado", "BLOQUEANTES: nenhum\nVEREDITO: aprovado", 1))
+        gk.gerar(cfg())
+        ok(len(prontos()) == 10, "porta da auditoria: 'BLOQUEANTES: nenhum' não fecha o kit")
         aud.write_text(rel_bom)
         gk.gerar(cfg())
         kp = raiz / "site/kits-pap01.yaml"

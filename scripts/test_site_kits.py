@@ -297,7 +297,9 @@ try:
                f"todos decididos ({lang}): o destaque continua na lista, com 'encerradas' e sem botão")
         checar(gs.T[lang]["lts_sorteado"] not in pg, f"todos decididos ({lang}): não volta a 'kits em preparação'")
     ents["LTS-01"] = {**e_t, "estado": "resolvida"}
-    checar(gs.decididos_fid(ents, cfg_d) == [], "pergunta resolvida: decididos_fid não acrescenta nada")
+    pg = gs.pag_inicio("pt", gs.montar(ents, cfg_d), ents, cfg_d)
+    checar([k["id"] for k in gs.decididos_fid(ents, cfg_d)] == ["LTS-01-A1"] and gs.T["pt"]["lts_sorteado"] not in pg
+           and "Leituras deste item encerradas" in pg, "pergunta resolvida e todos decididos: não volta a 'kits em preparação'")
 finally:
     gs.v.decisao, gs.v.votos_validos = _dv, _vv
 

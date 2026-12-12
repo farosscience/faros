@@ -72,7 +72,10 @@ descartes:
 
 O kit só ganha "Começar" com tudo preenchido e uma seção única `## PAP-01-A<n>` em
 `analises/PAP-01/kits-auditoria/` com o código de auditoria do kit (no `ITENS.md`), a linha exata
-`VEREDITO: aprovado` e cada id que saiu na cadeia até ele. O código inclui o kit inteiro como o site o lê
+`VEREDITO: aprovado` e cada id que saiu na cadeia até ele. Desde 12/12/2026 a porta também recusa a seção que tenha outra linha de conclusão
+(`Conclusão:`, `Resultado:`, `Decisão:`, `Status:`, `Parecer:`…), palavra de reprovação em qualquer lugar (reprova, rejeit,
+recus, "não aprov", "não deve abrir", "falha (a)–(e)", fail) ou `BLOQUEANTES` com conteúdo que não seja "nenhum". Quem escreve
+a seção de um kit aprovado evita essas palavras (mesmo em frases como "não há motivo para reprovar"): na dúvida, a porta fecha. O código inclui o kit inteiro como o site o lê
 (`CARTAO.json`: cartão, regras extras, arquivos) e o `REGRA-DA-FONTE.md` (candidatas, puladas, passo).
 
 **Pontos de um refuta** (`pontos_refuta`, seção 8) ficam fora do kit e do código: o gerador os grava em

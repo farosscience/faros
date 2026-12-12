@@ -791,7 +791,7 @@ def montar(entradas: dict, cfg: dict) -> list[dict]:
 
 
 def decididos_fid(entradas: dict, cfg: dict) -> list[dict]:
-    """Itens decididos dos estudos de fidelidade gerados (LTS-01, PAP-01), enquanto a pergunta não está resolvida
+    """Itens decididos dos estudos de fidelidade gerados (LTS-01, PAP-01), também depois de a pergunta ser resolvida
     (desde 12/12/2026, ressalva (a) da auditoria do gerador da PAP-01): continuam na lista do destaque, marcados
     "leituras encerradas", sem veredito e sem botão. Antes, um item decidido sumia ("Os 10…" com 9), e com os 10
     decididos o destaque voltava a "kits em preparação". Fora do destaque nada muda (montar() segue só com abertos)."""
@@ -800,8 +800,6 @@ def decididos_fid(entradas: dict, cfg: dict) -> list[dict]:
         if not fidelidade_kit(k) or k.get("sem_kit"):
             continue
         e = entradas[k["entrada"]]
-        if e.get("estado") == "resolvida":
-            continue
         auds = {a["id"]: a for a in e["auditorias"]}
         af = next((a for a in e["afirmacoes"] if a["id"] == k["afirmacao"]), None)
         votos = v.votos_validos(af, auds) if af else []

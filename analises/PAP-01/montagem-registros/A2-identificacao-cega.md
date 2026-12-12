@@ -29,3 +29,15 @@ Outros dois agentes, que iam ler a obra direto na web, ficaram esperando permiss
 
 Obra pulada com motivo `sem_enunciado`; sem outra candidata, falha (c), descarte antes de qualquer leitura (nenhum kit da
 PAP-01 está aberto; entries/PAP-01.yaml sem leituras).
+
+## Para a auditoria cega do kit do A11 (acréscimo de 12/12/2026, ressalva do auditor cego desta sessão)
+
+- A auditoria do kit PAP-01-A11 **refaz a identificação com o PDF original** (não com o texto acima, que veio do OCR e teve as
+  provas abreviadas por quem já tinha visto o Lean) e julga a substituição do item da posição 2.
+- Se ela achar na obra um enunciado que seja o "Integer Birkhoff–von Neumann", a identificação diverge e, pelo passo 2 (iii),
+  a obra continua sem servir: o descarte fica. Ela só o derruba por erro de processo (obra errada, candidata esquecida,
+  recurso do passo 4 mal aplicado). Nesse caso o kit do A11 não abre, e a volta do item da posição 2 exige desvio datado com
+  auditoria cega, porque o registro de substituições só cresce (kits_comum.py); isso fica dito aqui antes de qualquer leitura.
+- Auditor cego desta sessão (12/12/2026): conferiu no catálogo que a única obra `proves` anterior a 1980 é esta, que os dois
+  livros do módulo são de 1997 (sem candidata no passo 4), e abriu a obra pelo WebFetch: só THEOREM, LEMMA 1 e LEMMA 2; o
+  Birkhoff que aparece é a forma real, citada. Julgou o descarte defensável.

@@ -377,7 +377,10 @@ def secoes_auditoria(texto: str, kid: str) -> list[str]:
 # "veredito/verdict". Uma seção aprovada não pode ter outra linha de conclusão ("Conclusão: reprovado",
 # "Resultado: …", "Decisão: …", "Status: …", "Parecer: …") nem palavra de reprovação em lugar nenhum.
 _CONCLUSAO = re.compile(r"^\W*(conclus\w*|resultado|result|decis\w*|decision|status|parecer|outcome|veredit\w*|verdict)\W*:", re.I)
-_REPROVA = re.compile(r"reprova|rejeita|recusad|rejected|reject\b|not\s+approved|n[ãa]o\s+aprovad|failed\b|\bfail\b", re.I)
+_REPROVA = re.compile(r"reprova|rejeit|recus|rejected|reject|not\s+approv|n[ãa]o\s+aprov|n[ãa]o\s+deve\s+abrir|must\s+not\s+open|"
+                      r"failed\b|\bfail\b|falha\s*\(\s*[a-e]\s*\)", re.I)
+_BLOQ = re.compile(r"^\W*(bloqueantes?|blocking|blockers?)\W*:?\s*(.*)$", re.I)
+_NADA = re.compile(r"^\W*(nenhum|nenhuma|none|n/a|—|-)?\W*$|^\W*(nenhum|nenhuma|none)\b", re.I)
 
 
 def veredito_ok(sec: str) -> bool:
@@ -388,7 +391,20 @@ def veredito_ok(sec: str) -> bool:
     outras = [l for l in linhas if _CONCLUSAO.search(unicodedata.normalize("NFKC", l)) and l != "VEREDITO: aprovado"]
     if outras:
         return False
-    return not _REPROVA.search(unicodedata.normalize("NFKC", sec))
+    if _REPROVA.search(unicodedata.normalize("NFKC", sec)):
+        return False
+    # "BLOQUEANTES: …" só passa vazio de conteúdo ("nenhum"); com o título sozinho, a primeira linha seguinte decide
+    for i, l in enumerate(linhas):
+        m = _BLOQ.match(l)
+        if not m:
+            continue
+        resto = m.group(2).strip()
+        if not resto:
+            prox = next((x for x in linhas[i + 1:] if x), "")
+            resto = prox
+        if not _NADA.match(resto):
+            return False
+    return True
 
 
 def pendencia_auditoria(raiz: Path, pasta_aud_rel: str, aud: str, kid: str, codigo: str, subs_cadeia: list[dict]) -> str | None:
