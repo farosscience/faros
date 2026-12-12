@@ -1,0 +1,70 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for simultaneousQuad_exact_borges_odd_snd (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/Analysis/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": null,
+  "note": "Proves exactness of simultaneous Gaussian quadrature, contour error representations, and non-symmetric Golub-Welsch spectral characterizations.",
+  "declarations": [
+   "Polynomial.simultaneousQuadWeight_def",
+   "Polynomial.simultaneousQuadWeight_C_mul",
+   "Polynomial.eq_nodal_of_monic_injective_roots",
+   "Polynomial.simultaneousQuadWeight_eq_integral_basis",
+   "Polynomial.simultaneousQuad_exact_of_degree_lt",
+   "Polynomial.simultaneousQuad_exact_of_monic_roots",
+   "Polynomial.simultaneousQuad_exact_borges_even",
+   "Polynomial.simultaneousQuad_exact_borges_odd_fst",
+   "Polynomial.simultaneousQuad_exact_borges_odd_snd",
+   "Polynomial.simultaneousQuad_exact_two",
+   "Polynomial.typeIINumeratorPoly_aeval_div_eq_sum",
+   "Polynomial.simultaneousQuad_error_eq_circleIntegral",
+   "Polynomial.steplineTypeIMatrix_apply",
+   "Polynomial.steplineTypeIMatrix_zero_one",
+   "Polynomial.steplineTypeIIMomentMatrix_apply",
+   "Polynomial.steplineTypeIIMomentMatrix_zero_one",
+   "Polynomial.steplineTypeIMatrix_mul_steplineTypeIIMomentMatrix",
+   "Polynomial.steplineTypeIMatrix_det_ne_zero",
+   "Polynomial.inv_steplineTypeIMatrix",
+   "Polynomial.steplineTypeIIMomentMatrix_mul_steplineTypeIMatrix",
+   "Polynomial.simultaneousQuadWeight_eq_golubWelsch_fst",
+   "Polynomial.simultaneousQuadWeight_eq_golubWelsch_snd",
+   "Polynomial.simultaneousQuadWeight_eq_golubWelsch_snd_one",
+   "Polynomial.isNormalMultiIndex_gamma_one_two_stepline",
+   "Polynomial.steplineTypeIMatrix_gamma_one_two",
+   "Polynomial.steplineTypeIIMomentMatrix_gamma_one_two",
+   "Polynomial.simultaneousQuad_gamma_one_two_exact",
+   "Polynomial.golubWelsch_gamma_one_two_witness"
+  ],
+  "works": [
+   {
+    "id": "10.1007/s002110050028",
+    "role": "proves",
+    "work": "Borges, Carlos F.; On a class of Gauss-like quadrature rules; Numerische Mathematik; 1994; article-journal; doi:10.1007/s002110050028; https://doi.org/10.1007/s002110050028"
+   },
+   {
+    "id": "10.1016/j.cam.2004.04.016",
+    "role": "proves",
+    "work": "Coussement, Jonathan; Van Assche, Walter; Gaussian quadrature for multiple orthogonal polynomials; Journal of Computational and Applied Mathematics; 2004; article-journal; doi:10.1016/j.cam.2004.04.016; https://doi.org/10.1016/j.cam.2004.04.016"
+   },
+   {
+    "id": "10.1090/s0025-5718-69-99647-1",
+    "role": "proves",
+    "work": "Golub, Gene H.; Welsch, John H.; Calculation of Gauss Quadrature Rules; Mathematics of Computation; 1969; article-journal; doi:10.1090/s0025-5718-69-99647-1; https://doi.org/10.1090/s0025-5718-69-99647-1"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Odd-node Borges theorem for `μ 1` (`2m + 1` nodes, multi-index `(m + 1, m)`)**:
+simultaneous Gaussian quadrature at the zeros of `P_{m+1,m}` is exact for `deg f ≤ 3m`
+(`deg f < 3m + 1`). -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/OrthogonalPolynomials/MultipleOrthogonal/SimultaneousQuadrature.lean#L304
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

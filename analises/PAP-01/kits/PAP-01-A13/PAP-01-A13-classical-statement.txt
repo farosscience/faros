@@ -1,4 +1,20 @@
-Classical statement of "Classical Erdős–Kac central limit", quoted from: ⟦PENDING⟧
+Classical statement of "Classical Erdős–Kac central limit", quoted from: P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-⟦PENDING⟧
+1. In what follows p will denote a prime and ω will denote a real number.
+
+Let f(m) be an additive number-theoretic function, so that f(mn) = f(m) + f(n) if (m, n) = 1. Suppose that f(p^α) = f(p) and |f(p)| ≦ 1. Obviously
+
+  f(m) = Σ_{p|m} f(p).
+
+Furthermore put Σ_{p<n} p^{-1} f(p) = A_n and (Σ_{p<n} p^{-1} f²(p))^{1/2} = B_n. Then our main theorem may be stated as follows:
+
+THEOREM. If B_n → ∞ as n → ∞, and K_n denotes the number of integers m from 1 up to n for which
+
+  f(m) < A_n + ω√2 B_n
+
+then
+
+  lim_{n→∞} K_n/n = π^{-1/2} ∫_{-∞}^{ω} exp(−u²) du = D(ω).
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}. The source's footnote markers are omitted.]

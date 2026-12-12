@@ -9,6 +9,38 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The PaperLib contributors
 -/
 
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:51-51
+namespace Real
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:59-60
+noncomputable def digitCount (r : ℕ) (α : ℝ) (b N : ℕ) : ℕ :=
+  ((Finset.range N).filter fun i ↦ ⌊Int.fract α * (r : ℝ) ^ (i + 1)⌋₊ % r = b).card
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:205-209
+def IsSimplyNormal (r : ℕ) (α : ℝ) : Prop :=
+  1 < r ∧
+    ∀ b : ℕ, b < r →
+      Filter.Tendsto (fun N : ℕ ↦ (digitCount r α b N : ℝ) / (N : ℝ)) Filter.atTop
+        (nhds (1 / (r : ℝ)))
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:255-256
+def IsNormalInBase (r : ℕ) (α : ℝ) : Prop :=
+  1 < r ∧ ∀ n : ℕ, 0 < n → ∀ m : ℕ, IsSimplyNormal (r ^ n) ((r : ℝ) ^ m * α)
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:86-86
+
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:88-88
+
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:147-148
+@[expose]
+def IsSimplyNormalBase (b : ℕ) (x : ℝ) : Prop := Real.IsSimplyNormal b x
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:228-229
+@[expose]
+def IsBorelNormalBase (b : ℕ) (x : ℝ) : Prop := Real.IsNormalInBase b x
+
 theorem pillai_isBorelNormalBase_iff (b : ℕ) (x : ℝ) :
     IsBorelNormalBase b x ↔
       1 < b ∧ ∀ k : ℕ, 0 < k → IsSimplyNormalBase (b ^ k) x := by

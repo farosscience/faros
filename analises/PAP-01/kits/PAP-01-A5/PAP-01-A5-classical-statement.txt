@@ -1,8 +1,0 @@
-Classical statement of "Whitney's Line-Graph Isomorphism", quoted from: Hassler Whitney, Congruent graphs and the connectivity of graphs, American Journal of Mathematics 54 (1932), first page 150: Theorem 1, p. 150, with the convention of §1 and footnote ‡ on the same page
-(Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
-
-1. Congruent graphs. For a definition, see N, 7.‡ In this section we consider no graphs containing 1- or 2-circuits; that is, each arc joins two distinct vertices, and any two vertices are joined by at most a single arc.
-THEOREM 1. Let G and G' be two connected graphs, neither of which consists of three arcs of the form ab, ac, ad. Let there be a 1-1 correspondence between their arcs so that to any two arcs having a common vertex in one graph correspond two arcs having a common vertex in the other. Then G and G' are congruent.
-[Footnote ‡:] P, 3. We formerly used the term homeomorphic.
-
-[Notation note added by the kit, not part of the quotation and without interpretation: 'N' is the author's paper 'Non-separable and planar graphs' and 'P' its outline in the Proceedings of the National Academy, Vol. 17 (1931), pp. 125–127 (introduction and footnote † of the source, p. 150); the definition of 'congruent' is in those works and is not quoted here.]

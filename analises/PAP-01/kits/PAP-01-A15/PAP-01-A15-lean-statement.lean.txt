@@ -1,0 +1,17 @@
+-- Statement of exists_isRoot_eq_neg_mul_of_binomial_szegoComposition (module PaperLib.Analysis.Polynomial.GraceSzego) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/Analysis/Polynomial/GraceSzego.lean, line 763: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Analysis/Polynomial/GraceSzego.lean#L763
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+
+theorem exists_isRoot_eq_neg_mul_of_binomial_szegoComposition
+    {n : ℕ} {a b : ℕ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
+    (ha : a n ≠ 0) (hb : b n ≠ 0)
+    (hroots : ∀ w ∈ (∑ k ∈ Finset.range (n + 1),
+      C (a k * (n.choose k : ℂ)) * X ^ k).rootSet ℂ, w ∈ Metric.closedBall c R)
+    {z : ℂ}
+    (hz : (∑ k ∈ Finset.range (n + 1),
+      C (a k * b k * (n.choose k : ℂ)) * X ^ k).IsRoot z) :
+    ∃ lam γ : ℂ,
+      (∑ k ∈ Finset.range (n + 1), C (b k * (n.choose k : ℂ)) * X ^ k).IsRoot lam ∧
+        γ ∈ Metric.closedBall c R ∧ z = -lam * γ := by
+  -- (proof left out of this kit: it is in step 2)

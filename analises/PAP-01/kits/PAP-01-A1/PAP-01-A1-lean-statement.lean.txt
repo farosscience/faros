@@ -9,6 +9,38 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The PaperLib contributors
 -/
 
+-- Context or definition used by the statement: PaperLib/RingTheory/Filtration/Basic.lean:107-115
+namespace Ideal
+
+section AdicFiltrationDefs
+
+variable {R : Type*} [CommRing R]
+
+def adicFiltration (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] : I.Filtration M :=
+  I.stableFiltration ⊤
+
+-- Context or definition used by the statement: PaperLib/RingTheory/Filtration/Basic.lean:176-183
+namespace Ideal.Filtration
+
+variable {R M N P : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+  [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] {I : Ideal R}
+
+def stepSubmodule (F : I.Filtration M) (n : ℕ) : Submodule R (F.N n) :=
+  (F.N (n + 1)).comap (F.N n).subtype
+
+-- Context or definition used by the statement: PaperLib/RingTheory/Filtration/Basic.lean:195-196
+abbrev GradedPiece (F : I.Filtration M) (n : ℕ) : Type _ := (F.N n) ⧸ F.stepSubmodule n
+
+-- Context or definition used by the statement: PaperLib/RingTheory/Filtration/BrodmannStability.lean:48-49
+open Polynomial DirectSum Filter
+open scoped DirectSum
+
+-- Context or definition used by the statement: PaperLib/RingTheory/Filtration/BrodmannStability.lean:80-80
+namespace Ideal
+
+-- Context or definition used by the statement: PaperLib/RingTheory/Filtration/BrodmannStability.lean:151-151
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+
 theorem associatedPrimes_gradedPiece_eventually_constant [IsNoetherianRing R] [Module.Finite R M]
     (I : Ideal R) :
     ∃ N : ℕ, ∀ n ≥ N,

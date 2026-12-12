@@ -11,5 +11,5 @@ Puladas (montagem.yaml):
 - nenhuma
 
 Obra do kit: `⟦PENDING⟧`. Passo 2 usado: ⟦PENDING⟧.
-Referência: ⟦PENDING⟧. Edição: a do year. Original: (ver a afirmação).
+Referência: ⟦PENDING⟧. Edição: nenhuma registrada à parte (campo `edicao` vazio; pela seção 5, passo 2, vale a do ano no catálogo; a auditoria cega do kit confere). Original: campo `original` vazio; a afirmação usa ⟦PENDING⟧ (cálculo da seção 8).
 

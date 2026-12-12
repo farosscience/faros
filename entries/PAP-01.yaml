@@ -117,29 +117,11 @@ afirmacoes:
     trecho: 'linha 321 do .lean; A. M. Whitney, A reduction theorem for totally positive matrices, Journal d''Analyse
       Mathématique 2 (1952), 88–92: Theorem 1, pp. 88–89; definitions in §1, p. 88; edição: a do ano no catálogo'
     prazo: '2027-06-30'
-- id: A5
-  texto: 'O enunciado de `iso_of_lineGraph_iso` em `PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism` no
-    commit 91adefe diz o que o Whitney''s Line-Graph Isomorphism (Hassler Whitney, Congruent graphs and the connectivity
-    of graphs, American Journal of Mathematics 54 (1932), first page 150: Theorem 1, p. 150, with the convention
-    of §1 and footnote ‡ on the same page) diz.'
-  evidencia: Item PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso, posição 5 do sorteio
-    (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A5/. Decidida só por leituras cegas
-    leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
-  nivel: V0
-  estado: registrada
-  auditorias: []
-  fidelidade:
-    formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/SimpleGraph/LineGraphIsomorphism.lean
-    original: https://doi.org/10.2307/2371086
-    trecho: 'linha 1348 do .lean; Hassler Whitney, Congruent graphs and the connectivity of graphs, American Journal
-      of Mathematics 54 (1932), first page 150: Theorem 1, p. 150, with the convention of §1 and footnote ‡ on the
-      same page; edição: a do ano no catálogo'
-    prazo: '2027-06-30'
 - id: A6
   texto: 'O enunciado de `exists_finset_perfectClosure_eq` em `PaperLib.RingTheory.DifferenceRing.RittRaudenbush`
     no commit 91adefe diz o que o Ritt–Raudenbush Basis (J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and
     algebraic difference equations, Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem
-    of §10 (unnumbered), p. 449; definitions in §§4, 5 and 7, pp. 446–448) diz.'
+    of §10 (unnumbered), p. 449; definitions in §§1–5, 7 and 9, pp. 445–449) diz.'
   evidencia: Item PaperLib.RingTheory.DifferenceRing.RittRaudenbush::exists_finset_perfectClosure_eq, posição 6
     do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A6/. Decidida só por leituras
     cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
@@ -151,7 +133,7 @@ afirmacoes:
     original: https://doi.org/10.1090/s0002-9947-1939-0000605-4
     trecho: 'linha 1137 do .lean; J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and algebraic difference equations,
       Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem of §10 (unnumbered), p. 449;
-      definitions in §§4, 5 and 7, pp. 446–448; edição: a do ano no catálogo'
+      definitions in §§1–5, 7 and 9, pp. 445–449; edição: a do ano no catálogo'
     prazo: '2027-06-30'
 - id: A8
   texto: 'O enunciado de `isQuasinilpotent_lie_of_lie_lie_eq_zero` em `PaperLib.Analysis.CStarAlgebra.KleineckeShirokov`
@@ -168,6 +150,40 @@ afirmacoes:
     original: https://doi.org/10.1090/s0002-9939-1957-0087914-4
     trecho: 'linha 411 do .lean; David C. Kleinecke, On operator commutators, Proceedings of the American Mathematical
       Society 8 (1957), 535–536: statement (1), p. 535; edição: a do ano no catálogo'
+    prazo: '2027-06-30'
+- id: A9
+  texto: 'O enunciado de `pillai_isBorelNormalBase_iff` em `PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne`
+    no commit 91adefe diz o que o Pillai''s (S. S. Pillai, On normal numbers, Proceedings of the Indian Academy
+    of Sciences, Section A (1940), 179–184: Theorem II, p. 184, with the definitions of §1, p. 179) diz.'
+  evidencia: Item PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne::pillai_isBorelNormalBase_iff,
+    posição 9 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A9/. Decidida
+    só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
+  nivel: V0
+  estado: registrada
+  auditorias: []
+  fidelidade:
+    formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean
+    original: https://doi.org/10.1007/bf03173913
+    trecho: 'linha 927 do .lean; S. S. Pillai, On normal numbers, Proceedings of the Indian Academy of Sciences,
+      Section A (1940), 179–184: Theorem II, p. 184, with the definitions of §1, p. 179; edição: a do ano no catálogo'
+    prazo: '2027-06-30'
+- id: A13
+  texto: 'O enunciado de `tendsto_erdosKac_cardDistinctFactors` em `PaperLib.NumberTheory.ArithmeticFunction.ErdosKac`
+    no commit 91adefe diz o que o Classical Erdős–Kac central limit (P. Erdős and M. Kac, The Gaussian law of errors
+    in the theory of additive number theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem
+    (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738) diz.'
+  evidencia: Item PaperLib.NumberTheory.ArithmeticFunction.ErdosKac::tendsto_erdosKac_cardDistinctFactors, posição
+    13 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A13/. Decidida só por
+    leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
+  nivel: V0
+  estado: registrada
+  auditorias: []
+  fidelidade:
+    formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean
+    original: https://doi.org/10.2307/2371483
+    trecho: 'linha 165 do .lean; P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number
+      theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem (unnumbered), p. 739, with the
+      hypotheses and notation of §1, p. 738; edição: a do ano no catálogo'
     prazo: '2027-06-30'
 tentativas: []
 becos_sem_saida: []

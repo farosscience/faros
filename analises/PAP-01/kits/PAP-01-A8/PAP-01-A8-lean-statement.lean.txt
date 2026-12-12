@@ -9,6 +9,30 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The PaperLib contributors
 -/
 
+-- Context or definition used by the statement: PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:50-51
+open Filter Topology
+open scoped BoundedContinuousFunction
+
+-- Context or definition used by the statement: PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:67-75
+section Quasinilpotent
+
+section SeminormedRing
+
+variable {A : Type*} [SeminormedRing A]
+
+def IsQuasinilpotent (a : A) : Prop := gelfandRadius a = 0
+
+-- Context or definition used by the statement: PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:76-79
+open Filter Topology
+open scoped ComplexStarModule
+
+namespace PaperLib
+
+-- Context or definition used by the statement: PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:404-406
+section RealNormed
+
+variable {A : Type*} [NormedRing A] [NormedSpace ℝ A]
+
 theorem isQuasinilpotent_lie_of_lie_lie_eq_zero {x y : A} (hxy : ⁅⁅x, y⁆, y⁆ = 0) :
     IsQuasinilpotent ⁅x, y⁆ := by
   -- (proof left out of this kit: it is in step 2)

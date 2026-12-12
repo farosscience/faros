@@ -1,6 +1,6 @@
 Classical statement of "Meyniel's", quoted from: M. Meyniel, Une condition suffisante d'existence d'un circuit hamiltonien dans un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from 'Définitions et notations', pp. 137–138
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-The statement is longer than about 150 words; read it in the source: None
+The statement is longer than about 150 words; read it in the source: https://doi.org/10.1016/0095-8956(73)90057-9
 
-[Notation note added by the kit, not part of the quotation and without interpretation: Subscripts are written with _. 'l'un des arc' is as printed.]
+[Notation note added by the kit, not part of the quotation and without interpretation: Subscripts are written with _. 'couplet' and 'l'un des arc' are as printed.]

@@ -3,6 +3,30 @@
 -- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
 -- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
 
+-- Context or definition used by the statement: PaperLib/Analysis/TotalPositivity/Basic.lean:47-61
+open scoped Matrix BigOperators
+
+namespace Matrix
+
+section Predicates
+
+variable {ι κ R : Type*} [PartialOrder ι] [PartialOrder κ] [CommRing R] [PartialOrder R]
+
+def IsTotallyPositive (A : Matrix ι κ R) : Prop :=
+  ∀ ⦃k : ℕ⦄ ⦃rows : Fin k → ι⦄ ⦃cols : Fin k → κ⦄,
+    StrictMono rows → StrictMono cols → 0 < (A.submatrix rows cols).det
+
+-- Context or definition used by the statement: PaperLib/Analysis/TotalPositivity/Basic.lean:77-82
+def IsTotallyNonnegRect (A : Matrix ι κ R) : Prop :=
+  ∀ ⦃k : ℕ⦄ ⦃rows : Fin k → ι⦄ ⦃cols : Fin k → κ⦄,
+    StrictMono rows → StrictMono cols → 0 ≤ (A.submatrix rows cols).det
+
+-- Context or definition used by the statement: PaperLib/Analysis/TotalPositivity/Density.lean:58-61
+open Filter Topology
+open scoped Matrix BigOperators
+
+namespace Matrix
+
 theorem IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) ℝ} (hA : A.IsTotallyNonnegRect) :
     ∃ B : ℕ → Matrix (Fin m) (Fin n) ℝ,

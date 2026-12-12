@@ -25,5 +25,23 @@
   "entrou": "PaperLib.NumberTheory.ArithmeticFunction.ErdosKac::tendsto_erdosKac_cardDistinctFactors",
   "afirmacao_nova": "A13",
   "posicao_nova": 13
+ },
+ {
+  "saiu": "PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso",
+  "afirmacao": "A5",
+  "motivo": "sem_fonte_citavel",
+  "texto": "(d) o enunciado clássico não pode ser dado ao leitor por nenhuma fonte citável: Falha (d), decisão do autor em 12/12/2026 pelo pré-registro: com as definições de N, §1 (graph e connected, de que o Theorem 1 depende), a transcrição passa de ~150 palavras, e não há fonte aberta da p. 150 do Amer. J. Math. 1932 (a obra N está aberta na AMS, mas não traz o Theorem 1). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/auditoria-kits-2026-12-12-pendentes.md (A5) e identificacao-cega-2026-12-12-rodada3.md#a5-falha-d (2026-12-12)",
+  "entrou": "PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature::simultaneousQuad_exact_borges_odd_snd",
+  "afirmacao_nova": "A14",
+  "posicao_nova": 14
+ },
+ {
+  "saiu": "PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges",
+  "afirmacao": "A11",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): as duas obras candidatas (Shoenfield 1959 e Gold 1965; a terceira obra da anotação é de 1989, fora do corte, e o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome 'Iterated Shoenfield Limit for sets' (passos i, ii e iii; identificação cega NENHUM nas duas, com as obras inteiras). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada3.md#a11-gold (2026-12-12)",
+  "entrou": "PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition",
+  "afirmacao_nova": "A15",
+  "posicao_nova": 15
  }
 ]

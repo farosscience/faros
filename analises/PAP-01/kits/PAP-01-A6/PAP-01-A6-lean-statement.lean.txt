@@ -3,6 +3,54 @@
 -- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
 -- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
 
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/Ideal.lean:88-97
+namespace Ideal
+
+section Semiring
+
+variable {R : Type*} [Semiring R]
+
+def IsDifference (I : Ideal R) (σ : R →+* R) : Prop :=
+  ∀ ⦃a : R⦄, a ∈ I → σ a ∈ I
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/Ideal.lean:684-694
+namespace Ideal
+
+section PerfectCommSemiring
+
+variable {R : Type*} [CommSemiring R]
+
+def IsPerfectDifference (I : Ideal R) (σ : R →+* R) : Prop :=
+  I.IsDifference σ ∧ ∀ ⦃a : R⦄ (k : ℕ) (e : Fin (k + 1) → ℕ), (∏ i, (σ^[e i]) a) ∈ I → a ∈ I
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/Polynomial.lean:68-68
+namespace MvPolynomial
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/Polynomial.lean:127-134
+variable {R S ι : Type*} [CommSemiring R] [CommSemiring S]
+
+noncomputable def differenceEndo (ι : Type*) (σ : R →+* R) :
+    MvPolynomial (ι × ℕ) R →+* MvPolynomial (ι × ℕ) R :=
+  MvPolynomial.eval₂Hom (MvPolynomial.C.comp σ) fun p ↦ MvPolynomial.X (p.1, p.2 + 1)
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/WellMixed.lean:131-131
+namespace Ideal
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/WellMixed.lean:385-387
+section ClosuresCommSemiring
+
+variable {R : Type*} [CommSemiring R]
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/WellMixed.lean:406-409
+def perfectClosure (σ : R →+* R) (U : Set R) : Ideal R :=
+  sInf {I : Ideal R | U ⊆ I ∧ I.IsPerfectDifference σ}
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:309-309
+namespace MvPolynomial
+
+-- Context or definition used by the statement: PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:1131-1131
+variable {K ι : Type*} [Field K] [Finite ι]
+
 theorem exists_finset_perfectClosure_eq (σ : K →+* K)
     {P : Ideal (MvPolynomial (ι × ℕ) K)}
     (hP : P.IsPerfectDifference (differenceEndo ι σ)) :

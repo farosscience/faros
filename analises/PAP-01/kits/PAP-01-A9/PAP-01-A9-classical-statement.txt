@@ -1,4 +1,14 @@
-Classical statement of "Pillai's", quoted from: ⟦PENDING⟧
+Classical statement of "Pillai's", quoted from: S. S. Pillai, On normal numbers, Proceedings of the Indian Academy of Sciences, Section A (1940), 179–184: Theorem II, p. 184, with the definitions of §1, p. 179
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
-⟦PENDING⟧
+LET F (m, R, b, x) denote the number of times that the digit b occurs in the first m places when the fractional part of x is expressed in the scale of R. If F (m, R, b, x)/m → 1/R for every b < R, then x is said to be simply normal in the scale of R.
+
+Definition A: If x is simply normal in all the scales, r, r^2, r^3, . . . , then x is normal in the scale of r.
+
+Definition B: If all the numbers x, r x, r^2 x, . . . are simply normal in all the scales r, r^2, r^3, . . . , then x is normal in the scale of r.
+
+[...]
+
+THEOREM II: The two definitions are equivalent.
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Superscripts are written with ^. The source prints a stray mark in 'Definition A'. The quoted passages are from p. 179 (Introduction) and p. 184; the proof between them is omitted ([...]).]

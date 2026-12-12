@@ -10,6 +10,6 @@ Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pe
 Puladas (montagem.yaml):
 - nenhuma
 
-Obra do kit: `⟦PENDING⟧`. Passo 2 usado: ⟦PENDING⟧.
-Referência: ⟦PENDING⟧. Edição: a do year. Original: (ver a afirmação).
+Obra do kit: `10.2307/2371483`. Passo 2 usado: iii. Por que não os passos anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado da obra traz o nome literalmente (o único Theorem não tem nome; artigo inteiro visto, pp. 738–742). Identificação cega (passo iii): Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o Theorem (sem número) da p. 739, com as hipóteses e notações do §1, p. 738; o caso particular para ν(m) da p. 738 é apresentado como consequência dele (regra: vale o principal). A p. 742 (vista depois, na rodada 3: fim da prova e §6) confirma: 'The theorem mentioned in the introduction is obviously a particular case of our main theorem.' Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada2.md#a13 e identificacao-cega-2026-12-12-rodada3.md#a13-p742
+Referência: P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738. Edição: nenhuma registrada à parte (campo `edicao` vazio; pela seção 5, passo 2, vale a do ano no catálogo, 1940; a auditoria cega do kit confere). Original: campo `original` vazio; a afirmação usa https://doi.org/10.2307/2371483 (cálculo da seção 8).
 

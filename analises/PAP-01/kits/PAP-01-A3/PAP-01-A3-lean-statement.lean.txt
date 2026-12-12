@@ -3,6 +3,70 @@
 -- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
 -- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
 
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Basic.lean:62-66
+open Finset Function Relation
+
+namespace Digraph
+section ConverseAndSymmetry
+variable {V : Type*}
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Basic.lean:212-213
+def IsLoopless (D : Digraph V) : Prop := ∀ v : V, ¬ D.Adj v v
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Basic.lean:760-763
+noncomputable def outDegree [Fintype V] (D : Digraph V) (v : V) : ℕ := by
+  classical exact #{w : V | D.Adj v w}
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Basic.lean:778-781
+noncomputable def inDegree [Fintype V] (D : Digraph V) (v : V) : ℕ := by
+  classical exact #{u : V | D.Adj u v}
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/RobustExpander.lean:59-70
+open Finset
+
+namespace Digraph
+
+section MinDegrees
+
+variable {V : Type*} [Fintype V]
+
+noncomputable def totalDegree (D : Digraph V) (v : V) : ℕ := D.outDegree v + D.inDegree v
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Connectivity.lean:60-60
+namespace Digraph
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Connectivity.lean:131-132
+section StrongAndQuasiStrong
+variable {V : Type*}
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/Connectivity.lean:142-144
+def IsStronglyConnected (D : Digraph V) : Prop := ∀ u v : V, ReflTransGen D.Adj u v
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/HypergraphRegularity/AbsorbingHamiltonicity.lean:433-439
+namespace Digraph
+
+section RobustOutExpander
+
+variable {V : Type*} [Fintype V]
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/HypergraphRegularity/AbsorbingHamiltonicity.lean:565-569
+def HasDirectedHamiltonCycle (D : Digraph V) : Prop :=
+  ∃ ψ : ZMod (Fintype.card V) ≃ V, ∀ t : ZMod (Fintype.card V), D.Adj (ψ t) (ψ (t + 1))
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/MeynielExt.lean:55-63
+open Finset Function Relation
+
+namespace Digraph
+
+section DegreeOnAndMeyniel
+
+variable {V : Type*}
+
+-- Context or definition used by the statement: PaperLib/Combinatorics/Digraph/MeynielExt.lean:154-158
+def HasMeynielCondition [Fintype V] (D : Digraph V) (k : ℤ) : Prop :=
+  ∀ ⦃x y : V⦄, x ≠ y → ¬ D.Adj x y → ¬ D.Adj y x →
+    2 * (Fintype.card V : ℤ) - 2 + k ≤ (D.totalDegree x : ℤ) + (D.totalDegree y : ℤ)
+
 theorem hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition [Fintype V]
     {D : Digraph V} (hloop : D.IsLoopless) (hcard : 2 ≤ Fintype.card V)
     (hstrong : D.IsStronglyConnected) (hmey : D.HasMeynielCondition 1) :

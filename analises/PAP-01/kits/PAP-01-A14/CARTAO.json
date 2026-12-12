@@ -1,50 +1,50 @@
 {
- "afirmacao": "A5",
+ "afirmacao": "A14",
  "colar_tudo": true,
  "en": {
   "etapa1": {
    "arquivos": [
-    "analises/PAP-01/kits/PAP-01-A5/PAP-01-A5-lean-statement.lean.txt",
-    "analises/PAP-01/kits/PAP-01-A5/PAP-01-A5-classical-statement.txt"
+    "analises/PAP-01/kits/PAP-01-A14/PAP-01-A14-lean-statement.lean.txt",
+    "analises/PAP-01/kits/PAP-01-A14/PAP-01-A14-classical-statement.txt"
    ],
    "texto": {
-    "arquivo": "analises/PAP-01/kits/PAP-01-A5/Text-1-to-paste.txt"
+    "arquivo": "analises/PAP-01/kits/PAP-01-A14/Text-1-to-paste.txt"
    }
   },
   "etapa2": {
    "arquivos": [],
    "texto": {
-    "arquivo": "analises/PAP-01/kits/PAP-01-A5/Text-2-to-paste.txt"
+    "arquivo": "analises/PAP-01/kits/PAP-01-A14/Text-2-to-paste.txt"
    }
   },
-  "roteiro": "analises/PAP-01/kits/PAP-01-A5/GUIDE.md"
+  "roteiro": "analises/PAP-01/kits/PAP-01-A14/GUIDE.md"
  },
  "entrada": "PAP-01",
  "etapa1": {
   "arquivos": [
-   "analises/PAP-01/kits/PAP-01-A5/PAP-01-A5-lean-statement.lean.txt",
-   "analises/PAP-01/kits/PAP-01-A5/PAP-01-A5-classical-statement.txt"
+   "analises/PAP-01/kits/PAP-01-A14/PAP-01-A14-lean-statement.lean.txt",
+   "analises/PAP-01/kits/PAP-01-A14/PAP-01-A14-classical-statement.txt"
   ],
   "texto": {
-   "arquivo": "analises/PAP-01/kits/PAP-01-A5/Text-1-to-paste.txt"
+   "arquivo": "analises/PAP-01/kits/PAP-01-A14/Text-1-to-paste.txt"
   }
  },
  "etapa2": {
   "arquivos": [],
   "texto": {
-   "arquivo": "analises/PAP-01/kits/PAP-01-A5/Text-2-to-paste.txt"
+   "arquivo": "analises/PAP-01/kits/PAP-01-A14/Text-2-to-paste.txt"
   }
  },
- "id": "PAP-01-A5",
+ "id": "PAP-01-A14",
  "python": false,
  "requisito": {
   "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and a classical statement transcribed from the work and says whether they say the same thing. Search and code execution off until step 1 ends.",
   "pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e um enunciado clássico transcrito da obra e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar."
  },
- "roteiro": "analises/PAP-01/kits/PAP-01-A5/GUIDE.md",
+ "roteiro": "analises/PAP-01/kits/PAP-01-A14/GUIDE.md",
  "subtitulo": {
-  "en": "Whitney's Line-Graph Isomorphism",
-  "pt": "Whitney's Line-Graph Isomorphism"
+  "en": "Odd-node Borges for `μ ` (` + ` nodes, multi-index `(m + , m)`)",
+  "pt": "Odd-node Borges for `μ ` (` + ` nodes, multi-index `(m + , m)`)"
  },
  "tempo": {
   "en": "not measured",
