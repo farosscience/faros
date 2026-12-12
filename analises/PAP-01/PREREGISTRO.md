@@ -150,3 +150,13 @@ Qualquer mudança depois do sorteio entra numa seção "Desvios registrados", da
   - `analises/PAP-01/sorteio-ferramentas/sorteio_drand.py`: `897fce1fc9957e421e58207a8a404edd3dcd6ff1f5e0096520dc1fa6b256b558`
   - `.github/workflows/pap01-sorteio.yml`: `1e8589cb416033db5688a0fd52062828710a3a1dc6a36521d1d0e80d21904f69`
 
+
+## Desvios registrados
+
+- **D1 (12/12/2026, depois do sorteio; só acréscimo, nada acima mudou): cópia do catálogo no Software Heritage.** O "save code now" de `https://github.com/JosiahPark/paper-lib-entire-catalog` foi pedido em 10/12/2026 e terminou com status *succeeded*. Conferido em 12/12/2026 na API do Software Heritage (`/api/1/origin/…/visit/latest/` e `/api/1/revision/34060a3…/`): visita 1, 10/12/2026 11:39:40 UTC, status `full`; a revisão do commit usado no sorteio está arquivada, com o mesmo diretório raiz do git (`b524fc0553b3fd654e36293267ab940007bdb604`, conferido contra `git rev-parse 34060a3^{tree}`). Identificadores:
+  - revisão: `swh:1:rev:34060a3040eb41b76d30f5290d466fb0accf1d4e`
+  - diretório: `swh:1:dir:b524fc0553b3fd654e36293267ab940007bdb604`
+  - snapshot da visita: `swh:1:snp:32c0f178d0d8aced63ec190c1bcdf4f286efeb89`
+  - com contexto: `swh:1:rev:34060a3040eb41b76d30f5290d466fb0accf1d4e;origin=https://github.com/JosiahPark/paper-lib-entire-catalog;visit=swh:1:snp:32c0f178d0d8aced63ec190c1bcdf4f286efeb89`
+
+  É o espelho previsto na seção 11 ("Se o catálogo sumir"); a conferência continua sendo o SHA-256 do manifesto dos 120 arquivos (`sortear.py`). Este desvio não muda a população, o sorteio, a rodada nem a regra da fonte.
