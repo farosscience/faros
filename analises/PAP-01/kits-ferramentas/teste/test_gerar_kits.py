@@ -102,8 +102,11 @@ def main() -> int:
         tmp = Path(t)
         raiz = tmp / "repo"
         shutil.copytree(REPO, raiz, ignore=shutil.ignore_patterns(".git", "node_modules", "_site", "__pycache__"))
+        # 12/12/2026: a cópia não leva o estado real da montagem. Em especial, kits-auditoria/ real (auditoria-kits-2026-12-12.md,
+        # com seções "## PAP-01-A<n>") somaria seções às do relatório de teste e a porta da auditoria (seção única por kit
+        # em toda a pasta) recusaria; o teste usa uma pasta de auditoria só dele. A regra do gerador não muda.
         for velho in ("analises/PAP-01/sorteio", "analises/PAP-01/kits", "site/kits-pap01.yaml", "analises/PAP-01/montagem.yaml",
-                      "analises/PAP-01/substituicoes-registro.json"):
+                      "analises/PAP-01/substituicoes-registro.json", "analises/PAP-01/kits-auditoria", "analises/PAP-01/pontos-refuta"):
             p = raiz / velho
             shutil.rmtree(p) if p.is_dir() else (p.unlink() if p.exists() else None)
         c = ts.config(tmp / "sd")
