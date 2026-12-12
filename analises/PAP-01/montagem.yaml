@@ -26,6 +26,8 @@ itens:
     axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
   PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex:
     axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
+  PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges:
+    axiomas: "[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md"
 descartes:
   - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
     motivo: sem_enunciado
