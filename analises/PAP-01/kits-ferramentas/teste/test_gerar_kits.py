@@ -381,6 +381,11 @@ def main() -> int:
            "aviso de copyright curto do arquivo é copiado")
         ok(gk.cabecalho_original("/-\nCopyright 2026. This file proves the main theorem.\n-/") == [], "cabeçalho que descreve o teorema não vai")
         ok(gk.enunciado("theorem foo (x : Nat) : let n := x + 1; n > x := by\n  simp\n", 1) is None, "let no tipo: enunciado vira pendência, não corte errado")
+        # 12/12/2026: `fun` dentro de parênteses (Tendsto (fun n ↦ …)) não bloqueia o corte; `fun`/`let` no nível 0 bloqueia
+        e_fun = gk.enunciado("theorem lev : ∀ᵐ a ∂(volume), Tendsto (fun n : ℕ ↦ f a n / n) atTop (nhds c) := by\n  simp\n", 1)
+        ok(e_fun is not None and e_fun.startswith("theorem lev :") and "nhds c) := by" in e_fun and "simp" not in e_fun,
+           "fun dentro de parênteses: corte no := da prova")
+        ok(gk.enunciado("theorem foo2 : fun n => n = n := by\n  rfl\n", 1) is None, "fun no nível 0 do tipo: continua pendência")
         try:
             gk.sem_comentarios("texto dentro -/\ndef a := 1", estrito=True)
             ok(False, "trecho que começa dentro de comentário deveria ser recusado")

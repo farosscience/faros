@@ -242,17 +242,23 @@ def enunciado(texto: str, num: int) -> str | None:
     resto = sem_comentarios("\n".join(texto.split("\n")[num - 1:num + 119]))
     prof = 0
     abre, fecha = "([{⟨⦃", ")]}⟩⦄"
+    raso = []   # o texto na profundidade 0 (desde 12/12/2026: um `fun` dentro de parênteses, como em
+                # `Tendsto (fun n ↦ …)`, não abre um `:=` de profundidade 0 e não deve bloquear o corte)
     for i, ch in enumerate(resto):
         if ch in abre:
             prof += 1
+            raso.append(" ")
         elif ch in fecha:
             prof -= 1
+            raso.append(" ")
         elif prof == 0 and resto.startswith(":=", i):
-            if re.search(r"(?<![\w.])(let|have|show|fun|λ)(?![\w.])", resto[:i]):
+            if re.search(r"(?<![\w.])(let|have|show|fun|λ)(?![\w.])", "".join(raso)):
                 return None   # um := de let/have no tipo: o corte automático não é confiável (pendência; R1, rodada 2)
             return resto[:i].rstrip() + " := by\n  -- (proof left out of this kit: it is in step 2)"
         elif prof == 0 and resto.startswith("\n  |", i):
             return None
+        if ch not in abre and ch not in fecha:
+            raso.append(ch if prof == 0 else " ")
     return None
 
 

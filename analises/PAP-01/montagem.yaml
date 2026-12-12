@@ -1,0 +1,15 @@
+# PAP-01: o que o pré-registro (seção 5) deixa para quem monta. Ver kits-ferramentas/LEIA-ME.md.
+# 12/12/2026: só o item da posição 2 foi decidido (falha (c)). Os outros continuam pendentes: as obras pagas ou atrás de
+# verificação anti-robô (ams.org, sciencedirect.com) não puderam ser obtidas daqui, e nenhuma obra foi declarada "não
+# obtida" (isso exige tentativas registradas: editora, biblioteca/empréstimo, arquivo digital).
+itens:
+  PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix:
+    obras_puladas:
+      - obra: 10.2140/pjm.1967.21.343
+        motivo: sem_enunciado
+        registro: "Obra obtida (PDF aberto, msp.org). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum dos três enunciados próprios (THEOREM p. 344, LEMMA 1 e 2 p. 345) traz o nome. Passo iii: identificação cega por agente sem contexto (só nome e obra): NENHUM. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md"
+descartes:
+  - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
+    motivo: sem_enunciado
+    justificativa: "Falha (c): a única obra candidata (Sinkhorn e Knopp 1967; o recurso do passo 4 não tem livro anterior a 1980 no módulo) não dá enunciado identificável pelo nome 'Integer Birkhoff–von Neumann' (passos i, ii e iii; identificação cega NENHUM). Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md"
+    data: "2026-12-12"
