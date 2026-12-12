@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
+      - name: Liberar disco (o cache do formal-papers não cabe no runner padrão)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h / | tail -1
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -36,7 +41,9 @@ jobs:
           df -h . | tail -1
       - name: Cache (lake exe cache get do próprio formal-papers)
         working-directory: fp
-        run: lake exe cache get || echo "cache get falhou; segue compilando"
+        run: |
+          lake exe cache get || echo "cache get falhou; segue compilando"
+          df -h . | tail -1
       - name: Compilar só os módulos dos itens (e o que eles importam)
         working-directory: fp
         run: |
