@@ -134,6 +134,12 @@ Sorteio: analises/PAP-01/sorteio/ (semente 5814ac05991d6adf31944cd0151b4190fc1f8
 - `axiomas` (#print axioms no commit 91adefe, com o link do log) e `original` (DOI ou link da obra; sem ele, o works.csv);
 - `pontos_refuta` (etapa 2, depois de um refuta válido) e `auditoria_kit`.
 
+## Limite de ~150 palavras (seção 3)
+
+O pré-registro diz "~150 palavras" sem fixar a borda nem a regra de contagem. Contagem usada pelo gerador desde 09/12/2026: sequências separadas por espaço em branco no `enunciado_classico` (fórmulas e números contam como as palavras em que o espaço as divide); acima de 150, o kit dá só a referência e pede `fonte_aberta`. Nenhum item sai por isso sem decisão explícita registrada. Itens com transcrição entre 120 e 180 palavras (perto da borda) ficam declarados aqui:
+
+- nenhum (nenhum item tem transcrição ainda: PAP-01-A1, PAP-01-A3, PAP-01-A4, PAP-01-A5, PAP-01-A6, PAP-01-A7, PAP-01-A8, PAP-01-A9, PAP-01-A10, PAP-01-A11)
+
 ## Substituições (seção 5; a auditoria cega do kit julga cada uma)
 
 - A2 PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix saiu: (c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): a única obra candidata (Sinkhorn e Knopp 1967; o recurso do passo 4 não tem livro anterior a 1980 no módulo) não dá enunciado identificável pelo nome 'Integer Birkhoff–von Neumann' (passos i, ii e iii; identificação cega NENHUM). Decidido antes de qualquer leitura; a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/A2-identificacao-cega.md (2026-12-12) [motivo `sem_enunciado`]. Entrou PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges (posição 11 da ordem), como A11.
