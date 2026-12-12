@@ -357,6 +357,20 @@ def main() -> int:
         mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
         gk.gerar(cfg())
         ok("PAP-01-A1: 130 palavras" in (raiz / "analises/PAP-01/kits/ITENS.md").read_text(), "item com 130 palavras declarado perto da borda")
+        # 12/12/2026 (ressalva 1 da auditoria do A3): curto diz "transcribed"; longo diz que não é transcrito e manda abrir o link
+        t1c = (raiz / "analises/PAP-01/kits/PAP-01-A1/Text-1-to-paste.txt").read_text()
+        ok("whose statement is transcribed below from the original work" in t1c and "The transcription is in PAP-01-A1-classical-statement.txt" in t1c
+           and "{{" not in t1c, "item curto: Text-1 com a frase de antes (transcrito)")
+        m3["itens"][ordem[0]]["enunciado_classico"] = " ".join(["w"] * 160)
+        m3["itens"][ordem[0]]["fonte_aberta"] = "https://exemplo.org/obra-aberta"
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        gk.gerar(cfg())
+        t1l = (raiz / "analises/PAP-01/kits/PAP-01-A1/Text-1-to-paste.txt").read_text()
+        gl = (raiz / "analises/PAP-01/kits/PAP-01-A1/GUIDE.md").read_text()
+        ok("transcribed below" not in t1l and "not transcribed here" in t1l and "open that link" in t1l and "Exception for this kit" in gl
+           and "{{" not in t1l + gl, "item longo: Text-1 e GUIDE dizem que o enunciado não é transcrito e mandam abrir o link")
+        kl1 = [k for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if k["id"] == "PAP-01-A1"][0]
+        ok("abrir um link" in kl1["requisito"]["pt"] and "open a link" in kl1["requisito"]["en"], "item longo: requisito do cartão diz que o assistente abre um link")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         gk.gerar(cfg())
         # ressalva (b), 12/12/2026: a porta não lê só a linha VEREDITO

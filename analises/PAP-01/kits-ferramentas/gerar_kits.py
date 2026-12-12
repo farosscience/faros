@@ -527,6 +527,21 @@ def gerar(cfg: Cfg) -> dict:
                    "NOTA_ANEXO": f"The statement is pasted at the end of this message, as {arq_lean} (if attached instead, it is the same file).",
                    "NOME": nome, "REFERENCIA": ref or PENDENTE, "ARQUIVO_CLASSICO": arq_cl, "LINK_LEAN": lk,
                    "TEMPO_ESTIMADO": TEMPO["en"]}
+        # 12/12/2026 (ressalva 1 da auditoria do A3): acima de ~150 palavras o enunciado não é transcrito; o Text-1, o
+        # GUIDE e o requisito dizem isso. Abaixo, o texto é o de antes, byte a byte (os códigos dos kits curtos não mudam).
+        if longo:
+            campos1.update({
+                "CLASSICO_FRASE": f"whose statement is in the original work (it is longer than about {MAX_PALAVRAS} words, so it is not transcribed here)",
+                "CLASSICO_ONDE": (f"{arq_cl}, pasted at the end of this message, gives only the reference and an open link to the work: open "
+                                  "that link (the only web page you may open in this step) and read there the statement and the definitions "
+                                  "it uses. If you cannot open it, say so and answer DON'T KNOW."),
+                "GUIA_FONTE": (f" Exception for this kit: the classical statement is longer than about {MAX_PALAVRAS} words and is not "
+                               "transcribed, so the assistant must open the one link given in the classical-statement file; if it can "
+                               "only open a link with web search on, turn search on for that and do not ask it anything else.")})
+        else:
+            campos1.update({"CLASSICO_FRASE": "whose statement is transcribed below from the original work",
+                            "CLASSICO_ONDE": f"The transcription is in {arq_cl}, pasted at the end of this message.",
+                            "GUIA_FONTE": ""})
         campos2 = {"COMMIT_CAT": CAT_COMMIT[:7], "ARQUIVO_RESULTS": f"fields/{item.campo}/data/results.jsonl.gz",
                    "ANOTACAO": anot, "DOCSTRING": doc, "LINK_PROVA": f"{lk}#L{num}" if num else PENDENTE,
                    "AXIOMAS": str(it.get("axiomas") or PENDENTE),
@@ -585,8 +600,11 @@ def gerar(cfg: Cfg) -> dict:
         sub = {"pt": nome[:80], "en": nome[:80]}
         k = {"id": kid, "entrada": "PAP-01", "afirmacao": af, "subtitulo": sub, "tempo": TEMPO, "python": False,
              "colar_tudo": True,
-             "requisito": {"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e um enunciado clássico transcrito da obra e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar.",
-                           "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and a classical statement transcribed from the work and says whether they say the same thing. Search and code execution off until step 1 ends."},
+             "requisito": ({"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e um enunciado clássico transcrito da obra e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar.",
+                           "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and a classical statement transcribed from the work and says whether they say the same thing. Search and code execution off until step 1 ends."}
+                           if not longo else
+                           {"pt": f"um assistente que consiga abrir um link (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, por um link aberto dado no kit (o enunciado passa de ~{MAX_PALAVRAS} palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Execução de código desligada e nenhuma outra página aberta até a etapa 1 terminar.",
+                            "en": f"an assistant that can open a link (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, through an open link given in the kit (the statement is longer than about {MAX_PALAVRAS} words and is not transcribed), and says whether they say the same thing. Code execution off and no other page opened until step 1 ends."}),
              "roteiro": f"{base}/GUIDE.md",
              "etapa1": {"arquivos": [f"{base}/{arq_lean}", f"{base}/{arq_cl}"], "texto": {"arquivo": f"{base}/Text-1-to-paste.txt"}},
              "etapa2": {"arquivos": [], "texto": {"arquivo": f"{base}/Text-2-to-paste.txt"}},
