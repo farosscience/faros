@@ -42,7 +42,9 @@ jobs:
       - name: Cache (lake exe cache get do próprio formal-papers)
         working-directory: fp
         run: |
-          lake exe cache get || echo "cache get falhou; segue compilando"
+          # o cache do PaperLib inteiro não cabe no runner (2 tentativas, 12/12/2026): só Mathlib e TauCeti;
+          # os módulos do PaperLib dos itens (e o que importam do PaperLib) são compilados aqui
+          lake exe cache get --skip-formal-papers || echo "cache get falhou; segue compilando"
           df -h . | tail -1
       - name: Compilar só os módulos dos itens (e o que eles importam)
         working-directory: fp
