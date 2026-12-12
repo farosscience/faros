@@ -334,7 +334,7 @@ T = {
     "pt": {
         "lang": "pt-BR", "outro": "en", "outro_nome": "English",
         "tema": "Tema", "tema_r": "◐ Tema auto|☀ Claro|☾ Escuro",
-        "titulo": "Faros: auditar com um assistente de IA",
+        "titulo": "Faros: conferir resultados com a sua IA",
         "sobre": [
             "O Faros é um catálogo aberto de perguntas científicas, cada uma com um critério, escrito antes, do que contaria como resposta.",
             "Para cada afirmação ficam registrados a evidência, o que já foi tentado e falhou, e quem conferiu.",
@@ -355,7 +355,7 @@ T = {
         "precisa_ler": "Não precisa programar nem executar código: o assistente só lê.",
         "familia": "Os votos que já contam usaram {fams}. Modelos parecidos tendem a errar juntos, por isso um voto com {outras} é o mais útil. Qualquer um dos três vale.",
         "familia_nenhuma": "Ainda não há voto que conte. Qualquer um dos três assistentes vale.",
-        "comecar": "Começar",
+        "comecar": "Abrir",
         "outras": "Outras auditorias abertas",
         "leve": "Opção leve: sem rodar código",
         "precisa": "Do que precisa",
@@ -390,7 +390,7 @@ T = {
         "r_conta": "Use a sua própria conta do assistente, numa conversa nova. Se esta conta já conversou com este assistente sobre o Faros (vale qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar, sem apagar conversas: no Claude, nas configurações, desligue “Gerar memória a partir dos chats” e “Buscar e consultar chats”; no ChatGPT, desligue “Memória” e “Consultar histórico de chats”; em outro assistente, as opções equivalentes, se houver. Religue depois de terminar e compartilhar. Se é a primeira vez que fala do Faros com ele, pode deixar como está. Em todo caso, não rode dentro de um Projeto do assistente nem com instruções personalizadas que falem do Faros. Se já havia conversa sobre o Faros e a memória ou o histórico estavam ligados, ou se isso não for respondido, o voto não conta como cego. Não use chat temporário: ele costuma não gerar link, e sem o link da conversa compartilhada a entrega não conta.",
         "r_antes": "Nesta conversa, não fale do Faros antes de colar o Texto 1, não abra o repositório e não leia o resultado de outras auditorias antes de terminar.",
         "r_py": "Deixe a execução de código ligada. Desligue a busca na web, se houver a opção.",
-        "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções.",
+        "r_ler": "Desligue a busca na web e a execução de código, se houver essas opções (código que não desliga pode rodar só para ler o texto colado ou os anexos; busca na web, não).",
         "r_conhece": "Conhecer o autor não impede a auditoria: só diga no formulário. Diga também se já tinha conversado sobre o Faros com o assistente; o formulário pergunta.",
         "textos_pt": "", "textos_en": "", "roteiro_en": "", "textos_pt_alguns": "",
         "outra_lingua": "Se você já fez esta afirmação na versão em inglês do kit, não faça de novo: seria o mesmo leitor votando duas vezes.",
@@ -410,7 +410,7 @@ T = {
     "en": {
         "lang": "en", "outro": "pt", "outro_nome": "Português",
         "tema": "Theme", "tema_r": "◐ Theme auto|☀ Light|☾ Dark",
-        "titulo": "Faros: audit with an AI assistant",
+        "titulo": "Faros: check results with your AI",
         "sobre": [
             "Faros is an open catalog of scientific questions, each with a criterion, written in advance, for what would count as an answer.",
             "For each claim it records the evidence, what has been tried and failed, and who checked it.",
@@ -431,7 +431,7 @@ T = {
         "precisa_ler": "No programming or code execution: the assistant only reads.",
         "familia": "The votes that already count used {fams}. Similar models tend to make the same mistakes, so a vote with {outras} is the most useful. Any of the three counts.",
         "familia_nenhuma": "No vote counts yet. Any of the three assistants counts.",
-        "comecar": "Start",
+        "comecar": "Open",
         "outras": "Other open audits",
         "leve": "Light option: no code to run",
         "precisa": "What it needs",
@@ -466,7 +466,7 @@ T = {
         "r_conta": "Use your own assistant account, in a new chat. If this account has talked with this assistant about Faros before (any earlier Faros audit counts, as does talking about the project or its author), turn memory off before you start, without deleting chats: in Claude, in the settings, turn off “Generate memory from chat history” and “Search and reference chats”; in ChatGPT, turn off “Reference saved memories” and “Reference chat history”; in other assistants, the equivalent options, if any. Turn them back on when you have finished and shared the chat. If this is your first time talking about Faros with it, you can leave memory as it is. In any case, do not run it inside an assistant Project or with custom instructions that mention Faros. If there had been earlier talk about Faros and memory or chat history was on, or this is not answered, the vote does not count as blind. Do not use a temporary chat: it usually cannot be shared as a link, and without the shared chat link the submission does not count.",
         "r_antes": "In this chat, do not mention Faros before pasting Text 1, do not open the repository, and do not read other audits' results before you finish.",
         "r_py": "Keep code execution on. Turn web search off, if there is the option.",
-        "r_ler": "Turn web search and code execution off, if there are those options.",
+        "r_ler": "Turn web search and code execution off, if there are those options (code that cannot be turned off may run only to read the pasted text or the attachments; web search may not).",
         "r_conhece": "Knowing the author does not rule you out: just say so in the form. Also say whether you had talked about Faros with the assistant before; the form asks.",
         "erro_texto2": "Could not load Text 2. Reload the page and try again.",
         "textos_pt": "This kit has no checked English version yet: its texts and files are in Portuguese. Paste them unchanged: the assistants handle them well, and the answer can come in any language.",
@@ -492,10 +492,15 @@ T = {
 # Textos da entrada nova (08/12/2026): entender, querer, conseguir.
 T["pt"].update({
     "um_min": "Faros em 1 minuto",
-    "um_min_o_que": "Um catálogo aberto de perguntas científicas e das afirmações que tentam respondê-las.",
-    "um_min_txt": "Uma afirmação só ganha confiança quando outras pessoas a conferem: a IA delas refaz o passo decisivo antes de ver a resposta de quem fez a afirmação. Tentativas que falharam também ficam registradas. Lean (um programa que confere provas matemáticas) confere a prova; pessoas conferem se ela diz o que a afirmação diz.",
+    # 11/12/2026: dois testes com pessoas leigas (08/12 e 10/12) travaram em "para que serve"; agora a ordem é
+    # para que serve -> como funciona -> onde entra o Lean, sem jargão ("afirmação", "passo decisivo", "kit").
+    "um_min_blocos": [
+        ("Para que serve", "Todo dia surgem provas e resultados científicos anunciados com ajuda de IA. O Faros junta pessoas para conferir alguns deles, com regras escritas antes, e qualquer pessoa pode ajudar, sem saber matemática. Até agora, os resultados conferidos são do próprio autor do Faros, feitos com IA; os primeiros de outros (de dois projetos em que a IA prova ou formaliza matemática) entram depois dos sorteios de 12 e 14/12/2026, e neles só se confere se o que foi provado é o que foi anunciado."),
+        ("Como funciona", "Você copia um texto do site e cola na IA que já usa (ChatGPT, Claude, Gemini). A sua IA confere sozinha a parte que decide o resultado (por exemplo: o que foi provado é mesmo o que foi anunciado?), sem ver a conclusão de quem anunciou. Quando várias pessoas, cada uma com a própria IA, chegam à mesma conclusão, o resultado ganha confiança. Quando não chegam, isso também fica registrado."),
+        ("E o Lean?", "Em matemática, um programa chamado Lean confere se uma prova não tem erro. Mas ele não sabe se a prova é do problema certo: alguém pode ter provado, sem erro, uma versão mais fácil do que foi anunciado. Nos textos de matemática, é isso que a sua IA confere."),
+    ],
     "um_min_mais": "Cada pergunta do catálogo tem um critério, escrito antes, do que contaria como resposta.",
-    "um_min_piloto": "No piloto, quem conferiu até agora foram pessoas convidadas que conhecem o autor; qualquer pessoa pode conferir.",
+    "um_min_piloto": "Por enquanto, na fase de teste, quem conferiu foram pessoas convidadas que conhecem o autor; qualquer pessoa pode conferir.",
     "lts_rot": "LTS-01: leitura de fidelidade",
     "lts_antes": "Em 14/12: o Left to Solve marca estes problemas em aberto como resolvidos por agentes de IA, com provas em Lean e o enunciado conferido. O enunciado provado diz mesmo o que o problema pedia? Sorteamos 10, e cada um precisa de 3 juízes.",
     "lts_antes_mut": "“Estes”: os 2.345 problemas da OEIS que o Left to Solve marca como resolvidos com o enunciado conferido e que entram no pré-registro. Cada juiz (um leitor de fora) confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original; não refaz nem julga a prova, e um enunciado não fiel não quer dizer que a resolução anunciada esteja errada. O sorteio usa um número público (drand) que ninguém conhece antes de 14/12/2026, 15h UTC (12h em Brasília). Com divergência, um item pode precisar de até 5 juízes. Os kits saem depois do sorteio; enquanto isso, as leituras abaixo são do mesmo tipo: comparar um enunciado em Lean com uma afirmação.",
@@ -523,10 +528,13 @@ T["pt"].update({
 })
 T["en"].update({
     "um_min": "Faros in 1 minute",
-    "um_min_o_que": "An open catalog of scientific questions and of the claims that try to answer them.",
-    "um_min_txt": "A claim only gains confidence when other people check it: their AI redoes the decisive step before seeing the answer of whoever made the claim. Attempts that failed also stay on the record. Lean (a program that checks mathematical proofs) checks the proof; people check that it says what the claim says.",
+    "um_min_blocos": [
+        ("What it is for", "Every day, proofs and scientific results are announced with the help of AI. Faros brings people together to check some of them, with rules written in advance, and anyone can help, no maths needed. So far, the results checked are the Faros author's own, made with AI; the first ones from others (from two projects where AI proves or formalizes mathematics) come in after the draws of 12 and 14 Dec 2026, and for those only one thing is checked: whether what was proved is what was announced."),
+        ("How it works", "You copy a text from the site and paste it into the AI you already use (ChatGPT, Claude, Gemini). Your AI checks, on its own, the part that decides the result (for example: is what was proved really what was announced?), without seeing the conclusion of whoever announced it. When several people, each with their own AI, reach the same conclusion, the result gains confidence. When they don't, that is recorded too."),
+        ("What about Lean?", "In mathematics, a program called Lean checks that a proof has no error. But it cannot tell whether the proof is of the right problem: someone may have proved, without error, an easier version of what was announced. In the maths texts, that is what your AI checks."),
+    ],
     "um_min_mais": "Each question in the catalog has a criterion, written in advance, for what would count as an answer.",
-    "um_min_piloto": "In the pilot, the people who checked so far were invited and know the author; anyone can check.",
+    "um_min_piloto": "For now, in the test phase, the people who checked were invited and know the author; anyone can check.",
     "lts_rot": "LTS-01: fidelity reading",
     "lts_antes": "On 14 Dec: Left to Solve marks these open problems as solved by AI agents, with Lean proofs and the statement checked. Does the proved statement really say what the problem asked? We draw 10, and each one needs 3 judges.",
     "lts_antes_mut": "“These”: the 2,345 OEIS problems that Left to Solve marks as solved with the statement checked and that fall within the pre-registration. Each judge (an outside reader) checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem; nobody redoes or grades the proof, and an unfaithful statement does not mean the announced solution is wrong. The draw uses a public number (drand) that nobody knows before 14 Dec 2026, 15:00 UTC. If judges disagree, an item may need up to 5. The kits come out after the draw; meanwhile, the readings below are of the same kind: comparing a Lean statement with a claim.",
@@ -557,15 +565,19 @@ T["en"].update({
 # "Faros em 1 minuto"; LTS-01 em linguagem simples; regras e detalhes num bloco fechado.
 T["pt"].update({
     "part_tit": "Como participar (sem saber matemática)",
-    "part_lead": "Você não precisa entender o conteúdo: quem faz a análise é a sua IA (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; nele o texto colado não aparece no link, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta). São 4 passos.",
+    "part_lead": "Quem lê é a sua IA: você não precisa entender a resposta. São 4 passos.",
     "part_passos": [
-        "Abra o kit e aperte “Copiar tudo”.",
-        "Cole numa conversa nova do seu assistente e envie. Espere a resposta inteira (ela traz uma linha “VEREDITO”).",
-        "Quando a IA terminar, volte ao kit, aperte “A etapa 1 terminou”, copie o segundo texto que o site mostra e cole na mesma conversa. No fim, a IA faz umas perguntas (qual IA você usou, conta, memória, como quer aparecer nos créditos): responda ali mesmo.",
-        "Só compartilhe depois de responder às perguntas da IA. Então compartilhe a conversa (botão de compartilhar do assistente) e cole o link no formulário do kit.",
+        "Aperte o botão “Começar”, logo depois destes passos, e, na página que abrir, aperte “Copiar tudo”.",
+        "Abra uma conversa nova na sua IA, cole e envie. Espere a resposta terminar (ela traz uma linha “VEREDITO”).",
+        "Volte à página, aperte “A etapa 1 terminou”, copie o segundo texto e cole na mesma conversa. No fim, a IA faz umas perguntas (qual IA, conta, memória, se quer seu nome nos créditos ou prefere anônimo): responda ali mesmo.",
+        "Depois de responder, compartilhe a conversa (botão de compartilhar da IA), confira se o link abre e cole o link no formulário da página.",
     ],
     "part_tempo": "Tempo (kit A5): cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, declarado, não cronometrado, sem a etapa final de perguntas).",
-    "part_cego": "Use uma conversa nova e normal (não temporária), na sua própria conta. Se você já conversou sobre o Faros com esse assistente, desligue a memória antes; a página do kit diz como.",
+    "part_tempo_outro": "Tempo: não medido com este texto. Com um texto parecido e mais curto (o da A5), a primeira pessoa que testou pelo site declarou cerca de 10 minutos (um único relato, não cronometrado, sem as perguntas do fim); este é mais longo.",
+    "part_cego": "Use uma conversa nova e normal (não temporária), na sua própria conta. Já falou do Faros com essa IA antes? Então desligue a memória dela antes (a página explica).",
+    "link_avisos": "Antes de fechar a conversa, abra o link numa janela anônima para ver se abre. No Gemini, use a conta Google pessoal (com conta de universidade ou de empresa, o link pode não abrir para quem está fora). No Claude, o link precisa estar público (qualquer pessoa com o link).",
+    "link_tit": "Para o link abrir para quem confere (Gemini, Claude, janela anônima)",
+    "part_resto": "Para participar, basta este botão. O resto da página é para quem quiser saber mais.",
     "part_btn": "Começar",
     "lts_rot": "LTS-01: a IA provou a pergunta certa?",
     "lts_antes": "O Left to Solve, um site onde agentes de IA resolvem problemas de matemática, marca milhares de problemas em aberto como resolvidos, com a prova checada por computador e a pergunta conferida por eles. A pergunta do Faros: a pergunta que a IA provou é mesmo a pergunta original? Em 14/12 sorteamos 10 desses problemas, e cada um precisa de 3 pessoas que confiram com a própria IA.",
@@ -581,22 +593,26 @@ T["pt"].update({
     "antes_tit": "Antes de começar",
     "antes_1": "Use uma conversa nova e normal (não temporária), na sua própria conta, fora de Projetos do assistente e sem instruções personalizadas que falem do Faros. Chat temporário costuma não gerar link, e sem o link a entrega não conta.",
     "antes_2": "Se esta conta já conversou com este assistente sobre o Faros (vale ter feito outra auditoria do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar (como fazer: em “Como funciona por dentro”, logo abaixo). Se é a primeira vez, pode deixar como está.",
-    "antes_3": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue para esta conversa.",
+    "antes_3": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue para esta conversa. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; buscar na web ou abrir páginas é que não pode: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar que a IA não buscou.",
     "antes_4": "Você não precisa entender a resposta da IA: só copie, cole e entregue.",
-    "antes_3_1b": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); logo depois de colar o texto, abra você o link da OEIS e cole a entrada inteira. A busca pode ser ligada na etapa 1b, que pede isso.",
+    "antes_3_1b": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); logo depois de colar o texto, abra você o link da OEIS e cole a entrada inteira. A busca pode ser ligada na etapa 1b, que pede isso. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; antes do veredito, a IA não pode buscar na web nem abrir páginas além das que o próprio texto do kit manda abrir: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar isso.",
     "r_ler_1b": "Desligue a busca na web e a execução de código até a etapa 1 terminar (a resposta com o veredito), se houver essas opções. A busca pode ser ligada na etapa 1b.",
 })
 T["en"].update({
     "part_tit": "How to take part (no maths needed)",
-    "part_lead": "You do not need to understand the content: your AI (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the Portuguese version of the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer) does the analysis. It takes 4 steps.",
+    "part_lead": "Your AI does the reading: you do not need to understand its answer. It takes 4 steps.",
     "part_passos": [
-        "Open the kit and press “Copy everything”.",
-        "Paste it into a new chat with your assistant and send. Wait for the full answer (it includes a “VERDICT” line).",
-        "When the AI is done, go back to the kit, press “Step 1 is done”, copy the second text the site shows and paste it into the same chat. At the end, the AI asks a few questions (which AI you used, account, memory, how you want to be credited): answer them right there.",
-        "Only share after answering the AI's questions. Then share the chat (your assistant's share button) and paste the link into the kit's form.",
+        "Press the “Start” button, right after these steps, and, on the page that opens, press “Copy everything”.",
+        "Open a new chat with your AI, paste and send. Wait for the answer to finish (it includes a “VERDICT” line).",
+        "Go back to the page, press “Step 1 is done”, copy the second text and paste it into the same chat. At the end, the AI asks a few questions (which AI, account, memory, whether you want your name in the credits or prefer anonymous): answer them right there.",
+        "After answering, share the chat (your AI's share button), check that the link opens and paste it into the form on the page.",
     ],
     "part_tempo": "Time (kit A5): about 10 minutes, according to the first person who tried it through the site, with the Portuguese version (a single report, self-reported, not timed, without the final questions step).",
-    "part_cego": "Use a new, normal chat (not temporary), in your own account. If you have talked about Faros with this assistant before, turn memory off first; the kit page says how.",
+    "part_tempo_outro": "Time: not measured with this text. With a similar, shorter one (A5), the first person who tried it through the site, with the Portuguese version, reported about 10 minutes (a single report, not timed, without the final questions); this one is longer.",
+    "part_cego": "Use a new, normal chat (not temporary), in your own account. Talked about Faros with this AI before? Then turn its memory off first (the page explains).",
+    "link_avisos": "Before closing the chat, open the link in a private/incognito window to see that it opens. On Gemini, use your personal Google account (with a university or company account, the link may not open for outsiders). On Claude, the link must be public (anyone with the link).",
+    "link_tit": "So the link opens for whoever checks it (Gemini, Claude, private window)",
+    "part_resto": "To take part, this button is all you need. The rest of the page is for those who want to know more.",
     "part_btn": "Start",
     "lts_rot": "LTS-01: did the AI prove the right question?",
     "lts_antes": "Left to Solve, a site where AI agents solve maths problems, marks thousands of open problems as solved, with the proof checked by computer and the question checked by them. The Faros question: is the question the AI proved really the original question? On 14 Dec we draw 10 of these problems, and each one needs 3 people to check it with their own AI.",
@@ -612,9 +628,9 @@ T["en"].update({
     "antes_tit": "Before you start",
     "antes_1": "Use a new, normal chat (not temporary), in your own account, outside assistant Projects and without custom instructions that mention Faros. A temporary chat usually cannot be shared as a link, and without the link the submission does not count.",
     "antes_2": "If this account has talked with this assistant about Faros before (doing another Faros audit counts, as does talking about the project or its author), turn memory off before you start (how: under “How it works inside”, just below). If this is the first time, you can leave it as it is.",
-    "antes_3": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off for this chat.",
+    "antes_3": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off for this chat. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; searching the web or opening pages is what must not happen: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows the AI did not search.",
     "antes_4": "You do not need to understand the AI's answer: just copy, paste and submit.",
-    "antes_3_1b": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); right after pasting the text, open the OEIS link yourself and paste the whole entry. Search can be turned on in step 1b, which asks for it.",
+    "antes_3_1b": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); right after pasting the text, open the OEIS link yourself and paste the whole entry. Search can be turned on in step 1b, which asks for it. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; before the verdict, the AI must not search the web or open pages other than those the kit text itself says to open: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows this.",
     "r_ler_1b": "Turn web search and code execution off until step 1 is done (the answer with the verdict), if there are those options. Search can be turned on in step 1b.",
 })
 
@@ -911,9 +927,10 @@ def bloco_participar(lang, cfg, leitura):
         return ""
     passos = "".join(f"<li>{E(x)}</li>" for x in t["part_passos"])
     return (f'<section class="part" aria-labelledby="part"><h2 id="part">{t["part_tit"]}</h2>'
-            f'<p class="lead">{E(t["part_lead"])}</p><ol>{passos}</ol><p class="mut">{E(t["part_tempo"])}</p>'
-            f'<p class="mut">{E(t["part_cego"])}</p>' + (f'<p class="mut">{t["textos_pt"]}</p>' if (t["textos_pt"] and not tem_en(k)) else '')
-            + f'<a class="btn grande" href="kit/{E(k["id"])}/index.html">{t["part_btn"]}</a></section>')
+            f'<p class="lead">{E(t["part_lead"])}</p><ol>{passos}</ol>'
+            f'<p class="mut">{E(t["part_tempo"] if k["id"] == "TETO-01-A5" else (t["part_tempo_outro"] if k["id"] == "TETO-01-A6" else t["tempo"] + ": " + k["tempo"][lang]))}</p>'
+            f'<p class="mut">{E(t["part_cego"])}</p><details><summary>{E(t["link_tit"])}</summary><p class="mut">{E(t["link_avisos"])}</p></details>' + (f'<p class="mut">{t["textos_pt"]}</p>' if (t["textos_pt"] and not tem_en(k)) else '')
+            + f'<a class="btn grande" href="kit/{E(k["id"])}/index.html">{t["part_btn"]}</a><p class="mut">{E(t["part_resto"])}</p></section>')
 
 
 def texto_movimento(lang, kits, entradas):
@@ -950,7 +967,9 @@ def pag_inicio(lang, kits, entradas, cfg):
     outros = [k for k in resto if k not in leitura and k not in avanc]
     corpo = FAIXA
     corpo += (f'<section class="um" aria-labelledby="um"><h1 id="um">{t["um_min"]}</h1>'
-              f'<p>{E(t["um_min_o_que"])}</p><p class="lead">{E(t["um_min_txt"])}</p><p class="mut">{E(t["um_min_piloto"])}</p></section>')
+              + "".join(f'<p><b>{E(r)}:</b> {E(x)}</p>' if not r.endswith("?") else f'<p><b>{E(r)}</b> {E(x)}</p>'
+                        for r, x in t["um_min_blocos"])
+              + f'<p class="mut">{E(t["um_min_piloto"])}</p></section>')
     corpo += bloco_participar(lang, cfg, leitura)
     corpo += bloco_lts(lang, cfg, por_est["LTS-01"], "LTS-01")
     if cfg.get("pap01"):
@@ -1058,7 +1077,7 @@ def pag_kit(lang, k, cfg):
     form = (f'<a class="btn" href="{E(url)}" target="_blank" rel="noopener">{t["form"]}</a>'
             + (f'<p class="mut">{nota_form}</p>' if nota_form else '') if url
             else f'<p class="aviso">{t["form_prov"]}</p><a class="btn sec" href="{REPO}/issues/new?title=Auditoria%20{E(k["id"])}" target="_blank" rel="noopener">{t["issue"]}</a>')
-    corpo += (f'<li><h2>{t["passo4"]}</h2><p>{t["passo4_txt"]}</p><p class="mut">Kit: <b>{E(k["id"])}</b></p>{form}'
+    corpo += (f'<li><h2>{t["passo4"]}</h2><p>{t["passo4_txt"]}</p><p>{E(t["link_avisos"])}</p><p class="mut">Kit: <b>{E(k["id"])}</b></p>{form}'
               f'<p class="mut">{t["entrega_txt"]}</p></li></ol>')
     corpo += f'<h2>{t["ja_auditou"]} ({E(e["id"])})</h2>{creditos(e, lang)}'
     return pagina(lang, 2, nome_kit(k, lang), corpo, f'kit/{k["id"]}/index.html', github=False)
