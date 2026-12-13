@@ -1,0 +1,45 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for gaussianGraphical_precisionZero_iff_condIndep (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/Statistics/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": null,
+  "note": "Proves the chordal / perfect-elimination / junction-tree equivalence, clique-over-separator factorization, entropy decomposition, closed-form decomposable MLE, and Dempster's Gaussian precision-zero Markov characterization.",
+  "declarations": [
+   "PaperLib.Statistics.LauritzenHSICTukey.isChordal_perfectElimination_junctionTree_iff",
+   "PaperLib.Statistics.LauritzenHSICTukey.eq_cliqueOverSeparatorDist_of_isGlobalMarkov",
+   "PaperLib.Statistics.LauritzenHSICTukey.shannonEntropyReal_decomposable_eq",
+   "PaperLib.Statistics.LauritzenHSICTukey.decomposableGraphical_cliqueOverSeparator_mle",
+   "PaperLib.Statistics.LauritzenHSICTukey.gaussianGraphical_precisionZero_iff_condIndep"
+  ],
+  "works": [
+   {
+    "id": "10.1093/oso/9780198522195.001.0001",
+    "role": "proves",
+    "work": "Lauritzen, Steffen L.; Graphical Models; Oxford University Press; 1996; book; doi:10.1093/oso/9780198522195.001.0001; https://doi.org/10.1093/oso/9780198522195.001.0001"
+   },
+   {
+    "id": "10.1016/0095-8956(74)90094-x",
+    "role": "proves",
+    "work": "Gavril, Fănică; The intersection graphs of subtrees in trees are exactly the chordal graphs; Journal of Combinatorial Theory, Series B; 1974; article-journal; doi:10.1016/0095-8956(74)90094-x; https://doi.org/10.1016/0095-8956(74)90094-x"
+   },
+   {
+    "id": "10.2307/2528966",
+    "role": "proves",
+    "work": "Dempster, A. P.; Covariance Selection; Biometrics; 1972; article-journal; doi:10.2307/2528966; https://doi.org/10.2307/2528966"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Dempster's Gaussian precision-zero theorem and graphical Markov equivalence**. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Statistics/GraphicalModel/ChordalJunctionTreeLaurit/ChordalGraphicalModel.lean#L1257
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

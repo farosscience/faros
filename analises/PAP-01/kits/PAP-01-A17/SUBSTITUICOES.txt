@@ -1,2 +1,3 @@
+PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition	sem_enunciado
 PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges	sem_enunciado
 PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix	sem_enunciado

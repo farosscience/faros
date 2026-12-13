@@ -43,5 +43,23 @@
   "entrou": "PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition",
   "afirmacao_nova": "A15",
   "posicao_nova": 15
+ },
+ {
+  "saiu": "PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature::simultaneousQuad_exact_borges_odd_snd",
+  "afirmacao": "A14",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): a única obra candidata (Golub e Welsch 1969; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dá enunciado identificável pelo nome 'Odd-node Borges for `μ 1` (`2m + 1` nodes, multi-index `(m + 1, m)`)' (passos i, ii e iii; identificação cega NENHUM, também com o nome como a regra 0 do gerador o deixou, sem os números). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a14-golub-welsch (2026-12-13)",
+  "entrou": "PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel::gaussianGraphical_precisionZero_iff_condIndep",
+  "afirmacao_nova": "A16",
+  "posicao_nova": 16
+ },
+ {
+  "saiu": "PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition",
+  "afirmacao": "A15",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): a única obra candidata (A. Cohn 1922; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dá enunciado identificável pelo nome \"Szegő's Composition (Binomial-Sum Form)\" (passos i, ii e iii; identificação cega NENHUM; o Satz IV, p. 141, é só o caso do círculo unitário e é atribuído a Grace). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a15-cohn (2026-12-13)",
+  "entrou": "PaperLib.ModelTheory.Saturation.GoodUltraproduct::exists_actualization_of_consistent_locallyFinite",
+  "afirmacao_nova": "A17",
+  "posicao_nova": 17
  }
 ]

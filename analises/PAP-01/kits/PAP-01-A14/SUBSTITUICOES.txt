@@ -1,1 +1,0 @@
-PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso	sem_fonte_citavel

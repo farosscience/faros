@@ -1,0 +1,46 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for exists_actualization_of_consistent_locallyFinite (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/ModelTheory/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "formalizes",
+  "note": "Truncation to locally finite sub-possibilities via countable incompleteness, multiplicative refinement via goodness, and existence of actualizations.",
+  "declarations": [
+   "Filter.exists_locallyFinite_possibility_of_isSeqCountablyIncomplete",
+   "Filter.exists_consistent_possibility_of_isGood",
+   "Filter.exists_actualization_of_consistent_locallyFinite",
+   "Filter.exists_strictActualization_of_consistent_locallyFinite",
+   "Filter.exists_actualization_of_isSeqCountablyIncomplete_isGood"
+  ],
+  "works": [
+   {
+    "id": "10.2307/1970549",
+    "role": "proves",
+    "work": "Keisler, H. Jerome; Good Ideals in Fields of Sets; Annals of Mathematics; 1964; article-journal; doi:10.2307/1970549; https://doi.org/10.2307/1970549"
+   },
+   {
+    "id": "modeltheory1966",
+    "role": "proves",
+    "work": "Chang, Chen Chung; Keisler, H. Jerome; Model Theory; 1966; book; https://openalex.org/W2799061192"
+   },
+   {
+    "id": "10.1017/cbo9780511551574",
+    "role": "proves",
+    "work": "Hodges, Wilfrid; Model Theory; Cambridge University Press eBooks; 1993; book; doi:10.1017/cbo9780511551574; https://doi.org/10.1017/cbo9780511551574"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Actualization Theorem**: Every consistent, locally finite possibility function `p` for an
+ultrafilter `U : Ultrafilter I` admits an actualization `Φ : I → Finset X`. -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Saturation/GoodUltraproduct.lean#L330
+
+4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.
