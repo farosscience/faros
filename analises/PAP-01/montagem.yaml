@@ -28,7 +28,7 @@ itens:
       Using B(n) ⊆ A(n + 1) and the fact that B(n) is increasing for large n we also see that B has an asymptotic value B*.'
     referencia: 'M. Brodmann, Asymptotic stability of Ass(M/I^nM), Proceedings of the American Mathematical Society 74 (1979), no. 1, 16–18: Abstract (p. 16), notations before (3) (p. 16) and the unnumbered statement after (7) (p. 17)'
     nota_notacao: Superscripts are written with ^ and subscripts with _; N is the set of natural numbers as in the source. The source's own proof sentences between the quoted parts are omitted ([...]).
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
     - PaperLib/RingTheory/Filtration/Basic.lean:107-115
     - PaperLib/RingTheory/Filtration/Basic.lean:176-183
@@ -72,9 +72,8 @@ itens:
 
 
       [...]'
-    referencia: 'M. Meyniel, Une condition suffisante d''existence d''un circuit hamiltonien dans un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from ''Définitions et notations'', pp. 137–138'
-    nota_notacao: Subscripts are written with _. 'couplet' and 'l'un des arc' are as printed.
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    referencia: 'M. Meyniel, Une Condition Suffisante d''Existence d''un Circuit Hamiltonien dans un Graphe Oriente (title as printed), Journal of Combinatorial Theory (B) 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from ''Définitions et notations'', pp. 137–138'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
     - PaperLib/Combinatorics/Digraph/Basic.lean:62-66
     - PaperLib/Combinatorics/Digraph/Basic.lean:212-213
@@ -95,16 +94,16 @@ itens:
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a4'
-    enunciado_classico: 'A matrix A = ||a_ij|| is called k-times positive, in symbols A ∈ P_k, provided that for every integer ν, with 1 ≦ ν ≦ k, all its minors of order ν are non-negative. [...] If A is k-times positive for every k not exceeding the least dimension of A, then A is called totally positive or in symbols: A ∈ TP. Finally we say that A is strictly totally positive, or A ∈ STP, provided all its minors, of all orders, are positive.
+    enunciado_classico: '1. A matrix A = ||a_ij|| is called k-times positive, in symbols A ∈ P_k, provided that for every integer ν, with 1 ≦ ν ≦ k, all its minors of order ν are non-negative. [...] If A is k-times positive for every k not exceeding the least dimension of A, then A is called totally positive or in symbols: A ∈ TP. Finally we say that A is strictly totally positive, or A ∈ STP, provided all its minors, of all orders, are positive.
 
       [...]
 
-      Theorem 1. Given a totally positive matrix A = ||a_ij|| and a number ε > 0, a strictly totally positive matrix B = ||b_ij|| can be found such that
+      2. Theorem 1. Given a totally positive matrix A = ||a_ij|| and a number ε > 0, a strictly totally positive matrix B = ||b_ij|| can be found such that
 
       (1) 0 ≦ b_ij − a_ij < ε, for all i and j.'
     referencia: 'A. M. Whitney, A reduction theorem for totally positive matrices, Journal d''Analyse Mathématique 2 (1952), 88–92: Theorem 1, pp. 88–89; definitions in §1, p. 88'
-    nota_notacao: Subscripts are written with _.
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    nota_notacao: Subscripts are written with _. '1.' and '2.' are the section numbers printed in the source. The footnote markers are omitted (after the title and after 'A ∈ TP.').
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
     - PaperLib/Analysis/TotalPositivity/Basic.lean:47-61
     - PaperLib/Analysis/TotalPositivity/Basic.lean:77-82
@@ -124,7 +123,7 @@ itens:
       [N, §7:] Definitions. Given two graphs G and G'', if we can rename the vertices and arcs of one, giving distinct vertices and distinct arcs different names, so that it becomes identical with the other, we say the two graphs are congruent. (We used formerly the word "homeomorphic.")'
     referencia: 'Hassler Whitney, Congruent graphs and the connectivity of graphs, American Journal of Mathematics 54 (1932), 150–168: Theorem 1, p. 150, with the convention of §1 on the same page; definition of ''congruent'' from N = Hassler Whitney, Non-separable and planar graphs, Transactions of the American Mathematical Society 34 (1932), 339–362, §7, p. 350'
     nota_notacao: '''N'' is the author''s paper ''Non-separable and planar graphs'' (introduction of the source, p. 150, which says its definitions and results are used constantly). The footnote marker ‡ is kept as printed and the other footnote markers are omitted; footnote ‡ of p. 150 (''P, 3. We formerly used the term homeomorphic.'') is omitted, its content being repeated in N, §7. The definitions of ''graph'' and ''connected'' are in N, §1, and are not quoted here.'
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
     - PaperLib/Combinatorics/SimpleGraph/LineGraphIsomorphism.lean:59-59
   PaperLib.RingTheory.DifferenceRing.RittRaudenbush::exists_finset_perfectClosure_eq:
@@ -163,8 +162,7 @@ itens:
 
       The totality of forms with coefficients in 𝒥 is a difference ring, which we shall call the ring of forms in the unknowns y_1, ···, y_n. [...]
     referencia: 'J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and algebraic difference equations, Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem of §10 (unnumbered), p. 449; definitions in §§1–5, 7 and 9, pp. 445–449'
-    nota_notacao: Subscripts are written with _ and superscripts with ^ (in §4 the source prints the exponents i, j, k above the factors). 𝒥 and ℜ stand for the source's script J and script R. Footnote markers of the source are omitted. Labels in brackets ([§n, p. m:]) say where each quoted passage is; [...] marks every cut, inside or at the end of a passage.
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
     - PaperLib/RingTheory/DifferenceRing/Ideal.lean:88-97
     - PaperLib/RingTheory/DifferenceRing/Ideal.lean:684-694
@@ -185,7 +183,7 @@ itens:
     - obra: 10.1017/s030500410002171x
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (Theorems 1–12 de dimensão de Hausdorff; §§23–24 tratam da média geométrica de q_n só para quocientes 1 e 2, parte sob hipótese não provada; Lévy e Khintchine só citados). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a7-good'
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.Analysis.CStarAlgebra.KleineckeShirokov::isQuasinilpotent_lie_of_lie_lie_eq_zero:
     obras_puladas:
     - obra: 10.1007/bf01362370
@@ -208,7 +206,7 @@ itens:
       lim_{n→∞} ||Q^n||^{1/n} = 0.'
     referencia: 'David C. Kleinecke, On operator commutators, Proceedings of the American Mathematical Society 8 (1957), 535–536: statement (1), p. 535'
     nota_notacao: Superscripts are written with ^ and the limit subscript with _{n→∞}.
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
     - PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:50-51
     - PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:67-75
@@ -223,7 +221,7 @@ itens:
     - obra: 10.1007/bf01475864
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF escaneado, 40 pp., 313–352). Passo i: a nota não localiza enunciado. Passo ii: nenhum enunciado traz o nome (obra anterior a Pillai; sem camada de texto, lida como imagem). Passo iii: identificação cega (só nome e obra): NENHUM (nada sobre números normais ou dígitos; o Satz 21, pp. 348–349, é equidistribuição métrica de λ_n x). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada2.md#a9-weyl'
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     obra: 10.1007/bf03173913
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado da obra traz o nome literalmente (o autor não usa o próprio nome; leitura das seis páginas).
@@ -238,15 +236,15 @@ itens:
       [...]
 
       THEOREM II: The two definitions are equivalent.
-    referencia: 'S. S. Pillai, On normal numbers, Proceedings of the Indian Academy of Sciences, Section A (1940), 179–184: Theorem II, p. 184, with the definitions of §1, p. 179'
+    referencia: 'S. S. Pillai, On normal numbers, Proceedings of the Indian Academy of Sciences, Section A 12 (1940), no. 2, 179–184: Theorem II, p. 184, with the definitions of §1, p. 179'
     nota_notacao: Superscripts are written with ^. The source prints a stray mark in 'Definition A'. The quoted passages are from p. 179 (Introduction) and p. 184; the proof between them is omitted ([...]).
     trechos_extra:
     - PaperLib/NumberTheory/NormalNumber/Basic.lean:51-51
     - PaperLib/NumberTheory/NormalNumber/Basic.lean:59-60
     - PaperLib/NumberTheory/NormalNumber/Basic.lean:205-209
     - PaperLib/NumberTheory/NormalNumber/Basic.lean:255-256
-    - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:86-86
-    - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:88-88
+    - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:85-85
+    - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:87-87
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:147-148
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:228-229
     auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
@@ -255,9 +253,9 @@ itens:
     - obra: 10.1112/plms/s3-7.1.29
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF). Passos i e ii não dão enunciado. Passo iii: a identificação cega da montagem apontou o Lemma 1.5 (p. 33), com ressalva; a identificação cega refeita pela auditoria do kit (12/12/2026) deu NENHUM (o Lemma 1.5 é para 𝒫 geral; a obra não enuncia a versão índice finito + quociente solúvel). As identificações divergem: pela regra, a obra não serve. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a10'
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
   PaperLib.Computability.TuringDegree.DeltaTwo::turingReducible_iterate_jump_iff_exists_iterConverges:
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; trecho arquivado em analises/PAP-01/axiomas/execucao-48995253914.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48996710894 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     obras_puladas:
     - obra: 10.2307/1970028
       motivo: sem_enunciado
@@ -271,26 +269,66 @@ itens:
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado da obra traz o nome literalmente (o único Theorem não tem nome; artigo inteiro visto, pp. 738–742).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o Theorem (sem número) da p. 739, com as hipóteses e notações do §1, p. 738; o caso particular para ν(m) da p. 738 é apresentado como consequência dele (regra: vale o principal). A p. 742 (vista depois, na rodada 3: fim da prova e §6) confirma: ''The theorem mentioned in the introduction is obviously a particular case of our main theorem.'' Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada2.md#a13 e identificacao-cega-2026-12-12-rodada3.md#a13-p742'
     enunciado_classico: "1. In what follows p will denote a prime and ω will denote a real number.\n\nLet f(m) be an additive number-theoretic function, so that f(mn) = f(m) + f(n) if (m, n) = 1. Suppose that f(p^α) = f(p) and |f(p)| ≦ 1. Obviously\n\n  f(m) = Σ_{p|m} f(p).\n\nFurthermore put Σ_{p<n} p^{-1} f(p) = A_n and (Σ_{p<n} p^{-1} f²(p))^{1/2} = B_n. Then our main theorem may be stated as follows:\n\nTHEOREM. If B_n → ∞ as n → ∞, and K_n denotes the number of integers m from 1 up to n for which\n\n  f(m) < A_n + ω√2 B_n\n\nthen\n\n  lim_{n→∞} K_n/n = π^{-1/2} ∫_{-∞}^{ω} exp(−u²) du = D(ω)."
-    referencia: 'P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738'
-    nota_notacao: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}. The source's footnote markers are omitted.
+    referencia: 'P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics 62 (1940), 738–742: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738'
+    nota_notacao: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}, and the exponent ^{1/2} in the definition of B_n is printed as ½. The source's footnote markers are omitted.
     trechos_extra:
     - PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean:43-46
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49032596317.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; excerpt archived at analises/PAP-01/axiomas/execucao-49032596317.md'
     auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
   PaperLib.RingTheory.Noncommutative.VRing::ideal_jacobson_eq_self:
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49032596317.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; excerpt archived at analises/PAP-01/axiomas/execucao-49032596317.md'
   PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature::simultaneousQuad_exact_borges_odd_snd:
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49046888385 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49046888385.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49046888385 ; excerpt archived at analises/PAP-01/axiomas/execucao-49046888385.md'
     obras_puladas:
     - obra: 10.1090/s0025-5718-69-99647-1
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF, 10 pp., 221–230, com camada de texto). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (a obra trata só da quadratura de Gauss com um peso; o Theorem sem número da p. 222 é o clássico, com prova atribuída a Davis–Rabinowitz, e o Theorem da p. 227 é de Mysovskih; nada de polinômios ortogonais múltiplos, multi-índice ou regra de Borges com 2m+1 nós). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a14-golub-welsch'
   PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition:
-    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49046888385 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49046888385.md'
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49046888385 ; excerpt archived at analises/PAP-01/axiomas/execucao-49046888385.md'
     obras_puladas:
     - obra: 10.1007/bf01215894
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF, 39 pp.). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome (Szegő só é citado como autor de outra prova). Passo iii: identificação cega (só nome e obra): NENHUM (o mais próximo, o Satz IV, p. 141, é a forma em soma binomial só para o círculo unitário, sem a conclusão de que cada raiz é −γβ com γ na região circular e β raiz de B, e o autor o atribui a Grace; Satz V, V'', VI e VII não servem). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a15-cohn'
+  PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel::gaussianGraphical_precisionZero_iff_condIndep:
+    obras_puladas:
+    - obra: 10.2307/2528966
+      motivo: sem_enunciado
+      registro: 'Obra obtida (prints do JSTOR das pp. 157–175, artigo inteiro). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome (as palavras precision, graph(ical), Markov, conditional independence e equivalence não aparecem; a inversa é chamada concentration). Passo iii: identificação cega (só nome e obra): NENHUM (a Rule, p. 160, é regra de estimação; as propriedades (a)–(c), pp. 160–161, são existência e unicidade, máxima entropia e máxima verossimilhança; os Lemmas A–C, p. 169, são de famílias exponenciais; não há grafos nem independência condicional enunciada). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a16-dempster'
+    - obra: 10.1016/0095-8956(74)90094-x
+      motivo: sem_enunciado
+      registro: 'Obra obtida (PDF, 10 pp., 47–56). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (Lemma 1, Theorems 2 e 3 e o enunciado sem número da p. 55 são só de teoria dos grafos: subtree graphs = chordal graphs; nada de gaussianas, precisão ou Markov). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a16-gavril'
+  PaperLib.ModelTheory.Saturation.GoodUltraproduct::exists_actualization_of_consistent_locallyFinite:
+    obras_puladas:
+    - obra: 10.2307/1970549
+      motivo: sem_enunciado
+      registro: 'Obra obtida (prints do JSTOR das pp. 338–359, artigo inteiro). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome (a palavra actualization não aparece na obra). Passo iii: identificação cega (só nome e obra): NENHUM (os resultados são sobre ideais bons em S(α) e as funções A(I) e G(I): Theorems 4.4, 4.6, 5.1, 5.3, 6.1 e lemas; nada reconhecível pelo nome). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a17-keisler'
+  PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne::borelTheorem_aeReal_absolutelyNormalAllBases:
+    obra: 10.1007/bf03019651
+    passo: iii
+    por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) a obra não tem enunciados numerados, e nenhum traz o nome literalmente (os resultados estão em prosa ou itálico dentro dos parágrafos numerados).
+    identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 13/12/2026: identificou o enunciado do §13, p. 261 (probabilidade igual a 1 de um número ser absolutamente normal), com as definições dos §§11–12, pp. 260–261, e afastou os §§10–12 (casos parciais) e o §14 (construção na base 10). Registrou a ambiguidade do nome (se quisesse dizer um número exibido por Borel, seria NENHUM). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a18-borel'
+    enunciado_classico: |-
+      [§11, p. 260:] Un nombre simplement normal est donc caractérisé par le fait que, c_0, c_1, c_2, ..., c_8, c_9 désignant les nombres respectifs de fois que figurent les chiffres 0, 1, 2, ..., 8, 9 parmi les n premières décimales, chacun des rapports:
+
+      c_0/n, c_1/n, ..., c_8/n, c_9/n
+
+      a pour limite 1/10 lorsque n augmente indéfiniment.
+
+      [§12, pp. 260–261:] Nous dirons qu'un nombre est entièrement normal par rapport à la base 10 (ou, pour abréger, normal par rapport à cette base), lorsque ce nombre et ses produits par les diverses puissances de 10 sont simplement normaux par rapport à toutes les bases égales à une puissance de 10:
+
+      10, 100, 1000, ..., 10^n, ....
+
+      [§13, p. 261:] Lorsqu'un nombre donné est normal par rapport à toutes les bases possibles, nous dirons qu'il est absolument normal. La probabilité pour qu'un nombre soit absolument normal est encore égale à l'unité.
+    referencia: 'Émile Borel, Les probabilités dénombrables et leurs applications arithmétiques, Rendiconti del Circolo Matematico di Palermo 27 (1909), 247–271: statement of §13 (unnumbered), p. 261, with the definitions of §11 (p. 260) and §12 (pp. 260–261); the sense of ''probabilité'' (length of a segment of 0–1) is set in §8, p. 258, not quoted'
+    nota_notacao: Subscripts are written with _ and superscripts with ^; 1/10 and c_i/n are printed as stacked fractions. The source's italics are not kept. Labels in brackets ([§n, p. m:]) say where each quoted passage is.
+    trechos_extra:
+    - PaperLib/NumberTheory/NormalNumber/Basic.lean:51-51
+    - PaperLib/NumberTheory/NormalNumber/Basic.lean:59-60
+    - PaperLib/NumberTheory/NormalNumber/Basic.lean:205-209
+    - PaperLib/NumberTheory/NormalNumber/Basic.lean:255-256
+    - PaperLib/NumberTheory/NormalNumber/Basic.lean:291-292
+    - PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean:133-134
+    - PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean:1319-1319
 descartes:
 - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
   motivo: sem_enunciado
@@ -319,4 +357,8 @@ descartes:
 - id: PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition
   motivo: sem_enunciado
   justificativa: 'Falha (c): a única obra candidata (A. Cohn 1922; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dá enunciado identificável pelo nome "Szegő''s Composition (Binomial-Sum Form)" (passos i, ii e iii; identificação cega NENHUM; o Satz IV, p. 141, é só o caso do círculo unitário e é atribuído a Grace). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a15-cohn'
+  data: '2026-12-13'
+- id: PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel::gaussianGraphical_precisionZero_iff_condIndep
+  motivo: sem_enunciado
+  justificativa: 'Falha (c): as duas obras candidatas (Dempster 1972 e Gavril 1974; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome "Dempster''s Gaussian precision-zero and graphical Markov equivalence" (passos i, ii e iii; identificação cega NENHUM nas duas, com as obras inteiras). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a16-gavril'
   data: '2026-12-13'

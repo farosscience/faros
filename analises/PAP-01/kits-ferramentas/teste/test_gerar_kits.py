@@ -493,6 +493,16 @@ def main() -> int:
         r = subprocess.run([sys.executable, "-I", str(FERR / "gerar_kits.py"), "--catalogo", str(tmp)],
                            capture_output=True, text=True, env={k: v for k, v in os.environ.items() if not k.startswith("GITHUB_")})
         ok(r.returncode != 0 and "RECUSADO" in r.stderr, "modo real fora do Actions/main → recusado")
+    # regra 0 (13/12/2026): números dentro de crases ficam; sobra de ano tirado não deixa ", )"
+    ok(gk.nome_teorema("Whitney's density theorem (sequential rectangular form, 1952)") == "Whitney's density (sequential rectangular form)",
+       "regra 0: ano tirado de dentro do parêntese não deixa ', )'")
+    ok(gk.nome_teorema("Odd-node Borges theorem for `μ 1` (`2m + 1` nodes, multi-index `(m + 1, m)`)")
+       == "Odd-node Borges for `μ 1` (`2m + 1` nodes, multi-index `(m + 1, m)`)", "regra 0: números entre crases ficam")
+    ok(gk.nome_teorema("Émile Borel's normal number theorem (1909)") == "Émile Borel's normal number", "regra 0: ano entre parênteses sai")
+    for titulo, nome in [("Meyniel's Theorem", "Meyniel's"), ("Brodmann's theorem for associated graded pieces", "Brodmann's for associated graded pieces"),
+                         ("Classical Erdős–Kac central limit theorem", "Classical Erdős–Kac central limit"), ("Actualization Theorem", "Actualization")]:
+        ok(gk.nome_teorema(titulo) == nome, f"regra 0: {titulo!r} continua {nome!r}")
+
     print(f"\n{len(falhas)} falha(s).")
     return 1 if falhas else 0
 

@@ -180,9 +180,17 @@ def candidatas(exatos: list[dict], todos: list[dict], obras: dict) -> list[dict]
 
 def nome_teorema(titulo: str) -> str:
     """Passo 0: o título do docstring sem a palavra "theorem" e sem numeração (marcas de negrito tiradas)."""
-    t = titulo.replace("*", "").replace("_", " ")
-    t = re.sub(r"\btheorem\b", " ", t, flags=re.I)
-    t = re.sub(r"\(\s*[0-9][0-9.]*[a-z]?\s*\)|(?<![\w])[0-9]+(?:\.[0-9]+)*[a-z]?(?![\w])", " ", t)
+    # 13/12/2026: números dentro de código (entre crases) são parte do enunciado, não numeração, e ficam; vírgula
+    # ou parêntese que sobram de um número tirado (", 1952)" → ")") são limpos.
+    partes = titulo.replace("*", "").split("`")
+    for k in range(0, len(partes), 2):
+        t = partes[k].replace("_", " ")
+        t = re.sub(r"\btheorem\b", " ", t, flags=re.I)
+        t = re.sub(r"\(\s*[0-9][0-9.]*[a-z]?\s*\)|(?<![\w])[0-9]+(?:\.[0-9]+)*[a-z]?(?![\w])", " ", t)
+        partes[k] = t
+    t = "`".join(partes)
+    t = re.sub(r"\s*,\s*\)", ")", t)
+    t = re.sub(r"\(\s*\)", " ", t)
     return re.sub(r"\s+", " ", t).strip(" .:,;-") or titulo.strip()
 
 
