@@ -1,0 +1,59 @@
+Step 1 is over: your verdict above is the vote and does not change. Now you can see what PaperLib itself says about this declaration, and the proof. Use it only to add remarks.
+
+1. PaperLib's annotation for borelTheorem_aeReal_absolutelyNormalAllBases (relation, note and works cited), from the catalogue JosiahPark/paper-lib-entire-catalog, commit 34060a3, file fields/NumberTheory/data/results.jsonl.gz:
+[
+ {
+  "relation": "exactMatch",
+  "kind": "theorem",
+  "note": "Proves the Piatetski-Shapiro criterion, Wall's and Weyl's characterizations of normality, equivalence across multiplicatively dependent bases, rational affine invariance, Borel's theorem, and Champernowne normality.",
+  "declarations": [
+   "PaperLib.Real.piatetskiShapiro_isNormalInBase",
+   "PaperLib.NumberTheory.KneserKubiliusChamper.wallTheorem_baseBNormal_iff_bPowX_equidist",
+   "PaperLib.Real.isNormalInBase_iff_tendsto_stdExp_int",
+   "PaperLib.Real.isNormalInBase_iff_of_pow_eq_pow",
+   "PaperLib.Real.isNormalInBase_ratCast_mul_add_iff",
+   "PaperLib.Real.isAbsolutelyNormal_ratCast_mul_add_iff",
+   "PaperLib.NumberTheory.KneserKubiliusChamper.borelTheorem_aeReal_absolutelyNormalAllBases",
+   "PaperLib.NumberTheory.KneserKubiliusChamper.champernowneConstant_isNormalInBase_b"
+  ],
+  "works": [
+   {
+    "id": "10.1007/bf01475864",
+    "role": "proves",
+    "work": "Weyl, Hermann; Über die Gleichverteilung von Zahlen mod. Eins; Mathematische Annalen; 1916; article-journal; doi:10.1007/bf01475864; https://doi.org/10.1007/bf01475864"
+   },
+   {
+    "id": "10.1007/bf03019651",
+    "role": "proves",
+    "work": "Borel, Émile; Les probabilités dénombrables et leurs applications arithmétiques; Rendiconti del Circolo Matematico di Palermo; 1909; article-journal; doi:10.1007/bf03019651; https://doi.org/10.1007/bf03019651"
+   },
+   {
+    "id": "10.1112/jlms/s1-8.4.254",
+    "role": "proves",
+    "work": "Champernowne, David G.; The Construction of Decimals Normal in the Scale of Ten; Journal of the London Mathematical Society; 1933; article-journal; doi:10.1112/jlms/s1-8.4.254; https://doi.org/10.1112/jlms/s1-8.4.254"
+   },
+   {
+    "id": "10.2140/pjm.1960.10.661",
+    "role": "proves",
+    "work": "Schmidt, Wolfgang; On normal numbers; Pacific Journal of Mathematics; 1960; article-journal; doi:10.2140/pjm.1960.10.661; https://doi.org/10.2140/pjm.1960.10.661"
+   },
+   {
+    "id": "10.1007/bf03170534",
+    "role": "proves",
+    "work": "Pillai, S. S.; On normal numbers; Proceedings of the Indian Academy of Sciences - Section A; 1939; article-journal; doi:10.1007/bf03170534; https://doi.org/10.1007/bf03170534"
+   }
+  ]
+ }
+]
+
+2. The docstring of the declaration in the Lean file:
+/-- **Émile Borel's normal number theorem (1909)**: Lebesgue almost every real number is
+absolutely normal (normal in every integer base `b > 1`). -/
+
+3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean#L1323
+
+4. Result of #print axioms for the declaration at commit 91adefe: [propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49062070520 ; excerpt archived at analises/PAP-01/axiomas/execucao-49062070520.md
+
+5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
+
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.

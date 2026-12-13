@@ -1,0 +1,43 @@
+-- Statement of borelTheorem_aeReal_absolutelyNormalAllBases (module PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne) from google-deepmind/formal-papers, commit 91adefe6461210c45db016e24d90cbff62062886,
+-- file PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean, line 1323: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean#L1323
+-- Copyright 2026 Google LLC and contributors. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+-- Comments and docstrings removed and the proof left out by the Faros kit generator; these header lines are Faros's.
+-- Original header of PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean, unchanged:
+/-
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The PaperLib contributors
+-/
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:51-51
+namespace Real
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:59-60
+noncomputable def digitCount (r : ℕ) (α : ℝ) (b N : ℕ) : ℕ :=
+  ((Finset.range N).filter fun i ↦ ⌊Int.fract α * (r : ℝ) ^ (i + 1)⌋₊ % r = b).card
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:205-209
+def IsSimplyNormal (r : ℕ) (α : ℝ) : Prop :=
+  1 < r ∧
+    ∀ b : ℕ, b < r →
+      Filter.Tendsto (fun N : ℕ ↦ (digitCount r α b N : ℝ) / (N : ℝ)) Filter.atTop
+        (nhds (1 / (r : ℝ)))
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:255-256
+def IsNormalInBase (r : ℕ) (α : ℝ) : Prop :=
+  1 < r ∧ ∀ n : ℕ, 0 < n → ∀ m : ℕ, IsSimplyNormal (r ^ n) ((r : ℝ) ^ m * α)
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/Basic.lean:291-292
+def IsAbsolutelyNormal (α : ℝ) : Prop :=
+  ∀ r : ℕ, 1 < r → IsNormalInBase r α
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean:133-134
+open Filter MeasureTheory Real
+open scoped Topology
+
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean:1319-1319
+namespace PaperLib.NumberTheory.KneserKubiliusChamper
+
+theorem borelTheorem_aeReal_absolutelyNormalAllBases :
+    ∀ᵐ x : ℝ ∂MeasureTheory.volume, Real.IsAbsolutelyNormal x := by
+  -- (proof left out of this kit: it is in step 2)

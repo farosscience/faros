@@ -1,0 +1,16 @@
+Classical statement of "Émile Borel's normal number", quoted from: Émile Borel, Les probabilités dénombrables et leurs applications arithmétiques, Rendiconti del Circolo Matematico di Palermo 27 (1909), 247–271: statement of §13 (unnumbered), p. 261, with the definitions of §11 (p. 260) and §12 (pp. 260–261); the sense of 'probabilité' (length of a segment of 0–1) is set in §8, p. 258, not quoted
+(Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
+
+[§11, p. 260:] Un nombre simplement normal est donc caractérisé par le fait que, c_0, c_1, c_2, ..., c_8, c_9 désignant les nombres respectifs de fois que figurent les chiffres 0, 1, 2, ..., 8, 9 parmi les n premières décimales, chacun des rapports:
+
+c_0/n, c_1/n, ..., c_8/n, c_9/n
+
+a pour limite 1/10 lorsque n augmente indéfiniment.
+
+[§12, pp. 260–261:] Nous dirons qu'un nombre est entièrement normal par rapport à la base 10 (ou, pour abréger, normal par rapport à cette base), lorsque ce nombre et ses produits par les diverses puissances de 10 sont simplement normaux par rapport à toutes les bases égales à une puissance de 10:
+
+10, 100, 1000, ..., 10^n, ....
+
+[§13, p. 261:] Lorsqu'un nombre donné est normal par rapport à toutes les bases possibles, nous dirons qu'il est absolument normal. La probabilité pour qu'un nombre soit absolument normal est encore égale à l'unité.
+
+[Notation note added by the kit, not part of the quotation and without interpretation: Subscripts are written with _ and superscripts with ^; 1/10 and c_i/n are printed as stacked fractions. The source's italics are not kept. Labels in brackets ([§n, p. m:]) say where each quoted passage is.]

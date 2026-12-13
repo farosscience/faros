@@ -84,9 +84,9 @@ afirmacoes:
     prazo: '2027-06-30'
 - id: A3
   texto: 'O enunciado de `hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition` em `PaperLib.Combinatorics.Digraph.MeynielExt`
-    no commit 91adefe diz o que o Meyniel''s (M. Meyniel, Une condition suffisante d''existence d''un circuit hamiltonien
-    dans un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered),
-    p. 138; definitions from ''Définitions et notations'', pp. 137–138) diz.'
+    no commit 91adefe diz o que o Meyniel''s (M. Meyniel, Une Condition Suffisante d''Existence d''un Circuit Hamiltonien
+    dans un Graphe Oriente (title as printed), Journal of Combinatorial Theory (B) 14 (1973), 137–147: Théorème
+    (unnumbered), p. 138; definitions from ''Définitions et notations'', pp. 137–138) diz.'
   evidencia: Item PaperLib.Combinatorics.Digraph.MeynielExt::hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition,
     posição 3 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A3/. Decidida
     só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
@@ -96,15 +96,15 @@ afirmacoes:
   fidelidade:
     formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/Digraph/MeynielExt.lean
     original: https://doi.org/10.1016/0095-8956(73)90057-9
-    trecho: 'linha 1322 do .lean; M. Meyniel, Une condition suffisante d''existence d''un circuit hamiltonien dans
-      un graphe orienté, Journal of Combinatorial Theory, Series B 14 (1973), 137–147: Théorème (unnumbered), p.
-      138; definitions from ''Définitions et notations'', pp. 137–138; edição: a do ano no catálogo'
+    trecho: 'linha 1322 do .lean; M. Meyniel, Une Condition Suffisante d''Existence d''un Circuit Hamiltonien dans
+      un Graphe Oriente (title as printed), Journal of Combinatorial Theory (B) 14 (1973), 137–147: Théorème (unnumbered),
+      p. 138; definitions from ''Définitions et notations'', pp. 137–138; edição: a do ano no catálogo'
     prazo: '2027-06-30'
 - id: A4
   texto: 'O enunciado de `IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto` em `PaperLib.Analysis.TotalPositivity.Density`
-    no commit 91adefe diz o que o Whitney''s density (sequential rectangular form, ) (A. M. Whitney, A reduction
-    theorem for totally positive matrices, Journal d''Analyse Mathématique 2 (1952), 88–92: Theorem 1, pp. 88–89;
-    definitions in §1, p. 88) diz.'
+    no commit 91adefe diz o que o Whitney''s density (sequential rectangular form) (A. M. Whitney, A reduction theorem
+    for totally positive matrices, Journal d''Analyse Mathématique 2 (1952), 88–92: Theorem 1, pp. 88–89; definitions
+    in §1, p. 88) diz.'
   evidencia: Item PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto,
     posição 4 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A4/. Decidida
     só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
@@ -154,7 +154,7 @@ afirmacoes:
 - id: A9
   texto: 'O enunciado de `pillai_isBorelNormalBase_iff` em `PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne`
     no commit 91adefe diz o que o Pillai''s (S. S. Pillai, On normal numbers, Proceedings of the Indian Academy
-    of Sciences, Section A (1940), 179–184: Theorem II, p. 184, with the definitions of §1, p. 179) diz.'
+    of Sciences, Section A 12 (1940), no. 2, 179–184: Theorem II, p. 184, with the definitions of §1, p. 179) diz.'
   evidencia: Item PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne::pillai_isBorelNormalBase_iff,
     posição 9 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A9/. Decidida
     só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
@@ -165,12 +165,13 @@ afirmacoes:
     formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean
     original: https://doi.org/10.1007/bf03173913
     trecho: 'linha 927 do .lean; S. S. Pillai, On normal numbers, Proceedings of the Indian Academy of Sciences,
-      Section A (1940), 179–184: Theorem II, p. 184, with the definitions of §1, p. 179; edição: a do ano no catálogo'
+      Section A 12 (1940), no. 2, 179–184: Theorem II, p. 184, with the definitions of §1, p. 179; edição: a do
+      ano no catálogo'
     prazo: '2027-06-30'
 - id: A13
   texto: 'O enunciado de `tendsto_erdosKac_cardDistinctFactors` em `PaperLib.NumberTheory.ArithmeticFunction.ErdosKac`
     no commit 91adefe diz o que o Classical Erdős–Kac central limit (P. Erdős and M. Kac, The Gaussian law of errors
-    in the theory of additive number theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem
+    in the theory of additive number theoretic functions, American Journal of Mathematics 62 (1940), 738–742: Theorem
     (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738) diz.'
   evidencia: Item PaperLib.NumberTheory.ArithmeticFunction.ErdosKac::tendsto_erdosKac_cardDistinctFactors, posição
     13 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A13/. Decidida só por
@@ -182,8 +183,28 @@ afirmacoes:
     formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean
     original: https://doi.org/10.2307/2371483
     trecho: 'linha 165 do .lean; P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number
-      theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem (unnumbered), p. 739, with the
-      hypotheses and notation of §1, p. 738; edição: a do ano no catálogo'
+      theoretic functions, American Journal of Mathematics 62 (1940), 738–742: Theorem (unnumbered), p. 739, with
+      the hypotheses and notation of §1, p. 738; edição: a do ano no catálogo'
+    prazo: '2027-06-30'
+- id: A18
+  texto: 'O enunciado de `borelTheorem_aeReal_absolutelyNormalAllBases` em `PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne`
+    no commit 91adefe diz o que o Émile Borel''s normal number (Émile Borel, Les probabilités dénombrables et leurs
+    applications arithmétiques, Rendiconti del Circolo Matematico di Palermo 27 (1909), 247–271: statement of §13
+    (unnumbered), p. 261, with the definitions of §11 (p. 260) and §12 (pp. 260–261); the sense of ''probabilité''
+    (length of a segment of 0–1) is set in §8, p. 258, not quoted) diz.'
+  evidencia: Item PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne::borelTheorem_aeReal_absolutelyNormalAllBases,
+    posição 18 do sorteio (analises/PAP-01/sorteio/sorteio.txt). Kit em analises/PAP-01/kits/PAP-01-A18/. Decidida
+    só por leituras cegas leitura_fidelidade com quórum (PROTOCOLO, Leituras de fidelidade).
+  nivel: V0
+  estado: registrada
+  auditorias: []
+  fidelidade:
+    formal: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean
+    original: https://doi.org/10.1007/bf03019651
+    trecho: 'linha 1323 do .lean; Émile Borel, Les probabilités dénombrables et leurs applications arithmétiques,
+      Rendiconti del Circolo Matematico di Palermo 27 (1909), 247–271: statement of §13 (unnumbered), p. 261, with
+      the definitions of §11 (p. 260) and §12 (pp. 260–261); the sense of ''probabilité'' (length of a segment of
+      0–1) is set in §8, p. 258, not quoted; edição: a do ano no catálogo'
     prazo: '2027-06-30'
 tentativas: []
 becos_sem_saida: []

@@ -1,6 +1,6 @@
 # PAP-01-A4: regra da fonte (pré-registro, seção 5), registro do kit
 
-Item: PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto. Título no catálogo: "Whitney's density theorem (sequential rectangular form, 1952)". Nome pela regra 0: "Whitney's density (sequential rectangular form, )".
+Item: PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto. Título no catálogo: "Whitney's density theorem (sequential rectangular form, 1952)". Nome pela regra 0: "Whitney's density (sequential rectangular form)".
 
 Obras candidatas, na ordem (passo 1, depois o recurso do passo 4), calculadas pelo gerador só com o catálogo:
 1. `10.1007/bf02786969` (passo 1): Whitney, A. M.; A reduction theorem for totally positive matrices; Journal d'Analyse Mathématique; 1952; journal-article; doi:10.1007/bf02786969; https://doi.org/10.1007/bf02786969

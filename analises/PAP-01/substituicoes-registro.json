@@ -61,5 +61,14 @@
   "entrou": "PaperLib.ModelTheory.Saturation.GoodUltraproduct::exists_actualization_of_consistent_locallyFinite",
   "afirmacao_nova": "A17",
   "posicao_nova": 17
+ },
+ {
+  "saiu": "PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel::gaussianGraphical_precisionZero_iff_condIndep",
+  "afirmacao": "A16",
+  "motivo": "sem_enunciado",
+  "texto": "(c) nenhuma fonte dá um enunciado identificável pela regra da fonte: Falha (c): as duas obras candidatas (Dempster 1972 e Gavril 1974; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome \"Dempster's Gaussian precision-zero and graphical Markov equivalence\" (passos i, ii e iii; identificação cega NENHUM nas duas, com as obras inteiras). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a16-gavril (2026-12-13)",
+  "entrou": "PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne::borelTheorem_aeReal_absolutelyNormalAllBases",
+  "afirmacao_nova": "A18",
+  "posicao_nova": 18
  }
 ]

@@ -39,7 +39,7 @@ ultrafilter `U : Ultrafilter I` admits an actualization `Φ : I → Finset X`. -
 
 3. The proof: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/ModelTheory/Saturation/GoodUltraproduct.lean#L330
 
-4. Result of #print axioms for the declaration at commit 91adefe: ⟦PENDING⟧
+4. Result of #print axioms for the declaration at commit 91adefe: [propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49062070520 ; excerpt archived at analises/PAP-01/axiomas/execucao-49062070520.md
 
 5. Points raised by an earlier reading of this item (if any): if there are any, they are at the end of this text
 

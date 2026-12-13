@@ -1,4 +1,4 @@
-Classical statement of "Classical Erdős–Kac central limit", quoted from: P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics (1940), 738–742: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738
+Classical statement of "Classical Erdős–Kac central limit", quoted from: P. Erdős and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, American Journal of Mathematics 62 (1940), 738–742: Theorem (unnumbered), p. 739, with the hypotheses and notation of §1, p. 738
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
 1. In what follows p will denote a prime and ω will denote a real number.
@@ -17,4 +17,4 @@ then
 
   lim_{n→∞} K_n/n = π^{-1/2} ∫_{-∞}^{ω} exp(−u²) du = D(ω).
 
-[Notation note added by the kit, not part of the quotation and without interpretation: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}. The source's footnote markers are omitted.]
+[Notation note added by the kit, not part of the quotation and without interpretation: Superscripts are written with ^, subscripts and summation ranges with _ and {}; π^{-1/2} is printed as π^{-½}, and the exponent ^{1/2} in the definition of B_n is printed as ½. The source's footnote markers are omitted.]

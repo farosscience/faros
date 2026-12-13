@@ -27,11 +27,11 @@ def IsSimplyNormal (r : ℕ) (α : ℝ) : Prop :=
 def IsNormalInBase (r : ℕ) (α : ℝ) : Prop :=
   1 < r ∧ ∀ n : ℕ, 0 < n → ∀ m : ℕ, IsSimplyNormal (r ^ n) ((r : ℝ) ^ m * α)
 
--- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:86-86
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:85-85
+namespace PaperLib.NumberTheory.NormalMoreauKakutani
 
-
--- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:88-88
-
+-- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:87-87
+open Filter MeasureTheory
 
 -- Context or definition used by the statement: PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:147-148
 @[expose]

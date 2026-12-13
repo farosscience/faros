@@ -2,5 +2,3 @@ Classical statement of "Ritt–Raudenbush Basis", quoted from: J. F. Ritt and H.
 (Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; fair use in the US. Not under the CC BY 4.0 of the Faros documents.)
 
 The statement is longer than about 150 words; read it in the source: https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4
-
-[Notation note added by the kit, not part of the quotation and without interpretation: Subscripts are written with _ and superscripts with ^ (in §4 the source prints the exponents i, j, k above the factors). 𝒥 and ℜ stand for the source's script J and script R. Footnote markers of the source are omitted. Labels in brackets ([§n, p. m:]) say where each quoted passage is; [...] marks every cut, inside or at the end of a passage.]
