@@ -28,7 +28,7 @@ Sorteio: analises/PAP-01/sorteio/ (semente 5814ac05991d6adf31944cd0151b4190fc1f8
 - Declaração achada pelo gerador: PaperLib/RingTheory/Filtration/BrodmannStability.lean, linha 558 (a auditoria confere que é a declaração certa).
 - Título no catálogo: "Brodmann's theorem for associated graded pieces"; nome pela regra 0: "Brodmann's for associated graded pieces" (a auditoria confere).
 - Arquivo: PaperLib/RingTheory/Filtration/BrodmannStability.lean, linha 558 do catálogo; campo RingTheory.
-- Código de auditoria do kit: ed31aa48dfcb96dbfeb26ac026b0aed23827a7452d75415dfca66749fbddb2ea
+- Código de auditoria do kit: 5c354f5d15135ac3ce524b021bb5740053bbdfd1f567bd570184c99a67ef247d
 - Obras candidatas, na ordem (passo 1, depois o recurso do passo 4):
   1. `10.2307/2042097` (passo 1): Brodmann, M.; Asymptotic stability of Ass(M/I^n M); Proceedings of the American Mathematical Society; 1979; article-journal; doi:10.2307/2042097; https://doi.org/10.2307/2042097
 
