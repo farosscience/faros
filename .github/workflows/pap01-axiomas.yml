@@ -66,7 +66,8 @@ jobs:
             PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature \
             PaperLib.Analysis.Polynomial.GraceSzego \
             PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel \
-            PaperLib.ModelTheory.Saturation.GoodUltraproduct 2>&1 | tail -40
+            PaperLib.ModelTheory.Saturation.GoodUltraproduct \
+            PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne 2>&1 | tail -40
       - name: "#print axioms"
         working-directory: fp
         run: |

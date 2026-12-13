@@ -22,6 +22,8 @@ import PaperLib.Analysis.Polynomial.GraceSzego
 -- 13/12/2026 (rodada 5): os itens das posições 16 e 17, que entraram como A16 e A17
 import PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel
 import PaperLib.ModelTheory.Saturation.GoodUltraproduct
+-- 13/12/2026 (rodada 5): o item da posição 18, que entra como A18 no lugar do A16
+import PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne
 
 open Lean Elab Command in
 elab "#axiomas_item " m:ident s:str : command => do
@@ -56,3 +58,4 @@ elab "#axiomas_item " m:ident s:str : command => do
 #axiomas_item PaperLib.Analysis.Polynomial.GraceSzego "exists_isRoot_eq_neg_mul_of_binomial_szegoComposition"
 #axiomas_item PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel "gaussianGraphical_precisionZero_iff_condIndep"
 #axiomas_item PaperLib.ModelTheory.Saturation.GoodUltraproduct "exists_actualization_of_consistent_locallyFinite"
+#axiomas_item PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne "borelTheorem_aeReal_absolutelyNormalAllBases"
