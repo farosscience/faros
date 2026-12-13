@@ -16,6 +16,9 @@ import PaperLib.Computability.TuringDegree.DeltaTwo
 -- 12/12/2026 (rodada 2): os itens das posições 12 e 13, que entraram como A12 e A13
 import PaperLib.RingTheory.Noncommutative.VRing
 import PaperLib.NumberTheory.ArithmeticFunction.ErdosKac
+-- 12/12/2026 (rodada 3): os itens das posições 14 e 15, que entraram como A14 e A15
+import PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature
+import PaperLib.Analysis.Polynomial.GraceSzego
 
 open Lean Elab Command in
 elab "#axiomas_item " m:ident s:str : command => do
@@ -46,3 +49,5 @@ elab "#axiomas_item " m:ident s:str : command => do
 #axiomas_item PaperLib.Computability.TuringDegree.DeltaTwo "turingReducible_iterate_jump_iff_exists_iterConverges"
 #axiomas_item PaperLib.RingTheory.Noncommutative.VRing "ideal_jacobson_eq_self"
 #axiomas_item PaperLib.NumberTheory.ArithmeticFunction.ErdosKac "tendsto_erdosKac_cardDistinctFactors"
+#axiomas_item PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature "simultaneousQuad_exact_borges_odd_snd"
+#axiomas_item PaperLib.Analysis.Polynomial.GraceSzego "exists_isRoot_eq_neg_mul_of_binomial_szegoComposition"

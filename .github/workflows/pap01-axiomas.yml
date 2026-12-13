@@ -62,7 +62,9 @@ jobs:
             PaperLib.GroupTheory.Solvable.ResiduallySolvable \
             PaperLib.Computability.TuringDegree.DeltaTwo \
             PaperLib.RingTheory.Noncommutative.VRing \
-            PaperLib.NumberTheory.ArithmeticFunction.ErdosKac 2>&1 | tail -40
+            PaperLib.NumberTheory.ArithmeticFunction.ErdosKac \
+            PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature \
+            PaperLib.Analysis.Polynomial.GraceSzego 2>&1 | tail -40
       - name: "#print axioms"
         working-directory: fp
         run: |
