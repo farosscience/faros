@@ -36,7 +36,7 @@ itens:
     - PaperLib/RingTheory/Filtration/BrodmannStability.lean:48-49
     - PaperLib/RingTheory/Filtration/BrodmannStability.lean:80-80
     - PaperLib/RingTheory/Filtration/BrodmannStability.lean:151-151
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.Combinatorics.Digraph.MeynielExt::hasDirectedHamiltonCycle_of_isStronglyConnected_hasMeynielCondition:
     obra: 10.1016/0095-8956(73)90057-9
     passo: iii
@@ -88,7 +88,7 @@ itens:
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:55-63
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:154-158
     fonte_aberta: https://doi.org/10.1016/0095-8956(73)90057-9
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
     obra: 10.1007/bf02786969
     passo: iii
@@ -108,7 +108,7 @@ itens:
     - PaperLib/Analysis/TotalPositivity/Basic.lean:47-61
     - PaperLib/Analysis/TotalPositivity/Basic.lean:77-82
     - PaperLib/Analysis/TotalPositivity/Density.lean:58-61
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.Combinatorics.SimpleGraph.LineGraphIsomorphism::iso_of_lineGraph_iso:
     obra: 10.2307/2371086
     passo: iii
@@ -174,7 +174,7 @@ itens:
     - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:309-309
     - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:1131-1131
     fonte_aberta: https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den:
     obras_puladas:
     - obra: 10.1007/bf01206656
@@ -212,7 +212,7 @@ itens:
     - PaperLib/Analysis/Spectral/GeneralizedDrazin/Basic.lean:67-75
     - PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:76-79
     - PaperLib/Analysis/CStarAlgebra/KleineckeShirokov.lean:404-406
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.NumberTheory.NormalNumber.BorelWallChampernowne.BorelWallChampernowne::pillai_isBorelNormalBase_iff:
     obras_puladas:
     - obra: 10.1007/bf03019651
@@ -247,7 +247,7 @@ itens:
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:87-87
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:147-148
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:228-229
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex:
     obras_puladas:
     - obra: 10.1112/plms/s3-7.1.29
@@ -274,7 +274,7 @@ itens:
     trechos_extra:
     - PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean:43-46
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; excerpt archived at analises/PAP-01/axiomas/execucao-49032596317.md'
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
   PaperLib.RingTheory.Noncommutative.VRing::ideal_jacobson_eq_self:
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; excerpt archived at analises/PAP-01/axiomas/execucao-49032596317.md'
   PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature::simultaneousQuad_exact_borges_odd_snd:
@@ -290,6 +290,7 @@ itens:
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF, 39 pp.). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome (Szegő só é citado como autor de outra prova). Passo iii: identificação cega (só nome e obra): NENHUM (o mais próximo, o Satz IV, p. 141, é a forma em soma binomial só para o círculo unitário, sem a conclusão de que cada raiz é −γβ com γ na região circular e β raiz de B, e o autor o atribui a Grace; Satz V, V'', VI e VII não servem). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a15-cohn'
   PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel::gaussianGraphical_precisionZero_iff_condIndep:
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49062070520 ; excerpt archived at analises/PAP-01/axiomas/execucao-49062070520.md'
     obras_puladas:
     - obra: 10.2307/2528966
       motivo: sem_enunciado
@@ -298,11 +299,13 @@ itens:
       motivo: sem_enunciado
       registro: 'Obra obtida (PDF, 10 pp., 47–56). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (Lemma 1, Theorems 2 e 3 e o enunciado sem número da p. 55 são só de teoria dos grafos: subtree graphs = chordal graphs; nada de gaussianas, precisão ou Markov). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a16-gavril'
   PaperLib.ModelTheory.Saturation.GoodUltraproduct::exists_actualization_of_consistent_locallyFinite:
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49062070520 ; excerpt archived at analises/PAP-01/axiomas/execucao-49062070520.md'
     obras_puladas:
     - obra: 10.2307/1970549
       motivo: sem_enunciado
       registro: 'Obra obtida (prints do JSTOR das pp. 338–359, artigo inteiro). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome (a palavra actualization não aparece na obra). Passo iii: identificação cega (só nome e obra): NENHUM (os resultados são sobre ideais bons em S(α) e as funções A(I) e G(I): Theorems 4.4, 4.6, 5.1, 5.3, 6.1 e lemas; nada reconhecível pelo nome). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a17-keisler'
   PaperLib.NumberTheory.NormalNumber.WallWeylChampernowneCope.WallBorelChampernowne::borelTheorem_aeReal_absolutelyNormalAllBases:
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/49062070520 ; excerpt archived at analises/PAP-01/axiomas/execucao-49062070520.md'
     obra: 10.1007/bf03019651
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) a obra não tem enunciados numerados, e nenhum traz o nome literalmente (os resultados estão em prosa ou itálico dentro dos parágrafos numerados).
