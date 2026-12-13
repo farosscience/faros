@@ -64,7 +64,9 @@ jobs:
             PaperLib.RingTheory.Noncommutative.VRing \
             PaperLib.NumberTheory.ArithmeticFunction.ErdosKac \
             PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature \
-            PaperLib.Analysis.Polynomial.GraceSzego 2>&1 | tail -40
+            PaperLib.Analysis.Polynomial.GraceSzego \
+            PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel \
+            PaperLib.ModelTheory.Saturation.GoodUltraproduct 2>&1 | tail -40
       - name: "#print axioms"
         working-directory: fp
         run: |

@@ -19,6 +19,9 @@ import PaperLib.NumberTheory.ArithmeticFunction.ErdosKac
 -- 12/12/2026 (rodada 3): os itens das posições 14 e 15, que entraram como A14 e A15
 import PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature
 import PaperLib.Analysis.Polynomial.GraceSzego
+-- 13/12/2026 (rodada 5): os itens das posições 16 e 17, que entraram como A16 e A17
+import PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel
+import PaperLib.ModelTheory.Saturation.GoodUltraproduct
 
 open Lean Elab Command in
 elab "#axiomas_item " m:ident s:str : command => do
@@ -51,3 +54,5 @@ elab "#axiomas_item " m:ident s:str : command => do
 #axiomas_item PaperLib.NumberTheory.ArithmeticFunction.ErdosKac "tendsto_erdosKac_cardDistinctFactors"
 #axiomas_item PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature "simultaneousQuad_exact_borges_odd_snd"
 #axiomas_item PaperLib.Analysis.Polynomial.GraceSzego "exists_isRoot_eq_neg_mul_of_binomial_szegoComposition"
+#axiomas_item PaperLib.Statistics.GraphicalModel.ChordalJunctionTreeLaurit.ChordalGraphicalModel "gaussianGraphical_precisionZero_iff_condIndep"
+#axiomas_item PaperLib.ModelTheory.Saturation.GoodUltraproduct "exists_actualization_of_consistent_locallyFinite"
