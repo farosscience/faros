@@ -71,6 +71,8 @@ ANO_LIMITE = 1980
 TIPOS_NAO_TEOREMA = {"definition", "structure", "class", "inductive", "conjecture", "example", "exposition",
                      "authority", "algorithm"}  # seção 4, critério 4 (iguais aos do sortear.py)
 MAX_PALAVRAS = 150     # seção 3
+# Kits longos (13/12/2026, tarde): as páginas da referência são as impressas no periódico, não a posição no arquivo PDF.
+PAGINAS_EN = "page numbers are those printed in the journal, not the page count of the PDF file"
 FALTA_PDF = "SOURCE PDF MISSING"   # kit longo sem o PDF da fonte legível: não é voto (13/12/2026; AUDITAR, item 11)
 MOTIVOS_AUTO = {"declaracao_ausente": "(a) a declaração não existe no commit 91adefe a partir da linha indicada pelo catálogo"}
 MOTIVOS_MANUAIS = {
@@ -524,15 +526,21 @@ def gerar(cfg: Cfg) -> dict:
             pend.append("kit longo: a referencia tem de terminar com ': <onde está o enunciado, com a página (p. N)>', que o kit "
                         "mostra a quem baixa o PDF")
         arq_cl = f"{kid}-classical-statement.txt"
-        cl_txt = (f'Classical statement of "{nome}", quoted from: {ref or PENDENTE}'
-                  + (f" (edition: {it['edicao']})" if it.get("edicao") else "") + "\n"
-                  "(Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; "
-                  "fair use in the US. Not under the CC BY 4.0 of the Faros documents.)\n\n"
-                  + (f"The statement is longer than about {MAX_PALAVRAS} words and is not transcribed here. It is in the PDF of the work, "
+        # 13/12/2026 (tarde, pedido do autor e ressalvas 3 e 4 da auditoria do A6): no kit longo nada é transcrito, então o
+        # arquivo não diz "quoted from" nem "Short quotation"; e as páginas da referência são as impressas no periódico.
+        cl_txt = ((f'Classical statement of "{nome}", quoted from: {ref or PENDENTE}'
+                   + (f" (edition: {it['edicao']})" if it.get("edicao") else "") + "\n"
+                   "(Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; "
+                   "fair use in the US. Not under the CC BY 4.0 of the Faros documents.)\n\n") if not longo else
+                  (f'Reference for the classical statement of "{nome}": {ref or PENDENTE}'
+                   + (f" (edition: {it['edicao']})" if it.get("edicao") else "") + "\n"
+                   "(Nothing from the work is transcribed in this file.)\n\n"))
+        cl_txt += (f"The statement is longer than about {MAX_PALAVRAS} words and is not transcribed here. It is in the PDF of the work, "
                      f"which the person downloads from {it.get('fonte_aberta')} and attaches to the chat (statement and definitions: "
-                     f"{onde or PENDENTE}). The assistant reads it only in that attached PDF and does not open this link or any web page.\n"
+                     f"{onde or PENDENTE}; {PAGINAS_EN}). The attached PDF is the only source for the statement. The assistant does not "
+                     "open this link or any web page: the internet stays off.\n"
                      if longo else (enc or PENDENTE) + "\n")
-                  + (f"\n[Notation note added by the kit, not part of the quotation and without interpretation: {it['nota_notacao']}]\n"
+        cl_txt += ((f"\n[Notation note added by the kit, not part of the quotation and without interpretation: {it['nota_notacao']}]\n"
                      if it.get("nota_notacao") else ""))
         # etapa 2
         anot = json.dumps([{**{k: g.get(k) for k in ("relation", "kind", "note", "declarations")},
@@ -554,20 +562,27 @@ def gerar(cfg: Cfg) -> dict:
                 "CLASSICO_FRASE": f"whose statement is in the original work (it is longer than about {MAX_PALAVRAS} words, so it is not transcribed here)",
                 "CLASSICO_ONDE": (f"{arq_cl}, pasted at the end of this message, gives only the reference. The statement and the definitions "
                                   "it uses are in the PDF of the work, which I have attached to this message as a real file (it is not "
-                                  "pasted), at the place given in the reference above. Read them only in that attached PDF. Do not use the internet: do not "
+                                  "pasted), at the place given in the reference above (" + PAGINAS_EN + "). That PDF is the only source for the "
+                                  "classical statement: read the statement and the definitions only there. Do not use the internet: do not "
                                   "search and do not open any link or web page in this step, including the links in the files. If the PDF "
                                   "of the work is not attached, or you cannot read the statement in it, answer only the line "
                                   f"\"{FALTA_PDF}\" (after the RECEIPT block, if this message asks for one) and nothing else: no "
                                   "analysis and no VERDICT line. That answer is not a vote; the person will redo it in a new chat."),
-                "GUIA_FONTE": (f" Exception for this kit: the classical statement is longer than about {MAX_PALAVRAS} words and is not "
-                               f"transcribed. Before step 3, open {it.get('fonte_aberta') or PENDENTE} in your own browser, download the "
-                               f"PDF of the work (the statement is at: {onde or PENDENTE}) and attach it to the chat together with the "
-                               "rest. The assistant must not browse: keep web search off. If it answers only "
-                               f"\"{FALTA_PDF}\", that is not a vote: start again in a new chat with the PDF attached.")})
+                # 13/12/2026 (tarde): sem "Exception" logo depois de "busca desligada", que podia ser lido como licença para navegar
+                "GUIA_FONTE": (f" The internet stays off in this kit too. In this kit the classical statement is longer than about "
+                               f"{MAX_PALAVRAS} words and is not transcribed; its only source is the PDF of the work, which you attach. "
+                               f"Before step 3, you (not the assistant) open {it.get('fonte_aberta') or PENDENTE} in your own browser, "
+                               f"download the PDF of the work (the statement is at: {onde or PENDENTE}; {PAGINAS_EN}) and attach it to "
+                               "the chat together with the rest. If the assistant answers only "
+                               f"\"{FALTA_PDF}\", that is not a vote: start again in a new chat with the PDF attached."),
+                "MATERIAIS_EXTRA": " and the PDF of the work attached to this message, which is the only source for the classical statement",
+                "GUIA_CLASSICO": "Classical statement: cited by reference only (nothing from the work is transcribed in this kit)."})
         else:
             campos1.update({"CLASSICO_FRASE": "whose statement is transcribed below from the original work",
                             "CLASSICO_ONDE": f"The transcription is in {arq_cl}, pasted at the end of this message.",
-                            "GUIA_FONTE": ""})
+                            "GUIA_FONTE": "", "MATERIAIS_EXTRA": "",
+                            "GUIA_CLASSICO": ("Classical statement: quoted for study and criticism (Brazilian Law 9.610/1998, art. 46, III; "
+                                              "fair use in the US); not under the CC BY 4.0 of the Faros documents.")})
         campos2 = {"COMMIT_CAT": CAT_COMMIT[:7], "ARQUIVO_RESULTS": f"fields/{item.campo}/data/results.jsonl.gz",
                    "ANOTACAO": anot, "DOCSTRING": doc, "LINK_PROVA": f"{lk}#L{num}" if num else PENDENTE,
                    "AXIOMAS": str(it.get("axiomas") or PENDENTE),

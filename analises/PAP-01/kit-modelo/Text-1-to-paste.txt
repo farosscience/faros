@@ -4,7 +4,7 @@ THE LEAN STATEMENT: the declaration {{DECLARACAO}} in {{ARQUIVO_LEAN_FP}} (googl
 THE CLASSICAL THEOREM: "{{NOME}}", as stated in {{REFERENCIA}}. {{CLASSICO_ONDE}}
 
 Rules for this step:
-1. Use only these two materials. You may use your knowledge of Lean and of Mathlib (and Mathlib's documentation). Do not open the formal-papers repository, the PaperLib annotations, any catalogue of PaperLib or the proof, and do not search the web for this theorem or for discussions of it.
+1. Use only these two materials{{MATERIAIS_EXTRA}}. You may use your knowledge of Lean and of Mathlib (and Mathlib's documentation). Do not open the formal-papers repository, the PaperLib annotations, any catalogue of PaperLib or the proof, and do not search the web for this theorem or for discussions of it.
 2. Compare the Lean with the classical statement as it is in the work cited, including its notation and conventions, and not with what the Lean names or comments suggest. When a definition of the library differs from the classical one, that counts: the comparison is of the whole statement, with the definitions it uses.
 3. Decide by structural implication: one statement implies the other when this holds for any objects and parameters, by a short argument that only uses the definitions, without using that either of the two is true. Examples (made up): the classical theorem holds for every finite group and the Lean only for finite abelian groups: WEAKER. The classical theorem assumes continuity and the Lean assumes only measurability, with the same conclusion: STRONGER. The Lean totalises a function with value 0 outside its domain and only uses it inside the domain: FAITHFUL. The classical theorem is about the number of divisors and the Lean about their sum: DIFFERENT PROBLEM.
 

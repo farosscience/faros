@@ -380,10 +380,24 @@ def main() -> int:
            and '"SOURCE PDF MISSING"' in t1l and "no VERDICT line" in t1l and "Theorem 2, p. 12; definitions pp. 10–11" in t1l and "place given in the reference above" in t1l
            and "DON'T KNOW." not in t1l.split("FIDELITY VERDICT")[0] and "{{" not in t1l + gl,
            "item longo: Text-1 manda ler o PDF anexado, proíbe a internet e pede SOURCE PDF MISSING sem o PDF")
-        ok("Exception for this kit" in gl and "https://exemplo.org/obra-aberta" in gl and "download the PDF" in gl
-           and "must not browse" in gl and "SOURCE PDF MISSING" in gl, "item longo: GUIDE manda a pessoa baixar o PDF e anexar")
-        ok("https://exemplo.org/obra-aberta" in cll and "does not open this link" in cll and "p. 12" in cll,
+        ok("Exception" not in gl and "The internet stays off in this kit too" in gl and "https://exemplo.org/obra-aberta" in gl
+           and "download the PDF" in gl and "you (not the assistant)" in gl and "only source is the PDF" in gl
+           and "SOURCE PDF MISSING" in gl, "item longo: GUIDE manda a pessoa baixar o PDF e anexar, sem 'Exception', internet desligada")
+        ok("https://exemplo.org/obra-aberta" in cll and "does not open this link" in cll and "p. 12" in cll
+           and "only source for the statement" in cll and "internet stays off" in cll,
            "item longo: o arquivo do enunciado dá o link para a pessoa e diz que a IA não o abre")
+        # 13/12/2026 (tarde): nada é transcrito no kit longo; as páginas são as do periódico
+        pag = "page numbers are those printed in the journal, not the page count of the PDF file"
+        ok("Short quotation" not in cll and "quoted from" not in cll and "Nothing from the work is transcribed" in cll,
+           "item longo: o arquivo do enunciado não diz 'Short quotation' nem 'quoted from'")
+        ok("quoted for study" not in gl and "cited by reference only" in gl, "item longo: GUIDE não diz 'quoted for study'")
+        gc = (raiz / "analises/PAP-01/kits/PAP-01-A2/GUIDE.md").read_text() if (raiz / "analises/PAP-01/kits/PAP-01-A2/GUIDE.md").is_file() else ""
+        ok(gc == "" or "Classical statement: quoted for study and criticism (Brazilian Law" in gc, "item curto: GUIDE igual ao de antes")
+        ok(pag in cll and pag in gl and pag in t1l, "item longo: páginas do periódico, não do PDF, no arquivo, no GUIDE e no Text-1")
+        ok("Use only these two materials and the PDF of the work attached to this message, which is the only source" in t1l,
+           "item longo: regra 1 do Text-1 inclui o PDF anexado como única fonte")
+        t1c = (raiz / "analises/PAP-01/kits/PAP-01-A2/Text-1-to-paste.txt").read_text() if (raiz / "analises/PAP-01/kits/PAP-01-A2/Text-1-to-paste.txt").is_file() else ""
+        ok(t1c == "" or "Use only these two materials. You may" in t1c, "item curto: regra 1 do Text-1 igual à de antes")
         kl1 = [k for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if k["id"] == "PAP-01-A1"][0]
         ok("PDF" in kl1["requisito"]["pt"] and "PDF" in kl1["requisito"]["en"] and "abrir um link" not in kl1["requisito"]["pt"],
            "item longo: requisito do cartão fala do PDF anexado")

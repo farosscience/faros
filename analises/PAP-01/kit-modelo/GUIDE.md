@@ -11,4 +11,4 @@ The English texts of this kit are the voted text.
 
 The vote is the verdict of step 1. Estimated time: {{TEMPO_ESTIMADO}}.
 Lean statement (attribution: Copyright 2026 Google LLC and contributors, Apache License 2.0): {{LINK_LEAN}}
-Classical statement: quoted for study and criticism (Brazilian Law 9.610/1998, art. 46, III; fair use in the US); not under the CC BY 4.0 of the Faros documents.
+{{GUIA_CLASSICO}}
