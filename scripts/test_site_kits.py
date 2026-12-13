@@ -158,17 +158,28 @@ for k in cfg["kits"]:
 
 # 3. Destaque da LTS-01: antes do sorteio, depois do sorteio sem kits, e com kits.
 inicio = (saida / "index.html").read_text(encoding="utf-8")
-checar("Faros em 1 minuto" in inicio and "Em 14/12" in inicio, "início pt: 1 minuto e LTS-01 antes do sorteio")
-checar(inicio.index("Faros em 1 minuto") < inicio.index("Em 14/12") < inicio.index("Outras auditorias abertas"),
+checar("Faros em 1 minuto" in inicio and "segunda, 14/12" in inicio, "início pt: 1 minuto e LTS-01 antes do sorteio")
+checar(inicio.index("Faros em 1 minuto") < inicio.index("segunda, 14/12") < inicio.index("Outras auditorias abertas"),
        "ordem: 1 minuto, LTS-01, kits")
 # 13/12/2026: entrada enxuta (sem o bloco "Participe agora, sem baixar nada" nem a frase do piloto; ela fica na página de auditores)
+# 13/12/2026: quadro da LTS-01 em linguagem simples (sem jargão) e cartões da PAP-01 com nome em português
+import re as _re
+for _lg, _pg in (("pt", inicio), ("en", (saida / "en" / "index.html").read_text(encoding="utf-8"))):
+    _q = _pg[_pg.index('class="card destaque lts"'):]
+    _q = html.unescape(_re.sub("<[^>]+>", " ", _q[:_q.index("</section>")])).lower()
+    for _w in ("kit", "afirmação", "claim", "v0", "v2", "quórum", "quorum", "drand", "pré-registro", "pre-registration", "lean"):
+        checar(_w not in _q, f"quadro LTS-01 ({_lg}) sem '{_w}'")
+    checar(("detalhes" if _lg == "pt" else "details") in _q, f"quadro LTS-01 ({_lg}) com link de detalhes")
+_h3 = [html.unescape(x) for x in _re.findall(r"<h3>(.*?)</h3>", inicio)]
+checar(not any("'s" in x or "exactMatch" in x for x in _h3), "cartões pt sem nome em inglês")
+checar(all(k["id"] in g.NOMES_PT for k in g.carregar_cfg()["kits"] if k["entrada"] == "PAP-01"), "todo kit da PAP-01 tem nome em português")
 checar("Participe agora" not in inicio and "fase de teste" not in inicio and "conhecem o autor" not in inicio,
        "início: sem o bloco 'sem baixar nada' e sem a frase do piloto")
 aud_pg = (saida / "auditores" / "index.html").read_text(encoding="utf-8")
 checar("Até agora, quem conferiu conhece o autor do Faros. Queremos gente de fora." in aud_pg, "auditores (pt): linha de quem conhece o autor")
 checar("So far, everyone who checked knows the Faros author." in (saida / "en" / "auditores" / "index.html").read_text(encoding="utf-8"),
        "auditores (en): linha de quem conhece o autor")
-checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index("Em 14/12"),
+checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index("segunda, 14/12"),
        "ordem: 1 minuto, Como participar, LTS-01")
 # "Começar agora": só kit curto, pronto para colar, que não pede PDF (13/12/2026)
 _cfg_all = g.carregar_cfg()
@@ -196,7 +207,7 @@ r = copia()
 (r / "analises" / "LTS-01" / "sorteio" / "sorteio.txt").write_text("teste\n")
 s2 = gerar(r)
 pag = (s2 / "index.html").read_text(encoding="utf-8")
-checar("foram sorteados" in pag and "Em 14/12" not in pag, "LTS-01 depois do sorteio, sem kits")
+checar("foram sorteados" in pag and "segunda, 14/12" not in pag, "LTS-01 depois do sorteio, sem kits")
 # com um kit de teste (afirmação inventada, só nesta cópia)
 ent = r / "entries" / "LTS-01.yaml"
 d = yaml.safe_load(ent.read_text(encoding="utf-8"))

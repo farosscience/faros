@@ -606,15 +606,16 @@ T["pt"].update({
     "aud_conhece": "Até agora, quem conferiu conhece o autor do Faros. Queremos gente de fora.",
     "part_pdf": "Alguns textos pedem antes para baixar um PDF e anexar na conversa. A página avisa.",
     "lts_rot": "LTS-01: a IA provou a pergunta certa?",
-    "lts_antes": "O Left to Solve, um site onde agentes de IA resolvem problemas de matemática, marca milhares de problemas em aberto como resolvidos, com a prova checada por computador e a pergunta conferida por eles. A pergunta do Faros: a pergunta que a IA provou é mesmo a pergunta original? Em 14/12 sorteamos 10 desses problemas, e cada um precisa de 3 pessoas que confiram com a própria IA.",
-    "lts_antes_simples": "Ninguém refaz a prova: a sua IA compara a pergunta provada com a original (e diz se ela é trivial ou já tinha sido resolvida antes). Uma pergunta trocada não quer dizer que a resolução anunciada esteja errada. Os textos para copiar saem depois do sorteio; enquanto isso, os desta página são do mesmo tipo.",
-    "lts_sorteado": "Os 10 problemas foram sorteados. Os kits estão sendo preparados e conferidos e aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 pessoas.",
+    "lts_antes": "O Left to Solve, um site de matemática, anunciou provas feitas por IA. Vamos conferir algumas, escolhidas por sorteio.",
+    "lts_antes_simples": "O sorteio é na segunda, 14/12, ao meio-dia (horário de Brasília). Por enquanto, não há o que fazer aqui.",
+    "lts_sorteado": "Os problemas já foram sorteados. Os textos para conferir estão sendo preparados e aparecem aqui quando estiverem prontos. Por enquanto, não há o que fazer aqui.",
     "lts_lista": "Os 10 problemas sorteados. Em cada um, a sua IA confere se a pergunta que foi provada é mesmo a pergunta original. Cada um precisa de 3 pessoas (até 5, se elas discordarem).",
     "lts_juizes": "{n} de 3 pessoas",
     "lts_juizes_mais": "{n} pessoas (até 5, por divergência)",
     "lts_prep": "Kit em preparação: ele passa por uma conferência cega antes de abrir.",
     "fid_encerrado": "Leituras deste item encerradas.",
     "lts_tec": "Termos técnicos da LTS-01",
+    "lts_det": "detalhes",
     "dentro": "Como funciona por dentro",
     "dentro_votos": "Cada conferência é um voto. Uma afirmação precisa de 3 votos cegos (dados sem ver a resposta do autor): três votos iguais decidem; se houver divergência, são precisos mais 2. Para o voto contar como cego, as condições estão na página de cada kit.",
     "antes_tit": "Antes de começar",
@@ -644,15 +645,16 @@ T["en"].update({
     "aud_conhece": "So far, everyone who checked knows the Faros author. We want outsiders.",
     "part_pdf": "Some texts first ask you to download a PDF and attach it to the chat. The page tells you.",
     "lts_rot": "LTS-01: did the AI prove the right question?",
-    "lts_antes": "Left to Solve, a site where AI agents solve maths problems, marks thousands of open problems as solved, with the proof checked by computer and the question checked by them. The Faros question: is the question the AI proved really the original question? On 14 Dec we draw 10 of these problems, and each one needs 3 people to check it with their own AI.",
-    "lts_antes_simples": "Nobody redoes the proof: your AI compares the proved question with the original one (and says whether it is trivial or had already been solved). A changed question does not mean the announced solution is wrong. The texts to copy come out after the draw; meanwhile, the ones on this page are of the same kind.",
-    "lts_sorteado": "The 10 problems have been drawn. The kits are being prepared and checked and will appear here once ready. Each one will need 3 people.",
+    "lts_antes": "Left to Solve, a maths site, has announced proofs made by AI. We will check some of them, picked by a draw.",
+    "lts_antes_simples": "The draw is on Monday, 14 Dec, at noon Brasília time (15:00 UTC). For now, there is nothing to do here.",
+    "lts_sorteado": "The problems have been drawn. The texts to check are being prepared and will appear here when ready. For now, there is nothing to do here.",
     "lts_lista": "The 10 problems drawn. For each, your AI checks whether the question that was proved really is the original question. Each needs 3 people (up to 5 if they disagree).",
     "lts_juizes": "{n} of 3 people",
     "lts_juizes_mais": "{n} people (up to 5, after disagreement)",
     "lts_prep": "Kit being prepared: it goes through a blind check before it opens.",
     "fid_encerrado": "Readings for this item are closed.",
     "lts_tec": "LTS-01 technical terms",
+    "lts_det": "details",
     "dentro": "How it works inside",
     "dentro_votos": "Each check is a vote. A claim needs 3 blind votes (cast without seeing the author's answer): three matching votes decide; if they disagree, 2 more are needed. The conditions for a vote to count as blind are on each kit page.",
     "antes_tit": "Before you start",
@@ -836,6 +838,28 @@ def decididos_fid(entradas: dict, cfg: dict) -> list[dict]:
     return out
 
 
+# Nomes dos cartões da página inicial em português (13/12/2026). Só o texto exibido: ids, links e o
+# subtitulo do site/kits-pap01.yaml (gerado, conferido pelo CARTAO.json) não mudam. Sem entrada aqui: nome_kit.
+NOMES_PT = {
+    "PAP-01-A1": "Teorema de Brodmann para peças graduadas associadas",
+    "PAP-01-A3": "Teorema de Meyniel",
+    "PAP-01-A4": "Teorema da densidade de Whitney, forma sequencial retangular",
+    "PAP-01-A6": "Teorema da base de Ritt–Raudenbush",
+    "PAP-01-A8": "Teorema de Kleinecke–Shirokov para comutadores internos",
+    "PAP-01-A9": "Teorema de Pillai",
+    "PAP-01-A12": "Teorema da interseção de Michler–Villamayor",
+    "PAP-01-A13": "Teorema central do limite de Erdős–Kac, forma clássica",
+    "PAP-01-A17": "Teorema da atualização, em teoria de modelos",
+    "PAP-01-A18": "Teorema dos números normais de Émile Borel",
+}
+
+
+def nome_cartao(k: dict, lang: str) -> str:
+    if lang == "pt" and k["id"] in NOMES_PT:
+        return f"{NOMES_PT[k['id']]} ({k['entrada']}, {k['afirmacao']})"
+    return nome_kit(k, lang)
+
+
 def nome_kit(k: dict, lang: str) -> str:
     e = k["e"]
     tit = e["en"]["titulo"] if lang == "en" else e["titulo"]
@@ -918,7 +942,7 @@ def requisito(k, lang):
 def cartao_kit(k, lang, sec=True, rotulo="", falta=True):
     t = T[lang]
     h = f'<div class="card">' + (f'<p class="rot">{rotulo}</p>' if rotulo else '')
-    h += f'<h3>{E(nome_kit(k, lang))}</h3>{barra(k, lang)}' + (f'<p>{texto_falta(k, lang)}</p>' if falta else '')
+    h += f'<h3>{E(nome_cartao(k, lang))}</h3>{barra(k, lang)}' + (f'<p>{texto_falta(k, lang)}</p>' if falta else '')
     if k.get("sem_kit"):
         return h + f'<p class="mut">{t["sem_kit"]}</p></div>'
     return h + (f'<p class="mut">{t["tempo"]}: {E(k["tempo"][lang])}. {requisito(k, lang)}</p>'
@@ -943,6 +967,10 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
     c = cfg.get(est["cfg"]) or {}
     estado = estado_lts(cfg, kits_lts, est["cfg"])
     h = f'<section class="card destaque {pre}" aria-labelledby="{pre}"><p class="rot" id="{pre}">{t[pre + "_rot"]}</p>'
+    if estado in ("antes", "sorteado") and pre == "lts" and c.get("prereg"):
+        # 13/12/2026: antes de abrir, só o essencial em linguagem simples; o técnico fica no GitHub (link discreto)
+        h += f'<p class="lead">{t[pre + "_" + estado]}</p>' + (f'<p class="mut">{t[pre + "_antes_simples"]}</p>' if estado == "antes" else '')
+        return h + f'<p class="mut det"><a href="{REPO}/blob/main/{E(c["prereg"])}">{t["lts_det"]}</a></p></section>'
     if estado == "antes":
         h += f'<p class="lead">{t[pre + "_antes"]}</p><p class="mut">{t[pre + "_antes_simples"]}</p>'
     elif estado == "sorteado":
@@ -951,7 +979,7 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
         h += (f'<p class="lead">{t[pre + "_lista"]}</p>'
               f'<p class="mut">{t["fid_total"]}</p><div class="grade">')
         for k in kits_lts:
-            h += (f'<div class="card"><h3>{E(nome_kit(k, lang))}</h3>'
+            h += (f'<div class="card"><h3>{E(nome_cartao(k, lang))}</h3>'
                   + (f'<p class="mut">{t["lts_prep"]}</p></div>' if k.get("sem_kit")
                      else f'<p class="mut">{t["fid_encerrado"]}</p></div>' if k.get("decidido")
                      else f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>'))
