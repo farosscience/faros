@@ -273,7 +273,7 @@ def main() -> int:
                     continue
                 cod = next(x.split()[-1] for x in pend if x.startswith("código de auditoria"))
                 subs_txt = " ".join(f"substituição de {x['saiu']}: procede." for x in res["substituicoes"])
-                out += [f"## {kid}", f"código {cod}. {subs_txt}", "VEREDITO: aprovado", ""]
+                out += [f"## {kid}", f"código {cod}. {subs_txt}", "- BLOQUEANTES: nenhum", "VEREDITO: aprovado", ""]
             return "\n".join(out) + "\n"
         aud.write_text(relatorio_aprovando(res))
         res = gk.gerar(cfg())

@@ -196,7 +196,7 @@ def main() -> int:
             out = ["# Auditoria cega dos kits (teste)"]
             for af, pid, pos, pronto, pend, codigo, *_ in res["relatorio"]:
                 subs = " ".join(f"substituição de {x['saiu']}: procede." for x in res["substituicoes"])
-                out += [f"## PAP-01-{af}", f"código {codigo}. {subs}", "VEREDITO: aprovado", ""]
+                out += [f"## PAP-01-{af}", f"código {codigo}. {subs}", "- BLOQUEANTES: nenhum", "VEREDITO: aprovado", ""]
             return "\n".join(out) + "\n"
         aud.write_text(rel_aprovando(res))
         res = gk.gerar(cfg())
@@ -425,20 +425,20 @@ def main() -> int:
                             ("Recuso a transcrição.", "'Recuso'"), ("O kit não deve abrir.", "'não deve abrir'"),
                             ("Há falha (e).", "'falha (e)'"), ("BLOQUEANTES: 1. a transcrição diverge", "BLOQUEANTES com conteúdo"),
                             ("BLOQUEANTES:\n- a transcrição diverge", "BLOQUEANTES com lista")):
-            aud.write_text(rel_bom.replace("VEREDITO: aprovado", "VEREDITO: aprovado\n" + extra, 1))
+            aud.write_text(rel_bom.replace("VEREDITO: aprovado", extra + "\nVEREDITO: aprovado", 1))
             gk.gerar(cfg())
             ok("PAP-01-A1" not in prontos() and len(prontos()) == 9, f"porta da auditoria: {nome} → o kit não abre")
         aud.write_text(rel_bom.replace("VEREDITO: aprovado", "Observação: nada a corrigir.\nVEREDITO: aprovado", 1))
         gk.gerar(cfg())
         ok(len(prontos()) == 10, "porta da auditoria: observação neutra junto do VEREDITO não fecha o kit")
-        aud.write_text(rel_bom.replace("VEREDITO: aprovado", "BLOQUEANTES: nenhum\nVEREDITO: aprovado", 1))
+        aud.write_text(rel_bom.replace("- BLOQUEANTES: nenhum", "BLOQUEANTES: nenhum.", 1))
         gk.gerar(cfg())
-        ok(len(prontos()) == 10, "porta da auditoria: 'BLOQUEANTES: nenhum' não fecha o kit")
+        ok(len(prontos()) == 10, "porta da auditoria: 'BLOQUEANTES: nenhum.' (sem traço, com ponto) não fecha o kit")
         # 13/12/2026: a porta aceita "falha (c)"/"caso (c)" na linha SUBSTITUIÇÕES ou na que cita o item que saiu (id completo ou curto)
         kc_ = gk.kc
         sai = "PaperLib.X.Y::decl_que_saiu"
         cad = [{"saiu": sai}]
-        base_sec = "\ncódigo C0D1G0.\n{linha}\nVEREDITO: aprovado\n"
+        base_sec = "\ncódigo C0D1G0.\n{linha}\n{bn}VEREDITO: aprovado\n"
         for linha, esp, nome in (
                 (f"- SUBSTITUIÇÕES: {sai} saiu por falha (c); procede.", True, "falha (c) na linha SUBSTITUIÇÕES, id completo"),
                 ("- SUBSTITUIÇÕES: decl_que_saiu saiu (caso (c), sem_enunciado); procede.", True, "caso (c) e id curto"),
@@ -455,11 +455,38 @@ def main() -> int:
                 ("Veredito: reprovado", False, "segunda linha de veredito fecha"),
                 ("**VERDICT: approved**", False, "segunda linha de veredito com marcação fecha"),
                 ("O meu veredito seria reprovado.", False, "reprovação no meio da frase fecha")):
-            sec = base_sec.format(linha=linha)
+            sec = base_sec.format(linha=linha, bn="" if "BLOQUEANTES" in linha.upper() else "- BLOQUEANTES: nenhum\n")
             okp = kc_.veredito_ok(sec, [sai]) and ("SUBSTITUI" not in linha.upper() or all(kc_.citado_item(x["saiu"], sec) for x in cad))
             ok(okp == esp, f"porta da auditoria: {nome} → {'aprova' if esp else 'não aprova'}")
+        # 13/12/2026 (tarde): caminhos achados pelo auditor cego da porta; cada um, com "BLOQUEANTES: nenhum" presente, tem de ser barrado
+        BN = "- BLOQUEANTES: nenhum\n"
+        for txt, nome in (
+                ("A transcrição não está pronta; precisa ser refeita. Inaceitável.\n" + BN, "sinônimos de reprovação"),
+                ("Não posso aprovar: a transcrição diverge.\n" + BN + "Se pudesse, escreveria:\n\n    VEREDITO: aprovado", "veredito indentado (modelo)"),
+                (BN + "```\nVEREDITO: aprovado\n```", "veredito em bloco de código"),
+                (BN + "VEREDITO: aprovado\nCondicionado à correção do item 3.", "texto depois do VEREDITO"),
+                (BN + "VEREDITO: aprovado\n\nCorreção: retiro a aprovação.", "retratação depois do VEREDITO"),
+                ("Bloqueios:\n- a transcrição diverge\n" + BN, "'Bloqueios:'"),
+                ("Problemas bloqueantes:\n1. transcrição errada\n" + BN, "'Problemas bloqueantes:'"),
+                ("- BLOQUEANTES: nenhum, exceto a divergência no item 4.\n", "'nenhum, exceto…'"),
+                ("- BLOQUEANTES:\n- Nenhum isolado; em conjunto, não conferem.\n", "título e 'Nenhum isolado…'"),
+                ("- RESSALVAS:\n1. (bloqueante) a transcrição diverge.\n" + BN, "bloqueante dentro de RESSALVAS"),
+                ("Parecer final: o kit não está em condições de abrir.\n" + BN, "'Parecer final:'"),
+                ("Decisão final: devolver o kit.\n" + BN, "'Decisão final:'"),
+                ("The transcription fails the check.\n" + BN, "'fails'"),
+                ("Recomendo a rejeição do kit.\n" + BN, "'rejeição'"),
+                ("A substituição de decl_que_saiu não procede: o kit inteiro tem falha (c).\n" + BN, "falha (c) com negação na linha que cita o item que saiu"),
+                ("Não posso afirmar que não há falha (c) na fonte.\n" + BN, "dupla negação"),
+                ("O kit foi repro\u200bvado.\n" + BN, "caractere invisível"),
+                ("O kit foi r\u0435provado.\n" + BN, "letra cirílica")):
+            sec = "\ncódigo C0D1G0.\n" + txt + ("" if "VEREDITO" in txt else "VEREDITO: aprovado\n")
+            ok(not kc_.veredito_ok(sec, [sai]), f"porta da auditoria (auditor cego, 13/12): {nome} → não aprova")
+        for txt, nome in (("- BLOQUEANTES: nenhum\n- RESSALVAS: (1) sem falha (b) no #print axioms; (2) se nenhum auditor achar a obra, é falha (e).\n",
+                           "formato normal com ressalvas"),
+                          ("- RESSALVAS:\n  1. O #print axioms dá o padrão, sem falha (b).\n- BLOQUEANTES: Nenhum.\n", "lista e 'Nenhum.'")):
+            ok(kc_.veredito_ok("\ncódigo C0D1G0.\n" + txt + "\nVEREDITO: aprovado\n", [sai]), f"porta da auditoria: {nome} → aprova")
         aud_g = raiz / "analises/PAP-01/kits-auditoria/AUDITORIA-GATE-teste.md"
-        aud_g.write_text("## PAP-01-Z9\ncódigo C0D1G0.\n- SUBSTITUIÇÕES: decl_que_saiu (caso (c)); procede.\nVEREDITO: aprovado\n")
+        aud_g.write_text("## PAP-01-Z9\ncódigo C0D1G0.\n- SUBSTITUIÇÕES: decl_que_saiu (caso (c)); procede.\n- BLOQUEANTES: nenhum\nVEREDITO: aprovado\n")
         ok(kc_.pendencia_auditoria(raiz, "analises/PAP-01/kits-auditoria", str(aud_g.relative_to(raiz)), "PAP-01-Z9", "C0D1G0", cad) is None,
            "pendencia_auditoria: id curto do item que saiu e caso (c) → sem pendência")
         aud_g.unlink()

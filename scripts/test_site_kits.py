@@ -159,13 +159,29 @@ for k in cfg["kits"]:
 # 3. Destaque da LTS-01: antes do sorteio, depois do sorteio sem kits, e com kits.
 inicio = (saida / "index.html").read_text(encoding="utf-8")
 checar("Faros em 1 minuto" in inicio and "Em 14/12" in inicio, "início pt: 1 minuto e LTS-01 antes do sorteio")
-checar(inicio.index("Faros em 1 minuto") < inicio.index("Em 14/12") < inicio.index("Participe agora"),
+checar(inicio.index("Faros em 1 minuto") < inicio.index("Em 14/12") < inicio.index("Outras auditorias abertas"),
        "ordem: 1 minuto, LTS-01, kits")
+# 13/12/2026: entrada enxuta (sem o bloco "Participe agora, sem baixar nada" nem a frase do piloto; ela fica na página de auditores)
+checar("Participe agora" not in inicio and "fase de teste" not in inicio and "conhecem o autor" not in inicio,
+       "início: sem o bloco 'sem baixar nada' e sem a frase do piloto")
+aud_pg = (saida / "auditores" / "index.html").read_text(encoding="utf-8")
+checar("Até agora, quem conferiu conhece o autor do Faros. Queremos gente de fora." in aud_pg, "auditores (pt): linha de quem conhece o autor")
+checar("So far, everyone who checked knows the Faros author." in (saida / "en" / "auditores" / "index.html").read_text(encoding="utf-8"),
+       "auditores (en): linha de quem conhece o autor")
 checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index("Em 14/12"),
        "ordem: 1 minuto, Como participar, LTS-01")
-# "Começar": o kit do kits.yaml (participar) se publicado; senão o primeiro kit de leitura publicado
-kpart = cfg["participar"] if cfg["participar"] in publicados else next(k["id"] for k in leitura if k["id"] in publicados)
-checar(f'<a class="btn grande" href="kit/{kpart}/index.html">Começar</a>' in inicio, f"Começar leva ao kit {kpart}")
+# "Começar agora": só kit curto, pronto para colar, que não pede PDF (13/12/2026)
+_cfg_all = g.carregar_cfg()
+_pub = [k for k in _cfg_all["kits"] if k["id"] in publicados]
+_pub = [k for k in _pub if g.fidelidade_kit(k)] + [k for k in _pub if not g.fidelidade_kit(k)]
+kpart_k = g.kit_participar(_cfg_all, _pub)
+kpart = kpart_k["id"]
+checar(not kpart_k.get("fonte_pdf") and kpart_k.get("colar_tudo"), f"Começar agora: {kpart} é curto e não pede PDF")
+checar(f'<a class="btn grande" href="kit/{kpart}/index.html">Começar agora</a>' in inicio, f"Começar agora leva ao kit {kpart}")
+_longo = [k for k in _pub if k.get("fonte_pdf")]
+if _longo:
+    _k = g.kit_participar({**_cfg_all, "participar": _longo[0]["id"]}, _pub)
+    checar(_k is not None and not _k.get("fonte_pdf"), "Começar agora: participar apontando para kit com PDF é ignorado")
 checar('<details class="dentro"><summary>Como funciona por dentro</summary>' in inicio and "<details open" not in inicio,
        "regras recolhidas num bloco fechado")
 kp5 = (saida / "kit" / kpart / "index.html").read_text(encoding="utf-8")

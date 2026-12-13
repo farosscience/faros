@@ -413,7 +413,7 @@ T = {
         "ninguem": "Ninguém de fora ainda.",
         "conta": "voto conta", "nao_conta": "registrada, não vota",
         "pag_auditores": "Auditores",
-        "aud_intro": "Pessoas de fora do projeto que auditaram trabalho do catálogo com um assistente de IA. Todas foram convidadas e conhecem o autor. \"Registrada, não vota\": a auditoria fica no registro, mas não conta para o quórum (o motivo está na entrada). O nome entra aqui depois que a entrega é conferida.",
+        "aud_intro": "Pessoas de fora do projeto que auditaram trabalho do catálogo com um assistente de IA. \"Registrada, não vota\": a auditoria fica no registro, mas não conta para o quórum (o motivo está na entrada). O nome entra aqui depois que a entrega é conferida.",
         "aud_lista": "Lista gerada de",
         "entrega_titulo": "Entregar uma auditoria",
         "entrega_txt": "Depois do envio, a entrega é conferida (o link da conversa é aberto: sem link que abra, não conta; as duas etapas na ordem, condições do voto cego). Conferida, ela entra no registro da pergunta e o seu nome, apelido ou \"anônimo\" entra na lista de auditores. Nenhum dado de contato é publicado.",
@@ -492,7 +492,7 @@ T = {
         "ninguem": "No outside auditor yet.",
         "conta": "vote counts", "nao_conta": "recorded, does not vote",
         "pag_auditores": "Auditors",
-        "aud_intro": "People outside the project who audited catalog work with an AI assistant. All were invited and know the author. \"Recorded, does not vote\": the audit stays in the record but does not count toward quorum (the reason is in the entry). A name is added here after the submission is checked.",
+        "aud_intro": "People outside the project who audited catalog work with an AI assistant. \"Recorded, does not vote\": the audit stays in the record but does not count toward quorum (the reason is in the entry). A name is added here after the submission is checked.",
         "aud_lista": "List generated from",
         "entrega_titulo": "Submit an audit",
         "entrega_txt": "After you submit, the audit is checked (the chat link is opened: no working link, no count; both steps in order, blind-vote conditions). Once checked, it goes into the question's record and your name, nickname or \"anonymous\" goes into the auditors list. No contact data is published.",
@@ -507,8 +507,8 @@ T["pt"].update({
     # 11/12/2026: dois testes com pessoas leigas (08/12 e 10/12) travaram em "para que serve"; agora a ordem é
     # para que serve -> como funciona -> onde entra o Lean, sem jargão ("afirmação", "passo decisivo", "kit").
     "um_min_blocos": [
-        ("Para que serve", "Todo dia surgem provas e resultados científicos anunciados com ajuda de IA. O Faros junta pessoas para conferir alguns deles, com regras escritas antes, e qualquer pessoa pode ajudar, sem saber matemática. Até agora, os resultados conferidos são do próprio autor do Faros, feitos com IA; os primeiros de outros (de dois projetos em que a IA prova ou formaliza matemática) entram depois dos sorteios de 12 e 14/12/2026, e neles só se confere se o que foi provado é o que foi anunciado."),
-        ("Como funciona", "Você copia um texto do site e cola na IA que já usa (ChatGPT, Claude, Gemini). A sua IA confere sozinha a parte que decide o resultado (por exemplo: o que foi provado é mesmo o que foi anunciado?), sem ver a conclusão de quem anunciou. Quando várias pessoas, cada uma com a própria IA, chegam à mesma conclusão, o resultado ganha confiança. Quando não chegam, isso também fica registrado."),
+        ("Para que serve", "Todo dia surgem provas e resultados científicos anunciados com ajuda de IA. O Faros junta pessoas para conferir alguns deles, com regras escritas antes, e qualquer pessoa pode ajudar, sem saber matemática."),
+        ("Como funciona", "Você copia um texto do site e cola na IA que já usa (ChatGPT, Claude, Gemini etc.). A sua IA confere sozinha a parte que decide o resultado (por exemplo: o que foi provado é mesmo o que foi anunciado?), sem ver a conclusão de quem anunciou. Quando várias pessoas, cada uma com a própria IA, chegam à mesma conclusão, o resultado ganha confiança. Quando não chegam, isso também fica registrado."),
         ("E o Lean?", "Em matemática, um programa chamado Lean confere se uma prova não tem erro. Mas ele não sabe se a prova é do problema certo: alguém pode ter provado, sem erro, uma versão mais fácil do que foi anunciado. Nos textos de matemática, é isso que a sua IA confere."),
     ],
     "um_min_mais": "Cada pergunta do catálogo tem um critério, escrito antes, do que contaria como resposta.",
@@ -547,8 +547,8 @@ T["pt"].update({
 T["en"].update({
     "um_min": "Faros in 1 minute",
     "um_min_blocos": [
-        ("What it is for", "Every day, proofs and scientific results are announced with the help of AI. Faros brings people together to check some of them, with rules written in advance, and anyone can help, no maths needed. So far, the results checked are the Faros author's own, made with AI; the first ones from others (from two projects where AI proves or formalizes mathematics) come in after the draws of 12 and 14 Dec 2026, and for those only one thing is checked: whether what was proved is what was announced."),
-        ("How it works", "You copy a text from the site and paste it into the AI you already use (ChatGPT, Claude, Gemini). Your AI checks, on its own, the part that decides the result (for example: is what was proved really what was announced?), without seeing the conclusion of whoever announced it. When several people, each with their own AI, reach the same conclusion, the result gains confidence. When they don't, that is recorded too."),
+        ("What it is for", "Every day, proofs and scientific results are announced with the help of AI. Faros brings people together to check some of them, with rules written in advance, and anyone can help, no maths needed."),
+        ("How it works", "You copy a text from the site and paste it into the AI you already use (ChatGPT, Claude, Gemini, etc.). Your AI checks, on its own, the part that decides the result (for example: is what was proved really what was announced?), without seeing the conclusion of whoever announced it. When several people, each with their own AI, reach the same conclusion, the result gains confidence. When they don't, that is recorded too."),
         ("What about Lean?", "In mathematics, a program called Lean checks that a proof has no error. But it cannot tell whether the proof is of the right problem: someone may have proved, without error, an easier version of what was announced. In the maths texts, that is what your AI checks."),
     ],
     "um_min_mais": "Each question in the catalog has a criterion, written in advance, for what would count as an answer.",
@@ -591,21 +591,23 @@ T["pt"].update({
     "part_tit": "Como participar (sem saber matemática)",
     "part_lead": "Quem lê é a sua IA: você não precisa entender a resposta. São 4 passos.",
     "part_passos": [
-        "Aperte o botão “Começar”, logo depois destes passos, e, na página que abrir, aperte “Copiar tudo”.",
+        "Aperte o botão “Começar agora” e, na página que abrir, aperte “Copiar tudo”.",
         "Abra uma conversa nova na sua IA, cole e envie. Espere a resposta terminar (ela traz uma linha “VEREDITO”).",
-        "Volte à página, aperte “A etapa 1 terminou”, copie o segundo texto e cole na mesma conversa. No fim, a IA faz umas perguntas (qual IA, conta, memória, se quer seu nome nos créditos ou prefere anônimo): responda ali mesmo.",
+        "Volte à página, aperte “A etapa 1 terminou”, copie o segundo texto e cole na mesma conversa. No fim, a IA faz umas perguntas (qual IA, se a conta é sua, se a memória estava desligada, se quer seu nome nos créditos ou prefere anônimo). Responda ali mesmo.",
         "Depois de responder, compartilhe a conversa (botão de compartilhar da IA), confira se o link abre e cole o link no formulário da página.",
     ],
     "part_tempo": "Tempo (kit A5): cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, declarado, não cronometrado, sem a etapa final de perguntas).",
     "part_tempo_outro": "Tempo: não medido com este texto. Com um texto parecido e mais curto (o da A5), a primeira pessoa que testou pelo site declarou cerca de 10 minutos (um único relato, não cronometrado, sem as perguntas do fim); este é mais longo.",
-    "part_cego": "Use uma conversa nova e normal (não temporária), na sua própria conta. Já falou do Faros com essa IA antes? Então desligue a memória dela antes (a página explica).",
+    "part_cego": "Use uma conversa nova e normal (não temporária), na sua própria conta. Já falou do Faros com essa IA antes? Então desligue a memória dela antes (a página do botão “Começar agora” explica).",
     "link_avisos": "Antes de fechar a conversa, abra o link numa janela anônima para ver se abre. No Gemini, use a conta Google pessoal (com conta de universidade ou de empresa, o link pode não abrir para quem está fora). No Claude, o link precisa estar público (qualquer pessoa com o link).",
     "link_tit": "Para o link abrir para quem confere (Gemini, Claude, janela anônima)",
     "part_resto": "Para participar, basta este botão. O resto da página é para quem quiser saber mais.",
-    "part_btn": "Começar",
+    "part_btn": "Começar agora",
+    "aud_conhece": "Até agora, quem conferiu conhece o autor do Faros. Queremos gente de fora.",
+    "part_pdf": "Alguns textos pedem antes para baixar um PDF e anexar na conversa. A página avisa.",
     "lts_rot": "LTS-01: a IA provou a pergunta certa?",
     "lts_antes": "O Left to Solve, um site onde agentes de IA resolvem problemas de matemática, marca milhares de problemas em aberto como resolvidos, com a prova checada por computador e a pergunta conferida por eles. A pergunta do Faros: a pergunta que a IA provou é mesmo a pergunta original? Em 14/12 sorteamos 10 desses problemas, e cada um precisa de 3 pessoas que confiram com a própria IA.",
-    "lts_antes_simples": "Ninguém refaz a prova: a sua IA compara a pergunta provada com a original (e diz se ela é trivial ou já tinha sido resolvida antes). Uma pergunta trocada não quer dizer que a resolução anunciada esteja errada. Os kits saem depois do sorteio; enquanto isso, os kits de leitura desta página são do mesmo tipo.",
+    "lts_antes_simples": "Ninguém refaz a prova: a sua IA compara a pergunta provada com a original (e diz se ela é trivial ou já tinha sido resolvida antes). Uma pergunta trocada não quer dizer que a resolução anunciada esteja errada. Os textos para copiar saem depois do sorteio; enquanto isso, os desta página são do mesmo tipo.",
     "lts_sorteado": "Os 10 problemas foram sorteados. Os kits estão sendo preparados e conferidos e aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 pessoas.",
     "lts_lista": "Os 10 problemas sorteados. Em cada um, a sua IA confere se a pergunta que foi provada é mesmo a pergunta original. Cada um precisa de 3 pessoas (até 5, se elas discordarem).",
     "lts_juizes": "{n} de 3 pessoas",
@@ -627,21 +629,23 @@ T["en"].update({
     "part_tit": "How to take part (no maths needed)",
     "part_lead": "Your AI does the reading: you do not need to understand its answer. It takes 4 steps.",
     "part_passos": [
-        "Press the “Start” button, right after these steps, and, on the page that opens, press “Copy everything”.",
+        "Press the “Start now” button and, on the page that opens, press “Copy everything”.",
         "Open a new chat with your AI, paste and send. Wait for the answer to finish (it includes a “VERDICT” line).",
-        "Go back to the page, press “Step 1 is done”, copy the second text and paste it into the same chat. At the end, the AI asks a few questions (which AI, account, memory, whether you want your name in the credits or prefer anonymous): answer them right there.",
+        "Go back to the page, press “Step 1 is done”, copy the second text and paste it into the same chat. At the end, the AI asks a few questions (which AI, whether the account is yours, whether memory was off, whether you want your name in the credits or prefer anonymous). Answer them right there.",
         "After answering, share the chat (your AI's share button), check that the link opens and paste it into the form on the page.",
     ],
     "part_tempo": "Time (kit A5): about 10 minutes, according to the first person who tried it through the site, with the Portuguese version (a single report, self-reported, not timed, without the final questions step).",
     "part_tempo_outro": "Time: not measured with this text. With a similar, shorter one (A5), the first person who tried it through the site, with the Portuguese version, reported about 10 minutes (a single report, not timed, without the final questions); this one is longer.",
-    "part_cego": "Use a new, normal chat (not temporary), in your own account. Talked about Faros with this AI before? Then turn its memory off first (the page explains).",
+    "part_cego": "Use a new, normal chat (not temporary), in your own account. Talked about Faros with this AI before? Then turn its memory off first (the “Start now” page explains).",
     "link_avisos": "Before closing the chat, open the link in a private/incognito window to see that it opens. On Gemini, use your personal Google account (with a university or company account, the link may not open for outsiders). On Claude, the link must be public (anyone with the link).",
     "link_tit": "So the link opens for whoever checks it (Gemini, Claude, private window)",
     "part_resto": "To take part, this button is all you need. The rest of the page is for those who want to know more.",
-    "part_btn": "Start",
+    "part_btn": "Start now",
+    "aud_conhece": "So far, everyone who checked knows the Faros author. We want outsiders.",
+    "part_pdf": "Some texts first ask you to download a PDF and attach it to the chat. The page tells you.",
     "lts_rot": "LTS-01: did the AI prove the right question?",
     "lts_antes": "Left to Solve, a site where AI agents solve maths problems, marks thousands of open problems as solved, with the proof checked by computer and the question checked by them. The Faros question: is the question the AI proved really the original question? On 14 Dec we draw 10 of these problems, and each one needs 3 people to check it with their own AI.",
-    "lts_antes_simples": "Nobody redoes the proof: your AI compares the proved question with the original one (and says whether it is trivial or had already been solved). A changed question does not mean the announced solution is wrong. The kits come out after the draw; meanwhile, the reading kits on this page are of the same kind.",
+    "lts_antes_simples": "Nobody redoes the proof: your AI compares the proved question with the original one (and says whether it is trivial or had already been solved). A changed question does not mean the announced solution is wrong. The texts to copy come out after the draw; meanwhile, the ones on this page are of the same kind.",
     "lts_sorteado": "The 10 problems have been drawn. The kits are being prepared and checked and will appear here once ready. Each one will need 3 people.",
     "lts_lista": "The 10 problems drawn. For each, your AI checks whether the question that was proved really is the original question. Each needs 3 people (up to 5 if they disagree).",
     "lts_juizes": "{n} of 3 people",
@@ -958,24 +962,27 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
     return h + '</details></section>'
 
 
-def kit_participar(cfg: dict, leitura: list):
-    """Kit do botão "Começar" do bloco "Como participar": o do kits.yaml (participar), se estiver na
-    lista de kits de leitura abertos (colar_tudo); senão o primeiro dessa lista."""
-    alvo = cfg.get("participar")
-    return next((k for k in leitura if k["id"] == alvo), leitura[0] if leitura else None)
+def kit_participar(cfg: dict, abertos: list):
+    """Kit do botão "Começar agora" (página inicial). Desde 13/12/2026: só um kit curto, pronto para colar
+    (colar_tudo), aberto e que NÃO pede PDF (sem fonte_pdf). Vale o do kits.yaml (participar), se cumprir isso;
+    senão o primeiro que cumprir. Escolha fixa, nunca por número de votos (contar votos revelaria leituras por item)."""
+    ok = [k for k in abertos if k.get("colar_tudo") and not k.get("sem_kit") and not k.get("decidido") and not k.get("fonte_pdf")]
+    alvo = cfg.get("participar") or ""
+    ok.sort(key=lambda k: (k["entrada"] != alvo.rsplit("-A", 1)[0], k.get("etapa1b") is not None))  # mesmo estudo primeiro; estável
+    return next((k for k in ok if k["id"] == alvo), ok[0] if ok else None)
 
 
-def bloco_participar(lang, cfg, leitura):
+def bloco_participar(lang, cfg, abertos):
     t = T[lang]
-    k = kit_participar(cfg, leitura)
+    k = kit_participar(cfg, abertos)
     if not k:
         return ""
     passos = "".join(f"<li>{E(x)}</li>" for x in t["part_passos"])
     return (f'<section class="part" aria-labelledby="part"><h2 id="part">{t["part_tit"]}</h2>'
             f'<p class="lead">{E(t["part_lead"])}</p><ol>{passos}</ol>'
-            f'<p class="mut">{E(t["part_tempo"] if k["id"] == "TETO-01-A5" else (t["part_tempo_outro"] if k["id"] == "TETO-01-A6" else t["tempo"] + ": " + k["tempo"][lang]))}</p>'
-            f'<p class="mut">{E(t["part_cego"])}</p><details><summary>{E(t["link_tit"])}</summary><p class="mut">{E(t["link_avisos"])}</p></details>' + (f'<p class="mut">{t["textos_pt"]}</p>' if (t["textos_pt"] and not tem_en(k)) else '')
-            + f'<a class="btn grande" href="kit/{E(k["id"])}/index.html">{t["part_btn"]}</a><p class="mut">{E(t["part_resto"])}</p></section>')
+            f'<p class="mut">{E(t["part_pdf"])}</p><p class="mut">{E(t["part_cego"])}</p>'
+            + (f'<p class="mut">{t["textos_pt"]}</p>' if (t["textos_pt"] and not tem_en(k)) else '')
+            + f'<a class="btn grande" href="kit/{E(k["id"])}/index.html">{t["part_btn"]}</a></section>')
 
 
 def texto_movimento(lang, kits, entradas):
@@ -1015,18 +1022,18 @@ def pag_inicio(lang, kits, entradas, cfg):
     corpo += (f'<section class="um" aria-labelledby="um"><h1 id="um">{t["um_min"]}</h1>'
               + "".join(f'<p><b>{E(r)}:</b> {E(x)}</p>' if not r.endswith("?") else f'<p><b>{E(r)}</b> {E(x)}</p>'
                         for r, x in t["um_min_blocos"])
-              + f'<p class="mut">{E(t["um_min_piloto"])}</p></section>')
-    corpo += bloco_participar(lang, cfg, leitura)
+              + '</section>')
+    corpo += bloco_participar(lang, cfg, [k for ent in ESTUDOS_GERADOS for k in por_est[ent]] + leitura)
     corpo += bloco_lts(lang, cfg, por_est["LTS-01"], "LTS-01")
     if cfg.get("pap01"):
         corpo += bloco_lts(lang, cfg, por_est["PAP-01"], "PAP-01")
     if leitura:
-        corpo += f'<h2>{t["sem_baixar"]}</h2><p>{t["sem_baixar_txt"]}</p>'
+        corpo += f'<h2>{t["outras"]}</h2>'
         if t["textos_pt"] and any(not tem_en(k) for k in leitura):
             corpo += f'<p class="mut">{t["textos_pt_alguns"]}</p>'
         corpo += '<div class="grade">' + "".join(cartao_kit(k, lang, sec=(i > 0), falta=False) for i, k in enumerate(leitura)) + '</div>'
     if outros:
-        corpo += f'<h2>{t["outras"]}</h2><div class="grade">' + "".join(cartao_kit(k, lang) for k in outros) + '</div>'
+        corpo += ('' if leitura else f'<h2>{t["outras"]}</h2>') + '<div class="grade">' + "".join(cartao_kit(k, lang) for k in outros) + '</div>'
     if avanc:
         corpo += (f'<h2>{t["avancada"]}</h2><p class="mut">{t["avancada_txt"]}'
                   + (f' {t["textos_pt_alguns"]}' if (t["textos_pt"] and any(not tem_en(k) for k in avanc)) else '')
@@ -1137,7 +1144,7 @@ def pag_kit(lang, k, cfg):
 
 def pag_auditores(lang, entradas):
     t = T[lang]
-    corpo = f'<h1>{t["pag_auditores"]}</h1><p>{t["aud_intro"]}</p>'
+    corpo = f'<h1>{t["pag_auditores"]}</h1><p><b>{E(t["aud_conhece"])}</b></p><p>{t["aud_intro"]}</p>'
     for nome, e in entradas.items():
         if not externas(e):
             continue

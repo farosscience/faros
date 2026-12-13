@@ -414,7 +414,43 @@ _LINHA_RESS = re.compile(r"^\W*(ressalvas?|caveats?)\b", re.I)
 _FIM_RESS = re.compile(r"^\W*(bloqueantes?|blocking|blockers?|vered\w*|verdict)\b", re.I)
 
 
+# Desde 13/12/2026 (tarde), depois de um auditor cego da porta achar relatórios que reprovam e passavam (sinônimos fora
+# da lista, veredito copiado num bloco indentado, retratação depois do VEREDITO, bloqueante com outro título, "nenhum,
+# exceto…", "Parecer final:", "não procede: … falha (c)", dupla negação, caracteres invisíveis): a porta passa a exigir
+# um FORMATO FIXO, além da lista de palavras. (1) "VEREDITO: aprovado" sem recuo, como última linha não vazia; (2) sem
+# cerca de código; (3) uma única linha "BLOQUEANTES: nenhum" (com ou sem "- " e ponto final) e nenhuma outra menção a
+# bloqueante, em lugar nenhum; (4) sem caractere invisível (categoria Cf) nem letra cirílica; (5) linha de conclusão
+# reconhecida mesmo com qualificador ("Parecer final:"); (6) "falha (x)" só vira motivo numa linha que cita o item que
+# saiu se a linha não tiver negação; (7) "não há falha (x)" só é negação se nada antes, na mesma oração, negar de novo.
+_BLOQ_EXATO = re.compile(r"^(?:- )?(?:BLOQUEANTES|BLOCKING|BLOCKERS): (?:[Nn]enhum|[Nn]one)\.?$")
+_BLOQ_PALAVRA = re.compile(r"bloque|blocker|blocking|imped(?:e|imento)", re.I)
+_NEGACAO = re.compile(r"\b(?:n[ãa]o|not|nem|never|nunca|cannot|can't|n'?t)\b", re.I)
+_CONCLUSAO_LIVRE = re.compile(r"^\W*(conclus\w*|resultado|result|decis\w*|decision|status|parecer|outcome|veredit\w*|verdict)\b[^:\n]{0,40}:", re.I)
+_REPROVA_MAIS = re.compile(r"inaceit|unacceptabl|n[ãa]o\s+(?:posso|pode|consigo|d[áa]\s+para)\s+aprov|"
+                           r"cannot\s+approv|can't\s+approv|\bfails\b|rejei[çc]|n[ãa]o\s+est[áa]\s+pront|not\s+ready|"
+                           r"n[ãa]o\s+procede|does\s+not\s+hold|retir\w*\s+a\s+aprova|withdraw|condicionad|conditional", re.I)
+
+
+def _formato_ok(sec: str) -> bool:
+    if any(unicodedata.category(c) == "Cf" or "\u0400" <= c <= "\u04ff" for c in sec):
+        return False
+    if "```" in sec or "~~~" in sec:
+        return False
+    cruas = [l for l in sec.splitlines() if l.strip()]
+    if not cruas or cruas[-1] != "VEREDITO: aprovado":
+        return False
+    bloq = [l for l in cruas if _BLOQ_PALAVRA.search(l)]
+    return len(bloq) == 1 and _BLOQ_EXATO.match(bloq[0].strip()) is not None
+
+
+def _nega_sem_negacao_antes(m: re.Match) -> str:
+    oracao = re.split(r"[.;:,()\[\]]", m.string[:m.start()])[-1]  # só a oração em que a negação está
+    return m.group(0) if _NEGACAO.search(oracao) else "[sem falha]"
+
+
 def veredito_ok(sec: str, saidos: list[str] | tuple[str, ...] = ()) -> bool:
+    if not _formato_ok(sec):
+        return False
     out, em_ress = [], False
     for l in sec.splitlines():
         n = unicodedata.normalize("NFKC", l)
@@ -422,10 +458,13 @@ def veredito_ok(sec: str, saidos: list[str] | tuple[str, ...] = ()) -> bool:
             em_ress = True
         elif _FIM_RESS.match(n):
             em_ress = False
-        n = _NEGA_LETRA.sub("[sem falha]", n)
-        if em_ress or _LINHA_SUBS.match(n) or any(citado_item(x, n) for x in saidos):
+        n = _NEGA_LETRA.sub(_nega_sem_negacao_antes, n)
+        if (em_ress or _LINHA_SUBS.match(n)
+                or (any(citado_item(x, n) for x in saidos) and not _NEGACAO.search(_NEGA_LETRA.sub("", n)))):
             n = _MOTIVO_LETRA.sub("[motivo ou ressalva]", n)
         out.append(n)
+    if _REPROVA_MAIS.search("\n".join(out)):
+        return False
     sec = "\n".join(out)
     linhas = [l.strip() for l in sec.splitlines()]
     # 13/12/2026: conta como linha de veredito a que COMEÇA com veredito/verdict (uma conclusão); citar "a linha VERDICT"
@@ -433,7 +472,8 @@ def veredito_ok(sec: str, saidos: list[str] | tuple[str, ...] = ()) -> bool:
     vered = [l for l in linhas if re.match(r"[\W_]*(vered|verdict)", l, re.I)]
     if vered != ["VEREDITO: aprovado"]:
         return False
-    outras = [l for l in linhas if _CONCLUSAO.search(unicodedata.normalize("NFKC", l)) and l != "VEREDITO: aprovado"]
+    outras = [l for l in linhas if (_CONCLUSAO.search(unicodedata.normalize("NFKC", l)) or _CONCLUSAO_LIVRE.search(unicodedata.normalize("NFKC", l)))
+              and l != "VEREDITO: aprovado"]
     if outras:
         return False
     if _REPROVA.search(unicodedata.normalize("NFKC", sec)):

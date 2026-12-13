@@ -79,6 +79,9 @@ recus, "não aprov", "não deve abrir", "falha (a)–(e)", fail) ou `BLOQUEANTES
 a seção de um kit aprovado evita essas palavras (mesmo em frases como "não há motivo para reprovar"): na dúvida, a porta fecha. O código inclui o kit inteiro como o site o lê
 (`CARTAO.json`: cartão, regras extras, arquivos) e o `REGRA-DA-FONTE.md` (candidatas, puladas, passo).
 
+**Formato fixo desde 13/12/2026 (tarde)**, depois de um auditor cego da porta achar relatórios que reprovavam e passavam: a seção aprovada termina com a linha `VEREDITO: aprovado` (sem recuo, última linha não vazia, nada depois); tem exatamente uma linha `- BLOQUEANTES: nenhum` (ou `BLOQUEANTES: nenhum.`) e nenhuma outra menção a bloqueante; não tem bloco de código (```) nem caractere invisível ou letra cirílica. A porta também recusa conclusões com qualificador (`Parecer final:`), "inaceitável", "não posso aprovar", "não está pronto", "não procede", "rejeição", "fails", "condicionado", e não aceita "falha (x)" numa linha com negação que cite o item que saiu. Os ataques estão nos testes do gerador (`test_gerar_kits.py`, "auditor cego, 13/12").
+
+
 **Pontos de um refuta** (`pontos_refuta`, seção 8) ficam fora do kit e do código: o gerador os grava em
 `analises/PAP-01/pontos-refuta/<kit>.txt` e o site os acrescenta só ao texto da etapa 2. Assim o kit não fecha no
 meio das leituras (o que revelaria o refuta). Pela mesma razão, enquanto as leituras estão abertas o site não mostra

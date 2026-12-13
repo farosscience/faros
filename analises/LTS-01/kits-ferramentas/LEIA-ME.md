@@ -95,6 +95,9 @@ relação a nenhuma versão dele no histórico do git. O que fica fora do alcanc
 apagar uma leitura de `entries/LTS-01.yaml`) fica visível no histórico do git. Qualquer mudança no kit depois da
 auditoria (a linha, a data, o Texto 2, os pontos de outra leitura) muda o código e o kit volta a "em preparação".
 
+**Formato fixo desde 13/12/2026 (tarde)**, depois de um auditor cego da porta achar relatórios que reprovavam e passavam: a seção aprovada termina com a linha `VEREDITO: aprovado` (sem recuo, última linha não vazia, nada depois); tem exatamente uma linha `- BLOQUEANTES: nenhum` (ou `BLOQUEANTES: nenhum.`) e nenhuma outra menção a bloqueante; não tem bloco de código (```) nem caractere invisível ou letra cirílica. A porta também recusa conclusões com qualificador (`Parecer final:`), "inaceitável", "não posso aprovar", "não está pronto", "não procede", "rejeição", "fails", "condicionado", e não aceita "falha (x)" numa linha com negação que cite o item que saiu. Os ataques estão nos testes do gerador (`test_gerar_kits.py`, "auditor cego, 13/12").
+
+
 ## Passo a passo do dia 14/12/2026
 
 1. Depois de **15h00 UTC (12h00 em Brasília)**: Actions → "LTS-01 sorteio (drand 6727646)" → Run workflow (main),
