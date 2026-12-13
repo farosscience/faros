@@ -332,6 +332,7 @@ itens:
     - PaperLib/NumberTheory/NormalNumber/Basic.lean:291-292
     - PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean:133-134
     - PaperLib/NumberTheory/NormalNumber/WallWeylChampernowneCope/WallBorelChampernowne.lean:1319-1319
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
 descartes:
 - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
   motivo: sem_enunciado
