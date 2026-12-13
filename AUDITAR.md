@@ -79,6 +79,12 @@ Auditorias registradas antes desta regra ficam como estão; cada uma diz, no res
 
    **Limite:** uma busca ou execução que o link não mostre não é detectável (num assistente em que a busca desliga e a pessoa a deixou ligada, ou num código cujo conteúdo o link esconde); as perguntas do fim não perguntam sobre busca (mudá-las mudaria o texto do kit). Isso fica declarado: a regra exige o que o link deixa conferir, não mais. Registros anteriores a esta regra ficam como estão (AU5 e AU7 da TETO-01 anotaram "Analisado", "talvez só para ler o anexo").
 
+11. **Kits longos da PAP-01 com o PDF da fonte (desde 13/12/2026).** Quando o enunciado clássico passa de ~150 palavras, o kit não o transcreve (hoje A3 e A6; regra do gerador para todo kit "só referência + fonte aberta"). Observado em 13/12/2026, no teste do A3 no ChatGPT: a IA não abre o link da fonte aberta (a editora bloqueia acesso automático, "erro de acesso") e, por isso, o texto de antes, que mandava a IA abrir o link, gerava DON'T KNOW. Desde então, a **pessoa** abre o link no navegador, baixa o PDF da obra e o anexa à conversa da etapa 1, junto com o texto copiado; o texto para a IA diz que a fonte está no PDF anexado, que ela não use a internet, e que, se o PDF não estiver anexado ou não puder ser lido, responda só `SOURCE PDF MISSING` (falta o PDF da fonte). No registro de uma entrega de kit longo, quem registra confere **pelo link**:
+   - **que o PDF foi anexado**: a primeira mensagem mostra um anexo PDF (pelo nome, se o link não mostrar o conteúdo). Nesses kits, o PDF é um anexo esperado e não conta como "outro anexo" nos itens 7 e 8; qualquer anexo além do PDF e do texto colado continua fazendo valer o item 3. Se o link não deixar saber se havia PDF, o registro diz que não pôde ser conferido e o voto não conta;
+   - **que a IA não navegou**: nada de busca, fonte, link ou página aberta antes da resposta que vota (item 10, sem exceção de endereço: nestes kits o texto não manda a IA abrir endereço nenhum). Se aparecer, o voto não conta como cego;
+   - uma resposta só com `SOURCE PDF MISSING` (ou um DON'T KNOW por não conseguir ler a fonte) **não é voto**: a entrega é anotada e a pessoa pode refazer numa conversa nova.
+   Entregas desses kits feitas com o texto anterior (que mandava a IA abrir o link) seguem o item 10 com a exceção de endereço daquele texto.
+
 ## RAM-06, tentativa T2 (caminho sem internet)
 
 Se você já fez a auditoria da RAM-11 (ou abriu a etapa 2 dela), o seu voto aqui não conta: ver "RAM-06 e RAM-11: em que ordem", acima.

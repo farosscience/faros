@@ -83,6 +83,21 @@ def citado(pid: str, texto: str) -> bool:
     return re.search(rf"(?<![A-Za-z0-9_.-]){re.escape(pid)}(?![A-Za-z0-9_])", texto) is not None
 
 
+def nomes_item(pid: str) -> list[str]:
+    """Formas aceitas para citar um item (13/12/2026): o identificador completo (Módulo::declaração), a forma com
+    ponto (Módulo.declaração) e o curto (só a declaração). Assim um auditor cego que escreve o nome curto do item
+    que saiu não precisa ter o texto editado para passar na porta."""
+    out = [pid]
+    if "::" in pid:
+        mod, dec = pid.split("::", 1)
+        out += [f"{mod}.{dec}", dec]
+    return out
+
+
+def citado_item(pid: str, texto: str) -> bool:
+    return any(citado(x, texto) for x in nomes_item(pid))
+
+
 # ---------------------------------------------------------------- 1. o sorteio arquivado
 
 def verificar_sorteio(raiz: Path, sd, c, sha256_sd_registrado: str, sd_path: Path, metadados: dict[str, Path],
@@ -383,9 +398,39 @@ _BLOQ = re.compile(r"^\W*(bloqueantes?|blocking|blockers?)\W*:?\s*(.*)$", re.I)
 _NADA = re.compile(r"^\W*(nenhum|nenhuma|none|n/a|—|-)?\W*$|^\W*(nenhum|nenhuma|none)\b", re.I)
 
 
-def veredito_ok(sec: str) -> bool:
+# Desde 13/12/2026: "falha (c)" ou "caso (c)" (qualquer letra de a a e) descrevem o MOTIVO de um item que saiu; na
+# linha SUBSTITUIÇÕES/SUBSTITUTIONS, ou numa linha que cita um item que saiu (identificador completo ou curto), não
+# contam como reprovação. Em qualquer outra linha, "falha (x)" continua fechando o kit. As outras palavras de
+# reprovação valem em toda a seção, inclusive nessas linhas.
+_MOTIVO_LETRA = re.compile(r"\b(?:falha|caso|failure|case)\s*\(\s*[a-e]\s*\)", re.I)
+_LINHA_SUBS = re.compile(r"^\W*(substitui\w*|substitutions?)\b", re.I)
+
+
+# Também (13/12/2026): "sem falha (b)", "nenhuma falha (x)", "não há falha (x)", "no failure (x)" negam a falha; e no bloco
+# RESSALVAS/CAVEATS (do título até BLOQUEANTES ou VEREDITO) uma menção a "falha (x)" é ressalva, não reprovação: o que
+# reprova continua sendo BLOQUEANTES com conteúdo, a linha VEREDITO ou outra palavra de reprovação.
+_NEGA_LETRA = re.compile(r"\b(?:sem|nenhuma|n[ãa]o\s+h[áa]|no|without|not\s+a)\s+(?:falha|failure)\s*\(\s*[a-e]\s*\)", re.I)
+_LINHA_RESS = re.compile(r"^\W*(ressalvas?|caveats?)\b", re.I)
+_FIM_RESS = re.compile(r"^\W*(bloqueantes?|blocking|blockers?|vered\w*|verdict)\b", re.I)
+
+
+def veredito_ok(sec: str, saidos: list[str] | tuple[str, ...] = ()) -> bool:
+    out, em_ress = [], False
+    for l in sec.splitlines():
+        n = unicodedata.normalize("NFKC", l)
+        if _LINHA_RESS.match(n):
+            em_ress = True
+        elif _FIM_RESS.match(n):
+            em_ress = False
+        n = _NEGA_LETRA.sub("[sem falha]", n)
+        if em_ress or _LINHA_SUBS.match(n) or any(citado_item(x, n) for x in saidos):
+            n = _MOTIVO_LETRA.sub("[motivo ou ressalva]", n)
+        out.append(n)
+    sec = "\n".join(out)
     linhas = [l.strip() for l in sec.splitlines()]
-    vered = [l for l in linhas if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
+    # 13/12/2026: conta como linha de veredito a que COMEÇA com veredito/verdict (uma conclusão); citar "a linha VERDICT"
+    # ou "o veredito do autor" no meio de uma frase é discussão (reprovação no meio da frase continua pega por _REPROVA)
+    vered = [l for l in linhas if re.match(r"[\W_]*(vered|verdict)", l, re.I)]
     if vered != ["VEREDITO: aprovado"]:
         return False
     outras = [l for l in linhas if _CONCLUSAO.search(unicodedata.normalize("NFKC", l)) and l != "VEREDITO: aprovado"]
@@ -417,10 +462,11 @@ def pendencia_auditoria(raiz: Path, pasta_aud_rel: str, aud: str, kid: str, codi
     for rel in sorted((raiz / pasta_aud_rel).glob("*.md")):
         secs += secoes_auditoria(rel.read_text(encoding="utf-8"), kid)
     sec = secoes_auditoria((raiz / aud).read_text(encoding="utf-8"), kid)
-    if len(secs) != 1 or len(sec) != 1 or codigo not in sec[0] or not veredito_ok(sec[0]):
+    saidos = [x["saiu"] for x in subs_cadeia]
+    if len(secs) != 1 or len(sec) != 1 or codigo not in sec[0] or not veredito_ok(sec[0], saidos):
         return (f"o relatório {aud} não tem uma única seção '## {kid}' (em todo {pasta_aud_rel}/) com o código {codigo} "
                 "e 'VEREDITO: aprovado' numa linha única e exata (o kit mudou depois da auditoria, ou ela não aprovou)")
-    falta = [x["saiu"] for x in subs_cadeia if not citado(x["saiu"], sec[0])]
+    falta = [x["saiu"] for x in subs_cadeia if not citado_item(x["saiu"], sec[0])]
     if falta:
         return f"a seção '## {kid}' não julga a substituição de {', '.join(falta)}"
     return None

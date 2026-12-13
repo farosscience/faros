@@ -363,14 +363,56 @@ def main() -> int:
            and "{{" not in t1c, "item curto: Text-1 com a frase de antes (transcrito)")
         m3["itens"][ordem[0]]["enunciado_classico"] = " ".join(["w"] * 160)
         m3["itens"][ordem[0]]["fonte_aberta"] = "https://exemplo.org/obra-aberta"
+        ref0 = m3["itens"][ordem[0]]["referencia"]
+        m3["itens"][ordem[0]]["referencia"] = "Autor, Obra sem página (1950)"
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        gk.gerar(cfg())
+        ok("PAP-01-A1" not in prontos(), "item longo cuja referência não diz a página do enunciado → kit em preparação")
+        m3["itens"][ordem[0]]["referencia"] = "Autor, Obra (1950): Theorem 2, p. 12; definitions pp. 10–11"
         mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
         gk.gerar(cfg())
         t1l = (raiz / "analises/PAP-01/kits/PAP-01-A1/Text-1-to-paste.txt").read_text()
         gl = (raiz / "analises/PAP-01/kits/PAP-01-A1/GUIDE.md").read_text()
-        ok("transcribed below" not in t1l and "not transcribed here" in t1l and "open that link" in t1l and "Exception for this kit" in gl
-           and "{{" not in t1l + gl, "item longo: Text-1 e GUIDE dizem que o enunciado não é transcrito e mandam abrir o link")
+        cll = (raiz / "analises/PAP-01/kits/PAP-01-A1/PAP-01-A1-classical-statement.txt").read_text()
+        # 13/12/2026: a pessoa baixa o PDF e anexa; a IA não usa a internet; sem PDF, só SOURCE PDF MISSING
+        ok("transcribed below" not in t1l and "not transcribed here" in t1l and "open that link" not in t1l
+           and "PDF of the work, which I have attached" in t1l and "Do not use the internet" in t1l
+           and '"SOURCE PDF MISSING"' in t1l and "no VERDICT line" in t1l and "Theorem 2, p. 12; definitions pp. 10–11" in t1l and "place given in the reference above" in t1l
+           and "DON'T KNOW." not in t1l.split("FIDELITY VERDICT")[0] and "{{" not in t1l + gl,
+           "item longo: Text-1 manda ler o PDF anexado, proíbe a internet e pede SOURCE PDF MISSING sem o PDF")
+        ok("Exception for this kit" in gl and "https://exemplo.org/obra-aberta" in gl and "download the PDF" in gl
+           and "must not browse" in gl and "SOURCE PDF MISSING" in gl, "item longo: GUIDE manda a pessoa baixar o PDF e anexar")
+        ok("https://exemplo.org/obra-aberta" in cll and "does not open this link" in cll and "p. 12" in cll,
+           "item longo: o arquivo do enunciado dá o link para a pessoa e diz que a IA não o abre")
         kl1 = [k for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if k["id"] == "PAP-01-A1"][0]
-        ok("abrir um link" in kl1["requisito"]["pt"] and "open a link" in kl1["requisito"]["en"], "item longo: requisito do cartão diz que o assistente abre um link")
+        ok("PDF" in kl1["requisito"]["pt"] and "PDF" in kl1["requisito"]["en"] and "abrir um link" not in kl1["requisito"]["pt"],
+           "item longo: requisito do cartão fala do PDF anexado")
+        ok(kl1.get("fonte_pdf") == {"link": "https://exemplo.org/obra-aberta", "onde": "Theorem 2, p. 12; definitions pp. 10–11",
+                                    "falta": "SOURCE PDF MISSING"}, "item longo: cartão tem fonte_pdf (link, onde, falta)")
+        ok(all("fonte_pdf" not in k for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if k["id"] != "PAP-01-A1"),
+           "kits curtos: sem fonte_pdf (código igual ao de antes)")
+        # página do kit: passo do PDF antes do "Copiar tudo", com link e página; aviso do colado diz que o PDF é anexo de verdade
+        aud_antes = aud.read_text()
+        aud.write_text(rel_aprovando(gk.gerar(cfg())))
+        gk.gerar(cfg())
+        ok("PAP-01-A1" in prontos(), "item longo com auditoria do conteúdo novo: kit pronto")
+        r = subprocess.run([sys.executable, "scripts/gerar_site.py", str(tmp / "site-longo")], cwd=raiz, capture_output=True, text=True)
+        ok(r.returncode == 0, f"site gerado com o kit longo ({(r.stdout + r.stderr).strip()[-300:]})")
+        for lg, pre, frase in (("pt", "", "baixe o PDF da obra"), ("en", "en/", "download the PDF of the work")):
+            pg = tmp / "site-longo" / pre / "kit/PAP-01-A1/index.html"
+            html = pg.read_text() if pg.is_file() else ""
+            a, b = html.find(frase), html.find('id="textotudo"')
+            ok(0 <= a < b and 'href="https://exemplo.org/obra-aberta"' in html[a:b] and "Theorem 2, p. 12" in html[a:b]
+               and "SOURCE PDF MISSING" in html[a:b], f"página do kit longo ({lg}): passo do PDF antes do Copiar tudo, com link, página e o aviso")
+        pg1 = tmp / "site-longo" / "kit/PAP-01-A2/index.html"
+        ok(pg1.is_file() and "baixe o PDF da obra" not in pg1.read_text(), "página de kit curto: sem o passo do PDF")
+        r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0,'scripts'); import gerar_site as g; c=g.carregar_cfg(); "
+                            "k=[k for k in c['kits'] if k['id']=='PAP-01-A1'][0]; print(g.texto_tudo(k,'pt')); print('@@S@@'); print(g.texto_tudo(k,'en'))"],
+                           cwd=raiz, capture_output=True, text=True)
+        tpt, ten = (r.stdout.split("@@S@@") + [""])[:2]
+        ok("vai anexado de verdade" in tpt and "really attached" in ten, "Copiar tudo de kit longo: aviso diz que o PDF é o anexo de verdade")
+        aud.write_text(aud_antes)
+        m3["itens"][ordem[0]]["referencia"] = ref0
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         gk.gerar(cfg())
         # ressalva (b), 12/12/2026: a porta não lê só a linha VEREDITO
@@ -392,6 +434,35 @@ def main() -> int:
         aud.write_text(rel_bom.replace("VEREDITO: aprovado", "BLOQUEANTES: nenhum\nVEREDITO: aprovado", 1))
         gk.gerar(cfg())
         ok(len(prontos()) == 10, "porta da auditoria: 'BLOQUEANTES: nenhum' não fecha o kit")
+        # 13/12/2026: a porta aceita "falha (c)"/"caso (c)" na linha SUBSTITUIÇÕES ou na que cita o item que saiu (id completo ou curto)
+        kc_ = gk.kc
+        sai = "PaperLib.X.Y::decl_que_saiu"
+        cad = [{"saiu": sai}]
+        base_sec = "\ncódigo C0D1G0.\n{linha}\nVEREDITO: aprovado\n"
+        for linha, esp, nome in (
+                (f"- SUBSTITUIÇÕES: {sai} saiu por falha (c); procede.", True, "falha (c) na linha SUBSTITUIÇÕES, id completo"),
+                ("- SUBSTITUIÇÕES: decl_que_saiu saiu (caso (c), sem_enunciado); procede.", True, "caso (c) e id curto"),
+                ("- Substitutions: PaperLib.X.Y.decl_que_saiu left by failure (d); it holds.", True, "inglês, forma com ponto"),
+                (f"O item decl_que_saiu saiu por falha (c), e a substituição procede.", True, "falha (c) numa linha que cita o item que saiu"),
+                ("Há falha (c) neste kit.", False, "falha (c) solta, sem citar o item que saiu"),
+                (f"- SUBSTITUIÇÕES: {sai} procede, mas o kit foi reprovado.", False, "reprovação na linha SUBSTITUIÇÕES continua valendo"),
+                ("- SUBSTITUIÇÕES: procede.", False, "substituição sem citar o item que saiu"),
+                ("O #print axioms dá o padrão, sem falha (b).", True, "'sem falha (b)' (negação)"),
+                ("- RESSALVAS:\n  1. Se nenhum auditor conseguir a obra, é falha (e).\n- BLOQUEANTES: nenhum", True, "falha (x) no bloco RESSALVAS, sem bloqueante"),
+                ("- RESSALVAS: nenhuma\n- BLOQUEANTES: nenhum\nHá falha (e).", False, "falha (x) depois do bloco RESSALVAS continua fechando"),
+                ("- RESSALVAS: uma\n- BLOQUEANTES: o kit tem falha (c)", False, "falha (x) em BLOQUEANTES fecha"),
+                ("- FONTE: o Text-1 pede \"no VERDICT line\" e não mostra o veredito do autor.", True, "veredito/VERDICT citado no meio da frase"),
+                ("Veredito: reprovado", False, "segunda linha de veredito fecha"),
+                ("**VERDICT: approved**", False, "segunda linha de veredito com marcação fecha"),
+                ("O meu veredito seria reprovado.", False, "reprovação no meio da frase fecha")):
+            sec = base_sec.format(linha=linha)
+            okp = kc_.veredito_ok(sec, [sai]) and ("SUBSTITUI" not in linha.upper() or all(kc_.citado_item(x["saiu"], sec) for x in cad))
+            ok(okp == esp, f"porta da auditoria: {nome} → {'aprova' if esp else 'não aprova'}")
+        aud_g = raiz / "analises/PAP-01/kits-auditoria/AUDITORIA-GATE-teste.md"
+        aud_g.write_text("## PAP-01-Z9\ncódigo C0D1G0.\n- SUBSTITUIÇÕES: decl_que_saiu (caso (c)); procede.\nVEREDITO: aprovado\n")
+        ok(kc_.pendencia_auditoria(raiz, "analises/PAP-01/kits-auditoria", str(aud_g.relative_to(raiz)), "PAP-01-Z9", "C0D1G0", cad) is None,
+           "pendencia_auditoria: id curto do item que saiu e caso (c) → sem pendência")
+        aud_g.unlink()
         aud.write_text(rel_bom)
         gk.gerar(cfg())
         kp = raiz / "site/kits-pap01.yaml"

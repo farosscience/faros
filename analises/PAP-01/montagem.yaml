@@ -88,7 +88,7 @@ itens:
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:55-63
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:154-158
     fonte_aberta: https://doi.org/10.1016/0095-8956(73)90057-9
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-pdf.md
   PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
     obra: 10.1007/bf02786969
     passo: iii
@@ -174,7 +174,7 @@ itens:
     - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:309-309
     - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:1131-1131
     fonte_aberta: https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-rodada5.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13-pdf.md
   PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den:
     obras_puladas:
     - obra: 10.1007/bf01206656

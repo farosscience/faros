@@ -35,11 +35,16 @@
    "arquivo": "analises/PAP-01/kits/PAP-01-A3/Text-2-to-paste.txt"
   }
  },
+ "fonte_pdf": {
+  "falta": "SOURCE PDF MISSING",
+  "link": "https://doi.org/10.1016/0095-8956(73)90057-9",
+  "onde": "Théorème (unnumbered), p. 138; definitions from 'Définitions et notations', pp. 137–138"
+ },
  "id": "PAP-01-A3",
  "python": false,
  "requisito": {
-  "en": "an assistant that can open a link (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, through an open link given in the kit (the statement is longer than about 150 words and is not transcribed), and says whether they say the same thing. Code execution off and no other page opened until step 1 ends.",
-  "pt": "um assistente que consiga abrir um link (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, por um link aberto dado no kit (o enunciado passa de ~150 palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Execução de código desligada e nenhuma outra página aberta até a etapa 1 terminar."
+  "en": "any assistant that accepts an attached PDF (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, in a PDF that you download from the kit's link and attach to the chat (the statement is longer than about 150 words and is not transcribed), and says whether they say the same thing. Search and code execution off until step 1 ends: the assistant opens no link.",
+  "pt": "qualquer assistente que aceite um PDF anexado (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, num PDF que você baixa pelo link do kit e anexa à conversa (o enunciado passa de ~150 palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar: a IA não abre link nenhum."
  },
  "roteiro": "analises/PAP-01/kits/PAP-01-A3/GUIDE.md",
  "subtitulo": {

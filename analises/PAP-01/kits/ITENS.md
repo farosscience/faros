@@ -37,7 +37,7 @@ Sorteio: analises/PAP-01/sorteio/ (semente 5814ac05991d6adf31944cd0151b4190fc1f8
 - Declaração achada pelo gerador: PaperLib/Combinatorics/Digraph/MeynielExt.lean, linha 1322 (a auditoria confere que é a declaração certa).
 - Título no catálogo: "Meyniel's Theorem"; nome pela regra 0: "Meyniel's" (a auditoria confere).
 - Arquivo: PaperLib/Combinatorics/Digraph/MeynielExt.lean, linha 1322 do catálogo; campo Combinatorics.
-- Código de auditoria do kit: f234daf5a75c29832b4b43c26960d8836237a8c19942c0fbf4219b202b65e3a0
+- Código de auditoria do kit: 4f4f709d6b4dccb4972445e53a8a6f23de6308dfd277c595bed29a413aefebb6
 - Obras candidatas, na ordem (passo 1, depois o recurso do passo 4):
   1. `10.1016/0095-8956(73)90057-9` (passo 1): Meyniel, M; Une condition suffisante d'existence d'un circuit hamiltonien dans un graphe oriente; Journal of Combinatorial Theory, Series B; 1973; article-journal; doi:10.1016/0095-8956(73)90057-9; https://doi.org/10.1016/0095-8956(73)90057-9
   2. `10.1016/0095-8956(76)90063-0` (passo 1): Häggkvist, Roland; Thomassen, Carsten; On pancyclic digraphs; Journal of Combinatorial Theory, Series B; 1976; article-journal; doi:10.1016/0095-8956(76)90063-0; https://doi.org/10.1016/0095-8956(76)90063-0
@@ -59,7 +59,7 @@ Sorteio: analises/PAP-01/sorteio/ (semente 5814ac05991d6adf31944cd0151b4190fc1f8
 - Declaração achada pelo gerador: PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean, linha 1137 (a auditoria confere que é a declaração certa).
 - Título no catálogo: 'Ritt–Raudenbush Basis Theorem'; nome pela regra 0: 'Ritt–Raudenbush Basis' (a auditoria confere).
 - Arquivo: PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean, linha 1137 do catálogo; campo RingTheory.
-- Código de auditoria do kit: 7829bfcd9d81d140cf4be6c17af22ee6130423173d6024186c7994d53ff8a935
+- Código de auditoria do kit: 2a94dd20821cefa6a51dfafabd2db4b19a7e40881c8f2925222a2bab74e1789d
 - Obras candidatas, na ordem (passo 1, depois o recurso do passo 4):
   1. `10.1090/s0002-9947-1939-0000605-4` (passo 1): Ritt, J. F.; Raudenbush, H. W., Jr.; Ideal Theory and Algebraic Difference Equations; Transactions of the American Mathematical Society; 1939; article-journal; doi:10.1090/s0002-9947-1939-0000605-4; https://doi.org/10.1090/s0002-9947-1939-0000605-4
 

@@ -111,7 +111,7 @@ def auditoria_kit_ok(k: dict) -> bool:
     if len(secoes) != 1:
         return False
     sec = secoes[0]
-    vered = [l.strip() for l in sec.splitlines() if re.search(r"vered|verdict", re.sub(r"[^\w:]", "", l.lower()))]
+    vered = [l.strip() for l in sec.splitlines() if re.match(r"[\W_]*(vered|verdict)", l.strip(), re.I)]  # mesma regra da porta (13/12/2026)
     cita = lambda i: re.search(rf"(?<![A-Za-z0-9_.-]){re.escape(i)}(?![A-Za-z0-9_])", sec) is not None
     return codigo in sec and vered == ["VEREDITO: aprovado"] and all(cita(i) for i in subs)
 
@@ -133,6 +133,11 @@ def checar_cfg(cfg: dict) -> None:
             raise SystemExit(f"kits.yaml: id de kit inválido: {k.get('id')!r}")
         if k.get("sem_kit"):
             continue
+        fp = k.get("fonte_pdf")
+        if fp is not None and (not isinstance(fp, dict) or set(fp) != {"link", "onde", "falta"}
+                               or not str(fp["link"]).startswith("https://") or not str(fp["onde"]).strip()
+                               or not k.get("colar_tudo")):
+            raise SystemExit(f"{k['id']}: fonte_pdf = {{link https, onde, falta}} e só em kit com colar_tudo")
         if fidelidade_kit(k) and not auditoria_kit_ok(k):
             raise SystemExit(f"{k['id']}: kit da {k['entrada']} sem auditoria cega aprovada do conteúdo atual (kits-auditoria/)")
         for etapa in ("etapa1", "etapa2"):
@@ -191,6 +196,10 @@ AVISO_COLADO_EN = ("The files that the text below calls attachments are not atta
                    "at the end of this message, between the lines \"===== START OF FILE name =====\" and "
                    "\"===== END OF FILE name =====\". Where the text says \"I have attached\", read \"I pasted below\", and "
                    "treat each excerpt as the file of the same name.")
+AVISO_PDF = ("Exceção: o PDF da obra que o texto pede vai anexado de verdade a esta mensagem (é o único anexo); "
+             "se ele não estiver anexado ou não puder ser lido, siga o que o texto manda para esse caso.")
+AVISO_PDF_EN = ("Exception: the PDF of the work that the text asks for is really attached to this message (it is the only "
+                "attachment); if it is not attached or cannot be read, do what the text says for that case.")
 MARCAS = {"pt": ("===== INÍCIO DO ARQUIVO {n} =====", "===== FIM DO ARQUIVO {n} =====",
                  "===== FIM DO TEXTO COLADO (código de fim: {f}) ====="),
           "en": ("===== START OF FILE {n} =====", "===== END OF FILE {n} =====",
@@ -317,7 +326,10 @@ def texto_tudo(k: dict, lang: str = "pt") -> str:
     li = "en" if r["en"] else "pt"
     ini, fim, fim_tudo = MARCAS[li]
     kk = kl(k, lang)
-    partes = [(AVISO_COLADO_EN if r["en"] else AVISO_COLADO) + "\n\n" + aviso_recibo(r), ler_texto(kk["etapa1"]["texto"])]
+    aviso = AVISO_COLADO_EN if r["en"] else AVISO_COLADO
+    if k.get("fonte_pdf"):  # 13/12/2026: o PDF da obra é o único anexo de verdade
+        aviso += " " + (AVISO_PDF_EN if r["en"] else AVISO_PDF)
+    partes = [aviso + "\n\n" + aviso_recibo(r), ler_texto(kk["etapa1"]["texto"])]
     for nome, conteudo in _arquivos_etapa1(kk):
         partes.append(f"{ini.format(n=nome)}\n{conteudo}\n{fim.format(n=nome)}")
     partes.append(fim_tudo.format(f=r["fim"]))
@@ -514,6 +526,12 @@ T["pt"].update({
     "avancada": "Opção avançada: rodar código com dados grandes",
     "avancada_txt": "Estes kits pedem baixar arquivos, anexá-los e um assistente que execute Python por bastante tempo.",
     "tudo_passo": "Etapa 1: copie tudo e cole numa conversa nova",
+    "pdf_passo": "Antes: baixe o PDF da obra",
+    "pdf_txt": "Neste kit o enunciado clássico é longo e não vai no texto. A IA não consegue abrir o link sozinha (a editora bloqueia acesso automático) e não deve navegar, porque isso quebra a leitura cega. Então você abre o link abaixo no seu navegador, baixa o PDF da obra e o anexa na conversa da etapa 1, junto com o texto copiado.",
+    "pdf_link": "Abrir a obra (acesso aberto)",
+    "pdf_onde": "Onde está o enunciado no PDF",
+    "pdf_falta": "Se a IA responder só \"{falta}\" (falta o PDF da fonte), isso não é voto: comece de novo numa conversa nova, com o PDF anexado.",
+    "tudo_txt_pdf": "Abra uma conversa nova no seu assistente, anexe o PDF da obra que você baixou, cole e envie. O arquivo .lean já vai dentro do texto; o único anexo é o PDF. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_txt": "Abra uma conversa nova no seu assistente, cole e envie. O arquivo .lean já vai dentro do texto: nada para baixar nem anexar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_btn": "Copiar tudo",
     "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. Em alguns assistentes (no teste de 09/12/2026: Claude, ChatGPT e Sabiá) um texto longo colado aparece como um bloco anexado, que não fica visível no link compartilhado; por isso a IA começa a resposta com um bloco RECIBO (códigos e algumas linhas do arquivo), para quem confere saber que o texto chegou inteiro. É normal: não precisa fazer nada com ele. Colar um texto desse tamanho ainda não foi testado em todos os assistentes: se o seu recusar, use a opção de anexar logo abaixo.",
@@ -548,6 +566,12 @@ T["en"].update({
     "avancada": "Advanced option: run code on large data",
     "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
     "tudo_passo": "Step 1: copy everything and paste it into a new chat",
+    "pdf_passo": "First: download the PDF of the work",
+    "pdf_txt": "In this kit the classical statement is long and is not in the text. The assistant cannot open the link by itself (the publisher blocks automated access) and must not browse, because that breaks the blind reading. So you open the link below in your own browser, download the PDF of the work and attach it to the step 1 chat, together with the copied text.",
+    "pdf_link": "Open the work (open access)",
+    "pdf_onde": "Where the statement is in the PDF",
+    "pdf_falta": "If the assistant answers only \"{falta}\", that is not a vote: start again in a new chat, with the PDF attached.",
+    "tudo_txt_pdf": "Open a new chat with your assistant, attach the PDF of the work you downloaded, paste and send. The .lean file is already inside the text; the only attachment is the PDF. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_txt": "Open a new chat with your assistant, paste and send. The .lean file is already inside the text: nothing to download or attach. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_btn": "Copy everything",
     "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In some assistants (in the 9 Dec 2026 test, with the Portuguese version: Claude, ChatGPT and Sabiá) a long pasted text shows up as an attached block, which is not visible in the shared link; that is why the AI starts its answer with a RECEIPT block (codes and a few lines of the file), so whoever checks knows the text arrived whole. This is normal: you do not need to do anything with it. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
@@ -1075,7 +1099,13 @@ def pag_kit(lang, k, cfg):
         tudo = texto_tudo(k, lang)
         e_ = " e " if lang == "pt" else " and "
         arqs = e_.join(Path(a).name for a in kk["etapa1"]["arquivos"])
-        corpo += (f'<li><h2>{t["tudo_passo"]}</h2><p>{t["tudo_txt"]}</p>'
+        fp = k.get("fonte_pdf")
+        if fp:  # 13/12/2026: kit longo; a pessoa baixa o PDF da fonte aberta e anexa (a IA não navega)
+            corpo += (f'<li><h2>{t["pdf_passo"]}</h2><p>{t["pdf_txt"]}</p>'
+                      f'<a class="btn" href="{E(fp["link"])}" target="_blank" rel="noopener noreferrer">{t["pdf_link"]}</a>'
+                      f'<p class="mut">{E(fp["link"])}</p><p><b>{t["pdf_onde"]}:</b> {E(fp["onde"])}</p>'
+                      f'<p class="aviso">{E(t["pdf_falta"].format(falta=fp["falta"]))}</p></li>')
+        corpo += (f'<li><h2>{t["tudo_passo"]}</h2><p>{t["tudo_txt_pdf"] if fp else t["tudo_txt"]}</p>'
                   f'{caixa_texto("textotudo", tudo, t["tudo_btn"], lang, grande=True)}'
                   f'<p class="mut">{t["tudo_tam"].format(n=round(len(tudo) / 1000), arqs=E(arqs))}</p>'
                   f'<details><summary>{t["tudo_alt"]}</summary>{botoes(k, "etapa1", lang, t["baixar_tudo"])}'

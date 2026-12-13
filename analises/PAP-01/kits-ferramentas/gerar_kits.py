@@ -71,6 +71,7 @@ ANO_LIMITE = 1980
 TIPOS_NAO_TEOREMA = {"definition", "structure", "class", "inductive", "conjecture", "example", "exposition",
                      "authority", "algorithm"}  # seção 4, critério 4 (iguais aos do sortear.py)
 MAX_PALAVRAS = 150     # seção 3
+FALTA_PDF = "SOURCE PDF MISSING"   # kit longo sem o PDF da fonte legível: não é voto (13/12/2026; AUDITAR, item 11)
 MOTIVOS_AUTO = {"declaracao_ausente": "(a) a declaração não existe no commit 91adefe a partir da linha indicada pelo catálogo"}
 MOTIVOS_MANUAIS = {
     "axiomas_extra": "(b) #print axioms no commit 91adefe mostra axioma além de propext, Classical.choice e Quot.sound",
@@ -515,12 +516,21 @@ def gerar(cfg: Cfg) -> dict:
         longo = len(enc.split()) > MAX_PALAVRAS
         if longo and not str(it.get("fonte_aberta") or "").startswith("https://"):
             pend.append(f"enunciado com mais de {MAX_PALAVRAS} palavras: o kit dá só a referência e precisa de fonte_aberta (https)")
+        # 13/12/2026 (teste do autor no ChatGPT com o A3): a IA não abre o link (a editora bloqueia acesso automático) e
+        # navegar quebraria a leitura cega. Num kit longo, a PESSOA abre a fonte aberta, baixa o PDF e anexa; o kit diz
+        # onde está o enunciado: o trecho da referência depois do último ": " (enunciado e página).
+        onde = ref.rsplit(": ", 1)[1].strip() if (longo and ": " in ref) else ""
+        if longo and not re.search(r"\bpp?\.\s*\d", onde):
+            pend.append("kit longo: a referencia tem de terminar com ': <onde está o enunciado, com a página (p. N)>', que o kit "
+                        "mostra a quem baixa o PDF")
         arq_cl = f"{kid}-classical-statement.txt"
         cl_txt = (f'Classical statement of "{nome}", quoted from: {ref or PENDENTE}'
                   + (f" (edition: {it['edicao']})" if it.get("edicao") else "") + "\n"
                   "(Short quotation of the statement only, for study and criticism: Brazilian Law 9.610/1998, art. 46, III; "
                   "fair use in the US. Not under the CC BY 4.0 of the Faros documents.)\n\n"
-                  + (f"The statement is longer than about {MAX_PALAVRAS} words; read it in the source: {it.get('fonte_aberta')}\n"
+                  + (f"The statement is longer than about {MAX_PALAVRAS} words and is not transcribed here. It is in the PDF of the work, "
+                     f"which the person downloads from {it.get('fonte_aberta')} and attaches to the chat (statement and definitions: "
+                     f"{onde or PENDENTE}). The assistant reads it only in that attached PDF and does not open this link or any web page.\n"
                      if longo else (enc or PENDENTE) + "\n")
                   + (f"\n[Notation note added by the kit, not part of the quotation and without interpretation: {it['nota_notacao']}]\n"
                      if it.get("nota_notacao") else ""))
@@ -537,15 +547,23 @@ def gerar(cfg: Cfg) -> dict:
                    "TEMPO_ESTIMADO": TEMPO["en"]}
         # 12/12/2026 (ressalva 1 da auditoria do A3): acima de ~150 palavras o enunciado não é transcrito; o Text-1, o
         # GUIDE e o requisito dizem isso. Abaixo, o texto é o de antes, byte a byte (os códigos dos kits curtos não mudam).
+        # 13/12/2026: no kit longo a fonte vai num PDF que a pessoa baixa e anexa; a IA não usa a internet; sem o PDF
+        # legível, responde só SOURCE PDF MISSING ("falta o PDF da fonte"), que não é voto (AUDITAR, item 11).
         if longo:
             campos1.update({
                 "CLASSICO_FRASE": f"whose statement is in the original work (it is longer than about {MAX_PALAVRAS} words, so it is not transcribed here)",
-                "CLASSICO_ONDE": (f"{arq_cl}, pasted at the end of this message, gives only the reference and an open link to the work: open "
-                                  "that link (the only web page you may open in this step) and read there the statement and the definitions "
-                                  "it uses. If you cannot open it, say so and answer DON'T KNOW."),
+                "CLASSICO_ONDE": (f"{arq_cl}, pasted at the end of this message, gives only the reference. The statement and the definitions "
+                                  "it uses are in the PDF of the work, which I have attached to this message as a real file (it is not "
+                                  "pasted), at the place given in the reference above. Read them only in that attached PDF. Do not use the internet: do not "
+                                  "search and do not open any link or web page in this step, including the links in the files. If the PDF "
+                                  "of the work is not attached, or you cannot read the statement in it, answer only the line "
+                                  f"\"{FALTA_PDF}\" (after the RECEIPT block, if this message asks for one) and nothing else: no "
+                                  "analysis and no VERDICT line. That answer is not a vote; the person will redo it in a new chat."),
                 "GUIA_FONTE": (f" Exception for this kit: the classical statement is longer than about {MAX_PALAVRAS} words and is not "
-                               "transcribed, so the assistant must open the one link given in the classical-statement file; if it can "
-                               "only open a link with web search on, turn search on for that and do not ask it anything else.")})
+                               f"transcribed. Before step 3, open {it.get('fonte_aberta') or PENDENTE} in your own browser, download the "
+                               f"PDF of the work (the statement is at: {onde or PENDENTE}) and attach it to the chat together with the "
+                               "rest. The assistant must not browse: keep web search off. If it answers only "
+                               f"\"{FALTA_PDF}\", that is not a vote: start again in a new chat with the PDF attached.")})
         else:
             campos1.update({"CLASSICO_FRASE": "whose statement is transcribed below from the original work",
                             "CLASSICO_ONDE": f"The transcription is in {arq_cl}, pasted at the end of this message.",
@@ -608,11 +626,12 @@ def gerar(cfg: Cfg) -> dict:
         sub = {"pt": nome[:80], "en": nome[:80]}
         k = {"id": kid, "entrada": "PAP-01", "afirmacao": af, "subtitulo": sub, "tempo": TEMPO, "python": False,
              "colar_tudo": True,
+             **({"fonte_pdf": {"link": str(it.get("fonte_aberta") or ""), "onde": onde, "falta": FALTA_PDF}} if longo else {}),
              "requisito": ({"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e um enunciado clássico transcrito da obra e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar.",
                            "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and a classical statement transcribed from the work and says whether they say the same thing. Search and code execution off until step 1 ends."}
                            if not longo else
-                           {"pt": f"um assistente que consiga abrir um link (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, por um link aberto dado no kit (o enunciado passa de ~{MAX_PALAVRAS} palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Execução de código desligada e nenhuma outra página aberta até a etapa 1 terminar.",
-                            "en": f"an assistant that can open a link (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, through an open link given in the kit (the statement is longer than about {MAX_PALAVRAS} words and is not transcribed), and says whether they say the same thing. Code execution off and no other page opened until step 1 ends."}),
+                           {"pt": f"qualquer assistente que aceite um PDF anexado (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, num PDF que você baixa pelo link do kit e anexa à conversa (o enunciado passa de ~{MAX_PALAVRAS} palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar: a IA não abre link nenhum.",
+                            "en": f"any assistant that accepts an attached PDF (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, in a PDF that you download from the kit's link and attach to the chat (the statement is longer than about {MAX_PALAVRAS} words and is not transcribed), and says whether they say the same thing. Search and code execution off until step 1 ends: the assistant opens no link."}),
              "roteiro": f"{base}/GUIDE.md",
              "etapa1": {"arquivos": [f"{base}/{arq_lean}", f"{base}/{arq_cl}"], "texto": {"arquivo": f"{base}/Text-1-to-paste.txt"}},
              "etapa2": {"arquivos": [], "texto": {"arquivo": f"{base}/Text-2-to-paste.txt"}},
