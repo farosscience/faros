@@ -4,8 +4,9 @@ Um auditor por kit, agente novo, sem contexto, que não sabe quem montou o kit n
 kit): só o nome (regra 0) e as obras, refaz a identificação. Fase 2: o kit gerado localmente como o gerador o faz
 (`gerar_kits.py` com o catálogo em 34060a3 e o formal-papers em 91adefe; o código do kit é o mesmo que o Actions
 calcula), o `montagem.yaml` do item, a seção do ITENS.md e cópias dos `.lean` citados; a Mathlib em fc4f59e para
-conferir nomes. Não julga a correspondência com o Lean. Relatórios copiados abaixo (formatação ajustada; no A3, o da
-segunda passada, depois de aplicadas as ressalvas 1 e 2 da primeira, que tinha aprovado o código anterior d866d2b9…).
+conferir nomes. Não julga a correspondência com o Lean. Relatórios copiados abaixo (formatação ajustada). A seção do A3 desta rodada (código 5dca86b5…, superado quando o kit mudou
+pela ressalva 1) foi movida em 13/12/2026 para `analises/PAP-01/montagem-registros/auditoria-kits-historico.md`, para que a
+porta da auditoria veja uma só seção por kit; a auditoria do kit atual do A3 está em `auditoria-kits-2026-12-13.md`.
 Os relatórios de A5 e A6 (com bloqueantes) estão em `analises/PAP-01/montagem-registros/auditoria-kits-2026-12-12-pendentes.md`.
 
 ## PAP-01-A1
@@ -23,25 +24,6 @@ Os relatórios de A5 e A6 (com bloqueantes) estão em `analises/PAP-01/montagem-
 - BLOQUEANTES: nenhum
 - RESSALVAS: a obra não define "asymptotic value" (B*) além do que o kit transcreve; contagem 87/85; a frase do item (1) do Abstract não é necessária, mas está marcada.
 - CÓDIGO DO KIT CONFERIDO: 3440cc3ba8bc4cdbf1c984087b699e9c03f1fc240cbc31413711de9477c8f000
-
-VEREDITO: aprovado
-
-## PAP-01-A3
-
-- FASE 1: Meyniel, JCT (B) 14 (1973) 137–147: contém enunciado próprio, o único THÉORÈME (sem número), p. 138, com a condição (1); Lemme 4.1 auxiliar; Corollaires 1–4 atribuídos a outros.
-- REGRA DA FONTE: candidatas Meyniel 1973 → Häggkvist–Thomassen 1976 → Bondy–Thomassen 1977; usa a primeira, sem pulos; passo iii, justificativas procedem.
-- IDENTIFICAÇÃO: coincide (Théorème sem número da p. 138).
-- TRANSCRIÇÃO: o teorema confere com a p. 138; a correção "couplet" confere com a p. 137; definições (Γ_G⁻/Γ_G⁺, d⁺/d⁻, chemin, circuit, élémentaire, hamiltonien, adjacents, fortement connexe) conferem; 278 palavras, acima de 150: o kit dá só a referência.
-- CORTES E DEFINIÇÕES: todos marcados com [...]; nenhum tira hipótese ou definição de que o enunciado dependa.
-- NOTA: neutra ("Subscripts are written with _. 'couplet' and 'l'un des arc' are as printed.").
-- REFERÊNCIA: confere (14, 1973, 137–147, Théorème p. 138, definições pp. 137–138); título só normalizado.
-- LEAN E TRECHOS: declaração na linha 1322, corte até ":= by", sem prova, docstring ou comentário do PaperLib; trechos com IsLoopless, outDegree, inDegree, totalDegree, IsStronglyConnected, HasDirectedHamiltonCycle e HasMeynielCondition e os open/namespace/variable; Digraph é da Mathlib; não falta definição.
-- NEUTRALIDADE: o kit não opina; Text-2 com #print axioms [propext, Classical.choice, Quot.sound] e o log.
-- SUBSTITUIÇÕES: nenhuma.
-- FONTE ABERTA: o DOI redireciona para a Elsevier; o WebFetch não pôde buscar a página final (robots); não confirmado daqui, sem concluir que é fechada; o DOI coincide com o PII dos metadados do PDF.
-- BLOQUEANTES: nenhum
-- RESSALVAS: (1) o Text-1 diz que o enunciado está transcrito, mas acima de 150 palavras o arquivo só traz a referência, e o GUIDE não diz ao leitor que ele mesmo abre a fonte (com a busca desligada na etapa 1): explicitar para itens longos; (2) abertura sem login não confirmada daqui; (3) item 4 do Text-2 com trechos em português; (4) o registro da identificação cega não estava na pasta.
-- CÓDIGO DO KIT CONFERIDO: 5dca86b53d01653dba54300296d8faa2f962fe216232ee624cba79f4962c3c9a
 
 VEREDITO: aprovado
 

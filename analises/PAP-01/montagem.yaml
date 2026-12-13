@@ -89,7 +89,7 @@ itens:
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:55-63
     - PaperLib/Combinatorics/Digraph/MeynielExt.lean:154-158
     fonte_aberta: https://doi.org/10.1016/0095-8956(73)90057-9
-    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-12.md
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
   PaperLib.Analysis.TotalPositivity.Density::IsTotallyNonnegRect.exists_seq_isTotallyPositive_tendsto:
     obra: 10.1007/bf02786969
     passo: iii
@@ -176,6 +176,7 @@ itens:
     - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:309-309
     - PaperLib/RingTheory/DifferenceRing/RittRaudenbush.lean:1131-1131
     fonte_aberta: https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
   PaperLib.NumberTheory.ContinuedFractions.DiophantineConvergents.LegendreHurwitz::levy_ae_tendsto_log_convergent_den:
     obras_puladas:
     - obra: 10.1007/bf01206656
@@ -248,6 +249,7 @@ itens:
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:88-88
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:147-148
     - PaperLib/NumberTheory/NormalNumber/BorelWallChampernowne/BorelWallChampernowne.lean:228-229
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
   PaperLib.GroupTheory.Solvable.ResiduallySolvable::isResiduallyFiniteSolvable_of_normal_finiteIndex:
     obras_puladas:
     - obra: 10.1112/plms/s3-7.1.29
@@ -274,8 +276,21 @@ itens:
     trechos_extra:
     - PaperLib/NumberTheory/ArithmeticFunction/ErdosKac.lean:43-46
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49032596317.md'
+    auditoria_kit: analises/PAP-01/kits-auditoria/auditoria-kits-2026-12-13.md
   PaperLib.RingTheory.Noncommutative.VRing::ideal_jacobson_eq_self:
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49032596317 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49032596317.md'
+  PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature::simultaneousQuad_exact_borges_odd_snd:
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49046888385 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49046888385.md'
+    obras_puladas:
+    - obra: 10.1090/s0025-5718-69-99647-1
+      motivo: sem_enunciado
+      registro: 'Obra obtida (PDF, 10 pp., 221–230, com camada de texto). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome. Passo iii: identificação cega (só nome e obra): NENHUM (a obra trata só da quadratura de Gauss com um peso; o Theorem sem número da p. 222 é o clássico, com prova atribuída a Davis–Rabinowitz, e o Theorem da p. 227 é de Mysovskih; nada de polinômios ortogonais múltiplos, multi-índice ou regra de Borges com 2m+1 nós). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a14-golub-welsch'
+  PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition:
+    axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms no formal-papers 91adefe), log: https://github.com/farosscience/faros/actions/runs/49046888385 ; trecho arquivado em analises/PAP-01/axiomas/execucao-49046888385.md'
+    obras_puladas:
+    - obra: 10.1007/bf01215894
+      motivo: sem_enunciado
+      registro: 'Obra obtida (PDF, 39 pp.). Passo i: a nota da anotação não localiza enunciado. Passo ii: nenhum enunciado traz o nome (Szegő só é citado como autor de outra prova). Passo iii: identificação cega (só nome e obra): NENHUM (o mais próximo, o Satz IV, p. 141, é a forma em soma binomial só para o círculo unitário, sem a conclusão de que cada raiz é −γβ com γ na região circular e β raiz de B, e o autor o atribui a Grace; Satz V, V'', VI e VII não servem). Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a15-cohn'
 descartes:
 - id: PaperLib.LinearAlgebra.Matrix.MagicMatrix::IsNatMagic.exists_eq_sum_permMatrix
   motivo: sem_enunciado
@@ -297,3 +312,11 @@ descartes:
   motivo: sem_enunciado
   justificativa: "Falha (c): as duas obras candidatas (Shoenfield 1959 e Gold 1965; a terceira obra da anotação é de 1989, fora do corte, e o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dão enunciado identificável pelo nome 'Iterated Shoenfield Limit for sets' (passos i, ii e iii; identificação cega NENHUM nas duas, com as obras inteiras). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12-rodada3.md#a11-gold"
   data: '2026-12-12'
+- id: PaperLib.Analysis.OrthogonalPolynomials.MultipleOrthogonal.SimultaneousQuadrature::simultaneousQuad_exact_borges_odd_snd
+  motivo: sem_enunciado
+  justificativa: 'Falha (c): a única obra candidata (Golub e Welsch 1969; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dá enunciado identificável pelo nome ''Odd-node Borges for `μ 1` (`2m + 1` nodes, multi-index `(m + 1, m)`)'' (passos i, ii e iii; identificação cega NENHUM, também com o nome como a regra 0 do gerador o deixou, sem os números). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a14-golub-welsch'
+  data: '2026-12-13'
+- id: PaperLib.Analysis.Polynomial.GraceSzego::exists_isRoot_eq_neg_mul_of_binomial_szegoComposition
+  motivo: sem_enunciado
+  justificativa: 'Falha (c): a única obra candidata (A. Cohn 1922; o recurso do passo 4 não tem livro anterior a 1980 no módulo, segundo o gerador) não dá enunciado identificável pelo nome "Szegő''s Composition (Binomial-Sum Form)" (passos i, ii e iii; identificação cega NENHUM; o Satz IV, p. 141, é só o caso do círculo unitário e é atribuído a Grace). Decidido antes de qualquer leitura (entries/PAP-01.yaml sem leituras); a auditoria cega do kit que entra no lugar julga a substituição. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada4.md#a15-cohn'
+  data: '2026-12-13'
