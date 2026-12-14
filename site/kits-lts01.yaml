@@ -1,0 +1,295 @@
+# Gerado por analises/LTS-01/kits-ferramentas/gerar_kits.py (workflow lts01-kits.yml); não editar à mão.
+# O gerar_site.py junta estes kits aos do site/kits.yaml. sem_kit: true = kit em preparação.
+kits:
+- id: LTS-01-A1
+  entrada: LTS-01
+  afirmacao: A1
+  subtitulo:
+    pt: OEIS oeis-a253228
+    en: OEIS oeis-a253228
+  tempo: &id001
+    pt: 25 a 45 minutos (estimativa do ensaio com agente, ENSAIO-E-ESTIMATIVA.md; não medido com pessoas)
+    en: 25 to 45 minutes (estimate from the agent rehearsal, ENSAIO-E-ESTIMATIVA.md; not measured with people)
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A1/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A1/LTS-01-A1-oeis-a253228.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A1/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A1/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A1/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A2
+  entrada: LTS-01
+  afirmacao: A2
+  subtitulo:
+    pt: OEIS oeis-a289097
+    en: OEIS oeis-a289097
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A2/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A2/LTS-01-A2-oeis-a289097.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A2/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A2/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A2/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A3
+  entrada: LTS-01
+  afirmacao: A3
+  subtitulo:
+    pt: OEIS oeis-a254704
+    en: OEIS oeis-a254704
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A3/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A3/LTS-01-A3-oeis-a254704.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A3/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A3/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A3/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A4
+  entrada: LTS-01
+  afirmacao: A4
+  subtitulo:
+    pt: OEIS oeis-a199902
+    en: OEIS oeis-a199902
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A4/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A4/LTS-01-A4-oeis-a199902.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A4/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A4/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A4/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A5
+  entrada: LTS-01
+  afirmacao: A5
+  subtitulo:
+    pt: OEIS oeis-a186240
+    en: OEIS oeis-a186240
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A5/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A5/LTS-01-A5-oeis-a186240.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A5/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A5/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A5/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A6
+  entrada: LTS-01
+  afirmacao: A6
+  subtitulo:
+    pt: OEIS oeis-a217924
+    en: OEIS oeis-a217924
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A6/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A6/LTS-01-A6-oeis-a217924.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A6/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A6/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A6/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A7
+  entrada: LTS-01
+  afirmacao: A7
+  subtitulo:
+    pt: OEIS oeis-a225660
+    en: OEIS oeis-a225660
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A7/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A7/LTS-01-A7-oeis-a225660.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A7/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A7/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A7/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A8
+  entrada: LTS-01
+  afirmacao: A8
+  subtitulo:
+    pt: OEIS oeis-a252833
+    en: OEIS oeis-a252833
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A8/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A8/LTS-01-A8-oeis-a252833.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A8/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A8/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A8/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A9
+  entrada: LTS-01
+  afirmacao: A9
+  subtitulo:
+    pt: OEIS oeis-a221518
+    en: OEIS oeis-a221518
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A9/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A9/LTS-01-A9-oeis-a221518.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A9/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A9/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A9/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true
+- id: LTS-01-A10
+  entrada: LTS-01
+  afirmacao: A10
+  subtitulo:
+    pt: OEIS oeis-a308160
+    en: OEIS oeis-a308160
+  tempo: *id001
+  python: false
+  colar_tudo: true
+  requisito:
+    pt: 'qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).'
+    en: 'any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).'
+  roteiro: analises/LTS-01/kits/LTS-01-A10/ROTEIRO.md
+  etapa1:
+    arquivos:
+    - analises/LTS-01/kits/LTS-01-A10/LTS-01-A10-oeis-a308160.lean.txt
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A10/Texto-1-para-colar.txt
+  etapa1b:
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A10/Texto-1b-para-colar.txt
+  etapa2:
+    arquivos: []
+    texto:
+      arquivo: analises/LTS-01/kits/LTS-01-A10/Texto-2-para-colar.txt
+  voto:
+    pt: O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.
+    en: The vote is the verdict of step 1. Steps 1b and 2 only add remarks.
+  sem_kit: true

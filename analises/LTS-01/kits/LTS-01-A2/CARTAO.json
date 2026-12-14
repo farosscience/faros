@@ -1,0 +1,43 @@
+{
+ "afirmacao": "A2",
+ "colar_tudo": true,
+ "entrada": "LTS-01",
+ "etapa1": {
+  "arquivos": [
+   "analises/LTS-01/kits/LTS-01-A2/LTS-01-A2-oeis-a289097.lean.txt"
+  ],
+  "texto": {
+   "arquivo": "analises/LTS-01/kits/LTS-01-A2/Texto-1-para-colar.txt"
+  }
+ },
+ "etapa1b": {
+  "texto": {
+   "arquivo": "analises/LTS-01/kits/LTS-01-A2/Texto-1b-para-colar.txt"
+  }
+ },
+ "etapa2": {
+  "arquivos": [],
+  "texto": {
+   "arquivo": "analises/LTS-01/kits/LTS-01-A2/Texto-2-para-colar.txt"
+  }
+ },
+ "id": "LTS-01-A2",
+ "python": false,
+ "requisito": {
+  "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text).",
+  "pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto)."
+ },
+ "roteiro": "analises/LTS-01/kits/LTS-01-A2/ROTEIRO.md",
+ "subtitulo": {
+  "en": "OEIS oeis-a289097",
+  "pt": "OEIS oeis-a289097"
+ },
+ "tempo": {
+  "en": "25 to 45 minutes (estimate from the agent rehearsal, ENSAIO-E-ESTIMATIVA.md; not measured with people)",
+  "pt": "25 a 45 minutos (estimativa do ensaio com agente, ENSAIO-E-ESTIMATIVA.md; não medido com pessoas)"
+ },
+ "voto": {
+  "en": "The vote is the verdict of step 1. Steps 1b and 2 only add remarks.",
+  "pt": "O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações."
+ }
+}
