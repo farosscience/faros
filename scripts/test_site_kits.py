@@ -158,9 +158,28 @@ for k in cfg["kits"]:
 
 # 3. Destaque da LTS-01: antes do sorteio, depois do sorteio sem kits, e com kits.
 inicio = (saida / "index.html").read_text(encoding="utf-8")
-checar("Faros em 1 minuto" in inicio and "segunda, 14/12" in inicio, "início pt: 1 minuto e LTS-01 antes do sorteio")
-checar(inicio.index("Faros em 1 minuto") < inicio.index("segunda, 14/12") < inicio.index("Outras auditorias abertas"),
+# 14/12/2026: a âncora é o marcador do quadro (existe nos três estados), não a data, que só aparece no estado "antes"
+QUADRO_LTS = 'class="card destaque lts"'
+checar("Faros em 1 minuto" in inicio and QUADRO_LTS in inicio, "início pt: 1 minuto e quadro da LTS-01")
+checar(inicio.index("Faros em 1 minuto") < inicio.index(QUADRO_LTS) < inicio.index("Outras auditorias abertas"),
        "ordem: 1 minuto, LTS-01, kits")
+# o conteúdo do quadro conferido pelo estado real (mesma conta que pag_inicio/bloco_lts fazem no site)
+_cfg_e = g.carregar_cfg()
+_ent_e = g.carregar_entradas()
+_kits_e = g.montar(_ent_e, _cfg_e)
+_lts_abertos = [k for k in _kits_e if k["entrada"] == "LTS-01"]
+_lts_todos = [k for k in list(_kits_e) + g.decididos_fid(_ent_e, _cfg_e) if k["entrada"] == "LTS-01"]
+_estado = g.estado_lts(_cfg_e, _lts_todos)
+_qd = inicio[inicio.index(QUADRO_LTS):]
+_qd = _qd[:_qd.index("</section>")]
+print(f"      (estado real da LTS-01: {_estado})")
+if _estado == "antes":
+    checar("segunda, 14/12" in _qd, "quadro LTS-01 (antes): traz a data do sorteio")
+elif _estado == "sorteado":
+    checar("foram sorteados" in _qd and "segunda, 14/12" not in _qd, "quadro LTS-01 (sorteado): 'foram sorteados', sem a data")
+else:
+    checar(bool(_lts_abertos) and all(f'href="kit/{k["id"]}/index.html"' in _qd for k in _lts_abertos),
+           "quadro LTS-01 (lista): botão de cada kit aberto")
 # 13/12/2026: entrada enxuta (sem o bloco "Participe agora, sem baixar nada" nem a frase do piloto; ela fica na página de auditores)
 # 13/12/2026: quadro da LTS-01 em linguagem simples (sem jargão) e cartões da PAP-01 com nome em português
 import re as _re
@@ -179,7 +198,7 @@ aud_pg = (saida / "auditores" / "index.html").read_text(encoding="utf-8")
 checar("Até agora, quem conferiu conhece o autor do Faros. Queremos gente de fora." in aud_pg, "auditores (pt): linha de quem conhece o autor")
 checar("So far, everyone who checked knows the Faros author." in (saida / "en" / "auditores" / "index.html").read_text(encoding="utf-8"),
        "auditores (en): linha de quem conhece o autor")
-checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index("segunda, 14/12"),
+checar(inicio.index("Faros em 1 minuto") < inicio.index("Como participar (sem saber matemática)") < inicio.index(QUADRO_LTS),
        "ordem: 1 minuto, Como participar, LTS-01")
 # "Começar agora": só kit curto, pronto para colar, que não pede PDF (13/12/2026)
 _cfg_all = g.carregar_cfg()
@@ -203,8 +222,10 @@ checar("Faros in 1 minute" in (saida / "en" / "index.html").read_text(encoding="
 checar("não se conhecem" not in inicio and "don't know each other" not in inicio,
        "não afirma que os auditores não se conhecem")
 r = copia()
-(r / "analises" / "LTS-01" / "sorteio").mkdir()
-(r / "analises" / "LTS-01" / "sorteio" / "sorteio.txt").write_text("teste\n")
+# desde 14/12/2026 o sorteio real existe: a pasta pode já estar lá, e o sorteio.txt real não é sobrescrito
+(r / "analises" / "LTS-01" / "sorteio").mkdir(exist_ok=True)
+if not (r / "analises" / "LTS-01" / "sorteio" / "sorteio.txt").is_file():
+    (r / "analises" / "LTS-01" / "sorteio" / "sorteio.txt").write_text("teste\n")
 s2 = gerar(r)
 pag = (s2 / "index.html").read_text(encoding="utf-8")
 checar("foram sorteados" in pag and "segunda, 14/12" not in pag, "LTS-01 depois do sorteio, sem kits")
