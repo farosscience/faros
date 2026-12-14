@@ -49,6 +49,29 @@ def copia() -> Path:
     return dest
 
 
+def copia_sorteado_sem_kits() -> Path:
+    """Cópia com a LTS-01 no estado "sorteio publicado, nenhum kit", para os casos sintéticos. Desde 14/12/2026 o
+    workflow lts01-kits.yml roda este teste DEPOIS do gerar_kits.py, e depois os kits ficam na main: aqui se desfaz,
+    só na cópia, tudo o que o gerador escreve (kits/, pontos-refuta/, substituicoes-registro.json,
+    site/kits-lts01.yaml e as afirmações de entries/LTS-01.yaml) e os registros de auditoria dos kits da LTS-01.
+    O sorteio.txt real fica. O estado "lista" do site vem só de haver kits da LTS-01 (estado_lts em gerar_site.py)."""
+    r = copia()
+    lts = r / "analises" / "LTS-01"
+    for d in (lts / "kits", lts / "pontos-refuta", lts / "kits-auditoria"):  # kits-auditoria/ da LTS-01: tudo é dela
+        shutil.rmtree(d, ignore_errors=True)
+    for f in (lts / "substituicoes-registro.json", r / "site" / "kits-lts01.yaml"):
+        f.unlink(missing_ok=True)
+    ent = r / "entries" / "LTS-01.yaml"
+    txt = ent.read_text(encoding="utf-8")
+    antes = yaml.safe_load(txt)
+    # troca só o bloco afirmacoes (mesma regra do kits_comum.trocar_afirmacoes), sem reescrever o resto do arquivo
+    txt_novo, k = re.subn(r"^afirmacoes:.*?(?=^[^\s#-]|\Z)", "afirmacoes: []\n", txt, count=1, flags=re.M | re.S)
+    if k != 1 or yaml.safe_load(txt_novo) != {**antes, "afirmacoes": []}:
+        raise SystemExit("copia_sorteado_sem_kits: não consegui esvaziar só as afirmações de entries/LTS-01.yaml")
+    ent.write_text(txt_novo, encoding="utf-8")
+    return r
+
+
 cfg = yaml.safe_load((RAIZ / "site" / "kits.yaml").read_text(encoding="utf-8"))
 perguntas = (RAIZ / "site" / "perguntas-finais.txt").read_text(encoding="utf-8").strip()
 saida = gerar(copia())
@@ -178,12 +201,19 @@ if _estado == "antes":
 elif _estado == "sorteado":
     checar("foram sorteados" in _qd and "segunda, 14/12" not in _qd, "quadro LTS-01 (sorteado): 'foram sorteados', sem a data")
 else:
-    checar(bool(_lts_abertos) and all(f'href="kit/{k["id"]}/index.html"' in _qd for k in _lts_abertos),
-           "quadro LTS-01 (lista): botão de cada kit aberto")
+    # kit com sem_kit (em preparação, como o gerador publica antes da auditoria cega do kit) não tem botão
+    _prontos = [k for k in _lts_abertos if not k.get("sem_kit")]
+    _prep = [k for k in _lts_abertos if k.get("sem_kit")]
+    checar(bool(_lts_abertos) and all(f'href="kit/{k["id"]}/index.html"' in _qd for k in _prontos)
+           and not any(f'href="kit/{k["id"]}/' in _qd for k in _prep),
+           f"quadro LTS-01 (lista): botão de cada kit pronto ({len(_prontos)}), nenhum nos em preparação ({len(_prep)})")
+    if _prep:
+        checar(_qd.count(g.T["pt"]["lts_prep"]) == len(_prep), "quadro LTS-01 (lista): itens em preparação aparecem como tal")
 # 13/12/2026: entrada enxuta (sem o bloco "Participe agora, sem baixar nada" nem a frase do piloto; ela fica na página de auditores)
 # 13/12/2026: quadro da LTS-01 em linguagem simples (sem jargão) e cartões da PAP-01 com nome em português
 import re as _re
-for _lg, _pg in (("pt", inicio), ("en", (saida / "en" / "index.html").read_text(encoding="utf-8"))):
+# só nos estados em que o bloco_lts promete o texto simples (antes de abrir); na lista, os cartões são técnicos
+for _lg, _pg in ([] if _estado == "lista" else (("pt", inicio), ("en", (saida / "en" / "index.html").read_text(encoding="utf-8")))):
     _q = _pg[_pg.index('class="card destaque lts"'):]
     _q = html.unescape(_re.sub("<[^>]+>", " ", _q[:_q.index("</section>")])).lower()
     for _w in ("kit", "afirmação", "claim", "v0", "v2", "quórum", "quorum", "drand", "pré-registro", "pre-registration", "lean"):
@@ -221,7 +251,8 @@ checar("Fazer o mesmo" not in kp5 and "Use a sua própria conta" in kp5, "kit: r
 checar("Faros in 1 minute" in (saida / "en" / "index.html").read_text(encoding="utf-8"), "início en")
 checar("não se conhecem" not in inicio and "don't know each other" not in inicio,
        "não afirma que os auditores não se conhecem")
-r = copia()
+# casos sintéticos da LTS-01: partem de uma cópia sem kits (vale antes e depois do gerador ter rodado na main)
+r = copia_sorteado_sem_kits()
 # desde 14/12/2026 o sorteio real existe: a pasta pode já estar lá, e o sorteio.txt real não é sobrescrito
 (r / "analises" / "LTS-01" / "sorteio").mkdir(exist_ok=True)
 if not (r / "analises" / "LTS-01" / "sorteio" / "sorteio.txt").is_file():
