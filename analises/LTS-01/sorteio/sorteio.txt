@@ -1,0 +1,54 @@
+commit: b4fa88609e4964ef0a5aeeb5a498ae13f400e347
+populacao: 2345
+sha256_lista_ordenada: cdcde5c77c902119aff7a4932adb4a68679b67b863cb98b8ae423ef65280639a
+semente: 0fb74f03e3092da384c31b34b6cfca9cf854833229c4e3953b1a10c40944d865
+1	amostra	oeis-a253228
+2	amostra	oeis-a289097
+3	amostra	oeis-a254704
+4	amostra	oeis-a199902
+5	amostra	oeis-a186240
+6	amostra	oeis-a217924
+7	amostra	oeis-a225660
+8	amostra	oeis-a252833
+9	amostra	oeis-a221518
+10	amostra	oeis-a308160
+11	reserva	oeis-a200218
+12	reserva	oeis-a302706
+13	reserva	oeis-a224667
+14	reserva	oeis-a273745
+15	reserva	oeis-a286495
+16	reserva	oeis-a223443
+17	reserva	oeis-a309869
+18	reserva	oeis-a178353
+19	reserva	oeis-a301653
+20	reserva	oeis-a027984
+21	reserva	oeis-a214945
+22	reserva	oeis-a290235
+23	reserva	oeis-a210529
+24	reserva	oeis-a224136
+25	reserva	oeis-a250878
+26	reserva	oeis-a273405
+27	reserva	oeis-a212495
+28	reserva	oeis-a366562
+29	reserva	oeis-a340862
+30	reserva	oeis-a226890
+31	reserva	oeis-a386969
+32	reserva	oeis-a001254
+33	reserva	oeis-a273384
+34	reserva	oeis-a267472
+35	reserva	oeis-a114191
+36	reserva	oeis-a269685
+37	reserva	oeis-a269693
+38	reserva	oeis-a192755
+39	reserva	oeis-a090996
+40	reserva	oeis-a023871
+41	reserva	oeis-a228541
+42	reserva	oeis-a229422
+43	reserva	oeis-a202935
+44	reserva	oeis-a309054
+45	reserva	oeis-a335161
+46	reserva	oeis-a270006
+47	reserva	oeis-a154148
+48	reserva	oeis-a208089
+49	reserva	oeis-a380475
+50	reserva	oeis-a068206

@@ -1,0 +1,27 @@
+LTS-01: verificação do sorteio (sorteio_drand.py)
+cadeia 8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce, período 30 s, gênese 1595431050
+chave pública 868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31
+rodada 6727646
+assinatura 8850a9a3bada3046ce57874abbb8889209824b291afa020deb0a1b68ddcdea5a19df11f183b754931dd8d7132f97083a0a53884c1c4bd7edfc6e66108436f8e43137c604d63c4ce2d35960409fd166c882e4ec4672618633128e6af378dfdbcd
+assinatura_anterior 8234e8ea1aa95a931587e8ab50da74e410744c75c2d6c689713fd019f9fa56c22f5b12b9a52a97c852dc1fdb3f35b8c4189c462165f331a45c84711e98362bed60e1214c0b9f51abb3abb2b26bd1f4aca7e69af7dd84aaa8932e0ebf882f3aef
+mensagem SHA-256(assinatura_anterior || rodada) = b26c5cbba3d9dbd818ecd0c41f102e63ac8d1ffa98f9a75128668ad6281513d8
+semente publicada 1608ed72a2db2c8fccb1275ea2ed9239
+
+sortear.py SHA-256 6deac09f00358befc98452c488a5170ff3aceb4bd8c29745760954a7d55a1976 (igual ao pré-registrado)
+hora da rodada 6727646: 2026-12-14T15:00:00+00:00; agora 2026-12-14T15:15:20.913909+00:00
+relay https://api.drand.sh: respondeu (/info 372 bytes, rodada 520 bytes)
+relay https://api2.drand.sh: respondeu (/info 372 bytes, rodada 520 bytes)
+relay https://api3.drand.sh: respondeu (/info 372 bytes, rodada 520 bytes)
+relay https://drand.cloudflare.com: respondeu (/info 373 bytes, rodada 520 bytes)
+BLS py_ecc G2Basic: válida
+BLS drand-client (oficial): válida [VALIDO]
+controle (assinatura com 1 bit trocado): py_ecc recusou, drand-client recusou [INVALIDO: bad point: not in prime-order subgroup]
+randomness = SHA-256(assinatura) = 3295cdd9ffe0ba5fe3f657a69ce0988b5a69f32cf99a2f78cd2ce83eda2474cd
+população 2345, SHA-256 da lista cdcde5c77c902119aff7a4932adb4a68679b67b863cb98b8ae423ef65280639a (iguais aos pré-registrados)
+semente final = SHA-256(semente_publicada + randomness) = 0fb74f03e3092da384c31b34b6cfca9cf854833229c4e3953b1a10c40944d865
+
+GITHUB_SHA=d74bc72d9d8443c390ad5ecdb9b5585caed7971b
+GITHUB_REF=refs/heads/main
+GITHUB_RUN_ID=49318092737
+GITHUB_RUN_ATTEMPT=1
+python 3.12.16
