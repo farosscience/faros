@@ -10,7 +10,10 @@ A rodada 2 da auditoria do desvio consolidado (PAP-01 D7, LTS-01 D4) foi reprova
 votação com veredito foi abandonada para a PAP-01 e a LTS-01. Em seguida, o Claude (na conversa de trabalho com o autor)
 debateu com o GPT (ChatGPT) uma direção nova. O autor levou as mensagens de um lado para o outro.
 
-- Link da conversa com o GPT: **não informado** neste registro.
+- Link da conversa com o GPT: https://chatgpt.com/share/6b21983d-a488-83e9-98b2-a609c7931399 (informado pelo autor às
+  19h25 do mesmo dia; na primeira versão deste registro, "não informado"). A conversa compartilhada começa na mensagem 2
+  do Claude: a mensagem 1 do Claude e a resposta 1 do GPT **não estão nesse link**. As mensagens 2 a 4 do Claude estão
+  lá inteiras, como coladas pelo autor.
 - Mensagens do Claude: só o resumo feito pelo autor (abaixo), não o texto integral.
 - Respostas do GPT: as quatro, inteiras, como coladas pelo autor, com SHA-256 (UTF-8, quebras LF, sem quebra final; o
   texto é exatamente o que está entre as linhas `~~~~`, que não fazem parte dele).
@@ -70,6 +73,18 @@ verificáveis para "auditado e pronto" na escolha dos kits.)
 | 4 | 4 (ajustes A–E; revisor adversarial) | `11614ed83ef8f0049de82b2520202aaa9951c20ce8344ce1313219eacb92778d` |
 
 As respostas 3 e 4 chegaram sem a formatação markdown de títulos (como coladas); ficam assim.
+
+**Conferência pelo navegador (15/12/2026, ~19h40; Claude, no navegador do app do autor).** Mesma normalização da
+rodada 2 da auditoria (`analises/DESVIO-v2-auditoria.md`, "Conferência pelo navegador"), nos dois lados.
+
+| Resposta | Resultado | SHA-256 do texto normalizado (página = registro) |
+|---|---|---|
+| 1 | **não está no link**: não conferida; vale só a cópia do autor | — |
+| 2 | **bate** (2.804 caracteres) | `a289ca7f79b5b3a9910dc299655bac0c1d63173aba5154e893576fb47f47f611` |
+| 3 | **bate** (3.234 caracteres), com uma diferença de leitura da normalização: na página, "1." a "4." fazem parte dos títulos, então para esta resposta a numeração no começo da linha não é tirada do texto registrado | `2f177f7721e0bb40516ef395d90853ccc3ad2a6a089f3622abe7c8b035f4e30f` |
+| 4 | **bate** (2.176 caracteres) | `69dff06c823b49d9fbee6985eae4ac26f92e3178a593e24b087fd9f24fbfee76` |
+
+O texto registrado não mudou.
 
 ### Resposta 1
 

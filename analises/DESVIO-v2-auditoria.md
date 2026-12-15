@@ -142,7 +142,26 @@ começa com quatro linhas em que o modelo narra a própria leitura dos anexos, a
 registro é do texto inteiro como devolvido.
 
 Conferência pelos links: **não feita** neste registro (só registro, tempo fixado de 30 min). Fica pendente, como na
-rodada 1: abrir cada link e comparar a resposta com o texto abaixo.
+rodada 1: abrir cada link e comparar a resposta com o texto abaixo. (Feita depois: ver "Conferência pelo navegador",
+logo abaixo.)
+
+**Conferência pelo navegador (acréscimo de 15/12/2026, ~19h40; Claude, no navegador do app do autor).** Cada link foi
+aberto e a resposta do modelo foi tirada da página (o menor bloco que contém a resposta inteira). Nos dois lados
+(página e texto registrado) aplicou-se a mesma normalização: tiram-se espaços e quebras de linha, `*` e crases. Só do
+texto registrado tiram-se ainda as marcas de markdown que a página não mostra como texto: `#` de título, marcadores de
+lista no começo da linha (`-`, `•`, `*`, `1.`/`1)`), barras e linhas separadoras de tabela, linhas de cerca de código e os
+delimitadores de fórmula `\(` `\)` `\[` `\]` `$`. Só da página: as fórmulas renderizadas são trocadas pela fonte TeX
+que a própria página guarda, e saem os botões e o rótulo `lean` do bloco de código. Nenhum outro caractere é tocado.
+
+| Auditor | Resultado | Caracteres normalizados | SHA-256 do texto normalizado (página = registro) |
+|---|---|---|---|
+| GPT | **abre e bate** | 27.061 | `806519c236bec44f1f9b18858a526b12b097576971e0e9d5d14d3d37006f676a` |
+| Gemini | **não abre**: o link redireciona para `https://gemini.google.com/app` ("Olá, eu sou o Gemini"), sem a conversa. Não conferido; o mesmo limite da rodada 1 (link de conta institucional). | — | — |
+| Sabiá | **abre e bate a partir de "Auditei os trechos pedidos"**. As quatro primeiras linhas do texto registrado (o modelo narrando a leitura dos anexos) não aparecem na página compartilhada; o resto é idêntico | 10.318 | `44bc8ed6ff69d3556a6416905ed4edcdcb93174eb70dfa89b62900c9a6de664c` |
+| Grok (extra) | **abre e bate** | 960 | `54ba78bff921d43cd590b0c97c23364c7431f7fe429106b375e520aa15959545` |
+
+O texto registrado não mudou. O do Gemini continua conferido só pela cópia que o autor tirou da conversa. Limite: o
+navegador usado é o do autor, e a conferência foi feita por Claude; ninguém de fora abriu os links ainda.
 
 **Decisão pela regra acima.** Algum reprova → o branch `proposta/desvio-v2` **não entra na main** e fica como histórico;
 os kits da PAP-01 e da LTS-01 seguem sem divulgação; nenhum voto foi pedido. Pelo **limite fixado pelo autor (no máximo
