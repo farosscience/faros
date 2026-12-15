@@ -6,8 +6,10 @@
 # marcações). versao_oeis = data do %I (última revisão) nesse dia. Esse texto é a versão da data de corte só se
 # data_corte >= versao_oeis (o gerador recusa o contrário); todas as versões são anteriores a novembro de 2026.
 # citadas_oeis (D1a): sequências citadas no bloco marcado; só A217924 cita uma (A372205).
-# PENDENTE (parte 1b): data_corte, link_pr, link_pagina_lts e sentido de A1–A10 (o clone parcial do open-math-agents não
-# terminou nesta sessão: GitHub limitando as requisições, HTTP 429).
+# PENDENTE (parte 1b): data_corte, link_pr, link_pagina_lts e sentido de A1–A10. O clone parcial (--filter=blob:none) do
+# open-math-agents só terminou no fim da sessão (~2 GB; 253.501 commits até b4fa886, 111.944 na linha de primeiro pai);
+# git log por caminho e até um git cat-file passaram de 2-4 min cada. Os 10 proofs/<id>.lean existem em b4fa886.
+# Próxima sessão: rodar no Actions (git log --no-renames --diff-filter=A) ou commit-graph com --changed-paths.
 itens:
   oeis-a253228:
     linha: '%F de Colin Barker, Dec 10 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e fórmula fechada)'
