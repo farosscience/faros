@@ -230,7 +230,7 @@ def trecho_oeis(cfg: Cfg, pid: str, a: str | None, it: dict) -> tuple[str | None
     for l in linhas:
         if l in (MARCA_INI, MARCA_FIM):
             continue
-        if not re.fullmatch(rf"%[A-Z] {a}( .*)?", l):
+        if not re.fullmatch(rf"%[A-Za-z] {a}( .*)?", l):   # %e, %p, %t, %o são minúsculas na OEIS
             raise Recusa(f"{rel}: linha fora do formato interno da entrada {a} da OEIS: {l[:60]!r}")
         if l.startswith("%H "):
             raise Recusa(f"{rel}: linha %H (desvio D1a: as linhas %H ficam fora)")

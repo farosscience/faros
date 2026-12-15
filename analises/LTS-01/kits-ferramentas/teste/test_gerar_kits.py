@@ -270,7 +270,7 @@ def main() -> int:
             return (f"%I {a} #1 Jan 01 2020\n%S {a} 1,2,3\n%N {a} Sequência inventada {pid} para teste.\n"
                     f"{gk.MARCA_INI}\n"
                     f"%C {a} Conjecture: TRECHO-OEIS-{pid} vale para todo n >= 1. - _Fulano de Tal_, Jan 01 2020\n"
-                    f"{gk.MARCA_FIM}\n%O {a} 1,2\n")
+                    f"{gk.MARCA_FIM}\n%e {a} Exemplo inventado.\n%O {a} 1,2\n")
         for pid in ordem:
             if gk.a_oeis(pid):
                 (raiz / gk.TRECHOS_REL / f"{pid}.txt").write_text(trecho_ok(pid))
