@@ -33,7 +33,7 @@ auditor ver o texto. O pedido abaixo é o mesmo para os três auditores e não m
 Commit enviado: `________` (preenchido no envio; os arquivos são os desse commit).
 
 - Rodada 1: `7194cfa86af828c5c51e33bef41df66d2c13a5b4` (reprovada; ver "Respostas — rodada 1").
-- Rodada 2: `COMMIT_R2` (versão corrigida; mesmo pedido, mesmos 8 arquivos).
+- Rodada 2: `c5eda4e1964390af49400d47a38e25466e48de36` (versão corrigida; mesmo pedido, mesmos 8 arquivos).
 
 ## Pedido (texto fixo)
 
