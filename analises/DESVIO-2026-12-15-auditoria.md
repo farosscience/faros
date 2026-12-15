@@ -172,8 +172,10 @@ passa por uma rodada nova com os três.
 bloqueantes, que começa com "Regra de Ex Falso", é do Gemini; o de 2 bloqueantes, que começa com "Recepção sob controle
 de uma só pessoa", é do Sabiá. (Na primeira versão deste registro, ~15h00, a atribuição Gemini/Sabiá tinha sido feita
 pelo estilo e marcada "a confirmar"; coincide com a confirmação.) Links informados pelo autor às 15h35 do mesmo dia (na tabela acima; antes disso o registro dizia "não guardados").
-A conferência texto a texto contra as conversas fica pendente: as três páginas só mostram a conversa com JavaScript, e a
-leitura automática daqui (15/12/2026, ~15h40) não trouxe o conteúdo. O hash vale para o texto como recebido.
+Conferência contra as conversas (15/12/2026, ~15h40): a leitura automática daqui não trouxe o conteúdo das páginas (elas
+só mostram a conversa com JavaScript); o autor copiou de novo os três textos diretamente das conversas dos links, às 15h37,
+e as três cópias são **idênticas byte a byte** aos textos registrados abaixo (mesmo SHA-256). Limite: a cópia nova também
+foi feita pelo autor; ninguém de fora abriu os links ainda.
 
 Os textos vão abaixo inteiros, sem alteração, entre as linhas `~~~~` (que não fazem parte deles). O hash é do arquivo
 como recebido.
