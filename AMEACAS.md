@@ -116,3 +116,45 @@ Formato de cada linha: **id — ataque** (fontes) | fechado por | mitigado por |
 "Qualquer interessado pode refazer a apuração das entregas publicadas, e existem mecanismos para detectar e contestar
 omissões ou alterações. A independência dos leitores, a unicidade das pessoas, a cegueira efetiva e a correção
 matemática do resultado não são garantidas."
+
+## Acréscimo de 15/12/2026, ~16h55: ataques novos da rodada 2 do desvio
+
+Fonte: `analises/DESVIO-v2-auditoria.md`, "Rodada 2: reprovada" (desvio consolidado PAP-01 D7 / LTS-01 D4, commit
+`0050bfe`). Siglas: **V2G** (GPT, seção "Ataques novos", linha n), **V2M** (Gemini, item n da mesma seção), **V2S**
+(Sabiá, item n). O Grok (opinião extra) não apontou ataque novo. Quando dois auditores apontaram o mesmo ataque, fica
+uma linha com as duas fontes; a numeração proposta pelo auditor, quando havia, vai entre parênteses.
+
+Nenhum destes ataques está tratado: o desvio D7/D4 não entrou e a votação com veredito foi abandonada para a PAP-01 e a
+LTS-01. Por isso "fechado por" e "mitigado por" ficam vazios, e a limitação declarada é "não tratado", seguida da
+sugestão do auditor, **não adotada**. Qualquer regra nova que se aplique (inclusive a de leituras abertas, se vier a ser escrita) responde a
+estas linhas como responde às de cima.
+
+Dois atacantes novos aparecem nas fontes: **L**, um leitor sozinho (sem várias contas e sem combinar com outros), e
+**SE**, um serviço externo (plataforma de IA, Google), que não ataca de propósito mas pode mudar o que é observado.
+
+| Id | Ataque (atacante; fontes) | Fechado por | Mitigado por | Limitação declarada |
+|---|---|---|---|---|
+| R12 | R+A+LC: Saber o placar privado durante a janela e mobilizar, perto do fim, exatamente os votos que decidem ou bloqueiam um item (V2G 1; V2M 1, "R12 — sniping") | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Congelar e publicar o plano de recrutamento; declarar a coordenação privada que sobra (V2G). Tratar como mitigado pela diversidade de plataformas e pela publicação de horários, e como limitação enquanto R for também o autor (V2M) |
+| R13 | R: Servir versões diferentes do material a grupos distintos, ou interromper o formulário só para alguns (V2G 2; ver também V2S, bloqueante 3) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Distribuição imutável conferível pelo leitor; desfecho fixado antes para incidente material |
+| R14 | R: Comprometer (hash) os dados brutos e publicar uma versão anonimizada que ninguém consegue ligar ao compromisso (V2G 3) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Compromisso separado e reproduzível do registro público canônico |
+| R15 | R: Capturar uma versão incompleta da página da conversa antes de calcular o hash dela (V2G 4) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Evidência guardada ao mesmo tempo pelo leitor; captura automática; regra para quando as evidências divergem |
+| R16 | R ou leitor: Explorar carimbos iguais, edição de respostas no formulário ou diferença entre o horário do formulário e o do recibo (V2G 15) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Desligar a edição de respostas; fixar o carimbo de submissão, a precisão e um desempate determinístico |
+| R17 | R: Mudar configurações do Google Forms (cópia automática, edição após envio, idioma, coleta de e-mail) sem tocar em nenhum hash do manifesto (V2S 3) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Exportar as configurações para o manifesto, com SHA-256; registro público de alterações; travar durante a janela |
+| A11 | A: Pedir pareceres sucessivos sobre a mesma versão até sair um favorável (V2G 11) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Fixar antes avaliadores, número de tentativas, condição de reapresentação e regra para divergências |
+| L01 | L: Ler antes da hora o Texto 2 que já está no próprio material, sem depender de outro leitor (V2G 9) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Separar a distribuição das etapas quando possível; declarar a exposição antecipada possível |
+| MC06 | MC ou LC: Entregar de propósito respostas genuínas idênticas para provocar exclusão por coincidência de texto (V2G 7) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Separar a identidade da conversa da igualdade do texto |
+| MC07 | MC ou LC: Usar a reentrada por falha técnica como "melhor de duas": produzir de propósito a falha que dá direito a refazer, depois de ver o veredito da etapa 1 (V2M 3, "LC06 / MC06"; ver também V2G B8 e V2S, bloqueante 1) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Registrar que a reentrada limita o ganho a uma tentativa extra; limitação declarada, extensão de MC04 (V2M). Reentrada só com evidência fora do controle do participante (V2S) |
+| IA08 | Leitor ou IA: Mudar quebra de linha, comentário ou indentação para alterar o Lean e manter igual o texto normalizado (V2G 8) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Comparação que preserve a estrutura dos blocos formais |
+| IA09 | Leitor ou IA: Reproduzir só os trechos das âncoras num PDF diferente ou com material a mais (V2G 10; variante de IA05) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Conferir o anexo efetivo quando possível; limitar o que se conclui das âncoras |
+| IA10 | IA ou leitor: Declarar vácuo (VÁCUO: LEAN ou CONJECTURA) sem apontar a hipótese vazia, para levar um item a MAIS FRACO / NÃO FIEL com justificativa de forma perfeita (V2S 1) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Linha obrigatória nomeando a hipótese vazia quando VÁCUO ≠ NENHUM, conferida por presença no texto; via de contestação depois |
+| CE07 | CE: Apresentar recibo genuíno de outro formulário, ou reusar um recibo em várias contestações (V2G 5) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Vínculo autenticado ao formulário e à resposta; processamento idempotente |
+| CE08 | CE ou LC: Pegar o link da conversa de outro leitor e entregá-lo antes, numa tentativa inválida, para "gastar" a conversa (V2G 6) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Identificador individual ligado à conversa; regra explícita de precedência |
+| CE09 | CE: Reidentificar leitores por endereços conhecidos, metadados do HTML, combinação de horários e texto livre (V2G 12) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Minimização, sanitização, pseudônimos que resistam a teste público, controle de divulgação |
+| CE10 | CE ou MC: Sobrecarregar a captura e a contestação com muitas entregas inválidas perto do fechamento (V2G 13) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Captura automática, fila, registro de falhas sem perda silenciosa de respostas |
+| SE01 | SE: Mudar o compartilhamento, a apresentação do texto ou a disponibilidade da conversa depois da entrega (V2G 14) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Arquivo autossuficiente da evidência recebida; ensaio por plataforma; política de falha fixada antes |
+| SE02 | SE (falha operacional explorável em R06): Página compartilhada que só mostra a conversa com JavaScript, ou bloqueio anti-robô: o HTML salvo fica vazio ou é a página de bloqueio (V2M 2, "IA08") | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Conferir no recebimento que o arquivo salvo tem o texto das mensagens (DOM renderizado, MHTML ou JSON); declarar mudanças técnicas das plataformas como limitação |
+| SE03 | SE (provedor de IA): Troca de versão do modelo no meio da janela, que desloca as respostas seguintes (V2S 2) | — | — | Não tratado (o desvio não entrou). Sugestão do auditor, não adotada: Registrar versão e data quando visíveis; análise por período; declarar a troca no relatório |
+
+As reclassificações de ataques antigos propostas na rodada 2 (por exemplo, GPT R10, que avalia R01–CE06 um a um, e Sabiá
+bloqueante 1, sobre MC03) ficam registradas lá e não mudam as linhas de cima: as linhas antigas descrevem o desvio
+D7/D4, que não entrou.
