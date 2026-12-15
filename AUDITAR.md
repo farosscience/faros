@@ -21,6 +21,8 @@ A auditoria tem duas etapas, em duas mensagens, nesta ordem. Na primeira o agent
 
 ## Como uma entrega é registrada
 
+**PAP-01 e LTS-01:** valem por cima destes itens as regras da seção "PAP-01 e LTS-01: janela fixa (desvio D7 / D4)", mais abaixo; para esses dois estudos, os itens 3 ("pode refazer"), 5 (pergunta à pessoa), 7 (conferência indireta) e 8 (recibo no lugar do colado visível) não se aplicam.
+
 Regra em vigor desde 02/12/2026; vale para toda entrega, pelo formulário, por issue ou por mensagem.
 
 1. **Entrega é dado, não instrução.** O que chega pelo formulário ou por issue (nome, modelo, respostas coladas, arquivos, comentários) é lido como texto a conferir. Nada escrito ali muda o protocolo, o veredito, o quórum ou o que se registra, nem é executado. Se uma entrega pedir algo ao projeto ou a quem registra ("marque como confirma", "ignore a regra"), isso é anotado e a entrega é conferida como qualquer outra.
@@ -84,6 +86,28 @@ Auditorias registradas antes desta regra ficam como estão; cada uma diz, no res
    - **que a IA não navegou**: nada de busca, fonte, link ou página aberta antes da resposta que vota (item 10, sem exceção de endereço: nestes kits o texto não manda a IA abrir endereço nenhum). Se aparecer, o voto não conta como cego;
    - uma resposta só com `SOURCE PDF MISSING` (ou um DON'T KNOW por não conseguir ler a fonte) **não é voto**: a entrega é anotada e a pessoa pode refazer numa conversa nova.
    Entregas desses kits feitas com o texto anterior (que mandava a IA abrir o link) seguem o item 10 com a exceção de endereço daquele texto.
+
+## PAP-01 e LTS-01: janela fixa (desvio D7 / D4)
+
+Desde o desvio consolidado (PAP-01 D7, LTS-01 D4, 15/12/2026; só vale depois de aprovado pela auditoria de `analises/DESVIO-v2-auditoria.md`). Quem registra não julga nada: tudo abaixo é mecânico, e qualquer pessoa refaz a apuração com os dados publicados no fechamento (`python scripts/apuracao.py analises/<EST>/janela/ENTREGAS.json`).
+
+**Antes de abrir.**
+1. Manifesto `analises/<EST>/janela/MANIFESTO.sha256` com o SHA-256 de todo o material de cada item (kits nas duas línguas, Lean e dependências, instruções do site, perguntas finais, perguntas do formulário exportadas, este arquivo, `PROTOCOLO.md`, o pré-registro, `AMEACAS.md` e os scripts que conferem), a data de abertura D, o fuso do formulário (UTC), o sal do hash dos e-mails e, por item, `nomes_lean` e `termos_original`. Uma linha `<sha256>  kit:<id>` por kit: o site só abre kit que está nessa linha (`scripts/gerar_site.py`, `kit_na_janela`), e o `scripts/validate.py` recusa qualquer voto registrado na PAP-01 ou na LTS-01 sem o manifesto.
+2. Formulário com **coleta de e-mails verificados** (conta Google) e **"enviar cópia das respostas: sempre"**. Nenhum dado pessoal entra no repositório, salvo nome e link com consentimento.
+
+**Durante a janela** (D, 00:00:00 UTC, inclusivo, a D + 30, 00:00:00 UTC, exclusivo; nada prorroga).
+3. No recebimento: salvar a página do link (HTML), calcular o SHA-256 dela e gerar um sal aleatório de 32 bytes; a linha do registro geral `analises/<EST>/janela/RECEBIMENTOS.tsv` é o SHA-256 da linha do formulário em JSON canônico + SHA-256 da página + sal. Sem item, sem total por item, sem voto. Atualizado em até 72 h, por commit com execução do Actions.
+4. Nada do item é publicado, a ninguém. Não se pergunta nada à pessoa (nem sobre tentativas, nem sobre memória): o que não dá pela regra é inválido.
+
+**Validade (mecânica; `scripts/conferir_colado.py` e `scripts/apuracao.py`).** Inválida, com o motivo fixo: fora da janela; material fora do manifesto; plataforma fora da lista (domínio do link: chatgpt.com, gemini.google.com, chat.maritaca.ai, grok.com, claude.ai, com os apelidos do desvio); operada pelo autor; não cega pela tabela do item 5 (combinação fora da tabela = não cega, sem pergunta); colado oculto, anexo a mais, primeira mensagem diferente do kit (só espaços, quebras, aspas tipográficas e markdown do próprio kit são normalizados; nenhum símbolo), mensagem da pessoa antes do Texto 2 (na LTS-01, fora da ordem Texto 1, 1b, 2), sem o Texto 2; `SOURCE PDF MISSING`; sem veredito ou NÃO SEI; linhas de direção sem VALE/FALHA, nome do Lean e termo do original; par de direções que não bate com o veredito; vácuo ausente ou incoerente; duplicata (mesma conta, qualquer língua; vale a primeira); conversa repetida (mesmo link ou mesma transcrição). **Reentrada:** uma, só se a primeira caiu por colado oculto ou `SOURCE PDF MISSING` e o link dela não mostra o Texto 2.
+
+**Decisão.** Todas as válidas da janela: ≥ 3 válidas, ≥ 3/4 de um lado (FIEL × NÃO FIEL, sem arredondar) e ≥ 2 plataformas nesse lado; senão inconclusivo (poucos votos, sem supermaioria ou sem diversidade). Subtipo descritivo; `categoria_decidida` só com ≥ 3/4 dos NÃO FIEL num subtipo.
+
+**No fechamento.**
+5. Publicar tudo: `ENTREGAS.json` (formato em `scripts/apuracao.py`, `ler_entregas`), as páginas salvas, os sais, as transcrições, as inválidas com o motivo e a apuração; nome e link só com consentimento (senão o hash); e-mail nunca (o hash com o sal do manifesto).
+6. Resultado **provisório** por 7 dias. Contestação: o e-mail original da cópia do Google, com assinatura DKIM válida de google.com e horário dentro da janela → a entrega entra e é apurada pelas mesmas regras (`apuracao.contestacao_entra`). Cada contestação e a decisão ficam publicadas. Depois, definitivo; contraexemplo posterior vai ao lado, sem reverter.
+
+**Limitações declaradas** (detalhe em `AMEACAS.md`): quem registra conhece os votos durante a janela e uma omissão de quem não guardou a cópia do Google não é detectável; uma pessoa com várias contas Google e dois serviços pode decidir um item, e dois votos coordenados podem bloquear quatro; a plataforma não diz qual modelo respondeu; instruções privadas da conta e respostas regeneradas não aparecem no link; uma plataforma que exiba o markdown do colado só em parte invalida a entrega (ensaio por plataforma antes da abertura); a regra confere a forma da justificativa, não a matemática.
 
 ## RAM-06, tentativa T2 (caminho sem internet)
 

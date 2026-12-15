@@ -17,9 +17,14 @@ Faça, nesta ordem:
    - MAIS FRACO: a conjectura implica o Lean, mas não o contrário (por exemplo, o Lean só cobre parte dos casos).
    - MAIS FORTE: o Lean implica a conjectura, mas não o contrário.
    - OUTRO PROBLEMA: nenhuma das duas implicações vale (outra sequência, definição trocada, índice deslocado que muda o conteúdo).
-   Decida primeiro pelas implicações; "outro problema" só quando nenhuma vale. Se for FIEL, a correspondência de (c) é obrigatória. Se não for FIEL, aponte o ponto exato (o termo, o índice, o caso) que qualquer pessoa possa conferir, de preferência com um exemplo concreto. Se você disser FIEL com observações que não mudam o que é pedido, diga "FIEL, COM RESSALVAS" e liste as observações. Se não conseguir decidir, diga "NÃO SEI" e por quê.
-(e) TRIVIAL? Só pelo enunciado: ele se resolve por uma conta finita pequena, por uma identidade que sai direto da definição, ou por um argumento de poucas linhas que alguém sem formação de pesquisa reconstrói? Responda SIM, NÃO ou NÃO SEI, com uma frase de motivo.
+   Se você disser FIEL com observações que não mudam o que é pedido, diga "FIEL, COM RESSALVAS" e liste as observações. Se não conseguir decidir, diga "NÃO SEI" e por quê.
+(e) A mesma justificativa vale para qualquer veredito. Escreva as duas linhas de direção do fim. Cada linha começa com VALE ou FALHA e cita ao menos um nome do enunciado em Lean e ao menos um termo da conjectura: para VALE, o argumento curto que dá a implicação; para FALHA, uma diferença concreta que qualquer pessoa possa conferir, de preferência com um exemplo. O par tem de bater com o veredito: FIEL = VALE, VALE; MAIS FRACO = VALE, FALHA; MAIS FORTE = FALHA, VALE; OUTRO PROBLEMA = FALHA, FALHA.
+(f) Vácuo. Não importa se algum dos dois enunciados é verdadeiro ou falso: a implicação é estrutural. Por vácuo, uma direção "A ⇒ B" conta como FALHA só quando o antecedente A é vazio (hipóteses que nunca se satisfazem); quando só B é vazio, a direção é julgada normalmente. Assim: só o Lean vazio dá MAIS FRACO; só a conjectura vazia dá MAIS FORTE; os dois vazios dão OUTRO PROBLEMA. Diga qual é vazio, se algum, na linha VÁCUO.
+(g) TRIVIAL? Só pelo enunciado: ele se resolve por uma conta finita pequena, por uma identidade que sai direto da definição, ou por um argumento de poucas linhas que alguém sem formação de pesquisa reconstrói? Responda SIM, NÃO ou NÃO SEI, com uma frase de motivo.
 
-Termine com duas linhas exatamente assim:
+Termine com cinco linhas exatamente assim:
+CONJECTURA ⇒ LEAN: <VALE | FALHA> — <argumento ou diferença>
+LEAN ⇒ CONJECTURA: <VALE | FALHA> — <argumento ou diferença>
+VÁCUO: <NENHUM | LEAN | CONJECTURA | AMBOS>
 VEREDITO: <FIEL | FIEL, COM RESSALVAS | MAIS FRACO | MAIS FORTE | OUTRO PROBLEMA | NÃO SEI>
 TRIVIAL: <SIM | NÃO | NÃO SEI>

@@ -469,6 +469,93 @@ def gerar_auditores(entradas: dict) -> str:
     return "\n".join(linhas)
 
 
+
+# Desvio consolidado PAP-01 D7 / LTS-01 D4 (15/12/2026) e PROTOCOLO, "Ameaças e briefing adversarial".
+PROMESSA_PT = ("Qualquer interessado pode refazer a apuração das entregas publicadas, e existem mecanismos para detectar "
+               "e contestar omissões ou alterações. A independência dos leitores, a unicidade das pessoas, a cegueira "
+               "efetiva e a correção matemática do resultado não são garantidas.")
+PROMESSA_EN = ("Anyone can redo the count of the published submissions, and there are mechanisms to detect and contest "
+               "omissions or alterations. The independence of the readers, the uniqueness of persons, effective "
+               "blindness and the mathematical correctness of the result are not guaranteed.")
+ATACANTES = ("R", "A", "LC", "MC", "IA", "CE")
+DESVIOS_V2 = {"PAP-01": "D7", "LTS-01": "D4"}
+
+
+def _sem_quebras(t: str) -> str:
+    return re.sub(r"\s+", " ", t)
+
+
+def checar_ameacas(texto: str) -> list[str]:
+    """AMEACAS.md: os 6 atacantes; cada ataque com id único (sigla + 2 dígitos), 5 colunas e ao menos uma das
+    três colunas de tratamento preenchida (fechado, mitigado ou limitação)."""
+    erros = []
+    for a in ATACANTES:
+        if not re.search(rf"^\| \*\*{a}\*\* \|", texto, re.M):
+            erros.append(f"AMEACAS.md: atacante {a} ausente da tabela de atacantes")
+    ids = []
+    for linha in texto.splitlines():
+        m = re.match(r"^\| ((?:R|A|LC|MC|IA|CE)\d{2}) \|", linha)
+        if not m:
+            continue
+        ids.append(m.group(1))
+        cel = [c.strip() for c in linha.strip().strip("|").split("|")]
+        if len(cel) != 5:
+            erros.append(f"AMEACAS.md: {m.group(1)} precisa de 5 colunas (id, ataque, fechado, mitigado, limitação)")
+        elif all(c in ("", "—", "-") for c in cel[2:]):
+            erros.append(f"AMEACAS.md: {m.group(1)} sem fechado, mitigado nem limitação")
+    if len(ids) != len(set(ids)):
+        erros.append("AMEACAS.md: id de ataque repetido")
+    for a in ATACANTES:
+        if not any(re.fullmatch(rf"{a}\d{{2}}", i) for i in ids):
+            erros.append(f"AMEACAS.md: nenhum ataque do atacante {a}")
+    return erros
+
+
+def trecho_desvio(prereg: str, dn: str) -> str | None:
+    m = re.search(rf"^### {dn} — .*?(?=^### |\Z)", prereg, re.M | re.S)
+    return m.group(0) if m else None
+
+
+def checar_desvio_v2(raiz: Path = RAIZ) -> list[str]:
+    erros = []
+    am = raiz / "AMEACAS.md"
+    if not am.is_file():
+        return ["AMEACAS.md ausente (PROTOCOLO, Ameaças e briefing adversarial)"]
+    erros += checar_ameacas(am.read_text(encoding="utf-8"))
+    for arq, frase in (("PROTOCOLO.md", PROMESSA_PT), ("README.md", PROMESSA_PT), ("README.en.md", PROMESSA_EN),
+                       ("AMEACAS.md", PROMESSA_PT)):
+        if frase not in _sem_quebras((raiz / arq).read_text(encoding="utf-8")):
+            erros.append(f"{arq}: sem a promessa pública exata (desvio D7/D4, item (k))")
+    itens = {}
+    for est, dn in DESVIOS_V2.items():
+        t = trecho_desvio((raiz / "analises" / est / "PREREGISTRO.md").read_text(encoding="utf-8"), dn)
+        if t is None:
+            erros.append(f"{est}: desvio {dn} ausente")
+            continue
+        for letra in "abcdefghijk":
+            if not re.search(rf"^{letra}\) \*\*", t, re.M):
+                erros.append(f"{est} {dn}: item ({letra}) ausente")
+        for obrig in ("Resposta ao AMEACAS.md", "proposta reprovada, não aplicada", PROMESSA_PT,
+                      "Conferência de que não há voto"):
+            if obrig not in _sem_quebras(t):
+                erros.append(f"{est} {dn}: falta {obrig!r}")
+        if "ou porque um deles é falso, não conta" in t:
+            erros.append(f"{est} {dn}: a falsidade não pode anular uma implicação (item (e))")
+        itens[est] = [l + ") " + _sem_quebras(x) for l, x in re.findall(r"^([a-k])\) \*\*([^*]+)\*\*", t, re.M)]
+    if len(itens) == 2 and itens["PAP-01"] != itens["LTS-01"]:
+        erros.append("D7 da PAP-01 e D4 da LTS-01 não estão espelhados (títulos dos itens (a)–(k) diferentes)")
+    return erros
+
+
+def checar_votos_antes_da_janela(nome: str, e: dict, raiz: Path = RAIZ) -> list[str]:
+    """Desvio D7/D4 (a): nenhum voto da PAP-01 ou da LTS-01 sem o manifesto publicado da janela."""
+    if nome not in DESVIOS_V2 or (raiz / "analises" / nome / "janela" / "MANIFESTO.sha256").is_file():
+        return []
+    n = len(e.get("auditorias") or []) + sum(len(a.get("auditorias") or []) for a in e.get("afirmacoes") or [])
+    return [f"{nome}: {n} auditoria(s) registrada(s) sem analises/{nome}/janela/MANIFESTO.sha256 (desvio "
+            f"{DESVIOS_V2[nome]}, item (a))"] if n else []
+
+
 def main() -> int:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     validador = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -497,7 +584,7 @@ def main() -> int:
             for err in sorted(validador.iter_errors(e), key=lambda x: list(x.absolute_path))
         ]
         if not erros:
-            erros = checar_entrada(nome, e, todos_ids)
+            erros = checar_entrada(nome, e, todos_ids) + checar_votos_antes_da_janela(nome, e)
         rel = caminho.relative_to(RAIZ)
         if erros:
             total_erros += len(erros)
@@ -506,6 +593,10 @@ def main() -> int:
         else:
             for msg in avisos_entrada(e):
                 print(f"aviso {rel}: {msg}")
+
+    for msg in checar_desvio_v2():
+        print(f"ERRO  {msg}")
+        total_erros += 1
 
     if total_erros:
         print(f"\n{total_erros} erro(s).")

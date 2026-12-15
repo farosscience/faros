@@ -119,6 +119,25 @@ def auditoria_kit_ok(k: dict) -> bool:
 auditoria_lts01_ok = auditoria_kit_ok  # nome antigo
 
 
+def codigo_kit(k: dict) -> str | None:
+    """Código de um kit gerado: SHA-256 do SHA256SUMS da pasta dele (o mesmo que a auditoria cega cita)."""
+    somas = RAIZ / ESTUDOS_GERADOS[k["entrada"]]["kits"] / k["id"] / "SHA256SUMS"
+    return hashlib.sha256(somas.read_bytes()).hexdigest() if somas.is_file() else None
+
+
+def kit_na_janela(k: dict) -> bool:
+    """Desvio PAP-01 D7 / LTS-01 D4, item (a): um kit desses estudos só abre no site se o código dele e o id estão
+    na mesma linha do manifesto publicado da janela (analises/<EST>/janela/MANIFESTO.sha256, formato
+    '<sha256>  kit:<id>'). Sem manifesto, todos ficam fechados ("Kit em preparação")."""
+    man = RAIZ / "analises" / k["entrada"] / "janela" / "MANIFESTO.sha256"
+    cod = codigo_kit(k)
+    if not man.is_file() or cod is None:
+        return False
+    return f"{cod}  kit:{k['id']}" in man.read_text(encoding="utf-8").splitlines()
+
+
+
+
 def checar_cfg(cfg: dict) -> None:
     """Confere o kits.yaml antes de gerar qualquer página."""
     ids = [str(k.get("id", "")) for k in cfg["kits"]]
@@ -515,11 +534,11 @@ T["pt"].update({
     "um_min_piloto": "Por enquanto, na fase de teste, quem conferiu foram pessoas convidadas que conhecem o autor; qualquer pessoa pode conferir.",
     "lts_rot": "LTS-01: leitura de fidelidade",
     "lts_antes": "Em 14/12: o Left to Solve marca estes problemas em aberto como resolvidos por agentes de IA, com provas em Lean e o enunciado conferido. O enunciado provado diz mesmo o que o problema pedia? Sorteamos 10, e cada um precisa de 3 juízes.",
-    "lts_antes_mut": "“Estes”: os 2.345 problemas da OEIS que o Left to Solve marca como resolvidos com o enunciado conferido e que entram no pré-registro. Cada juiz (um leitor de fora) confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original; não refaz nem julga a prova, e um enunciado não fiel não quer dizer que a resolução anunciada esteja errada. O sorteio usa um número público (drand) que ninguém conhece antes de 14/12/2026, 15h UTC (12h em Brasília). Com divergência, um item pode precisar de até 5 juízes. Os kits saem depois do sorteio; enquanto isso, as leituras abaixo são do mesmo tipo: comparar um enunciado em Lean com uma afirmação.",
+    "lts_antes_mut": "“Estes”: os 2.345 problemas da OEIS que o Left to Solve marca como resolvidos com o enunciado conferido e que entram no pré-registro. Cada juiz (um leitor de fora) confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original; não refaz nem julga a prova, e um enunciado não fiel não quer dizer que a resolução anunciada esteja errada. O sorteio usa um número público (drand) que ninguém conhece antes de 14/12/2026, 15h UTC (12h em Brasília). As leituras valem numa janela fixa de 30 dias, com data publicada; o item só é decidido com ao menos 3 leituras válidas, ao menos 3/4 delas do mesmo lado e ao menos 2 plataformas diferentes nesse lado. Os kits saem depois do sorteio; enquanto isso, as leituras abaixo são do mesmo tipo: comparar um enunciado em Lean com uma afirmação.",
     "lts_sorteado": "Os 10 problemas foram sorteados. Os kits de leitura estão sendo preparados e conferidos; aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 juízes.",
-    "lts_lista": "Os 10 problemas sorteados. Cada juiz confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original. Cada um precisa de 3 juízes (até 5, se houver divergência).",
+    "lts_lista": "Os 10 problemas sorteados. Cada juiz confere, com o próprio assistente de IA, se o enunciado em Lean que foi provado diz o mesmo que o problema original. As leituras valem numa janela fixa de 30 dias, com data publicada; o item só é decidido com ao menos 3 leituras válidas, ao menos 3/4 delas do mesmo lado e ao menos 2 plataformas diferentes nesse lado.",
     "lts_juizes": "{n} de 3 juízes",
-    "lts_juizes_mais": "{n} juízes (até 5, por divergência)",
+    "lts_juizes_mais": "{n} juízes",
     "lts_prereg": "Pré-registro (pode abrir: foi escrito antes e não tem resultado)",
     "sem_baixar": "Participe agora, sem baixar nada",
     "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; nele o texto colado não aparece no link, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
@@ -555,11 +574,11 @@ T["en"].update({
     "um_min_piloto": "For now, in the test phase, the people who checked were invited and know the author; anyone can check.",
     "lts_rot": "LTS-01: fidelity reading",
     "lts_antes": "On 14 Dec: Left to Solve marks these open problems as solved by AI agents, with Lean proofs and the statement checked. Does the proved statement really say what the problem asked? We draw 10, and each one needs 3 judges.",
-    "lts_antes_mut": "“These”: the 2,345 OEIS problems that Left to Solve marks as solved with the statement checked and that fall within the pre-registration. Each judge (an outside reader) checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem; nobody redoes or grades the proof, and an unfaithful statement does not mean the announced solution is wrong. The draw uses a public number (drand) that nobody knows before 14 Dec 2026, 15:00 UTC. If judges disagree, an item may need up to 5. The kits come out after the draw; meanwhile, the readings below are of the same kind: comparing a Lean statement with a claim.",
+    "lts_antes_mut": "“These”: the 2,345 OEIS problems that Left to Solve marks as solved with the statement checked and that fall within the pre-registration. Each judge (an outside reader) checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem; nobody redoes or grades the proof, and an unfaithful statement does not mean the announced solution is wrong. The draw uses a public number (drand) that nobody knows before 14 Dec 2026, 15:00 UTC. Readings count inside a fixed 30-day window with a published date; an item is decided only with at least 3 valid readings, at least 3/4 of them on the same side and at least 2 different platforms on that side. The kits come out after the draw; meanwhile, the readings below are of the same kind: comparing a Lean statement with a claim.",
     "lts_sorteado": "The 10 problems have been drawn. The reading kits are being prepared and checked; they will appear here once ready. Each one will need 3 judges.",
-    "lts_lista": "The 10 problems drawn. Each judge checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem. Each needs 3 judges (up to 5 if they disagree).",
+    "lts_lista": "The 10 problems drawn. Each judge checks, with their own AI assistant, whether the Lean statement that was proved says the same as the original problem. Readings count inside a fixed 30-day window with a published date; an item is decided only with at least 3 valid readings, at least 3/4 of them on the same side and at least 2 different platforms on that side.",
     "lts_juizes": "{n} of 3 judges",
-    "lts_juizes_mais": "{n} judges (up to 5, after disagreement)",
+    "lts_juizes_mais": "{n} judges",
     "lts_prereg": "Pre-registration (safe to open: written in advance, no results)",
     "sem_baixar": "Take part now, no downloads",
     "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the Portuguese version of the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
@@ -609,9 +628,9 @@ T["pt"].update({
     "lts_antes": "O Left to Solve, um site de matemática, anunciou provas feitas por IA. Vamos conferir algumas, escolhidas por sorteio.",
     "lts_antes_simples": "O sorteio é na segunda, 14/12, ao meio-dia (horário de Brasília). Por enquanto, não há o que fazer aqui.",
     "lts_sorteado": "Os problemas já foram sorteados. Os textos para conferir estão sendo preparados e aparecem aqui quando estiverem prontos. Por enquanto, não há o que fazer aqui.",
-    "lts_lista": "Os 10 problemas sorteados. Em cada um, a sua IA confere se a pergunta que foi provada é mesmo a pergunta original. Cada um precisa de 3 pessoas (até 5, se elas discordarem).",
+    "lts_lista": "Os 10 problemas sorteados. Em cada um, a sua IA confere se a pergunta que foi provada é mesmo a pergunta original. As leituras valem numa janela fixa de 30 dias, com data publicada; o item só é decidido com ao menos 3 leituras válidas, ao menos 3/4 delas do mesmo lado e ao menos 2 plataformas diferentes nesse lado.",
     "lts_juizes": "{n} de 3 pessoas",
-    "lts_juizes_mais": "{n} pessoas (até 5, por divergência)",
+    "lts_juizes_mais": "{n} pessoas",
     "lts_prep": "Kit em preparação: ele passa por uma conferência cega antes de abrir.",
     "fid_encerrado": "Leituras deste item encerradas.",
     "lts_tec": "Termos técnicos da LTS-01",
@@ -649,9 +668,9 @@ T["en"].update({
     "lts_antes": "Left to Solve, a maths site, has announced proofs made by AI. We will check some of them, picked by a draw.",
     "lts_antes_simples": "The draw is on Monday, 14 Dec, at noon Brasília time (15:00 UTC). For now, there is nothing to do here.",
     "lts_sorteado": "The problems have been drawn. The texts to check are being prepared and will appear here when ready. For now, there is nothing to do here.",
-    "lts_lista": "The 10 problems drawn. For each, your AI checks whether the question that was proved really is the original question. Each needs 3 people (up to 5 if they disagree).",
+    "lts_lista": "The 10 problems drawn. For each, your AI checks whether the question that was proved really is the original question. Readings count inside a fixed 30-day window with a published date; an item is decided only with at least 3 valid readings, at least 3/4 of them on the same side and at least 2 different platforms on that side.",
     "lts_juizes": "{n} of 3 people",
-    "lts_juizes_mais": "{n} people (up to 5, after disagreement)",
+    "lts_juizes_mais": "{n} people",
     "lts_prep": "Kit being prepared: it goes through a blind check before it opens.",
     "fid_encerrado": "Readings for this item are closed.",
     "lts_tec": "LTS-01 technical terms",
@@ -757,7 +776,7 @@ document.getElementById('etapa2').hidden=false;btn.hidden=true}).catch(function(
 # Estudos de fidelidade gerados (09/12/2026, noite): sem contagem por item; destaque da PAP-01.
 T["pt"].update({
     "item_oculto": "item não mostrado enquanto as leituras estão abertas",
-    "fid_total": "Cada item precisa de 3 pessoas que concordem (até 5, se elas discordarem). Enquanto as leituras estão abertas, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
+    "fid_total": "As leituras valem numa janela fixa de 30 dias, com data publicada; o item só é decidido com ao menos 3 leituras válidas, ao menos 3/4 delas do mesmo lado e ao menos 2 plataformas diferentes nesse lado. Enquanto as leituras estão abertas, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
     "fid_falta": "Cada item precisa de 3 votos cegos iguais; se houver divergência, são precisos mais 2. Por item, o site não mostra quantos votos já há, para não influenciar quem vai ler.",
     "familia_fid": "Qualquer um dos três assistentes vale. Modelos parecidos tendem a errar juntos, por isso é bom que leitores diferentes usem assistentes diferentes.",
     "pap_rot": "PAP-01: o teorema provado é o teorema clássico?",
@@ -770,7 +789,7 @@ T["pt"].update({
 })
 T["en"].update({
     "item_oculto": "item not shown while readings are open",
-    "fid_total": "Each item needs 3 people who agree (up to 5 if they disagree). While readings are open, the site does not show how many people have read it, so as not to influence the next reader.",
+    "fid_total": "Readings count inside a fixed 30-day window with a published date; an item is decided only with at least 3 valid readings, at least 3/4 of them on the same side and at least 2 different platforms on that side. While readings are open, the site does not show how many people have read it, so as not to influence the next reader.",
     "fid_falta": "Each item needs 3 matching blind votes; if they disagree, 2 more are needed. Per item, the site does not show how many votes there are, so as not to influence the next reader.",
     "familia_fid": "Any of the three assistants counts. Similar models tend to make the same mistakes, so it helps when different readers use different assistants.",
     "pap_rot": "PAP-01: is the proved theorem the classical theorem?",
@@ -1221,6 +1240,13 @@ def pag_auditores(lang, entradas):
 KITS_LTS01 = ESTUDOS_GERADOS["LTS-01"]["id"]
 
 
+def fechar_fora_da_janela(cfg: dict) -> dict:
+    """Desvio D7/D4 (a), depois de checar_cfg (que confere a auditoria cega de todo kit que o YAML dá como aberto):
+    kit da PAP-01 ou da LTS-01 fora do manifesto da janela fica fechado (sem_kit), qualquer que seja o YAML."""
+    return {**cfg, "kits": [k if not fidelidade_kit(k) or k.get("sem_kit") or kit_na_janela(k) else {**k, "sem_kit": True}
+                            for k in cfg["kits"]]}
+
+
 def carregar_cfg() -> dict:
     """site/kits.yaml + os kits gerados pelos geradores dos estudos de fidelidade (site/kits-lts01.yaml desde
     09/12/2026; site/kits-pap01.yaml desde 09/12/2026, noite). De cada arquivo gerado só entram kits do estudo dele;
@@ -1263,6 +1289,7 @@ def main() -> int:
         shutil.rmtree(saida)
     cfg = carregar_cfg()
     checar_cfg(cfg)
+    cfg = fechar_fora_da_janela(cfg)
     entradas = carregar_entradas()
     kits = montar(entradas, cfg)
 

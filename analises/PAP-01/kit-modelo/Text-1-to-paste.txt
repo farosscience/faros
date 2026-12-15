@@ -17,7 +17,12 @@ Do, in this order:
    - WEAKER: the classical theorem implies the Lean, but not the converse.
    - STRONGER: the Lean implies the classical theorem, but not the converse.
    - DIFFERENT PROBLEM: neither implication holds.
-   If it is FAITHFUL, the correspondence in (c) is mandatory. If it is not FAITHFUL, point out the exact point (the hypothesis, the definition, the case) that anyone can check, preferably with a concrete example. If it is FAITHFUL with remarks that do not change what is stated, say "FAITHFUL, WITH CAVEATS" and list the remarks. If you cannot decide, say "DON'T KNOW" and why.
+   If it is FAITHFUL with remarks that do not change what is stated, say "FAITHFUL, WITH CAVEATS" and list the remarks. If you cannot decide, say "DON'T KNOW" and why.
+(e) The same justification is required for every verdict. Write the two direction lines below. Each line starts with HOLDS or FAILS and names at least one name from the Lean statement and at least one term from the classical statement: for HOLDS, the short argument that gives the implication; for FAILS, a concrete difference that anyone can check, preferably with an example. The pair must match the verdict: FAITHFUL = HOLDS, HOLDS; WEAKER = HOLDS, FAILS; STRONGER = FAILS, HOLDS; DIFFERENT PROBLEM = FAILS, FAILS.
+(f) Vacuity. Whether either statement is true or false does not matter: the implication is structural. By vacuity, a direction "A ⇒ B" counts as FAILS only when its antecedent A is vacuous (hypotheses that can never hold); when only B is vacuous, the direction is judged normally. So: only the Lean vacuous gives WEAKER; only the classical statement vacuous gives STRONGER; both vacuous gives DIFFERENT PROBLEM. Say which one is vacuous, if any, in the VACUOUS line.
 
-End with one line exactly like this:
+End with these four lines, exactly in this form:
+CLASSICAL ⇒ LEAN: <HOLDS | FAILS> — <argument or difference>
+LEAN ⇒ CLASSICAL: <HOLDS | FAILS> — <argument or difference>
+VACUOUS: <NONE | LEAN | CLASSICAL | BOTH>
 VERDICT: <FAITHFUL | FAITHFUL, WITH CAVEATS | WEAKER | STRONGER | DIFFERENT PROBLEM | DON'T KNOW>

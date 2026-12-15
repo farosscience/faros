@@ -4,11 +4,16 @@ Este arquivo é para quem aplica a leitura. **Não anexe este roteiro ao assiste
 
 O que se lê: se o enunciado em Lean `{{LINK_LEAN}}` diz o que a conjectura da entrada
 {{A_OEIS}} da OEIS pede (a linha indicada abaixo). Não é preciso rodar Lean nem código. Funciona
-com GPT, Gemini ou Claude. Leva, pelo ensaio, cerca de {{TEMPO_ESTIMADO}}.
+em qualquer assistente cujo link compartilhado mostre o texto colado como mensagem (hoje o Claude
+transforma o texto colado num arquivo oculto no link, e aí a entrega não vale). Leva, pelo ensaio,
+cerca de {{TEMPO_ESTIMADO}}.
 
 Tipo de auditoria: `leitura_fidelidade` (PROTOCOLO, "Leituras de fidelidade"). O voto é o
-veredito da etapa 1. Um voto sozinho não sobe nível: o item só é decidido com 3 de 3 votos cegos
-concordantes (ou 4 de 5).
+veredito da etapa 1. Um voto sozinho não sobe nível. Pelo desvio D4 do pré-registro, as entregas
+valem numa **janela fixa de 30 dias** com data publicada; todas as válidas da janela contam, e o item
+só é decidido com ao menos 3 válidas, ao menos 3/4 de um lado (FIEL ou NÃO FIEL) e ao menos 2
+plataformas diferentes nesse lado; senão fica inconclusivo. Uma entrega válida por conta Google por
+item.
 
 ## Para o voto contar como cego
 
@@ -44,15 +49,20 @@ concordantes (ou 4 de 5).
    a elas**. Então compartilhe a conversa, copie o link e cole no formulário da página do kit.
    Sem link que abra, a entrega não conta.
 
-Com o "Copiar tudo" do site, a IA começa a resposta da etapa 1 com um bloco RECIBO (códigos e
-algumas linhas do arquivo colado). Deixe como está: em alguns assistentes o texto colado não aparece
-no link, e é o recibo que mostra que ele chegou inteiro (AUDITAR, item 8).
+Com o "Copiar tudo" do site, a IA começa a resposta da etapa 1 com um bloco RECIBO. Deixe como
+está. Antes de mandar o link, **abra-o numa aba anônima e confira que o texto colado aparece como a
+sua primeira mensagem**: se o link esconder o texto colado, a entrega não vale (em qualquer
+assistente). Nesse caso, e só se você ainda não colou o Texto 2, pode entregar mais uma vez, numa
+conversa nova. Não mande outras mensagens entre o Texto 1, o Texto 1b e o Texto 2.
+
+**Guarde a cópia das respostas que o formulário manda para o seu e-mail**: ela é a sua prova se a
+entrega ficar de fora (há 7 dias para contestar depois do resultado provisório).
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 
 **O voto é o VEREDITO da etapa 1.** Se o assistente mudar de ideia na etapa 1b ou na 2, isso fica
-registrado, mas o voto é o da etapa 1. "Não sei" ou veredito sem a justificação pedida não é voto
-(entra outro leitor).
+registrado, mas o voto é o da etapa 1. "Não sei" ou veredito sem as duas linhas de direção e a
+linha de vácuo não é voto.
 
 ## Item
 
@@ -73,7 +83,8 @@ nenhum dos dois fica sob a CC BY 4.0 dos documentos do Faros.
 `tipo: leitura_fidelidade`, afirmação {{ITEM}}, `texto_votado: {{TEXTO_VOTADO}}`, campo
 `leitura` com `categoria` (fiel / mais_fraco / mais_forte / outro_problema / nao_sei), `trivial`
 (sim / nao / nao_sei) e, da etapa 1b, `ja_resolvido` (sim / nao_achei / nao_sei) com
-`fonte_ja_resolvido` e `data_fonte_ja_resolvido` quando for sim; no resumo, a resposta da etapa 2
-a um refuta anterior e o sentido do resultado. Conferir no link: só as mensagens do kit, na ordem;
-veredito e correspondência termo a termo antes do Texto 1b; nenhuma página do Left to Solve
-aberta antes do Texto 2. Anotar as perguntas 9 e 10.
+`fonte_ja_resolvido` e `data_fonte_ja_resolvido` quando for sim; no resumo, o sentido do resultado.
+Pelo desvio D4: salvar a página do link no recebimento (SHA-256); a validade é mecânica, por
+`scripts/conferir_colado.py` e `scripts/apuracao.py` (colado, plataforma, linhas de direção, vácuo,
+duplicata e reentrada), sem pergunta à pessoa; nada do item é publicado antes do fim da janela
+(AUDITAR, "PAP-01 e LTS-01: janela fixa").

@@ -274,6 +274,12 @@ def main() -> int:
             ok(False, f"linha de contexto repetida depois da prova não deveria ser recusada ({e})")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         res = gk.gerar(cfg())
+        # desvio D7/D4 (a): o site só abre kit da PAP-01 que esteja no manifesto da janela; aqui, todos os gerados
+        _jan = raiz / "analises/PAP-01/janela"
+        _jan.mkdir(parents=True, exist_ok=True)
+        (_jan / "MANIFESTO.sha256").write_text("".join(
+            f"{hashlib.sha256(q.read_bytes()).hexdigest()}  kit:{q.parent.name}\n"
+            for q in sorted((raiz / "analises/PAP-01/kits").glob("*/SHA256SUMS"))))
         site = tmp / "site2"
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()
@@ -410,6 +416,9 @@ def main() -> int:
         aud.write_text(rel_aprovando(gk.gerar(cfg())))
         gk.gerar(cfg())
         ok("PAP-01-A1" in prontos(), "item longo com auditoria do conteúdo novo: kit pronto")
+        (_jan / "MANIFESTO.sha256").write_text("".join(  # o kit longo mudou de código: manifesto refeito (desvio D7 (a))
+            f"{hashlib.sha256(q.read_bytes()).hexdigest()}  kit:{q.parent.name}\n"
+            for q in sorted((raiz / "analises/PAP-01/kits").glob("*/SHA256SUMS"))))
         r = subprocess.run([sys.executable, "scripts/gerar_site.py", str(tmp / "site-longo")], cwd=raiz, capture_output=True, text=True)
         ok(r.returncode == 0, f"site gerado com o kit longo ({(r.stdout + r.stderr).strip()[-300:]})")
         for lg, pre, frase in (("pt", "", "baixe o PDF da obra"), ("en", "en/", "download the PDF of the work")):

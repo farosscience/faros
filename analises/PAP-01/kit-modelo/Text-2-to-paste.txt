@@ -10,6 +10,5 @@ Step 1 is over: your verdict above is the vote and does not change. Now you can 
 
 4. Result of #print axioms for the declaration at commit {{COMMIT_FP}}: {{AXIOMAS}}
 
-5. Points raised by an earlier reading of this item (if any): {{PONTOS_REFUTA}}
 
-Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) if there are points from an earlier reading, do they hold? Say why. (c) anything else worth recording. Do not change the verdict of step 1.
+Please answer briefly: (a) does anything above contradict or support your reading of the Lean statement (for example, a docstring that describes a different theorem)? (b) anything else worth recording. Do not change the verdict of step 1.

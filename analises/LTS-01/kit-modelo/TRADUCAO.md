@@ -4,9 +4,9 @@ Feita em 09/12/2026, pela regra do PROTOCOLO, "Traduções dos textos de um kit"
 
 ## Originais (português) e textos comuns
 ```
-89c7f42dc583c652cf06ac8f9cc84fbf393dc91bdb9a92672c7761c2e53f0b33  analises/LTS-01/kit-modelo/Texto-1-para-colar.txt
+465a245a2b2e47af3d931cdc3ebc88ae97875501950cbc22b17170ec5e0c4f31  analises/LTS-01/kit-modelo/Texto-1-para-colar.txt
 8d831b30fbb4c6339dcef0bbe5ac1e9db3faf160255890f57e5fa3d691f4729a  analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt
-35453b780ace60a32e3bf38da07c04ebf76ba98e765c38b8d3197bd0107ff200  analises/LTS-01/kit-modelo/Texto-2-para-colar.txt
+7bbe913ff76d35abb36669c377c1b4ede15f658f8d6cbc1a154c027387208501  analises/LTS-01/kit-modelo/Texto-2-para-colar.txt
 0fdcfb9fb2dd33f2fd0f0437a679704fa45dc72b0d7c2a1a3ff27cb7efd6b038  site/perguntas-finais.txt
 ```
 
@@ -14,9 +14,9 @@ Modelo sem item real: os campos `{{ }}` ficam iguais e são preenchidos por item
 
 ## Traduções (inglês)
 ```
-8594aea556773db5b21c1119de553dbf71006420007f784cfe3fc4fa6edf77f2  analises/LTS-01/kit-modelo/Texto-1-para-colar.en.txt
+ddfa1513b3702177dc7d57c150320cba4eeeda2f5c6d9329925c8bf7b0c074e1  analises/LTS-01/kit-modelo/Texto-1-para-colar.en.txt
 9d9232677f4f8667f5c062f263772b1560f4d40e00add80e62f2914b0b8763bb  analises/LTS-01/kit-modelo/Texto-1b-para-colar.en.txt
-a78412a21c23efef6181ce6f0b7bacd6820e29bf9a2a92592f6fd40166e78d4a  analises/LTS-01/kit-modelo/Texto-2-para-colar.en.txt
+08d17247648c9a107ab756b1c372b0804273ae93531f6522eb88ec06f4fae33a  analises/LTS-01/kit-modelo/Texto-2-para-colar.en.txt
 10dfeca97af0d47890982efeab6e88dabff0c19c0a085df51937d335da8710bd  site/perguntas-finais.en.txt
 ```
 
@@ -40,3 +40,16 @@ O aviso do "Copiar tudo" em inglês (com o pedido de recibo, bloco RECEIPT) é g
    - **Rodada 2: aprovado com ressalvas**, com 2 condições, cumpridas: (1) a regra do "defeito achado depois" deixava contar um confirma dado sobre um texto que diz menos: agora o voto só continua se o defeito está fora do que a etapa pede ou se o voto vale para o original por implicação (refuta sobre texto que diz menos, confirma sobre texto que diz mais), e nunca nas leituras de fidelidade; (2) o "Copiar tudo" da A5 em inglês do pacote do auditor estava desatualizado: o do site é gerado na hora e traz o arquivo da afirmação atual, com código novo (conferido por `scripts/test_site_kits.py`).
    - Ressalvas aplicadas: glossário e nota "valor real"/"erro" declarados; "commit vigente quando a pessoa copiou" também aqui e nos ROTEIROs; rótulos da LTS-01 no AUDITAR, item 9; frase contra votar de novo na outra língua nas páginas e nos ROTEIROs; redação "desses votos". Ficaram: o aviso do "Copiar tudo" em inglês vive no `gerar_site.py`, fora da lista de SHA-256 (o teste confere que ele não tem português, não que acompanha o aviso em português); na A6, o parágrafo "já fez a A5?" aparece duas vezes na página (também na versão em português); nos kits da LTS-01 preenchidos em inglês, os valores dos campos (inclusive a data, sem ambiguidade: ISO ou "5 Nov 2026") não estão cobertos por esta aprovação.
 
+## Acréscimo de 15/12/2026, ~15h20 (desvio consolidado LTS-01 D4; branch `proposta/desvio-v2`)
+
+O Texto 1 e o Texto 2 em português mudaram pelo desvio D4 (formato de resposta simétrico: linhas `CONJECTURA ⇒ LEAN`, `LEAN ⇒ CONJECTURA` e `VÁCUO`; item (e); fim do envio do ponto de refuta na etapa 2, suspenso pelo desvio). A tradução foi refeita e checada de novo pela mesma regra. Os SHA-256 acima já são os novos (antigos: Texto 1 `89c7f42d…0b33`, Texto 2 `35453b78…f200`, Texto 1 en `8594aea5…77f2`, Texto 2 en `a78412a2…6a4d`).
+
+**Achado da checagem (anterior ao desvio):** a rodada 1 mostrou que a versão em inglês do modelo não tinha acompanhado o desvio D1 (14/12/2026): ainda mandava abrir a OEIS e o histórico, sem `{{NOTA_OEIS}}`, e faltava no Texto 2 a frase sobre o rótulo 'statement checked'. Nenhum kit da LTS-01 em inglês foi aberto ou votado com essa versão (nenhuma leitura registrada; kits fechados). Corrigido aqui.
+
+Agentes: Claude, sem contexto, lançados pela sessão que escreveu o desvio; cada auditor é um agente novo, que não sabe quem traduziu. O pedido à tradução de volta foi o mesmo de 09/12/2026 (acima), com a pasta e os dois arquivos (`texto-1.en.txt`, `texto-2.en.txt`). O auditor recebeu original, tradução e tradução de volta, com a lista de correspondência dos rótulos.
+
+- **Rodada 1: reprovado**, 3 bloqueantes (os três do achado acima: linha da conjectura, regra 1 do Texto 1, frase do rótulo no Texto 2). Ressalvas: "is required" → "applies"; VACUOUS como rótulo. Corrigidos os três e a primeira ressalva.
+- **Rodada 2: aprovado com ressalvas**, nenhum bloqueante. Ressalvas aplicadas: "reached from the Lean link"; "an independent proof"; "vacuous" também em (c); e, no **original** e na tradução (e no Text 1 da PAP-01, que tem a mesma frase), "Por vácuo, uma direção … conta como FALHA só quando …", porque a frase anterior podia ser lida como se FALHA só existisse por vácuo. Como o original mudou, houve rodada 3.
+- **Rodada 3 (tradução de volta nova, auditor novo): aprovado com ressalvas**, nenhum bloqueante; estrutura 1:1 (30 e 15 linhas, campos `{{…}}` iguais e na mesma ordem, ⇒ ×3, ∀ ×1, ≤ ×1, ≥ ×5). Ressalvas de estilo, não aplicadas (mudariam o texto aprovado): "the two direction lines of the final block"; "only the Lean being vacuous"; "can reconstruct" (modal acrescentado, mesmo critério); "or that one cannot tell"; ordem "carefully read". Tradução de volta da rodada 3: `texto-1.pt.txt` `a34953870944b7670d932cd7fe325a72ac3f2fdd45b1f9016aa5b69a6b112ee2`, `texto-2.pt.txt` `6dfa64d40a3e4acf61d2093d9aed29dfec86ae236d9ab2d3145d372ccb7c3d52`.
+
+Limite: o ROTEIRO (só em português) e os valores dos campos preenchidos por item em inglês não fazem parte desta checagem; os kits preenchidos passam pela própria auditoria cega antes do manifesto da janela.

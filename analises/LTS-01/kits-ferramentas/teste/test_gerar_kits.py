@@ -304,6 +304,12 @@ def main() -> int:
         r = subprocess.run([sys.executable, "scripts/validate.py"], cwd=raiz, capture_output=True, text=True)
         ok(r.returncode == 0, f"validate.py aceita a entrada gerada ({(r.stdout + r.stderr).strip()[-200:]})")
         ok(not any(k.get("sem_kit") for k in yaml.safe_load((raiz / "site/kits-lts01.yaml").read_text())["kits"]), "com tudo preenchido e auditoria do kit: kits prontos")
+        # desvio D7/D4 (a): o site só abre kit da LTS-01 que esteja no manifesto da janela; aqui, todos os gerados
+        _jan = raiz / "analises/LTS-01/janela"
+        _jan.mkdir(parents=True, exist_ok=True)
+        (_jan / "MANIFESTO.sha256").write_text("".join(
+            f"{hashlib.sha256(q.read_bytes()).hexdigest()}  kit:{q.parent.name}\n"
+            for q in sorted((raiz / "analises/LTS-01/kits").glob("*/SHA256SUMS"))))
         site = tmp / "site2"
         py_no_repo(raiz, f"import subprocess,sys; subprocess.run([sys.executable,'scripts/gerar_site.py',{str(site)!r}],check=True)")
         ini = (site / "index.html").read_text()

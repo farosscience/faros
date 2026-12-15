@@ -313,6 +313,15 @@ checar(rr.returncode != 0 and "sem auditoria cega" in rr.stdout + rr.stderr, "LT
 (r / "analises" / "LTS-01" / "kits-auditoria").mkdir()
 (r / "analises" / "LTS-01" / "kits-auditoria" / "teste.md").write_text(
     "## LTS-01-A1\n" + hashlib.sha256(somas.encode()).hexdigest() + "\nVEREDITO: aprovado\n")
+# desvio D7/D4 (a): auditado, mas fora do manifesto da janela → fechado ("Kit em preparação"), sem página de kit
+s_sem_jan = gerar(r)
+checar(not (s_sem_jan / "kit" / "LTS-01-A1").exists() and "kit/LTS-01-A1/index.html" not in (s_sem_jan / "index.html").read_text(encoding="utf-8"),
+       "desvio D7/D4 (a): kit auditado sem manifesto da janela fica fechado")
+(r / "analises" / "LTS-01" / "janela").mkdir()
+(r / "analises" / "LTS-01" / "janela" / "MANIFESTO.sha256").write_text("0" * 64 + "  kit:LTS-01-A1\n")
+s_cod_errado = gerar(r)
+checar(not (s_cod_errado / "kit" / "LTS-01-A1").exists(), "desvio D7/D4 (a): manifesto com outro código não abre o kit")
+(r / "analises" / "LTS-01" / "janela" / "MANIFESTO.sha256").write_text(hashlib.sha256(somas.encode()).hexdigest() + "  kit:LTS-01-A1\n")
 s3 = gerar(r)
 pag = (s3 / "index.html").read_text(encoding="utf-8") if (s3 / "index.html").exists() else ""
 checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag, "LTS-01 com kits: lista os itens com Começar")
@@ -404,6 +413,12 @@ for h in saida.rglob("*.html"):
 for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
     checar((saida / f).is_file(), f"{f} publicado")
 checar(max(h.stat().st_size for h in saida.glob("index.html")) < 60_000, "página inicial leve (< 60 kB)")
+# desvio D7/D4 (k): a promessa exata na página inicial (pt e en); (f): aviso agnóstico sobre o colado oculto
+import validate as _v
+for _lang, _frase in (("pt", _v.PROMESSA_PT), ("en", _v.PROMESSA_EN)):
+    _pg = (saida / ("" if _lang == "pt" else "en") / "index.html").read_text(encoding="utf-8")
+    checar(_frase in re.sub(r"\s+", " ", _pg), f"promessa exata na página inicial ({_lang})")
+    checar(("esconder o texto colado" if _lang == "pt" else "hides the pasted text") in _pg, f"aviso do colado oculto ({_lang})")
 
 print(f"\n{len(falhas)} falha(s).")
 sys.exit(1 if falhas else 0)
