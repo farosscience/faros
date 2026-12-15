@@ -50,8 +50,9 @@ def concluida(**kw) -> dict:
     return p
 
 
-def erros(*props, grupos=None) -> list[str]:
-    return dv.checar({"propostas": list(props), "grupos": grupos or []})
+def erros(*props, grupos=None, agrupamentos_descritivos=None) -> list[str]:
+    return dv.checar({"propostas": list(props), "grupos": grupos or [],
+                      "agrupamentos_descritivos": agrupamentos_descritivos or []})
 
 
 def main() -> int:
@@ -110,14 +111,29 @@ def main() -> int:
     ok(any("histórico" in m for m in erros(concluida(historico=prop()["historico"]))),
        "estado atual tem de ser o último do histórico")
     ok(any("contestação" in m for m in erros(prop(contestacoes=[{"data": "2027-03-03"}]))), "contestação sem link")
-    p2 = prop(id="D-PAP-01-A8-002")
-    ok(erros(prop(), p2, grupos=[{"id": "G1", "propostas": [prop()["id"], p2["id"]], "justificativa": "j"}]) == [],
-       "agrupamento com justificativa passa")
-    ok(any("sem justificativa" in m for m in erros(prop(), grupos=[{"id": "G1", "propostas": [prop()["id"]]}])),
-       "agrupamento sem justificativa")
-    ok(any("já está no grupo" in m for m in erros(prop(), grupos=[{"id": "G1", "propostas": [prop()["id"]], "justificativa": "j"},
-                                                                {"id": "G2", "propostas": [prop()["id"]], "justificativa": "j"}])),
-       "proposta em dois grupos")
+    # agrupamento mecânico da fila (correção de 15/12/2026, auditoria única, rodada 1)
+    p2 = prop(id="D-PAP-01-A8-002", trecho_original="Further,  if Q\ncommutes with A,")
+    p3 = prop(id="D-PAP-01-A8-003", trecho_lean="", sem_correspondente_formal=True)
+    gs = dv.grupos_da_fila([prop(), p2, p3])
+    ok(gs == [{"id": "G-PAP-01-A8-001", "propostas": ["D-PAP-01-A8-001", "D-PAP-01-A8-002"]},
+              {"id": "G-PAP-01-A8-003", "propostas": ["D-PAP-01-A8-003"]}],
+       "mesmos trechos (normalizados) juntam; trecho do Lean diferente fica sozinho")
+    ok(erros(prop(elegivel=True), p2, grupos=[{"id": "G-PAP-01-A8-001", "propostas": [prop()["id"], p2["id"]]}]) == [],
+       "grupos declarados iguais aos recalculados passam")
+    ok(any("agrupamento mecânico" in m for m in erros(prop(), p3, grupos=[{"id": "G1", "propostas": [prop()["id"], p3["id"]]}])),
+       "juntar propostas com trechos diferentes na fila é recusado")
+    ok(any("agrupamento mecânico" in m for m in erros(prop(), prop(id="D-PAP-01-A8-002"),
+                                                      grupos=[{"id": "G-PAP-01-A8-001", "propostas": [prop()["id"]]},
+                                                              {"id": "G-PAP-01-A8-002", "propostas": ["D-PAP-01-A8-002"]}])),
+       "separar na fila propostas com os mesmos trechos é recusado")
+    fora = prop(id="D-PAP-01-A8-004", marcas=["sem_consentimento_de_publicacao"])
+    ok(any("agrupamento mecânico" in m for m in erros(prop(), fora,
+                                                      grupos=[{"id": "G-PAP-01-A8-001", "propostas": [prop()["id"], fora["id"]]}])),
+       "proposta sem consentimento não entra em grupo da fila")
+    ok(erros(prop(), p3, agrupamentos_descritivos=[{"id": "AD1", "propostas": [prop()["id"], p3["id"]], "justificativa": "j"}]) == [],
+       "agrupamento descritivo com justificativa passa (não muda a fila)")
+    ok(any("sem justificativa" in m for m in erros(prop(), agrupamentos_descritivos=[{"id": "AD1", "propostas": [prop()["id"]]}])),
+       "agrupamento descritivo sem justificativa")
     ok(any("não está em leituras abertas" in m for m in erros(prop(estudo="TETO-01"))), "estudo fora de leituras abertas")
     ok(dv.checar(dv.carregar()) == [], "registro publicado (vazio) passa")
 

@@ -17,6 +17,9 @@
 #   revisao_adversarial: {modelo, provedor, data, instrucoes, etapa1, etapa2, mudou_entre_etapas, justificativa_mudanca}
 #   contestacoes: [{data, link, resumo}]
 #   historico: [{data, estado, resultado, nota}]   (nunca se apaga; o último é o estado atual)
-# Grupos (publicados à parte, contestáveis): {id: G-<estudo>-<item>-<nnn>, propostas: [...], justificativa: ...}
+# Grupos da fila: mecânicos, recalculados pelo script (só se juntam propostas elegíveis do mesmo item com exatamente
+#   os mesmos trechos literais, normalizados); se escritos, têm de bater: {id: G-<estudo>-<item>-<nnn>, propostas: [...]}
+# Agrupamentos descritivos (à parte, contestáveis, não mudam a fila): {id, propostas: [...], justificativa: ...}
 propostas: []
 grupos: []
+agrupamentos_descritivos: []

@@ -8,7 +8,14 @@ O registro fica em analises/LEITURAS-ABERTAS/divergencias.yaml. Este módulo:
   duas etapas para toda conclusão, premissas interpretativas para "formalmente demonstrada", histórico permanente;
 - recalcula "localizável" por comparação de texto contra o material do kit (espaços e quebras normalizados,
   símbolos preservados), para que qualquer pessoa refaça a elegibilidade (AMEACAS, ED04);
-- confere os agrupamentos (publicados à parte; toda proposta num grupo só, com justificativa).
+- monta os grupos da fila de modo mecânico (correção de 15/12/2026, auditoria única, rodada 1): cada proposta
+  elegível é um grupo de uma, e só se juntam as do mesmo item que citam exatamente os mesmos trechos literais do
+  original e do Lean (ou o mesmo trecho do original e, as duas, "sem correspondente formal"), depois da mesma
+  normalização; se o registro trouxer `grupos`, eles têm de ser iguais aos recalculados;
+- confere os agrupamentos descritivos (publicados à parte, com justificativa; não mudam a fila).
+
+O script confere só a presença literal dos trechos e de uma frase do que muda. Ele não julga se a frase explica a
+mudança, se a falta de correspondente formal procede nem se a divergência é real: isso só acontece na investigação.
 
 Nada aqui decide se um enunciado é fiel: não existe campo para isso (desvios, item (1)).
 
@@ -101,6 +108,20 @@ def localizavel(prop: dict, orig: list[str], lean: list[str]) -> bool:
     return bool(tl) and any(tl in normalizar(t) for t in lean)
 
 
+def chave_grupo(prop: dict) -> tuple:
+    """Chave do agrupamento mecânico: mesmo estudo, mesmo item e os mesmos trechos literais (normalizados)."""
+    lean = SEM_FORMAL if prop.get("sem_correspondente_formal") else normalizar(prop.get("trecho_lean"))
+    return (prop.get("estudo"), prop.get("item"), normalizar(prop.get("trecho_original")), lean)
+
+
+def grupos_da_fila(props: list[dict]) -> list[dict]:
+    """Grupos da fila, na ordem do registro: o id vem da primeira proposta do grupo (D-... vira G-...)."""
+    por_chave: dict = {}
+    for p in props:
+        por_chave.setdefault(chave_grupo(p), []).append(p["id"])
+    return [{"id": "G-" + ids[0].removeprefix("D-"), "propostas": ids} for ids in por_chave.values()]
+
+
 def _instante(x) -> str:
     return x.isoformat().replace("+00:00", "Z") if isinstance(x, dt.datetime) else str(x or "")
 
@@ -118,6 +139,7 @@ def checar(dados: dict, raiz: Path = RAIZ) -> list[str]:
     if len(set(ids)) != len(ids):
         erros.append("ids de proposta repetidos")
     cache: dict = {}
+    elegiveis: list[dict] = []
     for p in props:
         pid = p.get("id") or "?"
         e = lambda m: erros.append(f"{pid}: {m}")  # noqa: E731
@@ -148,6 +170,8 @@ def checar(dados: dict, raiz: Path = RAIZ) -> list[str]:
                 and "sem_consentimento_de_publicacao" not in marcas and not p.get("operada_pelo_autor"))
         if p.get("elegivel") is not None and bool(p["elegivel"]) != eleg:
             e(f"'elegivel: {p['elegivel']}' diferente do recalculado ({eleg})")
+        if eleg:
+            elegiveis.append(p)
 
         est, res, forca = p.get("estado"), p.get("resultado"), p.get("forca")
         if est not in ESTADOS:
@@ -191,17 +215,19 @@ def checar(dados: dict, raiz: Path = RAIZ) -> list[str]:
                 e("histórico fora de ordem")
             if hist[-1].get("estado") != est or hist[-1].get("resultado") != res:
                 e("o último registro do histórico não é o estado atual")
-    vistos: dict = {}
-    for g in grupos:
+    if grupos:
+        calc = {g["id"]: list(g["propostas"]) for g in grupos_da_fila(elegiveis)}
+        decl = {g.get("id"): list(g.get("propostas") or []) for g in grupos}
+        if decl != calc:
+            erros.append("grupos da fila diferentes do agrupamento mecânico recalculado (só se juntam propostas "
+                         "elegíveis do mesmo item com exatamente os mesmos trechos)")
+    for g in dados.get("agrupamentos_descritivos") or []:
         gid = g.get("id") or "?"
         if not str(g.get("justificativa") or "").strip():
-            erros.append(f"{gid}: agrupamento sem justificativa")
+            erros.append(f"{gid}: agrupamento descritivo sem justificativa")
         for pid in g.get("propostas") or []:
             if pid not in ids:
                 erros.append(f"{gid}: proposta {pid} não existe")
-            if pid in vistos:
-                erros.append(f"{gid}: proposta {pid} já está no grupo {vistos[pid]}")
-            vistos[pid] = gid
     return erros
 
 
