@@ -133,3 +133,17 @@ Seja m o número de itens decididos e k o número decidido como não fiel. O int
 6. Leituras.
 
 Qualquer mudança depois do sorteio entra numa seção "Desvios registrados", datada, sem apagar o texto original. O Faros não comenta na issue #224213 do repositório deles nem depende de resposta dela; em 07/12/2026, ~19h50 UTC, ela estava aberta e sem comentários. Enunciados decididos como não fiéis serão comunicados a eles pelo canal oficial (formulário "Review report"), com o link das leituras, depois do quórum.
+
+## Desvios registrados
+
+### D1 — Texto da OEIS colado no kit (14/12/2026, 21h36 em Brasília, 00h36 UTC de 15/12/2026)
+
+Registrado depois do sorteio (rodada 6727646, commit 4ddee08) e antes de qualquer leitura (nenhuma leitura registrada em `entries/LTS-01.yaml`).
+
+- **Antes** (seções 3 e 6): a pessoa abria o link da entrada da OEIS na versão da data de corte; o texto da OEIS não era copiado no kit.
+- **Agora:** o kit traz um arquivo separado com o trecho da entrada da OEIS, sem alteração, da versão da data de corte, com atribuição (The OEIS Foundation Inc.; autores da entrada como aparecem na OEIS; número A; `https://oeis.org/A……`; versão de AAAA-MM-DD; CC BY-SA 4.0), fora da CC BY 4.0 dos documentos do Faros, como o `.lean` está sob Apache-2.0. O link da entrada continua no kit.
+- **Trecho** = a linha `%N` (nome da sequência) + a linha da conjectura identificada (seção 6) + só as linhas da mesma entrada que a conjectura cita explicitamente para definir termos. Nada que venha depois da data de corte e nada do Left to Solve.
+- **Motivo:** a IA do leitor não tem internet na etapa 1 (busca desligada até o fim dela); o histórico de versões da OEIS é difícil para leigos; e os ensaios da PAP-01 (13/12/2026) mostraram que texto colado é o que funciona.
+- **O que não muda:** população, amostra, definições, etapas, quórum e prazo.
+- **Conferência:** a auditoria cega de cada kit confere o trecho contra a OEIS (inclusive que ele não omite linha citada pela conjectura nem traz nada posterior à data de corte); um auditor cego confere este desvio (parte 2 da montagem, em outra conversa).
+- Este desvio substitui, para a etapa 1, a anotação R3 da AUDITORIA-emenda ("entrada inteira, anotada no registro"): o trecho é escolhido por regra escrita acima, e não por quem lê.

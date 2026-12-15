@@ -1,5 +1,7 @@
 Agora você pode ver o que o projeto Left to Solve registrou sobre este enunciado. Seu veredito da primeira mensagem já está registrado e é ele que conta; aqui você pode acrescentar observações, mas não reescreva o veredito.
 
+O rótulo do Left to Solve ('statement checked') é a afirmação que está sendo testada, não uma prova independente de que o enunciado é fiel.
+
 - Página do problema: {{LINK_PAGINA_LTS}}
 - Nota de revisão deles: {{NOTA_REVISAO}}
 - Classificação "routine" deles (quer dizer "a finite check, an identity or a short argument"): {{ROUTINE}}
