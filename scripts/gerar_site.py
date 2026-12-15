@@ -1050,6 +1050,22 @@ def texto_movimento(lang, kits, entradas):
     return txt + (t["mov_nenhuma"] if n_res == 0 else t["mov_res"].format(n=n_res))
 
 
+# Promessa pública (PROTOCOLO, "O que o Faros promete"; desvio PAP-01 D7 / LTS-01 D4, item (k)) e aviso prático
+# do item (f): a regra é agnóstica (link que esconda o colado = inválida); o aviso sobre o Claude fica só no site.
+PROMESSA = {"pt": "Qualquer interessado pode refazer a apuração das entregas publicadas, e existem mecanismos para detectar e contestar omissões ou alterações. A independência dos leitores, a unicidade das pessoas, a cegueira efetiva e a correção matemática do resultado não são garantidas.",
+            "en": "Anyone can redo the count of the published submissions, and there are mechanisms to detect and contest omissions or alterations. The independence of the readers, the uniqueness of persons, effective blindness and the mathematical correctness of the result are not guaranteed."}
+T["pt"].update({"promessa_tit": "O que o Faros promete",
+                "aviso_colado": "Antes de colar, desligue a busca na web. Depois, abra o link compartilhado numa aba anônima e confira que o texto colado aparece como mensagem: se o link esconder o texto colado, a entrega não vale, em qualquer assistente. Hoje, no Claude, o texto colado vira um arquivo oculto no link."})
+T["en"].update({"promessa_tit": "What Faros promises",
+                "aviso_colado": "Before pasting, turn web search off. Afterwards, open the shared link in a private window and check that the pasted text shows as a message: if the link hides the pasted text, the submission does not count, in any assistant. Today, in Claude, the pasted text becomes a hidden file in the link."})
+
+
+def bloco_promessa(lang):
+    t = T[lang]
+    return (f'<section class="promessa" aria-labelledby="promessa"><h2 id="promessa">{E(t["promessa_tit"])}</h2>'
+            f'<p>{E(PROMESSA[lang])}</p></section>')
+
+
 def pag_inicio(lang, kits, entradas, cfg):
     t = T[lang]
     dec = decididos_fid(entradas, cfg)
@@ -1064,6 +1080,8 @@ def pag_inicio(lang, kits, entradas, cfg):
               + "".join(f'<p><b>{E(r)}:</b> {E(x)}</p>' if not r.endswith("?") else f'<p><b>{E(r)}</b> {E(x)}</p>'
                         for r, x in t["um_min_blocos"])
               + '</section>')
+    corpo += bloco_promessa(lang)
+    corpo += f'<p class="aviso">{E(t["aviso_colado"])}</p>'
     corpo += bloco_participar(lang, cfg, [k for ent in ESTUDOS_GERADOS for k in por_est[ent]] + leitura)
     corpo += bloco_lts(lang, cfg, por_est["LTS-01"], "LTS-01")
     if cfg.get("pap01"):
@@ -1132,7 +1150,7 @@ def pag_kit(lang, k, cfg):
     kk = kl(k, lang)
     extra = f'<li>{E(k["cego_extra"][lang])}</li>' if k.get("cego_extra") else ''
     if k.get("colar_tudo"):
-        corpo += (f'<div class="card"><h2 style="margin-top:0">{t["antes_tit"]}</h2><ul class="lim"><li>{t["antes_1"]}</li>'
+        corpo += (f'<div class="card"><h2 style="margin-top:0">{t["antes_tit"]}</h2><ul class="lim"><li>{E(t["aviso_colado"])}</li><li>{t["antes_1"]}</li>'
                   f'<li>{t["antes_2"]}</li>{extra}' + (f'<li>{t["outra_lingua"]}</li>' if tem_en(k) else '') + f'<li>{t["antes_3_1b"] if k.get("etapa1b") else t["antes_3"]}</li><li>{t["antes_4"]}</li></ul></div>')
         corpo += f'<details class="dentro"><summary>{t["dentro"]}</summary>'
     else:

@@ -80,6 +80,24 @@ Vale só para pré-registros cujo texto for fixado na `main` a partir de 11/12/2
 - **(b) Precedência:** se o pré-registro divergir do critério de resolução da entrada (outro nível de confiança, outra estatística, outra regra), ele diz qual dos dois prevalece, e a divergência é registrada como desvio declarado, datado, antes do resultado. Divergência sem precedência declarada é uma ambiguidade, e vale o item (c).
 - **(c) Ambiguidade descoberta depois do resultado:** não pode ser decidida para resolver a pergunta, por ninguém (autor, auditor ou votação), e não se escreve convenção nova para aplicar a um resultado já conhecido. A pergunta fica aberta e a ambiguidade vira lição registrada na entrada e no HISTORICO. As afirmações e os votos já registrados ficam como estão; este item vale só para o estado da pergunta.
 
+## O que o Faros promete (desde 15/12/2026)
+
+"Qualquer interessado pode refazer a apuração das entregas publicadas, e existem mecanismos para detectar e contestar omissões ou alterações. A independência dos leitores, a unicidade das pessoas, a cegueira efetiva e a correção matemática do resultado não são garantidas."
+
+É a única garantia pública do projeto; README e site dizem exatamente o mesmo. O resto (sorteio verificável, pré-registro, cegueira declarada) é como se trabalha, não uma garantia sobre o resultado.
+
+## Ameaças e briefing adversarial (desde 15/12/2026)
+
+Nasceu das reprovações da ABC-01 e do desvio dos registradores (`analises/DESVIO-2026-12-15-auditoria.md`, rodada 1): a dupla autor + Claude escrevia regras e era surpreendida na auditoria final.
+
+1. **Lista fixa.** [`AMEACAS.md`](AMEACAS.md) lista os atacantes (quem registra, autor, leitores combinados, um leitor com várias contas, IA do leitor, crítico externo) e os ataques, cada um com: fechado por | mitigado por | limitação declarada. Ataque novo achado num briefing ou numa auditoria entra lá, datado; a lista só cresce.
+2. **Briefing antes de escrever.** Todo pré-registro ou desvio novo passa, antes da redação final, por um **briefing adversarial de uma família de modelos que não seja Claude** (pedido e resposta inteiros em `analises/BRIEFING-<data>-<assunto>.md`, com o SHA-256 do texto recebido).
+3. **Resposta ao AMEACAS.md antes da auditoria.** O texto leva uma seção "Resposta ao AMEACAS.md": quais ataques se aplicam e, para cada um, o item que fecha, o que mitiga ou a limitação declarada. Sem essa seção, não vai à auditoria.
+4. **Auditoria por pedido fixo.** O pedido é escrito antes do primeiro envio e não muda; GPT, Gemini e Sabiá, cada um numa conversa nova; todos aprovam (aprovado ou aprovado com ressalvas, sem bloqueante aberto), senão não entra na main. Todas as rodadas ficam registradas inteiras, inclusive as reprovadas, e o pedido pede também a conferência contra o `AMEACAS.md`.
+5. **Revisão não Claude com efeito.** Quando um pré-registro ou desvio exige revisão de uma família não Claude, ela só conta com parecer **favorável** explícito, registrado inteiro com o material revisado identificado por SHA-256; todas as tentativas de parecer, inclusive as desfavoráveis, ficam registradas.
+
+Sem efeito retroativo: vale para o que for escrito daqui em diante. A primeira aplicação é o desvio consolidado da PAP-01 (D7) e da LTS-01 (D4); onde ele disser o contrário da seção "Leituras de fidelidade", vale ele, para esses dois estudos.
+
 ## O que a máquina confere e o que não confere
 
 `scripts/validate.py` (rodado no GitHub Actions a cada push) confere: schema; datas; votos válidos (`protocolo: faros-v0.1`, `cega: true`, não operada pelo autor, veredito decisivo); quórum 3 de 3 ou 4 de 5 para estados decididos e para V2/V3; V1 com recomputação (ou leitura em afirmação com `enunciado_formal`); leitura só em afirmação com `enunciado_formal`; V3 com `enunciado_formal` ou `replicacao` na própria afirmação; link do `enunciado_formal` fixado num SHA; "resolvida" com afirmação confirmada em V2+; dados arquivados só com licença permitida. Para leituras de fidelidade: `leitura_fidelidade` só em afirmação com `fidelidade` e só esse tipo nela; `formal` fixado num SHA completo; `texto_votado` e `leitura` presentes, só no protocolo faros-v0.1; categoria coerente com o veredito; fonte e data quando "já resolvido" é sim; prazo pré-registrado e nenhum voto depois dele; um voto por leitor em cada afirmação; nenhum V1 nem V3; V2 só com quórum; no máximo 5 votos; `sem_quorum` só depois do prazo e sem decisão; pergunta só aberta ou resolvida; "resolvida" com todos os itens decididos ou sem quórum e com `relatorio_agregado` (numa entrada mista, também a regra antiga); item refutado sem aviso de beco sem saída.

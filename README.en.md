@@ -8,6 +8,12 @@ The Pharos of Alexandria guided ships to the port where every ship left behind a
 
 Maintained by L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contact, questions and errors found: [open an issue](https://github.com/farosscience/faros/issues/new). The Portuguese texts are the reference.
 
+## What Faros promises
+
+"Anyone can redo the count of the published submissions, and there are mechanisms to detect and contest omissions or alterations. The independence of the readers, the uniqueness of persons, effective blindness and the mathematical correctness of the result are not guaranteed."
+
+Details and limits (in Portuguese): [AMEACAS.md](AMEACAS.md).
+
 ## How it works
 
 - Each question is a file in [`entries/`](entries/), with a **resolution criterion**. It should be fixed before any attempt; when it was written afterwards, the entry is marked `retroativa` (today, 12 of 13 entries). MAN-01 was withdrawn on 2 December 2026 ([RETIRADAS.md](RETIRADAS.md), in Portuguese).

@@ -166,3 +166,103 @@ Qualquer mudança depois do sorteio entra numa seção "Desvios registrados", da
 - **D4 (12/12/2026, mesma condição): texto do `REGRA-DA-FONTE.md` com `edicao`/`original` vazios.** O gerador escrevia "Edição: a do year. Original: (ver a afirmação)." quando esses campos estavam vazios, o que parece uma conferência que não houve. Passa a dizer que nenhuma edição foi registrada à parte (pela seção 5, passo 2, vale a do `year`, com o ano) e qual é o `original` que a afirmação usa (o mesmo cálculo da seção 8). Não muda regra nenhuma; muda o código do kit (por isso todas as auditorias de kit são feitas depois desta mudança).
 
 - **D5 (13/12/2026, depois do sorteio, decisão do autor registrada antes de qualquer leitura de kit da PAP-01 e antes de qualquer leitura do miolo do livro; só acréscimo, nada acima mudou): prazo para obter o McCoy (A12).** A seção 5, passo 3, não fixa até quando se tenta obter uma obra. Para a primeira candidata do A12 (McCoy, *Rings and Ideals*, MAA 1948, `10.5948/9781614440086`), o autor pede cópia de capítulos por comutação bibliográfica (UNIFESP, do exemplar de 1948 do IME-USP), com os capítulos escolhidos às cegas por quem só viu o nome e o sumário/índice (`analises/PAP-01/montagem-registros/identificacao-cega-2026-12-13-rodada5.md#a12-mccoy-capitulos`). **Se a cópia não chegar até 31/12/2026 (fim do dia, horário de Brasília), o McCoy conta como não obtido** (`nao_obtida`, com as tentativas de `A12-tentativas-mccoy.md`), e passa-se à candidata seguinte, Michler e Villamayor 1973. Se o auditor cego do kit conseguir o McCoy depois, vale a regra: o pulo é anulado. Este desvio vale só para o A12 e não muda a população, o sorteio, a ordem das candidatas nem os passos 1, 2 e 4.
+
+### D7 — Desvio consolidado: objeto congelado, janela fixa, decisão binária, custódia pelo leitor (15/12/2026, 15h00 em Brasília (18h00 UTC))
+
+Registrado em 15/12/2026, 15h00 em Brasília (18h00 UTC), depois do sorteio e **antes de qualquer leitura ou voto**. **Substitui a proposta reprovada, não aplicada** (desvio D6 do branch `proposta/desvio-registradores`, último commit `68362799`, reprovado por GPT, Gemini e Sabiá na rodada 1 de `analises/DESVIO-2026-12-15-auditoria.md`; aquele texto nunca entrou na main e não vale em nada; o número D6 fica reservado a ele). O mesmo desvio, com o texto adaptado, é o desvio D4 da LTS-01. Escrito depois de um briefing adversarial de outra família (`analises/BRIEFING-2026-12-15-ameacas.md`) e respondendo ao `AMEACAS.md` (seção "Resposta ao AMEACAS.md", no fim). **Só vale depois de aprovado pela auditoria fixada em `analises/DESVIO-v2-auditoria.md`** (GPT, Gemini e Sabiá; todos aprovam → entra na main; algum reprova → não entra).
+
+**Conferência de que não há voto, refeita na hora do registro:** em `entries/PAP-01.yaml`, A1, A3, A4, A6, A8, A9, A13 e A18 (afirmações já criadas; nenhuma com leitura); nenhuma lista `auditorias` com leitura, na entrada ou nas afirmações; `AUDITORES.md` não cita a PAP-01 nem a LTS-01; nenhuma pasta de entregas no repositório. A planilha do formulário não pode ser vista daqui: o autor confirmou na conversa da proposta reprovada (15/12/2026, ~9h30) que ela não tinha resposta da PAP-01 nem da LTS-01, e nenhum kit foi divulgado desde então (regra da rodada 1); a confirmação de novo, na data da abertura, entra no manifesto de (a).
+
+**Só acréscimo:** nada acima muda de texto. O que segue vale por cima das seções citadas e do PROTOCOLO ("Leituras de fidelidade") onde disser o contrário.
+
+| Muda | Seção afetada | Item |
+|---|---|---|
+| Material congelado por SHA-256 antes de abrir; nada muda durante a janela | 6; 11 | (a) |
+| Coleta numa janela fixa de 30 dias; o prazo do item passa a ser o fim da janela (que tem de fechar até 30/06/2027) | 8 (prazo) | (b) |
+| Decisão binária FIEL × NÃO FIEL, todas as válidas da janela, ≥3 válidas, ≥3/4, ≥2 plataformas no lado vencedor; senão inconclusivo | 8 (quórum); PROTOCOLO, "Leituras de fidelidade" | (c) |
+| Subtipo de NÃO FIEL descritivo; `categoria_decidida` só com ≥3/4 dos NÃO FIEL num subtipo | 8 | (c) |
+| Plataforma observada pelo domínio do link; família de modelo só declarada | 8 | (d) |
+| Justificativa mínima objetiva, igual para todas as categorias; vácuo por direção | 7 (aplicação); 8 (confirma/refuta) | (e) |
+| Conferência do colado preservando símbolos; uma mensagem da pessoa antes do Texto 2; link que esconda o colado = inválida | 8; AUDITAR 2, 3, 7, 8 | (f) |
+| Uma entrega válida por pessoa por item; uma reentrada só por falha técnica comprovada, sem pergunta à pessoa | 8; AUDITAR 3, 5 | (g) |
+| Custódia pelo leitor (cópia do Google), evidência salva no recebimento, registro geral de hashes, publicação no fechamento, 7 dias de contestação | 8; AUDITAR "Como uma entrega é registrada" | (h) |
+| Contraexemplo posterior ao lado do resultado, sem reverter | 8 | (i) |
+| Correções da proposta reprovada (ver (j)) | 5; 6; 7; 8 | (j) |
+| Relatório item a item, sem taxa populacional; promessa pública exata | 9; 10 | (k) |
+| Formato de resposta do Texto 1 (linhas de (e)); por isso mudam os códigos dos kits, que ficam fechados até a auditoria cega nova de cada um | 6 | (e); (k) |
+
+| Não muda | Seção |
+|---|---|
+| Pergunta, fontes, licenças, população | 1–4 |
+| Sorteio, amostra e reserva | 5 |
+| O que o leitor lê na etapa 1 e na etapa 2 (salvo o formato de resposta e, na PAP-01, as âncoras de (j)) | 6 |
+| Definições das categorias e a implicação estrutural (inclusive o exemplo de hipótese que torna o Lean vazio em MAIS FRACO, que (e) confirma) | 7 |
+| Regras de leitura cega (memória, declarações), o autor e agentes operados por ele não votam | 8; PROTOCOLO |
+| O que o resultado não diz (com o acréscimo de (k)) | 10 |
+| Último dia possível para votos: 30/06/2027 | 8 |
+
+| Suspenso | Seção | Por quê |
+|---|---|---|
+| Mandar o ponto de um refuta às leituras seguintes, na etapa 2 | 8 | revelaria conteúdo de voto durante a janela |
+| Leitor substituto | 8 | todas as válidas da janela contam; não há vaga a repor |
+| Máximo de 5 votos; "3 de 3 ou 4 de 5"; contestado por 5 sem 4 | 8; PROTOCOLO | substituídos por (c) |
+| Intervalos de Clopper-Pearson e leitura da taxa | 9 | substituídos por (k) |
+| Pergunta à pessoa (AUDITAR 5, combinação fora da tabela), conferência indireta (AUDITAR 7), recibo como substituto do colado visível (AUDITAR 8), "pode refazer" (AUDITAR 3) | AUDITAR | substituídos por (f) e (g) |
+
+**O que passa a valer.**
+
+a) **Objeto congelado.** Antes de abrir a janela, publica-se no repositório o manifesto `analises/PAP-01/janela/MANIFESTO.sha256`, com o SHA-256 de **todo o material de cada item**: o kit inteiro (textos a colar, arquivos colados, ROTEIRO/GUIDE, nas duas línguas quando houver), o Lean e as dependências citadas, as instruções do site, as perguntas finais, as perguntas do formulário (exportadas como texto) e as regras (este pré-registro, `AUDITAR.md`, `PROTOCOLO.md`, `AMEACAS.md` e os scripts que conferem: `scripts/conferir_colado.py`, `scripts/apuracao.py`, `scripts/validate.py`). O commit do manifesto tem uma execução do GitHub Actions criada antes da abertura (horário externo). **Nada muda durante a janela.** Se algo servido pelo site diferir do manifesto, as entregas feitas com o material diferente são inválidas ("material fora do manifesto"), o incidente é publicado e a janela não é prorrogada nem anulada.
+
+b) **Janela fixa.** A data de abertura D é publicada no manifesto. A janela vai de D, 00:00:00 UTC (**inclusivo**), a D + 30 dias, 00:00:00 UTC (**exclusivo**): o último instante aceito é D + 29, 23:59:59 UTC. O relógio é o carimbo do Google Forms (o formulário fica no fuso UTC, declarado no manifesto). Indisponibilidade do formulário, do site ou de um assistente **não prorroga** a janela. A janela tem de fechar até 30/06/2027. **Uma janela por item:** o resultado dela é definitivo para este estudo, inclusive "inconclusivo".
+
+c) **Decisão binária.** Contam **todas** as entregas válidas recebidas na janela, sem ordem de chegada e sem limite de número. Lado FIEL = FIEL e FIEL, COM RESSALVAS; lado NÃO FIEL = MAIS FRACO, MAIS FORTE e OUTRO PROBLEMA. Com N válidas e s votos num lado, esse lado vence se, e só se: **N ≥ 3**, **4·s ≥ 3·N** (fração ≥ 3/4, sem arredondamento) e há **≥ 2 plataformas observadas distintas** (de (d)) entre os votos desse lado. Senão o item é **inconclusivo**, com o primeiro motivo que se aplica nesta ordem: **poucos votos** (N < 3), **sem supermaioria** (nenhum lado com 4·s ≥ 3·N), **sem diversidade** (o lado com supermaioria tem uma plataforma só). FIEL decidido = afirmação confirmada (V2); NÃO FIEL decidido = afirmação refutada (não vira beco sem saída); inconclusivo = `sem_quorum` (poucos votos) ou `contestada` (os outros dois motivos), com o motivo registrado. O subtipo de NÃO FIEL é **descritivo**: os votos de subtipo são publicados lado a lado; `categoria_decidida` só existe quando NÃO FIEL vence e um subtipo tem ≥ 3/4 dos votos NÃO FIEL (4·c ≥ 3·n), senão `nao_fiel_sem_subtipo`.
+
+   Sensibilidade (supondo a diversidade cumprida; o mesmo vale trocando os lados):
+
+   | FIEL | NÃO FIEL | Resultado |
+   |---:|---:|---|
+   | 3 | 0 | FIEL |
+   | 3 | 1 | FIEL (3/4) |
+   | 3 | 2 | inconclusivo (3/5) |
+   | 4 | 2 | inconclusivo (2/3) |
+   | 6 | 2 | FIEL (3/4) |
+
+   **Limitação declarada:** poucos votos coordenados podem **bloquear** uma decisão (dois votos impedem quatro concordantes) ou, com identidades múltiplas, **decidir** um item sem outros participantes (três contas em duas plataformas).
+
+d) **Plataforma observada.** É o domínio do link entregue, por esta tabela fechada: `chatgpt.com` (e `chat.openai.com`) → ChatGPT; `gemini.google.com` (e `g.co/gemini/share`) → Gemini; `chat.maritaca.ai` → Sabiá; `grok.com` (e `x.com/i/grok/share`) → Grok; `claude.ai` → Claude. Link de outro domínio → inválida ("plataforma fora da lista"). A **família de modelo** (e a versão, quando a página mostra) é declarada pela pessoa e publicada, **sem efeito na decisão**: o domínio diz qual serviço compartilhou a conversa, não qual modelo respondeu.
+
+e) **Justificativa simétrica mínima e objetiva.** Todo voto, de qualquer categoria, traz as duas linhas de direção e a linha de vácuo, no texto da resposta da etapa 1:
+   `CLASSICAL ⇒ LEAN: <HOLDS | FAILS> — <argumento ou diferença>`
+   `LEAN ⇒ CLASSICAL: <HOLDS | FAILS> — <argumento ou diferença>`
+   `VACUOUS: NONE | LEAN | CLASSICAL | BOTH`
+   Cada linha de direção vale se tem HOLDS ou FAILS, **ao menos um nome do Lean** e **ao menos um termo do original**, das listas publicadas no manifesto para o item (`nomes_lean`: identificadores do enunciado e das definições coladas; `termos_original`: palavras de 4 letras ou mais do enunciado original, sem palavras gramaticais). A mesma exigência vale para todas as categorias. O par HOLDS/FAILS tem de bater com o veredito: FIEL = HOLDS, HOLDS; MAIS FRACO = HOLDS, FAILS; MAIS FORTE = FAILS, HOLDS; OUTRO PROBLEMA = FAILS, FAILS. A conferência é feita por `scripts/apuracao.py`; ela confere forma, não mérito. **Ninguém anula voto por achar a matemática errada.**
+   **Vácuo, por direção.** A implicação estrutural **independe de os enunciados serem verdadeiros ou falsos** (não se usa "ou porque um deles é falso"). Uma direção A ⇒ B é anulada (conta como FAILS) só quando o **antecedente** A é vazio (hipóteses que nunca se satisfazem); quando só o consequente é vazio, a direção vale normalmente. Daí: só o Lean vazio → MAIS FRACO; só o enunciado clássico vazio → MAIS FORTE; os dois → OUTRO PROBLEMA. A linha de vácuo tem de bater com isso (LEAN → MAIS FRACO; CLASSICAL → MAIS FORTE; BOTH/AMBOS → OUTRO PROBLEMA; NONE/NENHUM → qualquer). A marca é registrada por voto (`vacuo`) e relatada; a seção 8 diz que `trivial` "pode ser anotado, mas não é relatado"; continua assim para a pergunta descritiva, e a marca de vácuo de (e) é outro campo, obrigatório e relatado.
+
+f) **Conferência do colado.** Por `scripts/conferir_colado.py`, sobre a transcrição da página salva em (h): a **primeira** mensagem da pessoa é igual ao texto do kit ("Copiar tudo"), **preservando todos os símbolos e a pontuação**; a normalização mexe só em espaços e quebras de linha (sequências viram um espaço), aspas tipográficas (viram retas) e markdown (aceita-se também o texto do kit como o markdown dele seria exibido: cercas de código, `#` de título, `**`, `*`/`_` de ênfase e crases em pares; nunca um símbolo solto). No kit com PDF, a única coisa a mais é o anexo do PDF. Há **exatamente uma** mensagem da pessoa antes do Texto 2, e a segunda mensagem da pessoa é o Texto 2 do kit, conferido do mesmo jeito; o voto é a resposta do assistente à primeira mensagem. Link que esconda o colado (anexo oculto, "arquivos ocultos ao compartilhar") torna a entrega **inválida, em qualquer plataforma**. A regra não cita nenhuma plataforma; o aviso prático (hoje, sobre o Claude) fica no site.
+
+g) **Uma entrega válida por pessoa por item.** Pessoa = conta Google verificada pelo formulário (o e-mail nunca é publicado; publica-se o SHA-256 dele com um sal do manifesto). Entre as entregas da mesma pessoa no mesmo item, em qualquer língua, vale a **primeira**; as seguintes são inválidas ("duplicata"). **Reentrada:** no máximo uma, e só quando a primeira é inválida por **falha técnica comprovada pela própria regra** — colado oculto (f) ou `SOURCE PDF MISSING` na resposta — **e** o link da primeira não mostra o Texto 2 (a pessoa não viu a etapa 2). É mecânico, **sem pergunta à pessoa**; isso substitui, para este estudo, o item 3 ("pode refazer") e a pergunta do item 5 do AUDITAR. A mesma conversa (mesmo link ou mesma transcrição) entregue duas vezes, por qualquer pessoa, vale só na primeira. Denúncia de duplicata feita por terceiro só muda algo com evidência que qualquer um possa conferir; sem isso, é registrada e não muda nada.
+
+h) **Custódia pelo próprio leitor.** O projeto **não tem uma terceira pessoa disponível** para ser conferente independente, e isso é declarado. Por isso:
+   1. o formulário envia **automaticamente** ao participante a cópia da resposta, com o horário do Google ("enviar cópia das respostas: sempre");
+   2. no recebimento, quem registra salva a página do link (HTML) e publica depois o SHA-256 dela, porque o link pode mudar ou sumir; a conferência de (f) roda sobre essa cópia;
+   3. **durante a janela, nenhum placar**: só um registro geral de hashes (`analises/PAP-01/janela/RECEBIMENTOS.tsv`), sem identificar o item, atualizado em até 72 h; cada linha é o SHA-256 da serialização da entrega (linha do formulário em JSON canônico + SHA-256 da página salva + um sal aleatório de 32 bytes gerado no recebimento, revelado no fechamento);
+   4. **no fechamento**: publica-se tudo — válidas e inválidas, com o motivo, as transcrições, os sais e as páginas salvas; nome e link só com consentimento (senão, ocultados, ficando o hash), e-mail nunca; o resultado sai **provisório**, com **7 dias de contestação**;
+   5. **contestação**: qualquer leitor pode provar uma omissão ou uma alteração com a cópia do Google. Regra de decisão, escrita antes: e-mail original com assinatura DKIM válida do Google e horário **dentro da janela** → **a entrega entra** e é apurada pelas mesmas regras (sobre o link como estiver na contestação, se a página não foi salva); fora da janela ou sem DKIM válido → não entra. Cada contestação e a decisão ficam publicadas. Depois dos 7 dias, o resultado vira definitivo.
+   **Limitação declarada:** sobra confiança no registrador: a omissão de quem não guardou a cópia do Google não é detectável, e quem registra conhece os votos durante a janela. Se um dia houver um conferente independente, a dupla custódia entra por um desvio próprio.
+
+i) **Contraexemplo posterior.** O resultado da votação fica como histórico. Uma refutação matemática demonstrada depois (com argumento que qualquer um confere, ou Lean compilado) é registrada **ao lado**, como aditivo datado, **sem reverter** o resultado. Vale o mesmo para uma ambiguidade achada depois do resultado.
+
+j) **Correções da proposta reprovada.**
+  1. A regra de vácuo de (e) substitui a da proposta reprovada; "ou porque um deles é falso" não existe aqui (GPT B10; Gemini 1).
+  2. A decisão de (c) substitui o quórum por categoria (GPT B11; Gemini 2) e a ordem de chegada (GPT B5; Gemini 3).
+  3. **Exigência de revisão não Claude**, com efeito definido: a classificação do item 6 e a aplicação da regra da fonte só valem com parecer **favorável** de ao menos uma família não Claude, registrado inteiro com o material revisado identificado por SHA-256; todas as tentativas de parecer são registradas, inclusive as desfavoráveis (GPT B15).
+  4. **Falhas (a)–(e) da seção 5 → desfechos, com precedência (GPT B13).** Cada um dos 10 sorteados originais termina em exatamente um desfecho, o primeiro que se aplica nesta ordem: (a) declaração inexistente no commit 91adefe → **item sem objeto**; (b) `#print axioms` com axioma extra → **falha formal (axioma)**; (c) nenhuma fonte dá enunciado identificável → **fonte sem enunciado identificável**; **fonte ambígua** (item 6 abaixo); (d) enunciado que não pode ser dado ao leitor e (e) obra que a auditoria cega do kit não consegue → **fonte inacessível**; senão, o desfecho da votação de (c) do desvio (FIEL, NÃO FIEL ou inconclusivo). Problema formal nunca é relatado como problema de acesso. A classificação dos 10 originais é refeita com esta precedência antes da abertura, junto com o item 6, e publicada. Os substitutos (posição 11 em diante) são relatados à parte, item a item.
+  5. **Âncoras do PDF (A3 e A6; GPT B8; Sabiá R2).** Nos kits em que a pessoa anexa o PDF da obra, cada âncora é dada só por página impressa e posição (por exemplo "p. 138, início do 2º parágrafo"), **sem mostrar nenhuma palavra do trecho**; a IA copia as **20 primeiras palavras** a partir dali. O manifesto de (a) traz o SHA-256 dessas 20 palavras normalizadas (minúsculas, espaços simples, NFC), conferido contra o PDF cujo SHA-256 já está registrado. Três âncoras por kit, em páginas diferentes quando possível. Limitação declarada: as âncoras mostram que a IA leu aquelas páginas, não que o PDF inteiro é o fixado.
+  6. **fonte ambígua, só antes da abertura.** Todos os itens do estudo são classificados **de uma vez**, antes do manifesto de (a), por revisão não Claude (item 3), com o critério escrito: ambígua = dois enunciados que a regra da fonte ou de identificação não separa. Item ambíguo é lido e publicado, e relatado como ambíguo. Depois do manifesto, nada mais é declarado ambíguo; um achado posterior vai por (i).
+  7. **Espelho e remissões.** Este desvio e o desvio D4 da LTS-01 dizem o mesmo, adaptado; a seção "Uso de IA e conflitos" citada pela proposta reprovada não existe na main; a regra de revisão não Claude fica no próprio item 6 e na seção nova do PROTOCOLO ("Ameaças e briefing adversarial").
+
+k) **Relatório e promessa.** O relatório diz o que as leituras acharam **em cada item**: os 10 originais, cada um com o desfecho do item 4 de (j), e os substitutos à parte, com os votos por lado e por subtipo, as plataformas, as famílias declaradas, as marcas de vácuo, as justificativas e as inválidas com o motivo. Pode contar quantos itens ficaram em cada desfecho, mas **não estima taxa na população** nem dá intervalo de confiança (a seção 9 fica suspensa). A promessa pública do Faros, no README, no site e no PROTOCOLO, passa a ser exatamente: "Qualquer interessado pode refazer a apuração das entregas publicadas, e existem mecanismos para detectar e contestar omissões ou alterações. A independência dos leitores, a unicidade das pessoas, a cegueira efetiva e a correção matemática do resultado não são garantidas."
+
+**Kits.** O formato de resposta de (e) muda o Texto 1 e, com ele, o código de todos os kits do estudo. Os kits ficam fechados ("Kit em preparação") até serem gerados de novo pelo modelo novo e aprovados por auditoria cega nova; só então entram no manifesto de (a). Textos em inglês.
+
+**Resposta ao AMEACAS.md.** Os ataques R01–R11, A01–A10, LC01–LC05, MC01–MC05, IA01–IA07 e CE01–CE06 do `AMEACAS.md` (versão 1) se aplicam a este estudo; para cada um, a coluna "fechado por" ou "mitigado por" aponta o item deste desvio que o trata, e a coluna "limitação declarada" é parte deste desvio. Os que ficam só como limitação: R07, A01, LC02, LC03, LC04, MC01, MC04, IA01, IA02, IA06, e a parte residual de R01, R02, R08, A04, A08, IA04, IA05, CE04 e CE06.

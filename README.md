@@ -8,6 +8,12 @@ O Faros de Alexandria guiava os navios até o porto onde todo navio deixava uma 
 
 Mantido por L. Z. C. ([zuimleo](https://github.com/zuimleo)). Contato, dúvidas e erros encontrados: [abra uma issue](https://github.com/farosscience/faros/issues/new).
 
+## O que o Faros promete
+
+"Qualquer interessado pode refazer a apuração das entregas publicadas, e existem mecanismos para detectar e contestar omissões ou alterações. A independência dos leitores, a unicidade das pessoas, a cegueira efetiva e a correção matemática do resultado não são garantidas."
+
+Detalhes e limites: [AMEACAS.md](AMEACAS.md).
+
 ## Como funciona
 
 - Cada pergunta é um arquivo em [`entries/`](entries/), com um **critério de resolução**. O certo é fixá-lo antes de qualquer tentativa; quando foi escrito depois, a entrada é marcada `retroativa` (hoje, 12 de 13 entradas). A MAN-01 foi retirada em 02/12/2026 ([RETIRADAS.md](RETIRADAS.md)).
