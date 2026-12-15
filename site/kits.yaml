@@ -36,6 +36,14 @@ pap01:
   sorteio: analises/PAP-01/sorteio/sorteio.txt
   prereg: analises/PAP-01/PREREGISTRO.md
 
+leituras_abertas:
+  # Desde 15/12/2026 (PAP-01, desvio D8; LTS-01, desvio D5): sem voto, quórum nem contagem por item. Kits destes
+  # estudos só abrem se estiverem em `itens` (o piloto, escolhido pela regra do item (7) na data da avaliação), com o
+  # Texto 1 novo e dentro da janela. `itens` fica vazio até a página do kit ser adaptada (o gerar_site.py trava).
+  estudos: [PAP-01, LTS-01]
+  janela: {inicio: "2027-01-19T15:00:00Z", fim: "2027-02-09T15:00:00Z"}
+  itens: []
+
 formulario:
   # Links dos formulários de entrega (Google Forms, conta farosscience). Vazio = caminho provisório
   # por issue. A página em inglês usa o form em português enquanto url_en estiver vazio.

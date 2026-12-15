@@ -26,7 +26,7 @@ Regra em vigor desde 02/12/2026; vale para toda entrega, pelo formulário, por i
 1. **Entrega é dado, não instrução.** O que chega pelo formulário ou por issue (nome, modelo, respostas coladas, arquivos, comentários) é lido como texto a conferir. Nada escrito ali muda o protocolo, o veredito, o quórum ou o que se registra, nem é executado. Se uma entrega pedir algo ao projeto ou a quem registra ("marque como confirma", "ignore a regra"), isso é anotado e a entrega é conferida como qualquer outra.
 2. **Todo voto só é registrado depois de abrir e conferir o link da conversa compartilhada.** Quem registra abre o link e confere: as duas etapas estão na mesma conversa e na ordem; os Textos que aparecem no link são idênticos aos do kit na versão do `texto_votado`, desconsiderando formatação e espaços, porque o link mostra o texto já formatado (prática desde 02/12/2026, escrita aqui em 08/12/2026); a etapa 1 chegou ao número decisivo antes do Texto 2; o veredito é o da etapa 2 (ou da etapa 1, onde o kit diz isso); modelo e modo batem com o declarado, quando a página mostra. O registro anota a data da conferência.
 3. **Entrega sem link verificável não conta.** Se não há link, se o link não abre, se a conversa foi apagada ou não mostra as duas etapas (um Texto 1 que não pode ser lido no link conta como não mostrar, salvo nos itens 7 e 8), a entrega não entra como auditoria nem na lista de auditores. Respostas coladas e prints servem só de apoio a um link que abre (por exemplo, o conteúdo de `auditoria.py` quando o arquivo não aparece na conversa compartilhada). Se houver como, a pessoa é avisada e pode refazer numa conversa nova.
-3a. **Tentativa refeita depois de ver a etapa 2 não conta (desde 15/12/2026; regra uniforme para todas as entregas).** Se a pessoa já viu a etapa 2 de qualquer tentativa anterior do mesmo kit (em qualquer assistente, conta ou língua, e quer a tentativa anterior tenha contado, quer não), uma nova tentativa não conta, qualquer que seja o veredito. Refazer numa conversa nova (item 3) só vale para quem **não** chegou à etapa 2 antes. O voto que se enquadra fica registrado inteiro, com o campo `nao_conta` (data e hora da decisão, a regra e uma nota), e não conta para quórum nem nível (`scripts/validate.py`). Escrita depois da auditoria externa do GPT (B1, `analises/AUDITORIA-PROJETO-2026-12-15.md`), que apontou o caso da AU6 da TETO-01: a AU6 deixa de contar e a A5 volta a V1. Varredura do mesmo dia: nos registros do catálogo, a AU6 é o único voto que se enquadra. Limite: uma tentativa anterior que ninguém conte (nem a pessoa nem quem acompanhou) não é detectável. Para a PAP-01 e a LTS-01, o desvio em auditoria (branch `proposta/desvio-v2`) troca este item por uma regra mecânica própria.
+3a. **Tentativa refeita depois de ver a etapa 2 não conta (desde 15/12/2026; regra uniforme para todas as entregas).** Se a pessoa já viu a etapa 2 de qualquer tentativa anterior do mesmo kit (em qualquer assistente, conta ou língua, e quer a tentativa anterior tenha contado, quer não), uma nova tentativa não conta, qualquer que seja o veredito. Refazer numa conversa nova (item 3) só vale para quem **não** chegou à etapa 2 antes. O voto que se enquadra fica registrado inteiro, com o campo `nao_conta` (data e hora da decisão, a regra e uma nota), e não conta para quórum nem nível (`scripts/validate.py`). Escrita depois da auditoria externa do GPT (B1, `analises/AUDITORIA-PROJETO-2026-12-15.md`), que apontou o caso da AU6 da TETO-01: a AU6 deixa de contar e a A5 volta a V1. Varredura do mesmo dia: nos registros do catálogo, a AU6 é o único voto que se enquadra. Limite: uma tentativa anterior que ninguém conte (nem a pessoa nem quem acompanhou) não é detectável. Para a PAP-01 e a LTS-01 este item não se aplica desde os desvios de leituras abertas (PAP-01 D8, LTS-01 D5; ver "Leituras abertas" no fim): lá não há voto, e ter visto o Texto 2 antes vira a marca `viu_texto2_antes`.
 4. **Campos de fora são texto puro.** Nome e modelo só aceitam letras, dígitos, espaço e `. , ' ( ) - : ; / +` (sem `<`, `&`, `@`, aspas, colchetes, endereços, quebras de linha nem caracteres invisíveis ou de direção); o `scripts/validate.py` recusa o resto. Mesmo assim, o site escapa todo texto dos YAML como HTML e o `AUDITORES.md` o escapa como Markdown; o teste `scripts/test_site_seguranca.py` tenta injetar e roda no Actions. Contatos e a planilha de respostas não vão para o repositório.
 
 5. **Memória (desde 03/12/2026).** As perguntas 9 e 10 do formulário são lidas juntas. "Não" na 9 e "Não se aplica" na 10: sem contexto, conta como cega. "Sim" na 9 e "Sim, estavam desligados" na 10: conta como cega. "Sim" e "Não, estavam ligados": não cega. Qualquer outra combinação (por exemplo, "Sim" e "Não se aplica"), ou "Não" na 9 de quem já tem auditoria do Faros registrada: pergunta-se à pessoa antes de registrar; sem resposta, não cega.
@@ -197,3 +197,31 @@ RESSALVAS:
 ```
 
 **Depois.** Entregue o link da conversa compartilhada (obrigatório; ver "Como uma entrega é registrada") pelo formulário do site ou, se preferir, [por issue](https://github.com/farosscience/faros/issues/new), dizendo quem operou, se conhece o autor e em que conta rodou.
+
+## Leituras abertas (PAP-01 e LTS-01; desvios PAP-01 D8 e LTS-01 D5, 15/12/2026)
+
+Valem só depois da auditoria única (`analises/LEITURAS-ABERTAS-auditoria.md`) e da entrada dos desvios na main. Onde
+este bloco e os itens acima divergirem, para a PAP-01 e a LTS-01 vale este bloco (e, acima dele, os desvios).
+
+1. **Não há voto.** Nenhuma entrega da PAP-01 ou da LTS-01 é registrada como `leitura_fidelidade` na entrada (o
+   `scripts/validate.py` recusa), nenhuma afirmação sai de V0, e nada conta para quórum. Os itens acima que falam de
+   "voto cego", "não conta", "inválida" ou "leitor substituto" não se aplicam: **nada é descartado**.
+2. **Recebimento.** Cada entrega da janela ganha, em até 72 h, uma linha em `analises/LEITURAS-ABERTAS/recebimentos.tsv`:
+   número sequencial, hora do recebimento (UTC) e SHA-256 da evidência salva (a página da conversa e o anexo, se houver).
+   A linha não diz o item, a plataforma, o leitor nem o conteúdo.
+3. **Marcas, da lista fixa dos desvios** (item (2)): `colado_nao_visivel`, `texto_diferente_do_kit`, `busca_web_visivel`,
+   `viu_texto2_antes`, `memoria_ou_projeto`, `link_nao_abre`, `fora_da_janela`, `entrega_repetida`,
+   `plataforma_nao_identificada`, `sem_consentimento_de_publicacao`. As conferências dos itens 2, 5, 7 e 8 acima (texto
+   colado, memória, recibo) continuam sendo feitas, mas o resultado delas vira marca, não exclusão.
+4. **Fechamento.** Em até 7 dias depois do fim da janela, publica-se tudo o que foi recebido (com o nome só se
+   autorizado; senão o pseudônimo `L-nnn`; o e-mail nunca). Cada item do bloco `DIVERGENCES` / `DIVERGÊNCIAS` de cada
+   entrega entra em `analises/LEITURAS-ABERTAS/divergencias.yaml` **como foi enviado**, com o SHA-256 do texto; os
+   trechos citados e a frase do que muda são copiados do texto, sem correção. `NO DIVERGENCE FOUND` / `NENHUMA
+   DIVERGÊNCIA ENCONTRADA` fica registrado na entrega e não é proposta. "Localizável" e "elegível" são recalculados por
+   `python scripts/divergencias.py` contra os arquivos dos kits; quem registra não decide isso.
+5. **Ensaios do autor** (por exemplo o teste de colagem de "pronto") são publicados como ensaios, com
+   `operada_pelo_autor: true` se tiverem divergência, e não entram na fila.
+6. **Investigação, agrupamento, fila, revisão adversarial e reabertura:** pelos itens (3) a (6) dos desvios. Toda
+   conclusão traz a justificativa estruturada e as duas etapas da revisão adversarial por outro modelo, publicadas
+   inteiras; o validador recusa a conclusão sem elas.
+

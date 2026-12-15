@@ -1,0 +1,22 @@
+# Registro de divergências das leituras abertas (PAP-01, desvio D8; LTS-01, desvio D5).
+# Conferido por scripts/divergencias.py (chamado também por scripts/validate.py). Vazio até o fechamento da janela:
+# as propostas entram aqui como foram enviadas, no fechamento (desvios, item (2)), nunca durante a janela.
+#
+# Cada proposta:
+#   id: D-<estudo>-<item>-<nnn>        estudo: PAP-01 | LTS-01        item: A<n>
+#   entrega: <número do registro de recebimentos>   leitor: <nome autorizado ou pseudônimo L-nnn>
+#   link: <link da conversa>            recebida_em: <AAAA-MM-DDTHH:MM:SSZ>     plataforma: <domínio do link>
+#   texto: <o item do bloco DIVERGENCES/DIVERGÊNCIAS, como enviado>     sha256_texto: <SHA-256 do texto>
+#   trecho_original: <copiado do texto>  trecho_lean: <copiado do texto>  sem_correspondente_formal: true|false
+#   o_que_muda: <copiado do texto>       marcas: [lista fixa]            operada_pelo_autor: false
+#   localizavel / elegivel: recalculados pelo script (se escritos, têm de bater)
+#   estado: nao_investigada | em_investigacao | concluida
+#   resultado (só concluída): confirmada | rejeitada | inconclusiva
+#   forca (só confirmada ou rejeitada): argumentada | formalmente_demonstrada    prova_formal: <link>
+#   justificativa: {afirmacao, evidencias, raciocinio, premissas}
+#   revisao_adversarial: {modelo, provedor, data, instrucoes, etapa1, etapa2, mudou_entre_etapas, justificativa_mudanca}
+#   contestacoes: [{data, link, resumo}]
+#   historico: [{data, estado, resultado, nota}]   (nunca se apaga; o último é o estado atual)
+# Grupos (publicados à parte, contestáveis): {id: G-<estudo>-<item>-<nnn>, propostas: [...], justificativa: ...}
+propostas: []
+grupos: []

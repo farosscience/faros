@@ -22,6 +22,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Testes do validador
         run: python scripts/test_validate.py
+      - name: Testes do registro de divergências (leituras abertas)
+        run: python scripts/test_divergencias.py
       - name: Testes de segurança do site (texto de fora sai como texto)
         run: python scripts/test_site_seguranca.py
       - name: Testes da entrada do site (Copiar tudo, perguntas finais, LTS-01)

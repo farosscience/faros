@@ -43,6 +43,17 @@ sd = gk.sd
 falhas: list[str] = []
 
 
+
+def sem_leituras_abertas(raiz) -> None:
+    """15/12/2026: a PAP-01 e a LTS-01 estão em leituras abertas (desvios D8 e D5) e nenhum kit delas abre no site.
+    Para continuar conferindo as páginas de kit geradas (vazamentos, Copiar tudo, etapas), só na cópia do teste sai
+    o bloco leituras_abertas do site/kits.yaml antes da segunda geração do site (o caminho geral, com votos)."""
+    import re as _re
+    kc = raiz / "site" / "kits.yaml"
+    kt, n = _re.subn(r"^leituras_abertas:.*?(?=^\S)", "", kc.read_text(encoding="utf-8"), count=1, flags=_re.M | _re.S)
+    assert n == 1, "bloco leituras_abertas não achado"
+    kc.write_text(kt, encoding="utf-8")
+
 def ok(cond: bool, nome: str) -> None:
     print(("ok    " if cond else "FALHA ") + nome)
     if not cond:
@@ -248,8 +259,9 @@ def main() -> int:
         ok(bl_lts.count("Kit em preparação") == 10 and "kit/LTS-01-A" not in ini,
            "site: destaque com os 10 itens e \"kit em preparação\", sem Começar")
         # desde 09/12/2026 (noite): sem contagem por item (um item aberto com 3+ leituras revelaria divergência)
-        ok("0 de 3 pessoas" not in ini and "o site não mostra quantas pessoas já leram" in ini and "Leituras registradas" not in ini,
-           "site: sem \"x de 3 pessoas\" por item; só o total de leituras dos itens abertos")
+        # desde 15/12/2026 (desvio D5): leituras abertas, sem voto nem placar
+        ok("0 de 3 pessoas" not in ini and "Leituras abertas: sem voto e sem placar" in bl_lts and "Leituras registradas" not in ini,
+           "site: sem \"x de 3 pessoas\" por item; texto de leituras abertas")
 
         # 3. montagem completa, com um descarte à mão de um item ativo
         aud = raiz / "analises/LTS-01/kits-auditoria/AUDITORIA-KIT-teste.md"
@@ -307,8 +319,15 @@ def main() -> int:
         site = tmp / "site2"
         py_no_repo(raiz, f"import subprocess,sys; subprocess.run([sys.executable,'scripts/gerar_site.py',{str(site)!r}],check=True)")
         ini = (site / "index.html").read_text()
+        # desde 15/12/2026 (desvio D5): kit pronto não abre fora do piloto, nem com o Texto 1 de antes
+        bl2 = ini.split('id="lts"', 1)[1].split("</section>", 1)[0] if 'id="lts"' in ini else ""
+        ok(bl2.count("Kit em preparação") == 10 and "kit/LTS-01-A" not in ini,
+           "site: leituras abertas: os 10 itens prontos continuam fechados (fora do piloto)")
+        sem_leituras_abertas(raiz)
+        py_no_repo(raiz, f"import subprocess,sys,shutil; shutil.rmtree({str(site)!r}); subprocess.run([sys.executable,'scripts/gerar_site.py',{str(site)!r}],check=True)")
+        ini = (site / "index.html").read_text()
         ok(sum(f'kit/LTS-01-{af}/index.html' in ini for _, af, _ in res["ativos"]) == 10,
-           "site: os 10 itens com Começar no destaque da LTS-01")
+           "site (caminho geral, sem leituras abertas): os 10 itens com Começar no destaque da LTS-01")
         tudo = json.loads(py_no_repo(raiz, "import json,sys; sys.path.insert(0,'scripts'); import gerar_site as g; "
                                            "c=g.carregar_cfg(); print(json.dumps({k['id']: g.texto_tudo(k) for k in c['kits'] if k['id'].startswith('LTS-01-')}))"))
         ok(len(tudo) == 10, "Copiar tudo gerado para os 10 kits")

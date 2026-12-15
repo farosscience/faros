@@ -69,6 +69,14 @@ def copia_sorteado_sem_kits() -> Path:
     if k != 1 or yaml.safe_load(txt_novo) != {**antes, "afirmacoes": []}:
         raise SystemExit("copia_sorteado_sem_kits: não consegui esvaziar só as afirmações de entries/LTS-01.yaml")
     ent.write_text(txt_novo, encoding="utf-8")
+    # 15/12/2026: a LTS-01 e a PAP-01 estão em leituras abertas (desvios D5 e D8), sem voto; os casos sintéticos
+    # abaixo testam o caminho geral de um estudo de fidelidade com votos, que continua no código. Por isso, só na
+    # cópia, sai o bloco leituras_abertas do site/kits.yaml. O caminho das leituras abertas é testado no fim.
+    kc = r / "site" / "kits.yaml"
+    kt, n = re.subn(r"^leituras_abertas:.*?(?=^\S)", "", kc.read_text(encoding="utf-8"), count=1, flags=re.M | re.S)
+    if n != 1:
+        raise SystemExit("copia_sorteado_sem_kits: bloco leituras_abertas não achado no site/kits.yaml")
+    kc.write_text(kt, encoding="utf-8")
     return r
 
 
@@ -404,6 +412,49 @@ for h in saida.rglob("*.html"):
 for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
     checar((saida / f).is_file(), f"{f} publicado")
 checar(max(h.stat().st_size for h in saida.glob("index.html")) < 60_000, "página inicial leve (< 60 kB)")
+
+# Leituras abertas (15/12/2026; PAP-01 D8, LTS-01 D5), no site gerado do repositório real
+_la = g.carregar_cfg().get("leituras_abertas") or {}
+checar(set(_la.get("estudos") or []) == {"PAP-01", "LTS-01"} and not _la.get("itens"),
+       "leituras abertas: PAP-01 e LTS-01, nenhum item do piloto aberto ainda")
+for _q in ('class="card destaque lts"', 'class="card destaque pap"'):
+    if _q in inicio:
+        _blk = inicio[inicio.index(_q):].split("</section>", 1)[0]
+        checar("Leituras abertas: sem voto e sem placar" in _blk, f"{_q}: texto de leituras abertas")
+        checar(not re.search(r"\d+ de 3|3 pessoas|3 juízes|votos? cegos?|quórum", _blk), f"{_q}: nada de placar, quórum ou '3 pessoas'")
+        checar('href="divergencias/index.html"' in _blk, f"{_q}: link para o registro de divergências")
+        checar('class="btn"' not in _blk, f"{_q}: nenhum kit aberto (Texto 1 antigo ou fora do piloto)")
+checar(not any(d.startswith(("PAP-01-", "LTS-01-")) for d in publicados), "nenhuma página de kit da PAP-01 ou da LTS-01 publicada")
+_dv = (saida / "divergencias" / "index.html").read_text(encoding="utf-8")
+checar("Registro de divergências" in _dv and "Nenhuma divergência registrada" in _dv and "Não declara nenhum enunciado fiel" in _dv,
+       "página de divergências (pt), vazia, com a promessa pública")
+checar("Divergence register" in (saida / "en" / "divergencias" / "index.html").read_text(encoding="utf-8"), "página de divergências (en)")
+_kp = next(k for k in g.carregar_cfg()["kits"] if k["entrada"] == "PAP-01" and not k.get("sem_kit"))
+checar(not g.texto1_novo(_kp), f"{_kp['id']}: o Texto 1 gerado antes (com VERDICT) não conta como novo")
+checar(g.janela_aberta(g.carregar_cfg(), "2027-01-19T15:00:00Z") and not g.janela_aberta(g.carregar_cfg(), "2027-02-09T15:00:00Z"),
+       "janela: início inclusivo, fim exclusivo")
+for _ruim, _rot in (({**_la, "itens": ["PAP-01-A8"]}, "itens do piloto antes de adaptar a página do kit"),
+                    ({**_la, "janela": {"inicio": "2027-01-01T00:00:00Z", "fim": "2027-02-09T15:00:00Z"}}, "janela diferente da dos desvios"),
+                    ({**_la, "estudos": ["TETO-01"]}, "estudo que não é de fidelidade gerado")):
+    try:
+        g.checar_cfg({**g.carregar_cfg(), "leituras_abertas": _ruim})
+        checar(False, f"leituras abertas: recusa {_rot}")
+    except SystemExit:
+        checar(True, f"leituras abertas: recusa {_rot}")
+# texto de fora no registro sai como texto (e só link https vira link)
+_reg = Path(tempfile.mkdtemp()) / "divergencias.yaml"
+_t = 'DIVERGENCE 1 <script>alert(1)</script> "x" & y'
+_reg.write_text(yaml.safe_dump({"propostas": [{"id": "D-PAP-01-A8-001", "estudo": "PAP-01", "item": "A8", "leitor": "L-001 <b>",
+                                               "link": "javascript:alert(1)", "texto": _t, "estado": "nao_investigada"}],
+                                "grupos": []}, allow_unicode=True), encoding="utf-8")
+_orig = g.dv.REGISTRO
+g.dv.REGISTRO = _reg
+try:
+    _pg = g.pag_divergencias("pt", g.carregar_cfg())
+finally:
+    g.dv.REGISTRO = _orig
+checar("<script>alert" not in _pg and "&lt;script&gt;" in _pg and "javascript:" not in _pg and "L-001 &lt;b&gt;" in _pg,
+       "página de divergências: texto de fora escapado, link não https descartado")
 
 print(f"\n{len(falhas)} falha(s).")
 sys.exit(1 if falhas else 0)

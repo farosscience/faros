@@ -1,4 +1,4 @@
-Now you can see what the Left to Solve project recorded about this statement. Your verdict from the first message is already recorded and it is the one that counts; here you may add remarks, but do not rewrite the verdict.
+Now you can see what the Left to Solve project recorded about this statement. Your reading from the first message is already recorded as it is; here you may add remarks, but do not rewrite it. If something here shows a new divergence, list it in the same format as in step 1, marked "FOUND IN STEP 2".
 
 - Problem page: {{LINK_PAGINA_LTS}}
 - Their review note: {{NOTA_REVISAO}}

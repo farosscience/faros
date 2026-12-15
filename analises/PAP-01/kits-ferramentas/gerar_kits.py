@@ -567,14 +567,14 @@ def gerar(cfg: Cfg) -> dict:
                                   "search and do not open any link or web page in this step, including the links in the files. If the PDF "
                                   "of the work is not attached, or you cannot read the statement in it, answer only the line "
                                   f"\"{FALTA_PDF}\" (after the RECEIPT block, if this message asks for one) and nothing else: no "
-                                  "analysis and no VERDICT line. That answer is not a vote; the person will redo it in a new chat."),
+                                  "analysis and no list of divergences. That answer is not a reading; the person will redo it in a new chat."),
                 # 13/12/2026 (tarde): sem "Exception" logo depois de "busca desligada", que podia ser lido como licença para navegar
                 "GUIA_FONTE": (f" The internet stays off in this kit too. In this kit the classical statement is longer than about "
                                f"{MAX_PALAVRAS} words and is not transcribed; its only source is the PDF of the work, which you attach. "
                                f"Before step 3, you (not the assistant) open {it.get('fonte_aberta') or PENDENTE} in your own browser, "
                                f"download the PDF of the work (the statement is at: {onde or PENDENTE}; {PAGINAS_EN}) and attach it to "
                                "the chat together with the rest. If the assistant answers only "
-                               f"\"{FALTA_PDF}\", that is not a vote: start again in a new chat with the PDF attached."),
+                               f"\"{FALTA_PDF}\", that is not a reading: start again in a new chat with the PDF attached."),
                 "MATERIAIS_EXTRA": " and the PDF of the work attached to this message, which is the only source for the classical statement",
                 "GUIA_CLASSICO": "Classical statement: cited by reference only (nothing from the work is transcribed in this kit)."})
         else:

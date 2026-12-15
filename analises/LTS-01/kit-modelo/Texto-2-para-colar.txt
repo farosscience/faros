@@ -1,4 +1,4 @@
-Agora você pode ver o que o projeto Left to Solve registrou sobre este enunciado. Seu veredito da primeira mensagem já está registrado e é ele que conta; aqui você pode acrescentar observações, mas não reescreva o veredito.
+Agora você pode ver o que o projeto Left to Solve registrou sobre este enunciado. Sua leitura da primeira mensagem já está registrada como está; aqui você pode acrescentar observações, mas não a reescreva. Se algo aqui mostrar uma divergência nova, liste-a no mesmo formato da etapa 1, marcada "ACHADA NA ETAPA 2".
 
 O rótulo do Left to Solve ('statement checked') é a afirmação que está sendo testada, não uma prova independente de que o enunciado é fiel.
 
@@ -9,8 +9,8 @@ O rótulo do Left to Solve ('statement checked') é a afirmação que está send
 {{PONTOS_REFUTA}}
 
 Faça:
-1. A revisão deles aponta alguma diferença entre o Lean e a conjectura que você não viu, ou dá como fiel algo que você achou não fiel? Comente cada diferença, dizendo se ela muda o que é pedido.
-2. Se você achou o enunciado não fiel: dado o sentido do resultado, a prova ainda resolve a conjectura original? (A prova de um enunciado mais forte resolve a conjectura; a refutação de um enunciado mais fraco a refuta; nos outros casos, diga que não resolve ou que não dá para saber.)
+1. A revisão deles aponta alguma diferença entre o Lean e a conjectura que você não viu, ou dá como sem diferença algo em que você apontou divergência? Comente cada diferença, dizendo se ela muda o que é pedido.
+2. Se você apontou alguma divergência: dado o sentido do resultado, a prova ainda resolve a conjectura original? (A prova de um enunciado mais forte resolve a conjectura; a refutação de um enunciado mais fraco a refuta; nos outros casos, diga que não resolve ou que não dá para saber.)
 3. Compare a sua resposta de "trivial" com o "routine" deles, em uma frase.
 4. Se houver acima um ponto apontado por outra leitura, responda a ele: ele procede? Por quê?
 

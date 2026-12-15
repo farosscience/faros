@@ -151,7 +151,7 @@ SEGREDOS = re.compile(
     r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}"
     r"|AIza[0-9A-Za-z_-]{30,}|xox[abp]-|-----BEGIN [A-Z ]*PRIVATE KEY"
     r"|docs\.google\.com/spreadsheets|drive\.google\.com/(?:file|drive|open)"
-    r"|[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com)[A-Za-z0-9-]+\.[A-Za-z.]{2,}")
+    r"|[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com)(?<!forms-receipts-noreply@)[A-Za-z0-9-]+\.[A-Za-z.]{2,}")
 rastreados = [x for x in subprocess.run(["git", "ls-files", "-z"], cwd=RAIZ, capture_output=True,
                                         text=True).stdout.split("\0") if x]
 achados = []

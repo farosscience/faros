@@ -1,5 +1,7 @@
 # Versão em inglês do kit: kit-modelo da LTS-01 (sem item real)
 
+**Aviso de 15/12/2026 (branch `proposta/leituras-abertas`):** o Texto 1 e o Texto 2 em português mudaram para leituras abertas (desvio D5) e a versão em inglês deles foi reescrita junto, **sem** a tradução de volta nem a comparação cega. Os SHA-256 abaixo ficam como estavam e não batem mais: a versão em inglês não vale até ser refeita e checada pela regra do PROTOCOLO.
+
 Feita em 09/12/2026, pela regra do PROTOCOLO, "Traduções dos textos de um kit". O voto feito com esta versão tem `texto_votado` = o commit desta versão vigente quando a pessoa copiou o texto e conta para a mesma afirmação que um voto feito com a versão em português (AUDITAR, item 9). Se um original abaixo mudar, esta versão não vale até ser refeita e checada de novo; `scripts/test_site_kits.py` confere os SHA-256.
 
 ## Originais (português) e textos comuns

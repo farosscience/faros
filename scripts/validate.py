@@ -329,6 +329,24 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
     return erros
 
 
+def checar_leituras_abertas(nome: str, e: dict) -> list[str]:
+    """PAP-01 (desvio D8) e LTS-01 (desvio D5), 15/12/2026: leituras abertas, sem voto, quórum nem nível acima de V0.
+    Fica fora de checar_entrada de propósito: as regras gerais de leitura_fidelidade continuam valendo (e testadas)
+    para qualquer outro estudo; aqui só se acrescenta a suspensão nos dois estudos."""
+    import divergencias as dv
+    if nome not in dv.ESTUDOS:
+        return []
+    d = f"desvio {dv.ESTUDOS[nome]}"
+    erros = [f"{a['id']}: {nome} está em leituras abertas ({d}): não se registra voto leitura_fidelidade"
+             for a in e["auditorias"] if a.get("tipo") == "leitura_fidelidade"]
+    for a in e["afirmacoes"]:
+        if a["nivel"] != "V0":
+            erros.append(f"{a['id']}: em leituras abertas ({d}) as afirmações ficam em V0")
+        if a["estado"] in ("confirmada", "refutada", "contestada", "sem_quorum"):
+            erros.append(f"{a['id']}: estado '{a['estado']}' vem de quórum, suspenso em leituras abertas ({d})")
+    return erros
+
+
 def avisos_entrada(e: dict) -> list[str]:
     avisos = []
     becos_aud = {b.get("auditoria") for b in e["becos_sem_saida"]}
@@ -498,7 +516,7 @@ def main() -> int:
             for err in sorted(validador.iter_errors(e), key=lambda x: list(x.absolute_path))
         ]
         if not erros:
-            erros = checar_entrada(nome, e, todos_ids)
+            erros = checar_entrada(nome, e, todos_ids) + checar_leituras_abertas(nome, e)
         rel = caminho.relative_to(RAIZ)
         if erros:
             total_erros += len(erros)
@@ -507,6 +525,13 @@ def main() -> int:
         else:
             for msg in avisos_entrada(e):
                 print(f"aviso {rel}: {msg}")
+
+    import divergencias as dv
+    registro = dv.carregar()
+    if registro is not None:
+        for msg in dv.checar(registro):
+            print(f"ERRO  {dv.REGISTRO.relative_to(RAIZ)}: {msg}")
+            total_erros += 1
 
     if total_erros:
         print(f"\n{total_erros} erro(s).")

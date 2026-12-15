@@ -23,6 +23,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate as v  # noqa: E402
+import divergencias as dv  # noqa: E402
 
 RAIZ = v.RAIZ
 REPO = "https://github.com/farosscience/faros"
@@ -119,9 +120,55 @@ def auditoria_kit_ok(k: dict) -> bool:
 auditoria_lts01_ok = auditoria_kit_ok  # nome antigo
 
 
+# Leituras abertas (PAP-01, desvio D8; LTS-01, desvio D5; 15/12/2026): sem voto, quórum, placar nem contagem por item.
+# Um kit desses estudos só abre se estiver na lista do piloto (leituras_abertas.itens, escolhida pela regra do item (7)),
+# se o Texto 1 for o novo (pede divergências localizáveis e termina em END OF READING / FIM DA LEITURA, sem linha de
+# veredito) e se a janela estiver aberta. Fora disso o kit aparece "em preparação", sem botão.
+FIM_LEITURA = ("END OF READING", "FIM DA LEITURA")
+
+
+def leituras_abertas(cfg: dict) -> dict:
+    return cfg.get("leituras_abertas") or {}
+
+
+def em_leitura_aberta(k: dict, cfg: dict) -> bool:
+    return k.get("entrada") in (leituras_abertas(cfg).get("estudos") or [])
+
+
+def texto1_novo(k: dict) -> bool:
+    try:
+        t = ler_texto(k["etapa1"]["texto"])
+    except (KeyError, SystemExit, OSError):
+        return False
+    linhas = [l.strip() for l in t.splitlines()]
+    return (any(l in FIM_LEITURA for l in linhas)
+            and not any(l.startswith(("VERDICT:", "VEREDITO:", "VERDICT ", "VEREDITO ")) for l in linhas))
+
+
+def janela_aberta(cfg: dict, agora: str | None = None) -> bool:
+    j = leituras_abertas(cfg).get("janela") or {}
+    import datetime as _dt
+    agora = agora or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return bool(j.get("inicio") and j.get("fim")) and str(j["inicio"]) <= agora < str(j["fim"])
+
+
+def kit_la_abre(k: dict, cfg: dict, agora: str | None = None) -> bool:
+    return (k["id"] in (leituras_abertas(cfg).get("itens") or []) and texto1_novo(k) and janela_aberta(cfg, agora))
+
+
 def checar_cfg(cfg: dict) -> None:
     """Confere o kits.yaml antes de gerar qualquer página."""
     ids = [str(k.get("id", "")) for k in cfg["kits"]]
+    la = leituras_abertas(cfg)
+    if la:
+        if set(la.get("estudos") or []) - set(ESTUDOS_GERADOS):
+            raise SystemExit("kits.yaml: leituras_abertas.estudos só aceita estudos de fidelidade gerados")
+        if (la.get("janela") or {}) != {"inicio": dv.JANELA[0], "fim": dv.JANELA[1]}:
+            raise SystemExit("kits.yaml: leituras_abertas.janela tem de ser a dos desvios (scripts/divergencias.py, JANELA)")
+        if la.get("itens"):
+            # 15/12/2026: a página do kit (pag_kit) ainda fala em voto e cegueira de voto; até ser adaptada e
+            # auditada, nenhum item do piloto pode abrir. Trava explícita, para não abrir por engano.
+            raise SystemExit("kits.yaml: leituras_abertas.itens tem de ficar vazio até a página do kit ser adaptada")
     if len(ids) != len(set(ids)):
         raise SystemExit("kits.yaml: id de kit repetido")
     for lang in ("pt", "en"):
@@ -817,6 +864,9 @@ def montar(entradas: dict, cfg: dict) -> list[dict]:
             raise SystemExit(f"kit {k['id']}: afirmação {k['afirmacao']} não existe em {k['entrada']}")
         votos = v.votos_validos(af, auds) if af else []
         fams = sorted({FAMILIA.get((a.get("agente") or {}).get("provedor"), "?") for a in votos})
+        if em_leitura_aberta(k, cfg):
+            votos, fams = [], []
+            k = {**k, "leitura_aberta": True, **({} if kit_la_abre(k, cfg) else {"sem_kit": True})}
         kits.append({**k, "ordem": i, "e": e, "votos": len(votos), "lista_votos": votos, "fams": fams})
     abertos = [k for k in kits if k.get("sem_kit") or v.decisao(k["lista_votos"]) is None]
     return sorted(abertos, key=lambda k: (k.get("sem_kit", False), -k["votos"], k["ordem"]))
@@ -829,7 +879,7 @@ def decididos_fid(entradas: dict, cfg: dict) -> list[dict]:
     decididos o destaque voltava a "kits em preparação". Fora do destaque nada muda (montar() segue só com abertos)."""
     out = []
     for i, k in enumerate(cfg["kits"]):
-        if not fidelidade_kit(k) or k.get("sem_kit"):
+        if not fidelidade_kit(k) or k.get("sem_kit") or em_leitura_aberta(k, cfg):
             continue
         e = entradas[k["entrada"]]
         auds = {a["id"]: a for a in e["auditorias"]}
@@ -980,6 +1030,8 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
     c = cfg.get(est["cfg"]) or {}
     estado = estado_lts(cfg, kits_lts, est["cfg"])
     h = f'<section class="card destaque {pre}" aria-labelledby="{pre}"><p class="rot" id="{pre}">{t[pre + "_rot"]}</p>'
+    if ent in (leituras_abertas(cfg).get("estudos") or []):
+        return h + bloco_la(lang, cfg, kits_lts, c) + '</section>'
     if estado in ("antes", "sorteado") and pre == "lts" and c.get("prereg"):
         # 13/12/2026: antes de abrir, só o essencial em linguagem simples; o técnico fica no GitHub (link discreto)
         h += f'<p class="lead">{t[pre + "_" + estado]}</p>' + (f'<p class="mut">{t[pre + "_antes_simples"]}</p>' if estado == "antes" else '')
@@ -1001,6 +1053,52 @@ def bloco_lts(lang, cfg, kits_lts, ent="LTS-01"):
     if c.get("prereg"):
         h += f'<p class="mut"><a href="{REPO}/blob/main/{E(c["prereg"])}">{t["lts_prereg"]}</a></p>'
     return h + '</details></section>'
+
+
+def bloco_la(lang, cfg, kits_lts, c) -> str:
+    """Miolo do destaque de um estudo em leituras abertas: sem contagem de leituras, sem "3 pessoas", sem placar."""
+    t = T[lang]
+    j = leituras_abertas(cfg).get("janela") or {}
+    h = (f'<p class="lead">{t["la_lead"]}</p>'
+         f'<p class="mut">{t["la_janela"].format(ini=E(j.get("inicio", "")), fim=E(j.get("fim", "")))}</p><div class="grade">')
+    for k in kits_lts:
+        h += (f'<div class="card"><h3>{E(nome_cartao(k, lang))}</h3>'
+              + (f'<p class="mut">{t["lts_prep"]}</p></div>' if k.get("sem_kit")
+                 else f'<a class="btn" href="kit/{E(k["id"])}/index.html">{t["comecar"]}</a></div>'))
+    h += f'</div><p class="mut"><a href="divergencias/index.html">{t["la_div"]}</a></p>'
+    if c.get("prereg"):
+        h += f'<p class="mut det"><a href="{REPO}/blob/main/{E(c["prereg"])}">{t["lts_det"]}</a></p>'
+    return h
+
+
+def link_https(u) -> str:
+    u = str(u or "")
+    return E(u) if re.fullmatch(r"https://[^\s\"'<>]+", u) else ""
+
+
+def pag_divergencias(lang: str, cfg: dict) -> str:
+    """Registro de divergências (desvios, itens (3) e (5)), em ordem fixa: estudo, item, número da proposta.
+    Mostra cada proposta como enviada e as dimensões separadas; nenhum total por item, nenhum veredito."""
+    t = T[lang]
+    reg = dv.carregar() or {}
+    props = sorted(reg.get("propostas") or [],
+                   key=lambda p: (str(p.get("estudo")), int(str(p.get("item", "A0"))[1:] or 0), str(p.get("id"))))
+    rot = t["la_dims"]
+    corpo = f'<h1>{t["la_div"]}</h1><p class="lead">{t["la_div_lead"]}</p><p class="mut">{t["la_div_dims"]}</p>'
+    if not props:
+        corpo += f'<p>{t["la_div_vazio"]}</p>'
+    for p in props:
+        dims = [(rot["estado"], p.get("estado")), (rot["resultado"], p.get("resultado")), (rot["forca"], p.get("forca")),
+                (rot["contestacao"], rot["contestada"] if p.get("contestacoes") else rot["nenhuma"])]
+        lk = link_https(p.get("link"))
+        corpo += (f'<section class="card"><h3>{E(p.get("id", ""))} · {E(p.get("estudo", ""))} {E(p.get("item", ""))}</h3>'
+                  f'<p class="mut">{E(p.get("leitor", ""))}' + (f' · <a href="{lk}" rel="nofollow noopener">{rot["conversa"]}</a>' if lk else '')
+                  + '</p><pre>' + E(p.get("texto", "")) + '</pre><ul>'
+                  + "".join(f'<li>{E(a)}: {E(b if b is not None else "—")}</li>' for a, b in dims)
+                  + (f'<li>{rot["marcas"]}: {E(", ".join(p.get("marcas") or []))}</li>' if p.get("marcas") else '')
+                  + '</ul></section>')
+    corpo += f'<p class="mut">{t["la_promessa"]}</p>'
+    return pagina(lang, 1, t["la_div"], corpo, "divergencias/index.html")
 
 
 def kit_participar(cfg: dict, abertos: list):
@@ -1285,6 +1383,8 @@ def main() -> int:
     for lang, pre in (("pt", ""), ("en", "en/")):
         escrever(pre + "index.html", pag_inicio(lang, kits, entradas, cfg))
         escrever(pre + "auditores/index.html", pag_auditores(lang, entradas))
+        if leituras_abertas(cfg):
+            escrever(pre + "divergencias/index.html", pag_divergencias(lang, cfg))
         for k in kits:
             if not k.get("sem_kit"):
                 escrever(f"{pre}kit/{k['id']}/index.html", pag_kit(lang, k, cfg))
@@ -1294,6 +1394,31 @@ def main() -> int:
     (saida / ".nojekyll").write_text("")
     print(f"site gerado em {saida}: {len(kits)} auditorias abertas")
     return 0
+
+
+# Leituras abertas (15/12/2026; PAP-01 D8, LTS-01 D5). Promessa pública = a do item (10) dos desvios, sem acréscimo.
+T["pt"].update({
+    "la_lead": "Leituras abertas: sem voto e sem placar. Quem quiser lê com a própria IA e aponta, com o trecho exato, onde o enunciado em Lean e o original podem dizer coisas diferentes. Tudo é publicado no fechamento, com o seu nome só se você autorizar. Não achar diferença não quer dizer que o enunciado esteja certo.",
+    "la_janela": "Janela de leitura: de {ini} a {fim} (UTC). Três itens dos dois estudos entram no piloto, escolhidos por regra fixa; os outros ficam em preparação.",
+    "la_div": "Registro de divergências",
+    "la_div_lead": "Cada divergência apontada nas leituras abertas, como foi enviada, com o estado de cada uma. Nenhum número aqui decide se um enunciado é fiel.",
+    "la_div_dims": "Estado: não investigada, em investigação ou concluída. Resultado (só quando concluída): confirmada, rejeitada ou inconclusiva. Força: argumentada ou formalmente demonstrada (com as premissas declaradas). Contestação: qualquer pessoa pode contestar e pedir reabertura; o histórico nunca é apagado.",
+    "la_div_vazio": "Nenhuma divergência registrada: as leituras são publicadas só no fechamento da janela.",
+    "la_dims": {"estado": "estado", "resultado": "resultado", "forca": "força", "contestacao": "contestação",
+                "contestada": "contestada", "nenhuma": "nenhuma", "conversa": "conversa", "marcas": "marcas"},
+    "la_promessa": "O Faros publica todas as leituras recebidas na janela, com o consentimento dos leitores, e um registro das divergências apontadas, com o estado de cada uma, a fundamentação e as revisões. Não declara nenhum enunciado fiel, não estima taxa de erro e não garante a independência dos leitores, a unicidade das pessoas, a completude do que foi recebido nem a correção das conclusões editoriais, que podem ser contestadas e reabertas.",
+})
+T["en"].update({
+    "la_lead": "Open readings: no vote and no scoreboard. Anyone can read with their own AI and point out, with the exact excerpt, where the Lean statement and the original may say different things. Everything is published at closing, with your name only if you allow it. Not finding a difference does not mean the statement is right.",
+    "la_janela": "Reading window: from {ini} to {fim} (UTC). Three items from the two studies are in the pilot, chosen by a fixed rule; the others are being prepared.",
+    "la_div": "Divergence register",
+    "la_div_lead": "Every divergence pointed out in the open readings, as it was sent, with the status of each one. No number here decides whether a statement is faithful.",
+    "la_div_dims": "Status: not investigated, under investigation or concluded. Result (only when concluded): confirmed, rejected or inconclusive. Strength: argued or formally demonstrated (with the premises stated). Challenge: anyone can challenge and ask for reopening; the history is never deleted.",
+    "la_div_vazio": "No divergence recorded: readings are published only when the window closes.",
+    "la_dims": {"estado": "status", "resultado": "result", "forca": "strength", "contestacao": "challenge",
+                "contestada": "challenged", "nenhuma": "none", "conversa": "chat", "marcas": "marks"},
+    "la_promessa": "Faros publishes every reading received in the window, with the readers' consent, and a register of the divergences pointed out, with the status of each, the reasoning and the reviews. It declares no statement faithful, estimates no error rate, and does not guarantee the independence of readers, that each reader is a distinct person, that everything received is complete, or that the editorial conclusions are correct; they can be challenged and reopened.",
+})
 
 
 if __name__ == "__main__":

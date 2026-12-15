@@ -46,6 +46,17 @@ import yaml  # noqa: E402
 falhas: list[str] = []
 
 
+
+def sem_leituras_abertas(raiz) -> None:
+    """15/12/2026: a PAP-01 e a LTS-01 estão em leituras abertas (desvios D8 e D5) e nenhum kit delas abre no site.
+    Para continuar conferindo as páginas de kit geradas (vazamentos, Copiar tudo, etapas), só na cópia do teste sai
+    o bloco leituras_abertas do site/kits.yaml antes da segunda geração do site (o caminho geral, com votos)."""
+    import re as _re
+    kc = raiz / "site" / "kits.yaml"
+    kt, n = _re.subn(r"^leituras_abertas:.*?(?=^\S)", "", kc.read_text(encoding="utf-8"), count=1, flags=_re.M | _re.S)
+    assert n == 1, "bloco leituras_abertas não achado"
+    kc.write_text(kt, encoding="utf-8")
+
 def ok(cond: bool, nome: str) -> None:
     print(("ok    " if cond else "FALHA ") + nome)
     if not cond:
@@ -170,7 +181,8 @@ def main() -> int:
         site = tmp / "site1"
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()
-        ok(ini.count("Kit em preparação") == 10 and "kit/PAP-01-A" not in ini and "PAP-01: o teorema provado" in ini,
+        bl_pap = ini.split('id="pap"', 1)[1].split("</section>", 1)[0] if 'id="pap"' in ini else ""
+        ok(bl_pap.count("Kit em preparação") == 10 and "kit/PAP-01-A" not in ini and "PAP-01: o teorema provado" in ini,
            "site: destaque da PAP-01 com os 10 itens em preparação, sem Começar")
         ok("LTS-01: a IA provou" in ini and "kit/LTS-01-A" not in ini, "site: o destaque da LTS-01 continua (antes do sorteio dela)")
 
@@ -277,8 +289,15 @@ def main() -> int:
         site = tmp / "site2"
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()
-        ok(sum(f"kit/PAP-01-A" in ini for _ in [0]) and ini.count("kit/PAP-01-A") >= 10, "site: os 10 itens da PAP-01 com Começar")
-        ok("0 de 3 pessoas" not in ini and ini.count("o site não mostra quantas pessoas já leram") == 1 and "Leituras registradas" not in ini, "site: sem contagem por item na PAP-01")
+        # desde 15/12/2026 (desvio D8): leituras abertas; kit pronto não abre fora do piloto nem com o Text 1 de antes
+        bl_pap = ini.split('id="pap"', 1)[1].split("</section>", 1)[0] if 'id="pap"' in ini else ""
+        ok(bl_pap.count("Kit em preparação") == 10 and "kit/PAP-01-A" not in ini, "site: leituras abertas: os 10 itens prontos da PAP-01 continuam fechados")
+        ok("0 de 3 pessoas" not in ini and "Leituras abertas: sem voto e sem placar" in bl_pap and "Leituras registradas" not in ini, "site: sem contagem por item na PAP-01")
+        sem_leituras_abertas(raiz)
+        shutil.rmtree(site)
+        subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
+        ini = (site / "index.html").read_text()
+        ok(ini.count("kit/PAP-01-A") >= 10, "site (caminho geral, sem leituras abertas): os 10 itens da PAP-01 com Começar")
         r = subprocess.run([sys.executable, "-c", "import json,sys; sys.path.insert(0,'scripts'); import gerar_site as g; "
                             "c=g.carregar_cfg(); print(json.dumps({k['id']: [g.texto_tudo(k), g.texto_tudo(k, 'en')] for k in c['kits'] if k['id'].startswith('PAP-01-')}))"],
                            cwd=raiz, capture_output=True, text=True)
@@ -287,8 +306,8 @@ def main() -> int:
         for kid, (tp, te) in tudo.items():
             vaz = [x for x in CANARIOS if x in tp or x in te]
             if os.environ.get("DEPURAR"):
-                print("RECIBO" in tp, "RECEIPT" in te, "VERDICT:" in tp, gk.PENDENTE not in tp, "Classical statement of" in tp, "not under the cc by 4.0" in tp.lower())
-            ok(not vaz and "RECIBO" in tp and "RECEIPT" in te and "VERDICT:" in tp and gk.PENDENTE not in tp
+                print("RECIBO" in tp, "RECEIPT" in te, "END OF READING" in tp, gk.PENDENTE not in tp, "Classical statement of" in tp, "not under the cc by 4.0" in tp.lower())
+            ok(not vaz and "RECIBO" in tp and "RECEIPT" in te and "END OF READING" in tp and "VERDICT:" not in tp and gk.PENDENTE not in tp
                and "Classical statement of" in tp and "not under the cc by 4.0" in tp.lower(),
                f"{kid}: Copiar tudo (pt e en) com RECIBO, enunciado clássico com a nota de citação, sem nada da etapa 2 {vaz}")
             t2 = (site / "arquivos" / kid / "texto2.txt").read_text()
@@ -377,8 +396,8 @@ def main() -> int:
         # 13/12/2026: a pessoa baixa o PDF e anexa; a IA não usa a internet; sem PDF, só SOURCE PDF MISSING
         ok("transcribed below" not in t1l and "not transcribed here" in t1l and "open that link" not in t1l
            and "PDF of the work, which I have attached" in t1l and "Do not use the internet" in t1l
-           and '"SOURCE PDF MISSING"' in t1l and "no VERDICT line" in t1l and "Theorem 2, p. 12; definitions pp. 10–11" in t1l and "place given in the reference above" in t1l
-           and "DON'T KNOW." not in t1l.split("FIDELITY VERDICT")[0] and "{{" not in t1l + gl,
+           and '"SOURCE PDF MISSING"' in t1l and "no list of divergences" in t1l and "Theorem 2, p. 12; definitions pp. 10–11" in t1l and "place given in the reference above" in t1l
+           and "DON'T KNOW." not in t1l.split("DIVERGENCES.")[0] and "{{" not in t1l + gl,
            "item longo: Text-1 manda ler o PDF anexado, proíbe a internet e pede SOURCE PDF MISSING sem o PDF")
         ok("Exception" not in gl and "The internet stays off in this kit too" in gl and "https://exemplo.org/obra-aberta" in gl
            and "download the PDF" in gl and "you (not the assistant)" in gl and "only source is the PDF" in gl
