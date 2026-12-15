@@ -173,8 +173,8 @@ def provas(cfg: Cfg, pid: str, todas: list[str]) -> list[str]:
 # ---------------------------------------------------------------- 3. itens ativos, sem escolha
 
 PERMITIDOS = {"linha", "data_corte", "lean_formal_conjectures", "link_pagina_lts", "link_pr", "sentido",
-              "pontos_refuta", "auditoria_kit", "trecho_oeis", "autores_oeis", "versao_oeis"}
-TRECHOS_REL = "analises/LTS-01/oeis-trechos"   # desvio D1 (14/12/2026): trecho da OEIS colado no kit
+              "pontos_refuta", "auditoria_kit", "trecho_oeis", "autores_oeis", "versao_oeis", "citadas_oeis"}
+TRECHOS_REL = "analises/LTS-01/oeis-trechos"   # desvios D1 e D1a (14/12/2026): entrada da OEIS colada no kit
 REG_REL = "analises/LTS-01/substituicoes-registro.json"
 
 
@@ -187,17 +187,35 @@ def ler_montagem(cfg: Cfg) -> dict:
     return m
 
 
+MARCA_INI = "[Marcação do kit: início da conjectura testada]"   # desvio D1a (14/12/2026)
+MARCA_FIM = "[Marcação do kit: fim da conjectura testada]"
+AVISO_H = "linhas %H (links) omitidas"
+
+
+def _data(x, onde: str) -> str:
+    x = str(x or "").strip()
+    if x and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", x):
+        raise Recusa(f"montagem.yaml: {onde} fora do formato AAAA-MM-DD")
+    return x
+
+
 def trecho_oeis(cfg: Cfg, pid: str, a: str | None, it: dict) -> tuple[str | None, str | None]:
-    """Desvio D1 (pré-registro, 14/12/2026): (conteúdo do arquivo do kit, pendência). O trecho fica em
-    analises/LTS-01/oeis-trechos/<id>.txt, uma linha da OEIS por linha, no formato interno da OEIS
-    (%N A…… nome; %C A…… comentário; …), sem alteração; o gerador põe o cabeçalho de atribuição. Recusa
-    o que não for linha da própria entrada; sem trecho, autores ou versão, o kit fica em preparação."""
+    """Desvios D1 e D1a (pré-registro, 14/12/2026): (conteúdo do arquivo do kit, pendência).
+    analises/LTS-01/oeis-trechos/<id>.txt = a entrada inteira na versão da data de corte, menos as linhas %H,
+    uma linha da OEIS por linha, no formato interno (%N A…… nome; %O …; %S …; %C …), sem alteração, com a
+    conjectura identificada cercada por MARCA_INI / MARCA_FIM (linhas do Faros, não da OEIS).
+    Para cada outra sequência A citada dentro do bloco marcado: analises/LTS-01/oeis-trechos/<id>.<A>.txt com
+    as linhas %N, %O, %S e %C dela, na versão da mesma data de corte, e autores e versão em citadas_oeis.
+    O gerador põe os cabeçalhos de atribuição. Sem trecho, autores ou versão, o kit fica em preparação."""
     rel = str(it.get("trecho_oeis") or "").strip()
     autores = str(it.get("autores_oeis") or "").strip()
-    versao = str(it.get("versao_oeis") or "").strip()
-    corte = str(it.get("data_corte") or "").strip()
+    versao = _data(it.get("versao_oeis"), f"versao_oeis de {pid}")
+    corte = _data(it.get("data_corte"), f"data_corte de {pid}")
+    citadas = it.get("citadas_oeis") or {}
+    if not isinstance(citadas, dict):
+        raise Recusa(f"montagem.yaml: citadas_oeis de {pid} precisa ser um mapa A…… → {{autores, versao}}")
     if not (rel and autores and versao):
-        return None, "trecho da entrada da OEIS (desvio D1: trecho_oeis, autores_oeis e versao_oeis em montagem.yaml)"
+        return None, "trecho da entrada da OEIS (desvios D1/D1a: trecho_oeis, autores_oeis e versao_oeis em montagem.yaml)"
     if rel != f"{TRECHOS_REL}/{pid}.txt":
         raise Recusa(f"montagem.yaml: trecho_oeis de {pid} tem de ser {TRECHOS_REL}/{pid}.txt")
     p = cfg.raiz / rel
@@ -210,22 +228,68 @@ def trecho_oeis(cfg: Cfg, pid: str, a: str | None, it: dict) -> tuple[str | None
     corpo = p.read_text(encoding="utf-8").strip("\n")
     linhas = corpo.split("\n")
     for l in linhas:
+        if l in (MARCA_INI, MARCA_FIM):
+            continue
         if not re.fullmatch(rf"%[A-Z] {a}( .*)?", l):
             raise Recusa(f"{rel}: linha fora do formato interno da entrada {a} da OEIS: {l[:60]!r}")
+        if l.startswith("%H "):
+            raise Recusa(f"{rel}: linha %H (desvio D1a: as linhas %H ficam fora)")
     if sum(l.startswith(f"%N {a} ") for l in linhas) != 1:
         raise Recusa(f"{rel}: o trecho precisa de exatamente uma linha %N {a}")
+    if linhas.count(MARCA_INI) != 1 or linhas.count(MARCA_FIM) != 1:
+        raise Recusa(f"{rel}: precisa de exatamente uma marcação de início e uma de fim da conjectura testada (D1a)")
+    i, f = linhas.index(MARCA_INI), linhas.index(MARCA_FIM)
+    if not i < f - 1:
+        raise Recusa(f"{rel}: a marcação de fim tem de vir depois da de início, com ao menos uma linha entre elas (D1a)")
+    bloco = "\n".join(linhas[i + 1:f])
+    citadas_bloco = sorted(set(re.findall(r"A\d{6}", bloco)) - {a})
+    if sorted(map(str, citadas)) != citadas_bloco:
+        raise Recusa(f"montagem.yaml: citadas_oeis de {pid} ({sorted(map(str, citadas))}) tem de ser exatamente as "
+                     f"sequências citadas no bloco marcado ({citadas_bloco}) (D1a)")
     if re.search(r"lefttosolve|left\s*to\s*solve|open-math-agents", corpo, re.I):
         raise Recusa(f"{rel}: o trecho menciona o Left to Solve (desvio D1: nada do Left to Solve)")
     cab = [
-        f"Trecho da entrada {a} da OEIS (The On-Line Encyclopedia of Integer Sequences), sem alteração, no formato",
-        "interno da OEIS (%N = nome da sequência; as outras linhas como estão na entrada).",
+        f"Entrada {a} da OEIS (The On-Line Encyclopedia of Integer Sequences), sem alteração, no formato interno da OEIS",
+        "(%N = nome da sequência; %O = índice inicial; %S, %T, %U = termos; %C = comentários; %F = fórmulas; as outras",
+        f"linhas como estão na entrada). Aviso: {AVISO_H}.",
         f"Fonte: The OEIS Foundation Inc., https://oeis.org/{a} ; versão de {versao} (histórico: https://oeis.org/{a}/history).",
         f"Autores da entrada, como aparecem na OEIS: {autores}.",
         "Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Este arquivo não está sob a CC BY 4.0",
-        "dos documentos do Faros. Trecho = linha %N + linha da conjectura + só as linhas que ela cita para definir termos",
-        "(pré-registro da LTS-01, desvio D1). Estas linhas de cabeçalho são do Faros, não da OEIS.",
+        "dos documentos do Faros. Estas linhas de cabeçalho e as duas linhas \"[Marcação do kit: ...]\" são do Faros, não",
+        "da OEIS: as marcações cercam a conjectura testada (pré-registro da LTS-01, desvios D1 e D1a).",
     ]
-    return "\n".join(cab) + "\n\n" + corpo + "\n", None
+    partes = ["\n".join(cab) + "\n\n" + corpo + "\n"]
+    for c in citadas_bloco:
+        d = citadas[c] if isinstance(citadas[c], dict) else {}
+        if set(d) - {"autores", "versao"}:
+            raise Recusa(f"montagem.yaml: citadas_oeis.{c} de {pid}: só autores e versao")
+        ca = str(d.get("autores") or "").strip()
+        cv = _data(d.get("versao"), f"citadas_oeis.{c}.versao de {pid}")
+        crel = f"{TRECHOS_REL}/{pid}.{c}.txt"
+        if not (ca and cv) or not (cfg.raiz / crel).is_file():
+            return None, f"linhas %N, %O, %S e %C de {c}, citada na conjectura (D1a: {crel} e citadas_oeis.{c})"
+        if corte and cv > corte:
+            raise Recusa(f"{pid}: versão de {c} ({cv}) é posterior à data de corte {corte}")
+        ccorpo = (cfg.raiz / crel).read_text(encoding="utf-8").strip("\n")
+        cl = ccorpo.split("\n")
+        for l in cl:
+            if not re.fullmatch(rf"%[NOSC] {c}( .*)?", l):
+                raise Recusa(f"{crel}: só linhas %N, %O, %S e %C da entrada {c}: {l[:60]!r}")
+        if sum(l.startswith(f"%N {c} ") for l in cl) != 1:
+            raise Recusa(f"{crel}: precisa de exatamente uma linha %N {c}")
+        if re.search(r"lefttosolve|left\s*to\s*solve|open-math-agents", ccorpo, re.I):
+            raise Recusa(f"{crel}: menciona o Left to Solve")
+        partes.append("\n".join([
+            f"Linhas %N, %O, %S e %C da entrada {c} da OEIS, citada na conjectura testada, sem alteração (desvio D1a).",
+            f"Fonte: The OEIS Foundation Inc., https://oeis.org/{c} ; versão de {cv} (histórico: https://oeis.org/{c}/history).",
+            f"Autores da entrada, como aparecem na OEIS: {ca}.",
+            "Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Estas linhas de cabeçalho são do Faros.",
+        ]) + "\n\n" + ccorpo + "\n")
+    sobra = sorted(q.name for q in (cfg.raiz / TRECHOS_REL).glob(f"{pid}.A*.txt")
+                   if q.name[len(pid) + 1:-4] not in citadas_bloco)
+    if sobra:
+        raise Recusa(f"{TRECHOS_REL}: arquivo de sequência não citada no bloco marcado de {pid}: {sobra} (D1a)")
+    return "\n".join(partes), None
 
 
 def registro_antes_da_primeira_leitura(cfg: Cfg) -> list:
@@ -348,9 +412,10 @@ def gerar(cfg: Cfg) -> dict:
             "LINHA": linha or PENDENTE, "DATA_CORTE": corte or PENDENTE, "LINK_LEAN": lk,
             "NOTA_ANEXO": f"(o arquivo vai colado no fim desta mensagem, como {arq_lean}; se veio anexado, é o mesmo arquivo)",
             "ARQUIVO_OEIS": arq_oeis,
-            "NOTA_OEIS": (f"O trecho da entrada nessa versão (o nome da sequência, a linha da conjectura e as linhas que ela "
-                          f"cita para definir termos, sem alteração) vai colado no fim desta mensagem, como {arq_oeis}, antes "
-                          f"do arquivo Lean; se veio anexado, é o mesmo arquivo."),
+            "NOTA_OEIS": (f"A entrada nessa versão (inteira, sem alteração, menos as linhas %H de links; a conjectura "
+                          f"testada vai cercada pelas linhas \"[Marcação do kit: ...]\", que não são da OEIS; e, se ela cita "
+                          f"outras sequências, as linhas %N, %O, %S e %C delas) vai colada no fim desta mensagem, como "
+                          f"{arq_oeis}, antes do arquivo Lean; se veio anexada, é o mesmo arquivo."),
             "ARQUIVO_LEAN": arq_lean,
             "ANEXO_LEAN_OU_LINK": (f"No site, use \"Copiar tudo\" (o trecho da OEIS e o `.lean` vão colados); fora do site, "
                                    f"anexe `{arq_oeis}` e `{arq_lean}`."),

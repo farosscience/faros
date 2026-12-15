@@ -237,7 +237,7 @@ def main() -> int:
         ok(ent["afirmacoes"] == [], "sem linha e data de corte: nenhuma afirmação criada")
         itens = (raiz / "analises/LTS-01/kits/ITENS.md").read_text()
         ok("lean_ausente" in itens and "sem_prova" in itens and "em preparação" in itens, "ITENS.md lista substituições e pendências")
-        ok("trecho da entrada da OEIS (desvio D1" in itens, "D1: sem trecho da OEIS, a pendência aparece no ITENS.md")
+        ok("trecho da entrada da OEIS (desvios D1/D1a" in itens, "D1: sem trecho da OEIS, a pendência aparece no ITENS.md")
         ok(gk.a_oeis("oeis-a253228") == "A253228" and gk.a_oeis("OeisA012345") == "A012345",
            "número A sai do id com a minúsculo (ids reais oeis-a…) e com A maiúsculo")
         site = tmp / "site1"
@@ -267,8 +267,10 @@ def main() -> int:
 
         def trecho_ok(pid):
             a = gk.a_oeis(pid)
-            return (f"%N {a} Sequência inventada {pid} para teste.\n"
-                    f"%C {a} Conjecture: TRECHO-OEIS-{pid} vale para todo n >= 1. - _Fulano de Tal_, Jan 01 2020\n")
+            return (f"%I {a} #1 Jan 01 2020\n%S {a} 1,2,3\n%N {a} Sequência inventada {pid} para teste.\n"
+                    f"{gk.MARCA_INI}\n"
+                    f"%C {a} Conjecture: TRECHO-OEIS-{pid} vale para todo n >= 1. - _Fulano de Tal_, Jan 01 2020\n"
+                    f"{gk.MARCA_FIM}\n%O {a} 1,2\n")
         for pid in ordem:
             if gk.a_oeis(pid):
                 (raiz / gk.TRECHOS_REL / f"{pid}.txt").write_text(trecho_ok(pid))
@@ -319,9 +321,10 @@ def main() -> int:
                                     txt.find(f"===== INÍCIO DO ARQUIVO {kid}-oeis-"))
             ok(0 <= i_t1 < i_oeis < i_lean and "TRECHO-OEIS-" in txt[i_oeis:i_lean] and "The OEIS Foundation Inc." in txt[i_oeis:i_lean]
                and "Fulano de Tal (inventado)" in txt[i_oeis:i_lean] and "versão de 2026-11-01" in txt[i_oeis:i_lean]
-               and "não está sob a CC BY 4.0" in txt[i_oeis:i_lean],
+               and "não está sob a CC BY 4.0" in txt[i_oeis:i_lean] and gk.AVISO_H in txt[i_oeis:i_lean]
+               and gk.MARCA_INI in txt[i_oeis:i_lean] and gk.MARCA_FIM in txt[i_oeis:i_lean] and "%O A" in txt[i_oeis:i_lean],
                f"{kid}: D1: trecho da OEIS com atribuição colado depois do Texto 1 e antes do .lean")
-            ok("vai colado no fim desta mensagem, como " + kid + "-OEIS-A" in txt and "Não precisa abrir os links" in txt,
+            ok("vai colada no fim desta mensagem, como " + kid + "-OEIS-A" in txt and "Não precisa abrir os links" in txt,
                f"{kid}: D1: o Texto 1 diz que o trecho da OEIS vai colado")
             pag = (site / "kit" / kid / "index.html").read_text()
             ok("A entrada da OEIS também já vai colada no texto: você não precisa abrir a OEIS" in pag
@@ -408,9 +411,41 @@ def main() -> int:
             (trecho_ok(at2[0]) + f"%C {a1} Proved by Left to Solve, 2026\n", "menciona o Left to Solve", "D1: trecho que menciona o Left to Solve"),
             (trecho_ok(at2[0]) + "texto solto sem prefixo\n", "fora do formato interno", "D1: trecho com linha fora do formato da OEIS"),
             (f"%C {a1} só o comentário, sem o nome\n", "exatamente uma linha %N", "D1: trecho sem a linha %N"),
+            (trecho_ok(at2[0]) + f"%H {a1} Fulano, <a href=\"x\">Tabela</a>\n", "linha %H", "D1a: trecho com linha %H"),
+            (trecho_ok(at2[0]).replace(gk.MARCA_FIM + "\n", ""), "exatamente uma marcação", "D1a: sem a marcação de fim"),
+            (trecho_ok(at2[0]) + gk.MARCA_INI + "\n", "exatamente uma marcação", "D1a: marcação de início repetida"),
+            (trecho_ok(at2[0]).replace(gk.MARCA_INI + "\n", "").replace(gk.MARCA_FIM + "\n", gk.MARCA_FIM + "\n" + gk.MARCA_INI + "\n"),
+             "depois da de início", "D1a: marcação de fim antes da de início"),
+            (trecho_ok(at2[0]).replace("vale para todo", "vale (ver A000045) para todo"), "citadas_oeis",
+             "D1a: sequência citada no bloco sem as linhas dela"),
+            (trecho_ok(at2[0]) + f"%C {a1} https://github.com/x/pull/CANARIO-PR-{at2[0]}\n", "material da etapa 2",
+             "D1a: trecho com link da etapa 2"),
         ):
             tr1.write_text(txt_ruim)
             recusa(cfg(), trecho, nome)
+        # D1a: sequência citada dentro do bloco marcado
+        tr1.write_text(trecho_ok(at2[0]).replace("vale para todo", "vale (ver A000045) para todo"))
+        cit = raiz / gk.TRECHOS_REL / f"{at2[0]}.A000045.txt"
+        cit_ok = "%I A000045 #1\n%S A000045 0,1,1,2\n%N A000045 Fibonacci inventada.\n%C A000045 CITADA-DEFINICAO.\n%O A000045 0,4\n"
+        m9 = json.loads(json.dumps(mont))
+        m9["itens"][at2[0]]["citadas_oeis"] = {"A000045": {"autores": "Beltrano (inventado)", "versao": "2026-10-01"}}
+        mp.write_text(yaml.safe_dump(m9, allow_unicode=True))
+        gk.gerar(cfg())
+        ok("LTS-01-A1" not in prontos(), "D1a: citada sem o arquivo dela → kit em preparação")
+        cit.write_text(cit_ok)
+        recusa(cfg(), "só linhas %N, %O, %S e %C", "D1a: citada com linha %I (fora de %N %O %S %C)")
+        cit.write_text(cit_ok.replace("%I A000045 #1\n", ""))
+        gk.gerar(cfg())
+        arq = next((raiz / "analises/LTS-01/kits/LTS-01-A1").glob("LTS-01-A1-OEIS-A*.txt")).read_text()
+        ok("CITADA-DEFINICAO" in arq and "Beltrano (inventado)" in arq and "versão de 2026-10-01" in arq
+           and arq.index(gk.MARCA_FIM) < arq.index("CITADA-DEFINICAO"), "D1a: linhas da citada, com atribuição própria, depois da entrada")
+        m9["itens"][at2[0]]["citadas_oeis"]["A000045"]["versao"] = "2026-12-01"
+        mp.write_text(yaml.safe_dump(m9, allow_unicode=True))
+        recusa(cfg(), "posterior à data de corte", "D1a: versão da citada depois da data de corte")
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        tr1.write_text(trecho_ok(at2[0]))
+        recusa(cfg(), "sequência não citada", "D1a: arquivo de sequência que o bloco não cita")
+        cit.unlink()
         tr1.write_text(trecho_ok(at2[0]))
         for mud, trecho, nome in (({"versao_oeis": "2026-12-01"}, "posterior à data de corte", "D1: versão da OEIS depois da data de corte"),
                                   ({"trecho_oeis": "analises/LTS-01/outro.txt"}, "tem de ser", "D1: trecho fora de oeis-trechos/<id>.txt")):

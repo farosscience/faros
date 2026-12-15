@@ -23,12 +23,13 @@ concordantes (ou 4 de 5).
 - **Não abra, antes de terminar a etapa 1, nem a página do problema no Left to Solve, nem a
   prova, nem resultados de outras leituras.** A etapa 1 só usa a entrada da OEIS (o trecho colado
   no kit) e o arquivo Lean.
-- **A entrada da OEIS já vem colada** (desde 14/12/2026, desvio D1 do pré-registro): o "Copiar
-  tudo" do site leva o Texto 1, o trecho da entrada da OEIS na versão da data de corte (o nome da
-  sequência, a linha da conjectura e as linhas que ela cita, sem alteração) e o `.lean`, nessa
-  ordem. Você não precisa abrir a OEIS. Fora do site, anexe `{{ARQUIVO_OEIS}}` e a cópia do `.lean`.
-  Só se a IA disser que falta uma definição no trecho, cole a entrada da OEIS na versão da data de
-  corte (o link e o histórico estão abaixo); quem registra anota isso.
+- **A entrada da OEIS já vem colada** (desde 14/12/2026, desvios D1 e D1a do pré-registro): o
+  "Copiar tudo" do site leva o Texto 1, a entrada da OEIS na versão da data de corte (inteira, sem
+  alteração, menos as linhas %H de links; a conjectura testada cercada por duas linhas "[Marcação do
+  kit: ...]", que não são da OEIS; e as linhas %N, %O, %S e %C das sequências que ela cita) e o
+  `.lean`, nessa ordem. Você não precisa abrir a OEIS. Fora do site, anexe `{{ARQUIVO_OEIS}}` e a
+  cópia do `.lean`. Só se a IA disser que falta uma definição, cole o que ela pedir da OEIS na versão
+  da data de corte (o link e o histórico estão abaixo); quem registra anota isso.
 - **Busca na internet e execução de código: desligadas até a etapa 1 terminar** (a resposta com o
   veredito; desde 09/12/2026). A busca pode ser ligada na etapa 1b, que é a única com busca livre.
 
@@ -64,7 +65,7 @@ registrado, mas o voto é o da etapa 1. "Não sei" ou veredito sem a justificaç
 | Texto votado | commit {{TEXTO_VOTADO}} |
 
 Licenças: o `.lean` é Apache-2.0 (open-math-agents ou formal-conjectures, com NOTICE e autoria);
-o trecho da OEIS (`{{ARQUIVO_OEIS}}`) é CC BY-SA 4.0, com a atribuição no cabeçalho dele (desvio D1);
+o trecho da OEIS (`{{ARQUIVO_OEIS}}`) é CC BY-SA 4.0, com a atribuição no cabeçalho dele (desvios D1 e D1a);
 nenhum dos dois fica sob a CC BY 4.0 dos documentos do Faros.
 
 ## Registro (para quem registra)

@@ -147,3 +147,20 @@ Registrado depois do sorteio (rodada 6727646, commit 4ddee08) e antes de qualque
 - **O que não muda:** população, amostra, definições, etapas, quórum e prazo.
 - **Conferência:** a auditoria cega de cada kit confere o trecho contra a OEIS (inclusive que ele não omite linha citada pela conjectura nem traz nada posterior à data de corte); um auditor cego confere este desvio (parte 2 da montagem, em outra conversa).
 - Este desvio substitui, para a etapa 1, a anotação R3 da AUDITORIA-emenda ("entrada inteira, anotada no registro"): o trecho é escolhido por regra escrita acima, e não por quem lê.
+
+### D1a e D2 — Entrada inteira da OEIS e data de corte sem pull request (14/12/2026, 22h04 em Brasília, 01h04 UTC de 15/12/2026)
+
+Registrado depois do sorteio e do D1, antes de qualquer leitura (nenhuma leitura registrada em `entries/LTS-01.yaml`; nenhum kit aberto no site).
+
+**D1a — muda o "Trecho" do D1** (o resto do D1 continua valendo):
+
+- **Antes** (D1): trecho = `%N` + a linha da conjectura identificada + só as linhas que ela cita para definir termos.
+- **Agora:** o arquivo traz a **entrada inteira** na versão da data de corte, **menos as linhas `%H`** (links), sem alteração, com o aviso no próprio arquivo "linhas %H (links) omitidas". O bloco da conjectura identificada (seção 6) fica marcado no arquivo com uma linha antes e outra depois, fora do texto da OEIS e claramente do Faros: `[Marcação do kit: início da conjectura testada]` e `[Marcação do kit: fim da conjectura testada]`. Para cada outra sequência A citada dentro do bloco marcado, o arquivo traz também as linhas `%N`, `%O`, `%S` e `%C` dela, na versão da mesma data de corte, com atribuição própria (autores e versão daquela entrada).
+- **Motivo:** a regra do D1 deixava de fora o `%O` (índice inicial, que o Texto 1 pede para comparar) e definições que estão em `%C` (caso da A7); e a ressalva R3 da AUDITORIA-emenda já pedia a entrada inteira. A entrada inteira tira de quem monta a escolha de quais linhas entram.
+- **Conferência:** a auditoria cega de cada kit confere o arquivo contra a OEIS na versão da data de corte, linha a linha, e que a marcação cerca a conjectura identificada; o gerador recusa linha de outra entrada fora das seções de sequências citadas, linha `%H`, marcação faltando ou repetida, sequência citada no bloco sem as suas linhas (ou linhas de sequência não citada) e qualquer menção ao Left to Solve.
+
+**D2 — data de corte e identificação quando faltam dados**:
+
+- **Data de corte quando a prova não entrou por pull request:** a data (UTC) do commit que criou `proofs/<id>.lean` no open-math-agents, no histórico até `b4fa886`; `link_pr` = o link desse commit, com a nota "sem pull request (commit direto)". Quando houve pull request, vale a data do pull request, como na seção 6.
+- **Identificação da conjectura:** quando `data/statements.json` não traz o texto de fonte do problema (no commit fixado ele só tem `decl`, `module`, `lean` e `file`), a conjectura é identificada pelo comentário do próprio `statements/<id>.lean` no commit fixado. A auditoria cega do kit confere a correspondência, como na seção 6.
+- **O que não muda (D1a e D2):** população, amostra, definições, etapas, quórum e prazo.
