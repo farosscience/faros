@@ -10,6 +10,7 @@ Sai com código 1 se houver qualquer erro.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import re
 import unicodedata
@@ -33,6 +34,19 @@ HOJE = dt.date.today().isoformat()
 # Prazos de votos fixados em pré-registro (não podem ser mudados no YAML).
 PRAZOS_PREREGISTRADOS = {"LTS-01": "2027-03-31",  # analises/LTS-01/PREREGISTRO.md, seção 8
                          "PAP-01": "2027-06-30"}  # analises/PAP-01/PREREGISTRO.md, seção 8
+
+# Desvio dos registradores (PAP-01, desvio D6; LTS-01, desvio D3; 14/12/2026, antes de qualquer voto):
+# validade só por regra mecânica; ordem pelo carimbo de recebimento, só entre os válidos; decisão só com
+# 3 de 3 ou 4 de 5 na MESMA categoria; cegueira da coleta (até o item fechar, só o SHA-256 de cada entrega);
+# implicação por vácuo = outro_problema com a marca trivial_vacuo. Fixado aqui por entrada, e não por um
+# campo do YAML, para que ninguém tire uma entrada da regra editando a entrada.
+DESVIO_REGISTRADORES = {"PAP-01", "LTS-01"}
+FECHADOS = ("confirmada", "refutada", "contestada", "sem_quorum")
+# categoria -> (o original implica o formal?, o formal implica o original?)
+DIRECOES = {"fiel": (True, True), "mais_fraco": (True, False), "mais_forte": (False, True),
+            "outro_problema": (False, False)}
+CAMPOS_MECANICOS = ("sha256_entrega", "recebido_em", "codigo_kit", "recibo_conferido", "declaracao_cega",
+                    "declaracao_sem_busca", "data_corte_modelo", "justificativa", "trivial_vacuo")
 
 # Campos que vêm de fora (formulário de entrega): nome do auditor e modelo/provedor declarados.
 # São texto puro, por lista de permitidos: letras e marcas de acento (Unicode), dígitos, espaço
@@ -135,6 +149,136 @@ def decisao(votos: list[dict]) -> str | None:
     return None
 
 
+def instante(texto: str) -> dt.datetime | None:
+    """Carimbo ISO com fuso, em UTC; None se faltar o fuso ou não for data-hora."""
+    try:
+        d = dt.datetime.fromisoformat(str(texto).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d.astimezone(dt.timezone.utc) if d.tzinfo else None
+
+
+def pasta_entregas(entrada: str, afirmacao: str) -> Path:
+    """Onde ficam os textos das entregas de um item, publicados só quando ele fecha (desvio, item e)."""
+    return RAIZ / "analises" / entrada / "entregas" / afirmacao
+
+
+def problemas_mecanicos(aud: dict, entrada: str, afirmacao: str) -> list[str]:
+    """Desvio, item b: o que faz uma entrega ser voto válido, só por regra mecânica (sem juízo da matemática)."""
+    p = []
+    lei = aud.get("leitura") or {}
+    if aud.get("tipo") != "leitura_fidelidade":
+        p.append("não é leitura_fidelidade")
+    if aud.get("protocolo") != "faros-v0.1" or aud.get("cega") is not True or aud.get("operada_pelo_autor") is not False:
+        p.append("protocolo faros-v0.1, cega: true e operada_pelo_autor: false")
+    if aud.get("veredito") not in ("confirma", "com_ressalvas", "refuta"):
+        p.append("veredito decisivo (NÃO SEI não é voto)")
+    faltam = [c for c in CAMPOS_MECANICOS if c not in lei]
+    if faltam:
+        p.append(f"campos {faltam}")
+        return p
+    if not re.search(r"\b(19|20)[0-9]{2}\b", str(lei["data_corte_modelo"])):
+        p.append("data_corte_modelo com ao menos o ano")
+    if instante(lei["recebido_em"]) is None:
+        p.append("recebido_em com data, hora e fuso")
+    kit = f"FAROS-{entrada}-{afirmacao}-"
+    if not (str(lei["codigo_kit"]).startswith(kit) or str(lei["codigo_kit"]).startswith(f"FAROS-{entrada}-{afirmacao}-EN-")):
+        p.append(f"codigo_kit do kit {entrada}-{afirmacao}")
+    for c in ("recibo_conferido", "declaracao_cega", "declaracao_sem_busca"):
+        if lei[c] is not True:
+            p.append(f"{c}: true")
+    cat = lei.get("categoria")
+    if cat not in DIRECOES:
+        p.append(f"categoria decisiva (não '{cat}')")
+    else:
+        j = lei["justificativa"] if isinstance(lei["justificativa"], dict) else {}
+        par = tuple((j.get(d) or {}).get("vale") for d in ("original_implica_formal", "formal_implica_original"))
+        if par != DIRECOES[cat]:
+            p.append(f"justificativa no formato: a categoria '{cat}' pede as direções {DIRECOES[cat]}, não {par}")
+    if lei["trivial_vacuo"] is True and cat != "outro_problema":
+        p.append("implicação por vácuo (trivial_vacuo) só com a categoria outro_problema")
+    return p
+
+
+def ordem_recebimento(aud: dict) -> tuple:
+    """Desvio, item d: ordem pelo carimbo de recebimento; empate, pelo SHA-256 da entrega."""
+    lei = aud.get("leitura") or {}
+    return (instante(lei.get("recebido_em")) or dt.datetime.max.replace(tzinfo=dt.timezone.utc),
+            lei.get("sha256_entrega", ""))
+
+
+def decisao_mesma_categoria(votos: list[dict]) -> tuple[str | None, str | None]:
+    """Desvio, itens c e d: sobre os votos VÁLIDOS em ordem de recebimento, decide-se com os 3 primeiros
+    todos na mesma categoria; senão, com 4 dos 5 primeiros na mesma categoria; 5 sem 4 iguais = contestada.
+    Votos válidos além da janela usada não contam. Nunca se somam categorias diferentes."""
+    cats = [v["leitura"]["categoria"] for v in sorted(votos, key=ordem_recebimento)]
+    if len(cats) >= 3 and len(set(cats[:3])) == 1:
+        c = cats[0]
+    elif len(cats) >= 5:
+        cinco = cats[:5]
+        c = max(DIRECOES, key=cinco.count)
+        if cinco.count(c) < 4:
+            return "contestada", None
+    else:
+        return None, None
+    return ("confirmada" if c == "fiel" else "refutada"), c
+
+
+def checar_desvio_registradores(nome: str, e: dict, auds: dict) -> list[str]:
+    """Regras do desvio dos registradores (PAP-01 D6, LTS-01 D3) que só olham a entrada e os arquivos."""
+    erros = []
+    fechadas_refs = set()
+    for a in e["afirmacoes"]:
+        if not a.get("fidelidade"):
+            continue
+        refs = a.get("auditorias", [])
+        rec = a.get("recebimentos", [])
+        inval = a.get("entregas_invalidas", [])
+        shas = [r["sha256"] for r in rec]
+        if len(set(shas)) < len(shas):
+            erros.append(f"{a['id']}: SHA-256 repetido em 'recebimentos'")
+        if any(instante(r["recebido_em"]) is None for r in rec):
+            erros.append(f"{a['id']}: 'recebido_em' de recebimento sem data, hora e fuso")
+        if a["estado"] not in FECHADOS:
+            # item e: durante a coleta, nada além do hash e do carimbo de cada entrega
+            if refs or inval or a.get("categoria_decidida"):
+                erros.append(f"{a['id']}: item aberto só publica 'recebimentos' (SHA-256 e carimbo); votos, "
+                             f"entregas inválidas e categoria só quando o item fecha (desvio, item e)")
+            continue
+        fechadas_refs.update(refs)
+        for ref in refs:
+            if ref in auds:
+                p = problemas_mecanicos(auds[ref], nome, a["id"])
+                if p:
+                    erros.append(f"{a['id']}: {ref} não é voto válido pela regra mecânica ({'; '.join(p)}); "
+                                 f"entrega inválida vai em 'entregas_invalidas' com o motivo")
+        # item d: toda entrega recebida tem destino (voto ou inválida), uma vez só, com o mesmo carimbo
+        por_sha = {r["sha256"]: r for r in rec}
+        destino = [str(auds[r]["leitura"].get("sha256_entrega")) for r in refs
+                   if r in auds and auds[r].get("leitura")]
+        destino += [i["sha256"] for i in inval]
+        if sorted(destino) != sorted(set(shas)) or len(destino) != len(set(destino)):
+            erros.append(f"{a['id']}: cada entrega de 'recebimentos' vira exatamente um voto ou uma entrega "
+                         f"inválida, e nada fora de 'recebimentos' (desvio, item d)")
+        for r in refs:
+            lei = (auds.get(r) or {}).get("leitura") or {}
+            ori = por_sha.get(lei.get("sha256_entrega"))
+            if ori and instante(ori["recebido_em"]) != instante(lei.get("recebido_em")):
+                erros.append(f"{a['id']}: {r} com 'recebido_em' diferente do publicado ao receber")
+        # item e: ao fechar, os textos de todas as entregas ficam publicados e batem com o hash de antes
+        pasta = pasta_entregas(nome, a["id"])
+        for s in shas:
+            f = pasta / f"{s}.txt"
+            if not f.is_file():
+                erros.append(f"{a['id']}: falta o texto da entrega {f.relative_to(RAIZ)} (item fechado)")
+            elif hashlib.sha256(f.read_bytes()).hexdigest() != s:
+                erros.append(f"{a['id']}: o texto {f.relative_to(RAIZ)} não bate com o SHA-256 publicado ao receber")
+    for au in e["auditorias"]:
+        if au.get("tipo") == "leitura_fidelidade" and au["id"] not in fechadas_refs:
+            erros.append(f"{au['id']}: leitura publicada fora de um item fechado (desvio, item e)")
+    return erros
+
+
 def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
     erros = []
     if e.get("id") != nome:
@@ -222,6 +366,17 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
         votos = votos_validos(a, auds)
         resultado = decisao(votos)
         estado = a["estado"]
+        if fid and nome in DESVIO_REGISTRADORES:
+            # desvio dos registradores, itens c e d: só votos válidos pela regra mecânica, em ordem de recebimento
+            votos = [v for v in votos if not problemas_mecanicos(v, nome, a["id"])]
+            resultado, cat_dec = decisao_mesma_categoria(votos)
+            if estado in ("confirmada", "refutada") and a.get("categoria_decidida") != cat_dec:
+                erros.append(f"{a['id']}: 'categoria_decidida' tem de ser a dos votos que decidiram ({cat_dec})")
+            if estado not in ("confirmada", "refutada") and a.get("categoria_decidida"):
+                erros.append(f"{a['id']}: 'categoria_decidida' só em item confirmado ou refutado")
+        elif a.get("recebimentos") or a.get("entregas_invalidas") or a.get("categoria_decidida"):
+            erros.append(f"{a['id']}: 'recebimentos', 'entregas_invalidas' e 'categoria_decidida' só nas "
+                         f"entradas do desvio dos registradores ({sorted(DESVIO_REGISTRADORES)})")
 
         if fid:
             # Leituras de fidelidade (PROTOCOLO; LTS-01, pré-registro v0.3, seção 8): um voto não sobe
@@ -280,6 +435,9 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
         if nivel == 3 and not (a.get("enunciado_formal") or a.get("replicacao")):
             erros.append(f"{a['id']}: V3 exige 'enunciado_formal' (Lean) ou 'replicacao' na própria "
                          f"afirmação; o 'enunciado_formal' da entrada não basta")
+
+    if nome in DESVIO_REGISTRADORES:
+        erros += checar_desvio_registradores(nome, e, auds)
 
     for b in e["becos_sem_saida"]:
         if b.get("tentativa") and b["tentativa"] not in tent:

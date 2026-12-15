@@ -286,7 +286,9 @@ def para_kit(rel):
     return f"analises/LTS-01/kits/LTS-01-A1/{Path(rel).name}"
 kit = {**base, "id": "LTS-01-A1", "entrada": "LTS-01", "afirmacao": "A1",
        "roteiro": para_kit(base["roteiro"]),
-       "etapa1": {"arquivos": [para_kit(a) for a in base["etapa1"]["arquivos"]], "texto": {"arquivo": para_kit(base["etapa1"]["texto"]["arquivo"])}},
+       # desde 14/12/2026 (desvio dos registradores) o Texto 1 de um kit da LTS-01 tem de ter o formato de resposta
+       # do desvio; o do kit-modelo tem
+       "etapa1": {"arquivos": [para_kit(a) for a in base["etapa1"]["arquivos"]], "texto": {"arquivo": para_kit("analises/LTS-01/kit-modelo/Texto-1-para-colar.txt")}},
        "etapa1b": {"texto": {"arquivo": para_kit("analises/LTS-01/kit-modelo/Texto-1b-para-colar.txt")}},
        "etapa2": {"arquivos": [], "texto": {"arquivo": para_kit(base["etapa2"]["texto"]["arquivo"])}}}
 be = base["en"]
@@ -319,6 +321,20 @@ checar("Os 10 problemas sorteados" in pag and "kit/LTS-01-A1/index.html" in pag,
 kp = (s3 / "kit" / "LTS-01-A1" / "index.html").read_text(encoding="utf-8") if (s3 / "kit" / "LTS-01-A1").exists() else ""
 checar('id="texto1b"' in kp and kp.index('id="textotudo"') < kp.index('id="texto1b"') < kp.index('id="texto2"'),
        "kit com etapa 1b: ordem Copiar tudo, 1b, 2")
+# desvio dos registradores (14/12/2026): kit com o Texto 1 de antes (sem as duas direções, o vácuo e a data de
+# corte) não abre, mesmo com o YAML gerado dizendo que abre; a página fica "em preparação"
+velho = r / "_texto1_velho.txt"
+velho.write_text((r / base["etapa1"]["texto"]["arquivo"]).read_text(encoding="utf-8"), encoding="utf-8")
+(r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [{**kit, "etapa1": {**kit["etapa1"], "texto": {"arquivo": "_texto1_velho.txt"}}}]},
+                                                           allow_unicode=True, sort_keys=False), encoding="utf-8")
+s_velho = r / "_site_texto1_velho"
+subprocess.run([sys.executable, "scripts/gerar_site.py", str(s_velho)], cwd=r, capture_output=True, text=True)
+checar(not (s_velho / "kit" / "LTS-01-A1").exists() and "kit/LTS-01-A1/index.html" not in (s_velho / "index.html").read_text(encoding="utf-8"),
+       "desvio: kit da LTS-01 com o Texto 1 de antes do desvio não abre")
+for ent_d, marcas in __import__("gerar_site").MARCAS_DESVIO.items():
+    modelo = {"PAP-01": "analises/PAP-01/kit-modelo/Text-1-to-paste.txt", "LTS-01": "analises/LTS-01/kit-modelo/Texto-1-para-colar.txt"}[ent_d]
+    checar(all(m in (RAIZ / modelo).read_text(encoding="utf-8") for m in marcas), f"desvio: o kit-modelo da {ent_d} tem o formato novo")
+(r / "site" / "kits-lts01.yaml").write_text(yaml.safe_dump({"kits": [kit]}, allow_unicode=True, sort_keys=False), encoding="utf-8")
 # o cartão entra no código: mudar o requisito (ou o subtítulo) no YAML gerado depois da auditoria impede o site
 for campo, novo_val in (("requisito", {"pt": "outro texto", "en": "other"}), ("subtitulo", {"pt": "outro", "en": "other"}),
                         ("cego_extra", {"pt": "regra nova", "en": "new rule"}), ("afirmacao", "A2")):

@@ -170,7 +170,10 @@ def main() -> int:
         site = tmp / "site1"
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()
-        ok(ini.count("Kit em preparação") == 10 and "kit/PAP-01-A" not in ini and "PAP-01: o teorema provado" in ini,
+        # 14/12/2026: a LTS-01 também tem kits no site (todos em preparação); os dela entram na conta, à parte
+        lts = yaml.safe_load((raiz / "site/kits-lts01.yaml").read_text()).get("kits", []) if (raiz / "site/kits-lts01.yaml").exists() else []
+        n_lts = sum(1 for k in lts if k.get("sem_kit"))
+        ok(ini.count("Kit em preparação") == 10 + n_lts and "kit/PAP-01-A" not in ini and "PAP-01: o teorema provado" in ini,
            "site: destaque da PAP-01 com os 10 itens em preparação, sem Começar")
         ok("LTS-01: a IA provou" in ini and "kit/LTS-01-A" not in ini, "site: o destaque da LTS-01 continua (antes do sorteio dela)")
 
@@ -278,7 +281,8 @@ def main() -> int:
         subprocess.run([sys.executable, "scripts/gerar_site.py", str(site)], cwd=raiz, check=True, capture_output=True)
         ini = (site / "index.html").read_text()
         ok(sum(f"kit/PAP-01-A" in ini for _ in [0]) and ini.count("kit/PAP-01-A") >= 10, "site: os 10 itens da PAP-01 com Começar")
-        ok("0 de 3 pessoas" not in ini and ini.count("o site não mostra quantas pessoas já leram") == 1 and "Leituras registradas" not in ini, "site: sem contagem por item na PAP-01")
+        ok("0 de 3 pessoas" not in ini and ini.count("o site não mostra quantas pessoas já leram") == 1 + (1 if lts else 0)
+           and "Leituras registradas" not in ini, "site: sem contagem por item na PAP-01 (nem na LTS-01)")
         r = subprocess.run([sys.executable, "-c", "import json,sys; sys.path.insert(0,'scripts'); import gerar_site as g; "
                             "c=g.carregar_cfg(); print(json.dumps({k['id']: [g.texto_tudo(k), g.texto_tudo(k, 'en')] for k in c['kits'] if k['id'].startswith('PAP-01-')}))"],
                            cwd=raiz, capture_output=True, text=True)
@@ -292,8 +296,10 @@ def main() -> int:
                and "Classical statement of" in tp and "not under the cc by 4.0" in tp.lower(),
                f"{kid}: Copiar tudo (pt e en) com RECIBO, enunciado clássico com a nota de citação, sem nada da etapa 2 {vaz}")
             t2 = (site / "arquivos" / kid / "texto2.txt").read_text()
-            ok("CANARIO-DOC" in t2 and "CANARIO-AXIOMAS" in t2 and "CANARIO-REFUTA" in t2 and "exactMatch" in t2,
-               f"{kid}: docstring, anotação, axiomas e pontos de outra leitura só no texto2.txt")
+            # desde o desvio dos registradores (D6, 14/12/2026, item e) os pontos de outra leitura não vão a ninguém
+            # antes de o item fechar: nem no texto2.txt
+            ok("CANARIO-DOC" in t2 and "CANARIO-AXIOMAS" in t2 and "CANARIO-REFUTA" not in t2 and "exactMatch" in t2,
+               f"{kid}: docstring, anotação e axiomas só no texto2.txt; pontos de outra leitura em lugar nenhum (desvio D6)")
             for lang_dir in ("", "en/"):
                 pag = (site / lang_dir / "kit" / kid / "index.html").read_text()
                 if os.environ.get("DEPURAR"):
@@ -344,7 +350,8 @@ def main() -> int:
                             "k=[k for k in c['kits'] if k['id']=='PAP-01-A1'][0]; print(g.texto_ultimo(k,'en')); print('@@SEPARADOR-TESTE@@'); print(g.texto_tudo(k,'en'))"],
                            cwd=raiz, capture_output=True, text=True)
         t2x, tudox = r.stdout.split("@@SEPARADOR-TESTE@@")
-        ok("CANARIO-REFUTA2" in t2x and "CANARIO-REFUTA2" not in tudox, "o ponto do refuta só aparece no texto da etapa 2")
+        ok("CANARIO-REFUTA2" not in t2x and "CANARIO-REFUTA2" not in tudox,
+           "desvio D6 (item e): o ponto do refuta não vai a outro leitor, nem na etapa 2, enquanto o item não fecha")
         mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
         gk.gerar(cfg())
         ok(not (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").exists() or "CANARIO-REFUTA2" not in (raiz / "analises/PAP-01/pontos-refuta/PAP-01-A1.txt").read_text(),

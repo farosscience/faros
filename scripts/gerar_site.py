@@ -72,6 +72,26 @@ ESTUDOS_GERADOS = {
 }
 
 
+# Desvio dos registradores (PAP-01 D6, LTS-01 D3; 14/12/2026): o Texto 1 dos kits passou a pedir as duas
+# direções da implicação, a marca de vácuo, o modelo com a data de corte e a busca antes da resposta. Um kit
+# gerado com o Texto 1 de antes não abre no site ("Kit em preparação"), mesmo que o YAML gerado diga que abre,
+# até o gerador refazê-lo com o modelo novo e uma auditoria cega aprovar o código novo.
+MARCAS_DESVIO = {"PAP-01": ("CLASSICAL ⇒ LEAN:", "LEAN ⇒ CLASSICAL:", "VACUOUS:", "MODEL AND TRAINING CUTOFF:"),
+                 "LTS-01": ("CONJECTURA ⇒ LEAN:", "LEAN ⇒ CONJECTURA:", "VÁCUO:", "MODELO E DATA DE CORTE:")}
+
+
+def texto1_do_desvio(k: dict) -> bool:
+    """O Texto 1 do kit (português ou o texto votado em inglês) tem o formato de resposta do desvio."""
+    marcas = MARCAS_DESVIO.get(k.get("entrada"))
+    if not marcas:
+        return True
+    arq = ((k.get("etapa1") or {}).get("texto") or {}).get("arquivo")
+    if not arq or not (RAIZ / arq).is_file():
+        return False
+    texto = (RAIZ / arq).read_text(encoding="utf-8")
+    return all(m in texto for m in marcas)
+
+
 def fidelidade_kit(k: dict) -> bool:
     return k.get("entrada") in ESTUDOS_GERADOS
 
@@ -231,6 +251,10 @@ def pontos_refuta(k: dict, lang: str) -> str:
     analises/<estudo>/pontos-refuta/<kit>.txt, que o gerador escreve e que fica FORA do código de auditoria do kit:
     acrescentá-los não pode fechar o kit no meio das leituras, o que revelaria o refuta (09/12/2026, noite)."""
     if not fidelidade_kit(k):
+        return ""
+    if k.get("entrada") in MARCAS_DESVIO:
+        # desvio dos registradores, item e (14/12/2026): nada do conteúdo de um voto vai a outro leitor antes de o
+        # item fechar; a regra "depois de um refuta válido, as leituras seguintes recebem o ponto" fica suspensa
         return ""
     p = RAIZ / "analises" / k["entrada"] / "pontos-refuta" / f"{k['id']}.txt"
     if not p.is_file():
@@ -1219,6 +1243,9 @@ def carregar_cfg() -> dict:
         for k in extra:
             if not est["id"].fullmatch(str(k.get("id", ""))) or k.get("entrada") != ent:
                 raise SystemExit(f"{est['yaml']}: kit fora da {ent}: {k.get('id')!r}")
+        for k in extra:
+            if not k.get("sem_kit") and not texto1_do_desvio(k):
+                k["sem_kit"] = True  # Texto 1 de antes do desvio dos registradores: fechado até refazer e auditar
         cfg["kits"] = list(cfg["kits"]) + extra
     return cfg
 

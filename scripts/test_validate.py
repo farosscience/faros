@@ -155,8 +155,12 @@ def base_fid(n_votos: int, vereditos=None, nivel="V0", estado="em_auditoria", pr
 
 
 def testes_fidelidade() -> list[str]:
-    """leitura_fidelidade (PROTOCOLO; LTS-01, pré-registro v0.3, seção 8)."""
+    """leitura_fidelidade (PROTOCOLO; LTS-01, pré-registro v0.3, seção 8): as regras de base, que valem
+    para qualquer entrada de fidelidade. A LTS-01 e a PAP-01 têm, além delas, as do desvio dos
+    registradores (PAP-01 D6, LTS-01 D3), testadas em scripts/test_desvio_registradores.py; aqui o
+    desvio fica desligado para testar só a base, e é religado no fim."""
     falhas = []
+    desvio, v.DESVIO_REGISTRADORES = v.DESVIO_REGISTRADORES, set()
     chk = lambda e: v.checar_entrada("LTS-01", e, {"LTS-01", "TETO-01"})
     schema = json.loads(v.SCHEMA.read_text(encoding="utf-8"))
     val = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -273,6 +277,7 @@ def testes_fidelidade() -> list[str]:
     e2["afirmacoes"].append({"id": "A2", "texto": "comum", "evidencia": "teste", "nivel": "V0",
                              "estado": "registrada"})
     espera("resolvida mista sem afirmação comum V2", e2, True, "V2 ou mais")
+    v.DESVIO_REGISTRADORES = desvio
     return falhas
 
 

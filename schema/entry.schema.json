@@ -232,6 +232,94 @@
           "type": "string",
           "format": "date",
           "description": "Data da fonte anterior; obrigatória quando ja_resolvido = sim."
+        },
+        "sha256_entrega": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Desvio dos registradores (PAP-01 D6, LTS-01 D3): SHA-256 do arquivo da entrega, publicado em 'recebimentos' da afirmação ao receber."
+        },
+        "recebido_em": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Desvio dos registradores: carimbo de recebimento (formulário ou issue), com fuso; define a ordem."
+        },
+        "codigo_kit": {
+          "type": "string",
+          "pattern": "^FAROS-[A-Z]+-[0-9]+-A[1-9][0-9]*(-EN)?-[0-9a-f]{8}$",
+          "description": "Desvio dos registradores: código do kit no bloco RECIBO, igual ao de 'gerar_site.py --recibo' no commit do texto_votado."
+        },
+        "recibo_conferido": {
+          "type": "boolean",
+          "description": "Desvio dos registradores: o bloco RECIBO bate (AUDITAR, item 8)."
+        },
+        "declaracao_cega": {
+          "type": "boolean",
+          "description": "Desvio dos registradores: as declarações dão 'cega' pela tabela do AUDITAR, itens 5 e 6, sem pergunta à pessoa."
+        },
+        "declaracao_sem_busca": {
+          "type": "boolean",
+          "description": "Desvio dos registradores: declarado e visível no link que não houve busca nem página aberta antes da resposta da etapa 1."
+        },
+        "data_corte_modelo": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Desvio dos registradores: data de corte de treino declarada pelo modelo na resposta da etapa 1."
+        },
+        "justificativa": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "original_implica_formal",
+            "formal_implica_original"
+          ],
+          "description": "Desvio dos registradores, item a: as duas direções, cada uma com 'vale' e o texto (argumento, se vale; diferença concreta, se não vale).",
+          "properties": {
+            "original_implica_formal": {
+              "$ref": "#/$defs/direcao_implicacao"
+            },
+            "formal_implica_original": {
+              "$ref": "#/$defs/direcao_implicacao"
+            }
+          }
+        },
+        "trivial_vacuo": {
+          "type": "boolean",
+          "description": "Desvio dos registradores, item g: implicação que só valeria por hipóteses vazias ou enunciado falso; exige categoria outro_problema. Não é a pergunta descritiva 'trivial' da LTS-01."
+        }
+      }
+    },
+    "direcao_implicacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vale",
+        "texto"
+      ],
+      "properties": {
+        "vale": {
+          "type": "boolean"
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "recebimento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "recebido_em"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "recebido_em": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     },
@@ -426,6 +514,77 @@
           ],
           "pattern": "^https://github\\.com/.+/blob/[0-9a-f]{7,40}/.+\\.lean$",
           "description": "Link para a prova em Lean DESTA afirmação, fixado num commit (com Actions verde nesse commit citado na evidência). Necessário para V3 formal (alternativa: 'replicacao'). Só preencha se o Lean cobrir a afirmação inteira; prova parcial vai em 'evidencia'."
+        },
+        "recebimentos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recebimento"
+          },
+          "description": "Desvio dos registradores (PAP-01 D6, LTS-01 D3): toda entrega recebida, válida ou não, publicada ao receber só pelo SHA-256 e pelo carimbo."
+        },
+        "entregas_invalidas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sha256",
+              "motivo"
+            ],
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "motivo": {
+                "enum": [
+                  "sem_link",
+                  "recibo",
+                  "codigo_kit",
+                  "nao_cega",
+                  "busca_antes",
+                  "sem_data_corte",
+                  "entrega_repetida",
+                  "justificativa_fora_do_formato",
+                  "nao_sei",
+                  "depois_do_prazo",
+                  "operada_pelo_autor"
+                ]
+              }
+            }
+          },
+          "description": "Desvio dos registradores: entregas inválidas por regra mecânica, publicadas só quando o item fecha."
+        },
+        "categoria_decidida": {
+          "enum": [
+            "fiel",
+            "mais_fraco",
+            "mais_forte",
+            "outro_problema"
+          ],
+          "description": "Desvio dos registradores, item c: a categoria dos votos que decidiram (3 de 3 ou 4 de 5 na mesma categoria)."
+        },
+        "aditivos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "data",
+              "texto"
+            ],
+            "properties": {
+              "data": {
+                "type": "string",
+                "format": "date"
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
+          },
+          "description": "Desvio dos registradores, item f: objeção posterior a um item decidido, datada, ao lado do resultado; não reabre o item."
         }
       }
     },

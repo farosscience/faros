@@ -7,19 +7,29 @@ Regras desta etapa:
 1. Use só esses dois materiais, que vão colados nesta mensagem: o trecho da entrada da OEIS e o arquivo Lean. Não precisa abrir os links. Não abra outras páginas, nem outras páginas do repositório a partir do link do Lean, não faça buscas e não procure prova, discussão ou revisão do problema em nenhum outro site. Se faltar no trecho alguma definição de que você precisa, diga qual, e eu colo aqui a entrada da OEIS na versão dessa data.
 2. Compare o Lean com a conjectura como está na entrada da OEIS, e não com o comentário escrito dentro do próprio arquivo Lean.
 3. Decida pela implicação estrutural: um enunciado implica o outro quando isso vale para qualquer sequência e quaisquer parâmetros, por um argumento curto que só usa as definições, sem usar que algum dos dois é verdadeiro. Exemplos (inventados): a conjectura diz "todo termo a(n) com n ≥ 1 é ímpar" e o Lean diz ∀ n ≥ 1, Odd (a n), com a definida como na entrada: FIEL. A conjectura vale para todo n e o Lean só para n ≤ 1000, ou só para n primo: MAIS FRACO. A conjectura diz "a(n) > 0 a partir de algum n" e o Lean diz "a(n) > 0 para todo n ≥ 0": MAIS FORTE. Um "se" da conjectura escrito no Lean como "se e só se": MAIS FORTE. A entrada define a(n) como o número de divisores de n e o Lean usa a soma dos divisores: OUTRO PROBLEMA.
+4. Uma implicação que só vale porque um dos dois enunciados tem hipóteses que nunca podem ser satisfeitas (e por isso não diz nada), ou só porque um deles é falso, não conta como implicação. Se essa for a única maneira de uma implicação valer, o veredito é OUTRO PROBLEMA e você marca VÁCUO: SIM. Exemplo (inventado): o Lean supõe um n com n < 0 para n natural, que não existe, e por isso vale por razões vazias: OUTRO PROBLEMA, VÁCUO: SIM. (VÁCUO não é a pergunta TRIVIAL do item (g).)
 
 Faça, nesta ordem:
 (a) Escreva a conjectura em palavras suas (sem copiar a entrada), com todos os objetos definidos.
 (b) Explique o que o Lean afirma, em palavras.
 (c) Correspondência termo a termo: para cada parte, diga como aparece em cada um e se bate: a definição da sequência (e de qualquer outro objeto); os quantificadores ("para todo", "existe", "a partir de algum n"); a faixa e o índice inicial (n ≥ 0? n ≥ 1? offset da entrada?); as hipóteses e a direção de cada implicação ("se" contra "se e só se"); a conclusão. Aponte qualquer caso degenerado que torne o Lean vazio ou trivial.
-(d) VEREDITO DE FIDELIDADE, uma destas quatro:
-   - FIEL: cada um implica o outro; diferenças só de notação.
-   - MAIS FRACO: a conjectura implica o Lean, mas não o contrário (por exemplo, o Lean só cobre parte dos casos).
-   - MAIS FORTE: o Lean implica a conjectura, mas não o contrário.
-   - OUTRO PROBLEMA: nenhuma das duas implicações vale (outra sequência, definição trocada, índice deslocado que muda o conteúdo).
-   Decida primeiro pelas implicações; "outro problema" só quando nenhuma vale. Se for FIEL, a correspondência de (c) é obrigatória. Se não for FIEL, aponte o ponto exato (o termo, o índice, o caso) que qualquer pessoa possa conferir, de preferência com um exemplo concreto. Se você disser FIEL com observações que não mudam o que é pedido, diga "FIEL, COM RESSALVAS" e liste as observações. Se não conseguir decidir, diga "NÃO SEI" e por quê.
-(e) TRIVIAL? Só pelo enunciado: ele se resolve por uma conta finita pequena, por uma identidade que sai direto da definição, ou por um argumento de poucas linhas que alguém sem formação de pesquisa reconstrói? Responda SIM, NÃO ou NÃO SEI, com uma frase de motivo.
+(d) As duas direções, com a mesma exigência qualquer que seja o veredito. Para cada direção, escreva VALE com o argumento curto, só pelas definições, que a mostra, ou FALHA com uma diferença concreta (o termo, o índice, o caso) que qualquer pessoa possa conferir, de preferência com um exemplo concreto:
+   - CONJECTURA ⇒ LEAN: a conjectura implica o Lean?
+   - LEAN ⇒ CONJECTURA: o Lean implica a conjectura?
+(e) VEREDITO DE FIDELIDADE, um destes, que tem de bater com (d):
+   - FIEL: as duas direções VALEM; diferenças só de notação.
+   - MAIS FRACO: CONJECTURA ⇒ LEAN VALE e LEAN ⇒ CONJECTURA FALHA (por exemplo, o Lean só cobre parte dos casos).
+   - MAIS FORTE: LEAN ⇒ CONJECTURA VALE e CONJECTURA ⇒ LEAN FALHA.
+   - OUTRO PROBLEMA: as duas direções FALHAM (outra sequência, definição trocada, índice deslocado que muda o conteúdo, ou uma direção que só valeria por razões vazias, regra 4).
+   Se você disser FIEL com observações que não mudam o que é pedido, diga "FIEL, COM RESSALVAS" e liste as observações. Se não conseguir decidir, diga "NÃO SEI" e por quê.
+(f) Diga qual modelo está respondendo e a data de corte de treino que ele conhece de si (ao menos o ano), e se houve busca na web ou página aberta antes desta resposta.
+(g) TRIVIAL? Só pelo enunciado: ele se resolve por uma conta finita pequena, por uma identidade que sai direto da definição, ou por um argumento de poucas linhas que alguém sem formação de pesquisa reconstrói? Responda SIM, NÃO ou NÃO SEI, com uma frase de motivo.
 
-Termine com duas linhas exatamente assim:
+Termine com sete linhas exatamente assim:
+CONJECTURA ⇒ LEAN: <VALE: argumento | FALHA: diferença concreta>
+LEAN ⇒ CONJECTURA: <VALE: argumento | FALHA: diferença concreta>
+VÁCUO: <SIM | NÃO>
+MODELO E DATA DE CORTE: <nome do modelo; data de corte de treino, ao menos o ano>
+BUSCA OU PÁGINAS ABERTAS ANTES DESTA RESPOSTA: <NENHUMA | quais>
 VEREDITO: <FIEL | FIEL, COM RESSALVAS | MAIS FRACO | MAIS FORTE | OUTRO PROBLEMA | NÃO SEI>
 TRIVIAL: <SIM | NÃO | NÃO SEI>

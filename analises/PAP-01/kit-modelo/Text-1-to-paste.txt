@@ -7,17 +7,26 @@ Rules for this step:
 1. Use only these two materials{{MATERIAIS_EXTRA}}. You may use your knowledge of Lean and of Mathlib (and Mathlib's documentation). Do not open the formal-papers repository, the PaperLib annotations, any catalogue of PaperLib or the proof, and do not search the web for this theorem or for discussions of it.
 2. Compare the Lean with the classical statement as it is in the work cited, including its notation and conventions, and not with what the Lean names or comments suggest. When a definition of the library differs from the classical one, that counts: the comparison is of the whole statement, with the definitions it uses.
 3. Decide by structural implication: one statement implies the other when this holds for any objects and parameters, by a short argument that only uses the definitions, without using that either of the two is true. Examples (made up): the classical theorem holds for every finite group and the Lean only for finite abelian groups: WEAKER. The classical theorem assumes continuity and the Lean assumes only measurability, with the same conclusion: STRONGER. The Lean totalises a function with value 0 outside its domain and only uses it inside the domain: FAITHFUL. The classical theorem is about the number of divisors and the Lean about their sum: DIFFERENT PROBLEM.
+4. An implication that holds only because one of the two statements has hypotheses that can never be satisfied (so it says nothing), or only because one of them is false, does not count as an implication. If that is the only way an implication holds, the verdict is DIFFERENT PROBLEM and you mark VACUOUS: YES. Example (made up): the Lean assumes a finite group of order 0, which does not exist, so the Lean holds for empty reasons: DIFFERENT PROBLEM, VACUOUS: YES.
 
 Do, in this order:
 (a) Write the classical theorem in your own words, with all objects defined.
 (b) Explain what the Lean states, in words, including what each definition used means.
 (c) Term-by-term correspondence: hypotheses, objects (and their definitions), quantifiers, conclusion. Point out any degenerate case that makes the Lean empty or trivial (for example, a hypothesis that can never hold).
-(d) FIDELITY VERDICT, one of these:
-   - FAITHFUL: each implies the other; differences only of notation or of a standard convention stated in the Lean.
-   - WEAKER: the classical theorem implies the Lean, but not the converse.
-   - STRONGER: the Lean implies the classical theorem, but not the converse.
-   - DIFFERENT PROBLEM: neither implication holds.
-   If it is FAITHFUL, the correspondence in (c) is mandatory. If it is not FAITHFUL, point out the exact point (the hypothesis, the definition, the case) that anyone can check, preferably with a concrete example. If it is FAITHFUL with remarks that do not change what is stated, say "FAITHFUL, WITH CAVEATS" and list the remarks. If you cannot decide, say "DON'T KNOW" and why.
+(d) Both directions, with the same requirement whatever the verdict. For each direction, write either HOLDS with the short argument from the definitions that shows it, or FAILS with a concrete difference (the hypothesis, the definition, the case) that anyone can check, preferably with a concrete example:
+   - CLASSICAL ⇒ LEAN: does the classical theorem imply the Lean?
+   - LEAN ⇒ CLASSICAL: does the Lean imply the classical theorem?
+(e) FIDELITY VERDICT, one of these, which must match (d):
+   - FAITHFUL: both directions HOLD; differences only of notation or of a standard convention stated in the Lean.
+   - WEAKER: CLASSICAL ⇒ LEAN HOLDS and LEAN ⇒ CLASSICAL FAILS.
+   - STRONGER: LEAN ⇒ CLASSICAL HOLDS and CLASSICAL ⇒ LEAN FAILS.
+   - DIFFERENT PROBLEM: both directions FAIL (including when a direction would hold only for empty reasons, rule 4).
+   If it is FAITHFUL with remarks that do not change what is stated, say "FAITHFUL, WITH CAVEATS" and list the remarks. If you cannot decide, say "DON'T KNOW" and why.
 
-End with one line exactly like this:
+End with these six lines, exactly in this form:
+CLASSICAL ⇒ LEAN: <HOLDS: argument | FAILS: concrete difference>
+LEAN ⇒ CLASSICAL: <HOLDS: argument | FAILS: concrete difference>
+VACUOUS: <YES | NO>
+MODEL AND TRAINING CUTOFF: <the name of the model answering and the training cutoff date it knows for itself (at least the year)>
+WEB SEARCH OR PAGES OPENED BEFORE THIS ANSWER: <NONE | which ones>
 VERDICT: <FAITHFUL | FAITHFUL, WITH CAVEATS | WEAKER | STRONGER | DIFFERENT PROBLEM | DON'T KNOW>

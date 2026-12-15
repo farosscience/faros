@@ -85,6 +85,16 @@ Auditorias registradas antes desta regra ficam como estão; cada uma diz, no res
    - uma resposta só com `SOURCE PDF MISSING` (ou um DON'T KNOW por não conseguir ler a fonte) **não é voto**: a entrega é anotada e a pessoa pode refazer numa conversa nova.
    Entregas desses kits feitas com o texto anterior (que mandava a IA abrir o link) seguem o item 10 com a exceção de endereço daquele texto.
 
+### PAP-01 e LTS-01: registro por hash e publicação ao fechar (desvio dos registradores, 15/12/2026)
+
+Para as leituras da PAP-01 e da LTS-01, depois da auditoria do desvio (`analises/DESVIO-2026-12-15-auditoria.md`; PAP-01, desvio D6; LTS-01, desvio D3), os itens acima valem com estas mudanças:
+
+1. **Ao receber**, quem registra salva o texto da entrega como chegou, começando pelo link da conversa, e publica em até 72 horas só o SHA-256 dele e o carimbo do formulário ou da issue (`recebimentos` da afirmação). Não publica voto, categoria, validade nem motivo, e não manda nada da entrega a outro leitor.
+2. **A validade é só a da lista mecânica** do PROTOCOLO ("desvio dos registradores"), conferida por `scripts/validate.py` e, para o código do kit, por `python scripts/gerar_site.py --recibo <kit>` no commit do `texto_votado`. Nos itens 5 e 6 acima, onde se diria "pergunta-se à pessoa", a entrega é inválida (`nao_cega`); quem registra não julga a matemática do voto.
+3. **A ordem** é a do carimbo, só entre os válidos; o item fecha quando os 3 primeiros válidos estão na mesma categoria, quando há 5 válidos, ou no prazo.
+4. **Ao fechar**, publica os textos de todas as entregas do item em `analises/<entrada>/entregas/<item>/<sha256>.txt`, os votos e as inválidas com motivo; o validador confere os hashes.
+5. **Objeção depois de fechar** vira aditivo datado (`aditivos`); o item não reabre.
+
 ## RAM-06, tentativa T2 (caminho sem internet)
 
 Se você já fez a auditoria da RAM-11 (ou abriu a etapa 2 dela), o seu voto aqui não conta: ver "RAM-06 e RAM-11: em que ordem", acima.

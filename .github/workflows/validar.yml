@@ -22,6 +22,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Testes do validador
         run: python scripts/test_validate.py
+      - name: Testes do desvio dos registradores (PAP-01 D6, LTS-01 D3)
+        run: python scripts/test_desvio_registradores.py
       - name: Testes de segurança do site (texto de fora sai como texto)
         run: python scripts/test_site_seguranca.py
       - name: Testes da entrada do site (Copiar tudo, perguntas finais, LTS-01)
