@@ -6,6 +6,7 @@ O rótulo do Left to Solve ('statement checked') é a afirmação que está send
 - Nota de revisão deles: {{NOTA_REVISAO}}
 - Classificação "routine" deles (quer dizer "a finite check, an identity or a short argument"): {{ROUTINE}}
 - Prova aceita: {{LINK_PROVA}} (pull request: {{LINK_PR}}); sentido do resultado: {{SENTIDO}}
+- O arquivo Lean inteiro, com os comentários de quem formalizou (na primeira mensagem eles foram retirados; o código é o mesmo), vai anexado a esta mensagem: {{ARQUIVO_LEAN_COMPLETO}}
 {{PONTOS_REFUTA}}
 
 Faça:
@@ -13,5 +14,6 @@ Faça:
 2. Se você achou o enunciado não fiel: dado o sentido do resultado, a prova ainda resolve a conjectura original? (A prova de um enunciado mais forte resolve a conjectura; a refutação de um enunciado mais fraco a refuta; nos outros casos, diga que não resolve ou que não dá para saber.)
 3. Compare a sua resposta de "trivial" com o "routine" deles, em uma frase.
 4. Se houver acima um ponto apontado por outra leitura, responda a ele: ele procede? Por quê?
+5. Os comentários do arquivo inteiro mudam alguma coisa na sua leitura do enunciado? Diga em uma frase, sem reescrever o veredito.
 
 Termine com uma linha: OBSERVAÇÕES DA ETAPA 2: <nenhuma | lista curta>

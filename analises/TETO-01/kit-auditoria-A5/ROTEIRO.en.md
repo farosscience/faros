@@ -33,8 +33,9 @@ it is recorded, but does not vote on A5 (PROTOCOLO, "Afirmações provadas em Le
 
 ## Steps
 
-1. **Step 1:** attach `TETO01-A5-1-Teto01.lean.txt` and `TETO01-A5-2-afirmacao-A5.en.txt` and paste the
-   content of `TETO01-A5-Texto-1-para-colar.en.txt` (or, on the kit page, use "Copy everything", which pastes the files inside the text). Wait for the full answer. If the agent
+1. **Step 1 (since 15 Dec 2026):** on the kit page, use "Copy everything" and paste it into the message box of a new chat;
+   **do not attach any file** and do not write anything before or after it. The submission only counts if the shared
+   chat link shows, as the first message, the text exactly as in the kit. [Before 15 Dec 2026: attach the files and paste Text 1.] Wait for the full answer. If the agent
    stops halfway, just send "continue".
 2. **Step 2, in the same chat:** paste the content of `TETO01-A5-Texto-2-para-colar.en.txt` (on the site, the declaration questions come at the end of it).
 3. **At the end:** use the chat's share button, copy the link and fill in the **form on the

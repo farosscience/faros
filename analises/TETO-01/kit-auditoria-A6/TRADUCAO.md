@@ -42,3 +42,17 @@ O aviso do "Copiar tudo" em inglês (com o pedido de recibo, bloco RECEIPT) é g
    - **Rodada 2: aprovado com ressalvas**, com 2 condições, cumpridas: (1) a regra do "defeito achado depois" deixava contar um confirma dado sobre um texto que diz menos: agora o voto só continua se o defeito está fora do que a etapa pede ou se o voto vale para o original por implicação (refuta sobre texto que diz menos, confirma sobre texto que diz mais), e nunca nas leituras de fidelidade; (2) o "Copiar tudo" da A5 em inglês do pacote do auditor estava desatualizado: o do site é gerado na hora e traz o arquivo da afirmação atual, com código novo (conferido por `scripts/test_site_kits.py`).
    - Ressalvas aplicadas: glossário e nota "valor real"/"erro" declarados; "commit vigente quando a pessoa copiou" também aqui e nos ROTEIROs; rótulos da LTS-01 no AUDITAR, item 9; frase contra votar de novo na outra língua nas páginas e nos ROTEIROs; redação "desses votos". Ficaram: o aviso do "Copiar tudo" em inglês vive no `gerar_site.py`, fora da lista de SHA-256 (o teste confere que ele não tem português, não que acompanha o aviso em português); na A6, o parágrafo "já fez a A5?" aparece duas vezes na página (também na versão em português); nos kits da LTS-01 preenchidos em inglês, os valores dos campos (inclusive a data, sem ambiguidade: ISO ou "5 Nov 2026") não estão cobertos por esta aprovação.
 
+## Acréscimo de 15/12/2026, ~10h05 (pergunta de declaração 4)
+
+A pergunta 4 de `site/perguntas-finais.txt` e `.en.txt` passou a pedir, explícita, a declaração de TODAS as tentativas
+anteriores com o mesmo kit, inclusive as que não contaram (AUDITAR, item 3a; auditoria Sabiá, R3). As perguntas finais vão
+no texto da etapa 2 e não entram no código do kit. Checagem da tradução da pergunta nova, pelo mesmo método de 09/12/2026:
+(1) tradução de volta por um agente sem contexto (Claude, sem ver o original); (2) comparação por um auditor cego
+(Claude): "aprovado com ressalvas", com uma ressalva, a de que "neste item" admitia duas leituras, e a tradução fixava
+"tentativas com este kit"; corrigido nos dois textos ("com este mesmo kit (este item)" / "with this same kit (this
+item)"), no sentido que o auditor deu como correto. As duas checagens são da família Claude (limitação). Hashes novos:
+```
+711449d0c34dc01475421a3efd8a520c24854a8e57c17cdbcac7eb90b379a3e5  site/perguntas-finais.txt
+773e0e37154631c1d6bad852ec5bbaf301e5236a3864bd38c58b40eb1aee0299  site/perguntas-finais.en.txt
+```
+[SUPERADO nas listas acima: `0fdcfb9f…` (pt) e `10dfeca9…` (en), versões de antes de 15/12/2026.]

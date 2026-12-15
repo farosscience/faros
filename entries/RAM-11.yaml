@@ -63,7 +63,7 @@ afirmacoes:
       Resposta: não. Ressalvas: a mistura da cadeia não foi demonstrada (o
       diagnóstico pré-registrado não a mede); Ω real está na borda superior
       (70% dos nulos abaixo, nenhum acima).
-    evidencia: Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra (3 de 100 cadeias cada) por duas auditorias externas cegas (AU3, AU5); a AU4 reproduziu os mesmos valores na conta do autor e não conta como voto cego.
+    evidencia: "Tentativa T1; ver analises/RAM-11/RESULTADO.md. Reproduzida por amostra (3 de 100 cadeias cada) por duas auditorias externas cegas (AU3, AU5); a AU4 reproduziu os mesmos valores na conta do autor e não conta como voto cego. Nota de 15/12/2026, ~10h15 (integridade, B3; AUDITAR, \"Integridade das entregas\", item 5): a AU3 e a AU5 ganharam o campo codigo_kit, FAROS-RAM-11-A2-639ca0c5, calculado por analises/RAM-11/codigo_kit_A2.py do conteúdo colado e anexado na etapa 1 nos commits d2081d9 e 55db464 (o mesmo nos dois e no atual; não há recibo, anterior a 09/12/2026); o próximo voto só conta se for sobre esse conteúdo."
     nivel: V1
     estado: em_auditoria
     tentativa: T1
@@ -202,6 +202,7 @@ auditorias:
   - id: AU3
     data: "2026-11-29"
     texto_votado: d2081d9
+    codigo_kit: FAROS-RAM-11-A2-639ca0c5
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false
@@ -246,6 +247,7 @@ auditorias:
   - id: AU5
     data: "2026-11-30"
     texto_votado: 55db464
+    codigo_kit: FAROS-RAM-11-A2-639ca0c5
     protocolo: faros-v0.1
     cega: true
     operada_pelo_autor: false

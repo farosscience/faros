@@ -1,3 +1,9 @@
+# Trecho da entrada A199902 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A199902 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A199902 #8 May 17 2018 06:35:05
 %S A199902 171,1783,8823,30199,82555,193689,406575,783989,1413739,2414499,
 %T A199902 3942247,6197307,9431995,13958869,20159583,28494345,39511979,53860591,

@@ -6,7 +6,7 @@ Primeiro termine a resposta acima, inteira, no formato pedido (inclusive as comp
 1. MODELO: que nome de modelo e modo aparecem na tela? (por exemplo GPT-6.2, Claude Opus 5.5 em modo Médio, Gemini)
 2. CONTA E ORDEM: você rodou na sua própria conta, numa conversa nova (não temporária), e só colou este texto depois da resposta completa da etapa anterior? (Sim / Não / Não tenho certeza)
 3. AUTOR: você conhece o autor do projeto Faros? (Sim / Não)
-4. OUTRAS AUDITORIAS: antes desta, você já tinha feito outra auditoria do Faros (ou aberto a etapa 2 de algum kit)? Se sim, de quais (por exemplo RAM-06, RAM-11, RAM-07, TETO-01 A5, TETO-01 A6)?
+4. OUTRAS AUDITORIAS E TENTATIVAS: declare TODAS as suas tentativas anteriores com este mesmo kit (este item), inclusive as que não contaram (conversas começadas e abandonadas, em qualquer assistente, conta ou língua, e se em alguma delas você chegou a ver a etapa 2). Antes desta, você também já tinha feito outra auditoria do Faros (ou aberto a etapa 2 de algum kit)? Se sim, de quais (por exemplo RAM-06, RAM-11, RAM-07, TETO-01 A5, TETO-01 A6)? Se não houve nenhuma, responda "nenhuma".
 5. CONVERSA ANTERIOR: antes desta auditoria, esta conta já tinha conversado sobre o Faros com este assistente? Vale qualquer auditoria anterior do Faros, ou ter falado do projeto ou do autor. (Sim / Não)
 6. MEMÓRIA: se respondeu Sim na 5, a memória e o histórico de chats do assistente estavam desligados? (No Claude: "Gerar memória a partir dos chats" e "Buscar e consultar chats". No ChatGPT: "Memória" e "Consultar histórico de chats".) (Não se aplica / Sim, estavam desligados / Não, estavam ligados)
 7. CRÉDITO: como quer ser creditado? (nome, apelido ou "anônimo")

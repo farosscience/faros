@@ -31,7 +31,7 @@ Uma auditoria é marcada como cega quando as duas condições valem:
 - **Voto válido** = veredito + número recomputado (ou, se a afirmação não for numérica, o ponto exato que a sustenta ou derruba), sobre um texto de afirmação identificado (campo `texto_votado`: o commit em que estava o texto entregue ao auditor; no piloto, a "Afirmação auditada" do AUDITAR.md). Abstenção, voto sem número ou prazo perdido não contam (no desenho, sorteia-se um substituto). Se o texto mudar depois do voto, a mudança fica visível na entrada; só restrições de escopo (dizer menos) mantêm o voto.
 - **3 de 3 iguais** → decidida.
 - **Qualquer divergência** → mais 2 auditores. Com 5 votos válidos, 4 decidem. Sem esses 4, a afirmação fica **contestada**, com todos os relatórios públicos. Nunca se tira média.
-- **Integridade (acréscimo de 15/12/2026, ~9h40, depois da auditoria externa do GPT, B1, B3 e R7; `analises/AUDITORIA-PROJETO-2026-12-15.md`):** (a) a decisão é **sequencial**: os votos válidos entram em ordem de recebimento, e o item decide no **primeiro** quórum válido (3 de 3 nos 3 primeiros; senão 4 de 5 nos 5 primeiros); votos que chegam depois disso ficam registrados e não mudam o resultado; (b) um quórum só vale se, entre os votos decisivos (os da categoria vencedora na janela), houver **ao menos um de família não Claude** (provedor que não é a Anthropic e modelo sem "claude" no nome; leitura sem IA conta como não Claude); sem isso, o item segue aberto; (c) uma pessoa vota uma vez por item, pela **identidade canônica** (identificador persistente `P0000` e nome normalizado: sem acentos, sem maiúsculas, em qualquer ordem); (d) o **mantenedor** (o autor do Faros, por nomes e apelidos públicos e pelo nome civil, este só por hash no `validate.py`) nunca conta como externo; (e) todos os votos de um item são sobre o **mesmo texto**: mesmo código de kit (o hash do que foi colado; uma versão por língua, porque a tradução conferida vota no mesmo item); (f) uma tentativa **refeita depois de ver a etapa 2** de qualquer tentativa anterior não conta (AUDITAR, item 3a); (g) (a) a (f) valem para todos os itens, inclusive os já decididos: a RAM-06 A4 continua confirmada (votos decisivos AU3 e AU4, GPT, e AU6, Claude); a A5 da TETO-01 voltou a V1 pela (f). Votos anteriores a 15/12/2026 que só têm o commit (`texto_votado`) e não o código do kit não são conferidos pela regra (e); o validador avisa quando os commits diferem (RAM-11 A2), e um voto novo num item assim só entra se os anteriores ganharem o código do mesmo conteúdo (feito na TETO-01 A5 e A6, pelos recibos conferidos). A máquina confere (a) a (e); (f) depende do registro. Detalhes de registro em AUDITAR, "Integridade das entregas".
+- **Integridade (acréscimo de 15/12/2026, ~9h40, depois da auditoria externa do GPT, B1, B3 e R7; `analises/AUDITORIA-PROJETO-2026-12-15.md`):** (a) a decisão é **sequencial**: os votos válidos entram em ordem de recebimento, e o item decide no **primeiro** quórum válido (3 de 3 nos 3 primeiros; senão 4 de 5 nos 5 primeiros); votos que chegam depois disso ficam registrados e não mudam o resultado; (b) um quórum só vale se, entre os votos decisivos (os da categoria vencedora na janela), houver **ao menos um de família não Claude** (provedor que não é a Anthropic e modelo sem "claude" no nome; leitura sem IA conta como não Claude); sem isso, o item segue aberto; (c) uma pessoa vota uma vez por item, pela **identidade canônica** (identificador persistente `P0000` e nome normalizado: sem acentos, sem maiúsculas, em qualquer ordem); (d) o **mantenedor** (o autor do Faros, por nomes e apelidos públicos e pelo nome civil, este só por hash no `validate.py`) nunca conta como externo; (e) todos os votos de um item são sobre o **mesmo texto**: mesmo código de kit (o hash do que foi colado; uma versão por língua, porque a tradução conferida vota no mesmo item); (f) uma tentativa **refeita depois de ver a etapa 2** de qualquer tentativa anterior não conta (AUDITAR, item 3a); (g) (a) a (f) valem para todos os itens, inclusive os já decididos: a RAM-06 A4 continua confirmada (votos decisivos AU3 e AU4, GPT, e AU6, Claude); a A5 da TETO-01 voltou a V1 pela (f). Votos anteriores a 15/12/2026 que só têm o commit (`texto_votado`) e não o código do kit não são conferidos pela regra (e); o validador avisa quando os commits diferem, e um voto novo num item assim só entra se os anteriores ganharem o código do mesmo conteúdo (feito na TETO-01 A5 e A6, pelos recibos conferidos, e na RAM-11 A2, em 15/12/2026, pelo conteúdo dos commits dos votos, que não têm recibo). A máquina confere (a) a (e); (f) depende do registro. Detalhes de registro em AUDITAR, "Integridade das entregas".
 - **Um voto contra só conta se trouxer um erro reproduzível**: um número recomputado diferente ou uma falha concreta que os outros consigam ver.
 - **Refutar uma afirmação não muda o estado da pergunta.** A afirmação vira beco sem saída; a pergunta só muda quando o critério de resolução é cumprido **por inteiro**. (Exceção: afirmação de fidelidade refutada não vira beco sem saída; ver "Leituras de fidelidade".)
 
@@ -90,6 +90,36 @@ Vale só para pré-registros cujo texto for fixado na `main` a partir de 11/12/2
 - **(a) Borda:** todo limite usado para decidir (limite de intervalo, percentil, limiar, janela de datas, prazo) diz se o valor exatamente no limite conta como dentro ou fora. Se o limite vem de percentis de uma amostra, o pré-registro diz também o método de cálculo.
 - **(b) Precedência:** se o pré-registro divergir do critério de resolução da entrada (outro nível de confiança, outra estatística, outra regra), ele diz qual dos dois prevalece, e a divergência é registrada como desvio declarado, datado, antes do resultado. Divergência sem precedência declarada é uma ambiguidade, e vale o item (c).
 - **(c) Ambiguidade descoberta depois do resultado:** não pode ser decidida para resolver a pergunta, por ninguém (autor, auditor ou votação), e não se escreve convenção nova para aplicar a um resultado já conhecido. A pergunta fica aberta e a ambiguidade vira lição registrada na entrada e no HISTORICO. As afirmações e os votos já registrados ficam como estão; este item vale só para o estado da pergunta.
+
+## Uso de IA e conflitos
+
+Seção escrita em 15/12/2026, ~10h10, depois das auditorias externas do Grok (B3) e do GPT (R7)
+(`analises/AUDITORIA-PROJETO-2026-12-15.md`). Vale para tudo o que for feito a partir dessa data; o que já foi feito
+continua registrado como foi, com a família de quem fez.
+
+**Conflito declarado.** O autor usa o Claude (Anthropic), pelo plano pago comum, sem vínculo financeiro nem acordo com a
+Anthropic. Uma mesma família de modelos pode errar do mesmo jeito em etapas diferentes, e várias formalizações auditadas
+(por exemplo, metade dos `.lean` sorteados na LTS-01) também foram escritas com o Claude. Conversa nova reduz o contexto
+compartilhado, mas não esse viés comum.
+
+**Onde o Claude entra** (sessões operadas pelo autor e agentes lançados por elas): escrita de pré-registros, desvios,
+scripts, testes e do site; geração dos kits; montagem da PAP-01 e da LTS-01 (aplicação da regra da fonte, identificação
+cega do enunciado por agentes sem contexto, transcrições, substituições); auditorias cegas de desenho, de kit e de
+tradução; registro e conferência de entregas. Nenhum voto de agente operado pelo autor conta (`operada_pelo_autor`).
+
+**Onde outras famílias entram:** os votos de leitores externos, que usam o assistente que quiserem (a família de cada voto
+é registrada); a regra de que um quórum só decide com ao menos um voto decisivo de família não Claude (Regras de decisão,
+Integridade, (b)); as auditorias externas do projeto inteiro (Grok, Sabiá, GPT, 15/12/2026); a auditoria de cada desvio
+por GPT, Gemini e Sabiá (`analises/DESVIO-2026-12-15-auditoria.md`).
+
+**Regra.** A aplicação da regra da fonte (PAP-01, seção 5) ou da identificação da conjectura (LTS-01, seção 6) em cada item,
+cada substituição de item e cada desvio de um pré-registro **só valem depois de revisados por ao menos uma família de
+modelos que não seja Claude** (ou por uma pessoa sem IA), numa conversa nova, sem saber quem fez; a revisão é registrada com
+o modelo, a data e o link, junto do registro do item. Sem ela, o kit do item não abre e o desvio não entra. Hoje nenhuma
+aplicação da regra da fonte nem substituição da PAP-01 tem essa revisão: ficam pendentes, e os kits continuam fechados.
+
+**Limitações:** a família do modelo é declarada por quem roda, não atestada; o código, os textos e os testes que aplicam
+essa regra são escritos com o Claude; a revisão não Claude confere a aplicação, não refaz todo o trabalho.
 
 ## O que a máquina confere e o que não confere
 

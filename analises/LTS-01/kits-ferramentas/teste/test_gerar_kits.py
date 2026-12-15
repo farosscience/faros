@@ -114,6 +114,7 @@ def oma_falso(ids: list[str], sem_lean=(), sem_prova=(), lean_extra: dict | None
     for i, pid in enumerate(ids):
         if pid.startswith("oeis-") and pid not in sem_lean:
             arqs[f"statements/{pid}.lean"] = (f"import Mathlib\n\n/-- conjectura inventada {pid} -/\n"
+                                              f"/-! CANARIO-COMENTARIO Formalization: AI-generated; equivalent to the source -/\n"
                                               f"theorem falso_{i} (n : Nat) (hn : 1 <= n) :\n    n * n + 0 = n ^ 2 := by\n  sorry\n").encode()
         if pid not in sem_prova:
             arqs[f"proofs/{pid}/Proof.lean"] = b"-- CANARIO-PROVA conteudo da prova\n"
@@ -152,7 +153,7 @@ def py_no_repo(raiz: Path, codigo: str) -> str:
     return r.stdout
 
 
-CANARIOS = ("CANARIO-PAGINA", "CANARIO-PR", "CANARIO-SENTIDO", "CANARIO-REFUTA", "CANARIO-PROVA", "proofs/",
+CANARIOS = ("CANARIO-COMENTARIO", "CANARIO-PAGINA", "CANARIO-PR", "CANARIO-SENTIDO", "CANARIO-REFUTA", "CANARIO-PROVA", "proofs/",
             "Agora você pode ver o que o projeto Left to Solve registrou", "open_review", "Nota de revisão deles")
 
 
@@ -314,6 +315,9 @@ def main() -> int:
         ok(len(tudo) == 10, "Copiar tudo gerado para os 10 kits")
         for kid, txt in tudo.items():
             vaz = [x for x in CANARIOS if x in txt]
+            # desvio D3, item j (15/12/2026): o .lean da etapa 1 vai sem comentários; o inteiro, só na etapa 2
+            ok("CANARIO-COMENTARIO" not in txt and "conjectura inventada" not in txt,
+               f"{kid}: D3 (j): o .lean colado na etapa 1 vai sem os comentários do arquivo")
             ok(not vaz and "RECIBO" in txt and "{{" not in txt and gk.PENDENTE not in txt and "theorem falso_" in txt
                and "CC BY-SA 4.0" in txt and "Apache License 2.0" in txt,
                f"{kid}: Copiar tudo com RECIBO, .lean com atribuição, sem nada da etapa 2 {vaz}")
@@ -337,7 +341,10 @@ def main() -> int:
             t2 = (site / "arquivos" / kid / "texto2.txt").read_text()
             ok("CANARIO-PR" in t2 and "CANARIO-PROVA" not in t2 and "proofs/" in t2 and "DECLARAÇÕES" in t2.upper(),
                f"{kid}: a etapa 2 está só no texto2.txt (com as perguntas finais)")
-            ok(not list((site / "arquivos" / kid).glob("etapa2/*")), f"{kid}: nenhum arquivo da etapa 2 para baixar")
+            e2 = list((site / "arquivos" / kid).glob("etapa2/*"))
+            ok(len(e2) == 1 and e2[0].name.endswith("-completo.lean.txt") and "CANARIO-COMENTARIO" in e2[0].read_text()
+               and "-completo.lean.txt" in t2,
+               f"{kid}: D3 (j): só o .lean inteiro, com os comentários, vai na etapa 2, e o Texto 2 o cita")
         antes = arvore(raiz)
         gk.gerar(cfg())
         ok(arvore(raiz) == antes, "rodar de novo com a mesma montagem não muda nada")

@@ -36,6 +36,23 @@
   }
  },
  "fonte_pdf": {
+  "ancoras": [
+   {
+    "inicio": "In this article we prove",
+    "pagina": "137",
+    "sha256_seguinte": "e743314f8cba01890864aeba893a6f6925db360f8110f32dd2f8fe223d66b233"
+   },
+   {
+    "inicio": "Un graphe est fortement connexe si",
+    "pagina": "138",
+    "sha256_seguinte": "742bdd51fc42e3f4bc620ab3448105f41b097224792e7f58927b5cc0eb49d4a8"
+   },
+   {
+    "inicio": "circuit est hamiltonien s'il contient",
+    "pagina": "138",
+    "sha256_seguinte": "ea098e5790c40cb13d06f19681bc7506714d389776fa97e757637f19b8c971c4"
+   }
+  ],
   "falta": "SOURCE PDF MISSING",
   "link": "https://doi.org/10.1016/0095-8956(73)90057-9",
   "onde": "Théorème (unnumbered), p. 138; definitions from 'Définitions et notations', pp. 137–138"

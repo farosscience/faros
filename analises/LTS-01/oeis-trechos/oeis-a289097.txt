@@ -1,3 +1,9 @@
+# Trecho da entrada A289097 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A289097 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A289097 #13 Nov 05 2025 15:22:40
 %S A289097 1,1,111,111,10111,11111,1011111,1111111,101111111,111111111,
 %T A289097 10111111111,11111111111,1011111111111,1111111111111,101111111111111,

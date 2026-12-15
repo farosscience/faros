@@ -54,6 +54,16 @@ kits:
     link: https://doi.org/10.1016/0095-8956(73)90057-9
     onde: Théorème (unnumbered), p. 138; definitions from 'Définitions et notations', pp. 137–138
     falta: SOURCE PDF MISSING
+    ancoras:
+    - pagina: '137'
+      inicio: In this article we prove
+      sha256_seguinte: e743314f8cba01890864aeba893a6f6925db360f8110f32dd2f8fe223d66b233
+    - pagina: '138'
+      inicio: Un graphe est fortement connexe si
+      sha256_seguinte: 742bdd51fc42e3f4bc620ab3448105f41b097224792e7f58927b5cc0eb49d4a8
+    - pagina: '138'
+      inicio: circuit est hamiltonien s'il contient
+      sha256_seguinte: ea098e5790c40cb13d06f19681bc7506714d389776fa97e757637f19b8c971c4
   requisito:
     pt: 'qualquer assistente que aceite um PDF anexado (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, num PDF que você baixa pelo link do kit e anexa à conversa (o enunciado passa de ~150 palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar: a IA não abre link nenhum.'
     en: 'any assistant that accepts an attached PDF (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, in a PDF that you download from the kit''s link and attach to the chat (the statement is longer than about 150 words and is not transcribed), and says whether they say the same thing. Search and code execution off until step 1 ends: the assistant opens no link.'
@@ -134,6 +144,16 @@ kits:
     link: https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4
     onde: Theorem of §10 (unnumbered), p. 449; definitions in §§1–5, 7 and 9, pp. 445–449
     falta: SOURCE PDF MISSING
+    ancoras:
+    - pagina: '446'
+      inicio: The element a will be described
+      sha256_seguinte: 4275f4143fb985f8f008efbdd10242faeff2f6dbd6198ccf2aab8de3ffa00f45
+    - pagina: '448'
+      inicio: A finite system of elements is
+      sha256_seguinte: 41ff8724230fbc3ac2cbaa6a336bff8d5e2a9bcbae7b39ad1887fca3cd6c5dcc
+    - pagina: '449'
+      inicio: By a difference polynomial we shall
+      sha256_seguinte: b97bd5cd4670456abbff092e5a4f9b4a68feab2184634184b0d34ef394688af6
   requisito:
     pt: 'qualquer assistente que aceite um PDF anexado (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e o enunciado clássico na própria obra, num PDF que você baixa pelo link do kit e anexa à conversa (o enunciado passa de ~150 palavras e não é transcrito), e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar: a IA não abre link nenhum.'
     en: 'any assistant that accepts an attached PDF (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and the classical statement in the work itself, in a PDF that you download from the kit''s link and attach to the chat (the statement is longer than about 150 words and is not transcribed), and says whether they say the same thing. Search and code execution off until step 1 ends: the assistant opens no link.'

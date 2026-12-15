@@ -5,7 +5,7 @@ The English texts of this kit are the voted text.
 
 1. Open a new, normal (not temporary) chat in your own assistant (ChatGPT, Claude or Gemini), outside Projects and without custom instructions about Faros. If this account has talked about Faros with this assistant before, turn memory and chat history off first.
 2. Turn web search and code execution off until step 1 ends.{{GUIA_FONTE}}
-3. Paste Text 1 with the two files (on the site: "Copy all"). Wait for the line VERDICT.
+3. Paste Text 1 with the two files into the message box (on the site: "Copy all"); do not attach any file (in a kit with the source PDF, the PDF is the only attachment) and do not write anything before or after it: the submission only counts if the shared chat link shows, as your first message, the text exactly as in the kit. Wait for the line VERDICT.
 4. Then paste Text 2 in the same chat, and answer the assistant's final questions.
 5. Share the chat and send the link through the form.
 

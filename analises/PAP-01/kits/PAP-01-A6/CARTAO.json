@@ -36,6 +36,23 @@
   }
  },
  "fonte_pdf": {
+  "ancoras": [
+   {
+    "inicio": "The element a will be described",
+    "pagina": "446",
+    "sha256_seguinte": "4275f4143fb985f8f008efbdd10242faeff2f6dbd6198ccf2aab8de3ffa00f45"
+   },
+   {
+    "inicio": "A finite system of elements is",
+    "pagina": "448",
+    "sha256_seguinte": "41ff8724230fbc3ac2cbaa6a336bff8d5e2a9bcbae7b39ad1887fca3cd6c5dcc"
+   },
+   {
+    "inicio": "By a difference polynomial we shall",
+    "pagina": "449",
+    "sha256_seguinte": "b97bd5cd4670456abbff092e5a4f9b4a68feab2184634184b0d34ef394688af6"
+   }
+  ],
   "falta": "SOURCE PDF MISSING",
   "link": "https://www.ams.org/journals/tran/1939-046-00/S0002-9947-1939-0000605-4",
   "onde": "Theorem of §10 (unnumbered), p. 449; definitions in §§1–5, 7 and 9, pp. 445–449"

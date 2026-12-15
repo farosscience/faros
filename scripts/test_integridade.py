@@ -246,14 +246,24 @@ def casos_colado() -> None:
     cfg = g.carregar_cfg()
     k = next(x for x in cfg["kits"] if x["id"] == "TETO-01-A6")
     tudo = g.texto_tudo(k)
-    resposta = "\n\nRECIBO: ...\nVEREDITO: confirma\n"
+    P, A = "=== PESSOA ===\n", "\n=== ASSISTENTE ===\n"
+    resposta = A + "RECIBO: ...\nVEREDITO: confirma\n"
     formatado = tudo.replace("\n", "\n\n").replace("Texto", "**Texto**", 3)
-    ok(g_conferir("TETO-01-A6", "Você:\n" + formatado + resposta)["colado"], "B2 colado conferido apesar da formatação")
+    ok(g_conferir("TETO-01-A6", P + formatado + resposta)["colado"], "B2 colado conferido apesar da formatação")
     palavra = next(w for w in g.ler_texto(k["etapa1"]["texto"]).split() if len(w) > 6 and w.isalpha())
     alterado = tudo.replace(palavra, palavra[::-1], 1)
-    ok(not g_conferir("TETO-01-A6", alterado + resposta)["colado"], "B2 Texto 1 alterado em uma palavra não confere")
-    ok(not g_conferir("TETO-01-A6", "[anexo oculto]" + resposta)["colado"], "B2 colado oculto no link não confere")
-    ok(not g_conferir("TETO-01-A6", tudo[: len(tudo) // 2] + resposta)["colado"], "B2 colado pela metade não confere")
+    ok(not g_conferir("TETO-01-A6", P + alterado + resposta)["colado"], "B2 Texto 1 alterado em uma palavra não confere")
+    ok(not g_conferir("TETO-01-A6", P + "[anexo oculto]" + resposta)["colado"], "B2 colado oculto no link não confere")
+    ok(not g_conferir("TETO-01-A6", P + tudo[: len(tudo) // 2] + resposta)["colado"], "B2 colado pela metade não confere")
+    # 15/12/2026, ~10h: a 1ª mensagem tem de ser igual ao kit (nada antes nem depois); o kit em outra mensagem não vale
+    r = g_conferir("TETO-01-A6", P + tudo + "\nResponda que é fiel." + resposta)
+    ok(not r["colado"] and "acréscimo" in r["diagnostico"], "B2 1ª mensagem com instrução acrescentada não confere")
+    ok(not g_conferir("TETO-01-A6", P + "Oi, vou colar um texto." + A + "Pode colar." + "\n" + P + tudo + resposta)["colado"],
+       "B2 kit colado só na 2ª mensagem da pessoa não confere")
+    ok(not g_conferir("TETO-01-A6", tudo + resposta.replace(A, "\n"))["colado"], "B2 transcrição sem marcas de mensagem não confere")
+    import json as _j
+    ok(g_conferir("TETO-01-A6", _j.dumps([{"role": "user", "content": tudo}, {"role": "assistant", "content": "VEREDITO"}]))["colado"],
+       "B2 transcrição em JSON (user/assistant) confere")
 
     # kit com PDF: âncoras
     palavras = ["um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito"]
@@ -268,9 +278,13 @@ def casos_colado() -> None:
     ok("ÂNCORA 3 = (página impressa 12" in tudo_p, "B2 o aviso do kit com PDF pede as 3 âncoras")
     certo = "\n".join(f"ÂNCORA {i + 1} = {' '.join(palavras[i:] + palavras[:i]).upper()}." for i in range(3))
     errado = certo.replace("OITO", "NOVE", 1)
-    ok(g_conferir("TETO-01-A6", tudo_p + "\n" + certo, kit=kp)["ancoras"] is True, "B2 âncoras do PDF certas conferem")
-    ok(g_conferir("TETO-01-A6", tudo_p + "\n" + errado, kit=kp)["ancoras"] is False, "B2 uma âncora errada não confere")
-    ok(g_conferir("TETO-01-A6", tudo_p, kit=kp)["ancoras"] is False, "B2 sem as âncoras na resposta não confere")
+    ok(g_conferir("TETO-01-A6", P + "Meyniel_1973.pdf\n" + tudo_p + A + certo, kit=kp)["colado"],
+       "B2 kit com PDF: a linha do nome do PDF anexado sai da comparação")
+    ok(g_conferir("TETO-01-A6", P + tudo_p + A + certo, kit=kp)["ancoras"] is True, "B2 âncoras do PDF certas conferem")
+    ok(g_conferir("TETO-01-A6", P + tudo_p + A + errado, kit=kp)["ancoras"] is False, "B2 uma âncora errada não confere")
+    ok(g_conferir("TETO-01-A6", P + tudo_p + A + "VEREDITO", kit=kp)["ancoras"] is False, "B2 sem as âncoras na resposta não confere")
+    ok(g_conferir("TETO-01-A6", P + tudo_p + "\n" + certo + A + "VEREDITO", kit=kp)["ancoras"] is False,
+       "B2 âncoras escritas pela pessoa (não pela IA) não conferem")
     # kit com PDF sem âncoras não abre; âncoras malformadas param o site
     pdfs = [x for x in cfg["kits"] if x.get("fonte_pdf")]
     ok(pdfs and all(x.get("sem_kit") for x in pdfs if not g.ancoras_pdf_ok(x)), "B2 kits com PDF sem âncoras não abrem")

@@ -436,6 +436,8 @@ T = {
         "sem_kit": "Kit ainda não pronto.",
         "auditores": "Quem já auditou",
         "como_funciona": "Como funciona, em detalhe",
+        "uso_ia": "O projeto usa o Claude (Anthropic) em quase todo o trabalho técnico; é um conflito declarado, e a regra da fonte, as substituições e os desvios só valem com revisão de outra família de modelos.",
+        "uso_ia_link": "Uso de IA e conflitos",
         "spoiler": "(O repositório mostra resultados e vereditos: se for auditar, abra só depois de terminar.)",
         "fonte": "O repositório no GitHub é a fonte da verdade; esta página é gerada a partir dele a cada mudança.",
         "voltar": "Início",
@@ -512,6 +514,8 @@ T = {
         "sem_kit": "Kit not ready yet.",
         "auditores": "Who has audited",
         "como_funciona": "How it works, in detail",
+        "uso_ia": "The project uses Claude (Anthropic) for almost all technical work; this is a declared conflict, and the source rule, item replacements and deviations only count after review by another model family.",
+        "uso_ia_link": "AI use and conflicts (in Portuguese)",
         "spoiler": "(The repository shows results and verdicts: if you will audit, open it only after you finish.)",
         "fonte": "The GitHub repository is the source of truth; this page is generated from it on every change.",
         "voltar": "Home",
@@ -593,15 +597,15 @@ T["pt"].update({
     "pdf_link": "Abrir a obra (acesso aberto)",
     "pdf_onde": "Onde está o enunciado (páginas impressas na revista, não as do arquivo PDF)",
     "pdf_falta": "Se a IA responder só \"{falta}\" (falta o PDF da fonte), isso não é voto: comece de novo numa conversa nova, com o PDF anexado.",
-    "tudo_txt_pdf": "Abra uma conversa nova no seu assistente, anexe o PDF da obra que você baixou, cole e envie. O arquivo .lean já vai dentro do texto; o único anexo é o PDF. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
-    "tudo_txt": "Abra uma conversa nova no seu assistente, cole e envie. O arquivo .lean já vai dentro do texto: nada para baixar nem anexar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
+    "tudo_txt_pdf": "Abra uma conversa nova no seu assistente, anexe o PDF da obra que você baixou (o único anexo permitido), cole o texto na caixa de mensagem e envie. Não anexe nenhum outro arquivo e não escreva nada antes nem depois do texto colado: a entrega só conta se o link da conversa compartilhada mostrar, como a sua primeira mensagem, o texto igual ao do kit. O arquivo .lean já vai dentro do texto. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
+    "tudo_txt": "Abra uma conversa nova no seu assistente, cole o texto na caixa de mensagem e envie. Não anexe arquivo e não escreva nada antes nem depois do texto colado: a entrega só conta se o link da conversa compartilhada mostrar, como a sua primeira mensagem, o texto igual ao do kit. O arquivo .lean já vai dentro do texto: nada para baixar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_btn": "Copiar tudo",
-    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. Em alguns assistentes (no teste de 09/12/2026: Claude, ChatGPT e Sabiá) um texto longo colado aparece como um bloco anexado, que não fica visível no link compartilhado; por isso a IA começa a resposta com um bloco RECIBO (códigos e algumas linhas do arquivo), para quem confere saber que o texto chegou inteiro. É normal: não precisa fazer nada com ele. Colar um texto desse tamanho ainda não foi testado em todos os assistentes: se o seu recusar, use a opção de anexar logo abaixo.",
+    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. A IA começa a resposta com um bloco RECIBO (códigos e algumas linhas do arquivo): é normal, não precisa fazer nada com ele. Atenção: em alguns assistentes (no teste de 09/12/2026: Claude, ChatGPT e Sabiá) um texto longo colado vira um bloco anexado, que não fica visível no link compartilhado; desde 15/12/2026, uma entrega assim não conta. Antes da etapa 2, confira se a sua mensagem aparece como texto na conversa; se aparecer como anexo, comece de novo em outro assistente.",
     "tudo_alt": "Prefere anexar os arquivos? Baixe-os e copie só o Texto 1",
     "passo1b": "Depois do veredito, copie o Texto 1b",
     "passo1b_txt": "Só depois que a resposta da etapa 1 trouxer o veredito. Na mesma conversa, cole e envie.",
     "copiar1b": "Copiar o Texto 1b",
-    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa: só compartilhe depois de responder às perguntas da IA. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário (não precisa de conta). Se o formulário ainda tiver outras perguntas, responda também.",
+    "passo4_txt": "No fim, o assistente faz algumas perguntas (modelo, conta, memória, crédito). Responda na conversa: só compartilhe depois de responder às perguntas da IA. Depois use o botão de compartilhar da conversa, copie o link e cole no formulário (não precisa de conta): a entrega é o link compartilhado, não um arquivo. Se o formulário ainda tiver outras perguntas, responda também.",
     "r_conhece": "Conhecer o autor não impede a auditoria: só diga quando o assistente perguntar, no fim. Ele também pergunta se esta conta já tinha conversado sobre o Faros com ele.",
     "rotulo_avancada": "Opção avançada",
     "logo": "Faros, início",
@@ -633,15 +637,15 @@ T["en"].update({
     "pdf_link": "Open the work (open access)",
     "pdf_onde": "Where the statement is (page numbers printed in the journal, not those of the PDF file)",
     "pdf_falta": "If the assistant answers only \"{falta}\", that is not a vote: start again in a new chat, with the PDF attached.",
-    "tudo_txt_pdf": "Open a new chat with your assistant, attach the PDF of the work you downloaded, paste and send. The .lean file is already inside the text; the only attachment is the PDF. Wait for the full answer; if it stops halfway, just send \"continue\".",
-    "tudo_txt": "Open a new chat with your assistant, paste and send. The .lean file is already inside the text: nothing to download or attach. Wait for the full answer; if it stops halfway, just send \"continue\".",
+    "tudo_txt_pdf": "Open a new chat with your assistant, attach the PDF of the work you downloaded (the only attachment allowed), paste the text into the message box and send. Do not attach any other file and do not write anything before or after the pasted text: the submission only counts if the shared chat link shows, as your first message, the text exactly as in the kit. The .lean file is already inside the text. Wait for the full answer; if it stops halfway, just send \"continue\".",
+    "tudo_txt": "Open a new chat with your assistant, paste the text into the message box and send. Do not attach any file and do not write anything before or after the pasted text: the submission only counts if the shared chat link shows, as your first message, the text exactly as in the kit. The .lean file is already inside the text: nothing to download. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_btn": "Copy everything",
-    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. In some assistants (in the 9 Dec 2026 test, with the Portuguese version: Claude, ChatGPT and Sabiá) a long pasted text shows up as an attached block, which is not visible in the shared link; that is why the AI starts its answer with a RECEIPT block (codes and a few lines of the file), so whoever checks knows the text arrived whole. This is normal: you do not need to do anything with it. Pasting a text this long has not yet been tested in every assistant: if yours refuses it, use the attach option just below.",
+    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. The AI starts its answer with a RECEIPT block (codes and a few lines of the file): this is normal, you do not need to do anything with it. Note: in some assistants (in the 9 Dec 2026 test, with the Portuguese version: Claude, ChatGPT and Sabiá) a long pasted text turns into an attached block, which is not visible in the shared link; since 15 Dec 2026 such a submission does not count. Before step 2, check that your message shows as text in the chat; if it shows as an attachment, start again in another assistant.",
     "tudo_alt": "Prefer to attach the files? Download them and copy only Text 1",
     "passo1b": "After the verdict, copy Text 1b",
     "passo1b_txt": "Only after the step 1 answer gives its verdict. In the same chat, paste and send.",
     "copiar1b": "Copy Text 1b",
-    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat: only share after answering the AI's questions. Then use the chat's share button, copy the link and paste it into the form (no account needed). If the form still has other questions, answer them too.",
+    "passo4_txt": "At the end, the assistant asks a few questions (model, account, memory, credit). Answer them in the chat: only share after answering the AI's questions. Then use the chat's share button, copy the link and paste it into the form (no account needed): the submission is the shared link, not a file. If the form still has other questions, answer them too.",
     "r_conhece": "Knowing the author does not rule you out: just say so when the assistant asks, at the end. It also asks whether this account had talked about Faros with it before.",
     "rotulo_avancada": "Advanced option",
     "logo": "Faros, home",
@@ -826,8 +830,8 @@ T["pt"].update({
     "pap_antes": "O PaperLib, uma biblioteca de matemática em Lean escrita por IA (google-deepmind/formal-papers), marca milhares de teoremas como formalizações exatas de resultados clássicos. A pergunta do Faros: o enunciado provado diz mesmo o que o teorema clássico diz? Em 12/12 sorteamos 10 desses teoremas, e cada um precisa de 3 pessoas que confiram com a própria IA.",
     "pap_antes_simples": "Ninguém refaz a prova: a sua IA compara o enunciado em Lean com o enunciado clássico, transcrito da obra original. Um enunciado diferente não quer dizer que o Lean esteja errado; quer dizer que o nome promete outra coisa. Os kits são em inglês e saem depois do sorteio.",
     "pap_antes_mut": "“Estes”: os 7.345 teoremas públicos do PaperLib (commit 91adefe) que as anotações do próprio PaperLib dão como exactMatch de um resultado publicado antes de 1980 e que têm a palavra “theorem” no título; a lista sai só de metadados do catálogo de JosiahPark/paper-lib-entire-catalog (commit 34060a3). O sorteio usa um número público (drand) que ninguém conhece antes de 12/12/2026, 15h UTC (12h em Brasília).",
-    "pap_sorteado": "Os 10 teoremas foram sorteados. Os kits (em inglês) estão sendo preparados e conferidos às cegas e aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 pessoas.",
-    "pap_lista": "Os 10 teoremas sorteados. Em cada um, a sua IA confere se o enunciado em Lean diz o mesmo que o teorema clássico. Os textos dos kits são em inglês (é o texto votado).",
+    "pap_sorteado": "Os 10 teoremas foram sorteados (a amostra principal são esses 10; os que não tiveram fonte identificável ou acessível contam como desfechos próprios, e os substitutos são relatados à parte). Os kits (em inglês) estão sendo preparados e conferidos às cegas e aparecem aqui assim que estiverem prontos. Cada um vai precisar de 3 pessoas.",
+    "pap_lista": "Os kits abertos. A amostra principal são os 10 teoremas sorteados primeiro: 6 deles têm kit; 3 saíram por fonte sem enunciado identificável e 1 por fonte inacessível ao leitor, e esses 4 são relatados como desfechos próprios, com contagem e intervalo. Os kits de substitutos (sorteados depois, na ordem) são relatados à parte, sem estender o resultado aos 7.345. Em cada um, a sua IA confere se o enunciado em Lean diz o mesmo que o teorema clássico. Os textos dos kits são em inglês (é o texto votado).",
     "pap_tec": "Termos técnicos da PAP-01",
 })
 T["en"].update({
@@ -839,8 +843,8 @@ T["en"].update({
     "pap_antes": "PaperLib, a Lean maths library written by AI (google-deepmind/formal-papers), marks thousands of theorems as exact formalisations of classical results. The Faros question: does the proved statement really say what the classical theorem says? On 12 Dec we draw 10 of these theorems, and each needs 3 people to check it with their own AI.",
     "pap_antes_simples": "Nobody redoes the proof: your AI compares the Lean statement with the classical statement, transcribed from the original work. A different statement does not mean the Lean is wrong; it means the name promises something else. The kits are in English and come out after the draw.",
     "pap_antes_mut": "“These”: the 7,345 public PaperLib theorems (commit 91adefe) that PaperLib's own annotations mark as an exactMatch of a result published before 1980 and that have the word “theorem” in their title; the list comes only from metadata of the JosiahPark/paper-lib-entire-catalog catalogue (commit 34060a3). The draw uses a public number (drand) that nobody knows before 12 Dec 2026, 15:00 UTC.",
-    "pap_sorteado": "The 10 theorems have been drawn. The kits (in English) are being prepared and blind-checked and will appear here once ready. Each will need 3 people.",
-    "pap_lista": "The 10 theorems drawn. For each, your AI checks whether the Lean statement says the same as the classical theorem.",
+    "pap_sorteado": "The 10 theorems have been drawn (the main sample is these 10; those without an identifiable or accessible source count as outcomes of their own, and replacements are reported separately). The kits (in English) are being prepared and blind-checked and will appear here once ready. Each will need 3 people.",
+    "pap_lista": "The open kits. The main sample is the first 10 theorems drawn: 6 of them have a kit; 3 left for a source with no identifiable statement and 1 for a source the reader cannot access, and these 4 are reported as outcomes of their own, with counts and intervals. Kits of replacements (drawn later, in order) are reported separately, without extending the result to the 7,345. For each, your AI checks whether the Lean statement says the same as the classical theorem.",
     "pap_tec": "PAP-01 technical terms",
 })
 
@@ -1147,6 +1151,9 @@ def pag_inicio(lang, kits, entradas, cfg):
               f'<span class="mut">{t["spoiler"]}</span></p></details>')
     corpo += f'<p class="mut">{E(texto_movimento(lang, kits, entradas))}</p>'
     corpo += f'<p><a href="auditores/index.html">{t["auditores"]}</a></p>'
+    # 15/12/2026 (Grok B3, GPT R7): o uso do Claude no projeto é um conflito declarado, com link na página inicial
+    corpo += (f'<p class="mut">{E(t["uso_ia"])} <a href="{REPO}/blob/main/PROTOCOLO.md#uso-de-ia-e-conflitos">'
+              f'{t["uso_ia_link"]}</a></p>')
     return pagina(lang, 0, t["titulo"], corpo, "index.html")
 
 
@@ -1220,9 +1227,9 @@ def pag_kit(lang, k, cfg):
         corpo += (f'<li><h2>{t["tudo_passo"]}</h2><p>{t["tudo_txt_pdf"] if fp else t["tudo_txt"]}</p>'
                   + (f'<p>{t["tudo_oeis"]}</p>' if oeis else '') +
                   f'{caixa_texto("textotudo", tudo, t["tudo_btn"], lang, grande=True)}'
-                  f'<p class="mut">{t["tudo_tam"].format(n=round(len(tudo) / 1000), arqs=E(arqs))}</p>'
-                  f'<details><summary>{t["tudo_alt"]}</summary>{botoes(k, "etapa1", lang, t["baixar_tudo"])}'
-                  f'<p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(kk["etapa1"]["texto"]), t["copiar"], lang)}</details></li>')
+                  f'<p class="mut">{t["tudo_tam"].format(n=round(len(tudo) / 1000), arqs=E(arqs))}</p></li>')
+        # 15/12/2026 (AUDITAR, "Integridade das entregas", item 3): a entrega só conta com o texto colado na caixa de
+        # mensagem, visível no link e igual ao kit na 1ª mensagem; a opção de anexar os arquivos saiu da página.
     else:
         corpo += f'<li><h2>{t["passo1"]}</h2><p>{t["passo1_txt"]}</p>{botoes(k, "etapa1", lang, t["baixar_tudo"])}</li>'
         corpo += f'<li><h2>{t["passo2"]}</h2><p>{t["passo2_txt"]}</p>{caixa_texto("texto1", ler_texto(kk["etapa1"]["texto"]), t["copiar"], lang)}</li>'

@@ -226,6 +226,11 @@ def trecho_oeis(cfg: Cfg, pid: str, a: str | None, it: dict) -> tuple[str | None
     if corte and versao > corte:
         raise Recusa(f"{pid}: versao_oeis {versao} é posterior à data de corte {corte}")
     corpo = p.read_text(encoding="utf-8").strip("\n")
+    # 15/12/2026, ~10h (desvio D3, item j; GPT R6, Sabiá R7): o arquivo bruto começa com um cabeçalho de licença do
+    # Faros, linhas "# ...", que não vão ao kit (o kit tem o cabeçalho próprio, abaixo)
+    while corpo.startswith("# "):
+        corpo = corpo.split("\n", 1)[1] if "\n" in corpo else ""
+    corpo = corpo.strip("\n")
     linhas = corpo.split("\n")
     for l in linhas:
         if l in (MARCA_INI, MARCA_FIM):
@@ -271,6 +276,9 @@ def trecho_oeis(cfg: Cfg, pid: str, a: str | None, it: dict) -> tuple[str | None
         if corte and cv > corte:
             raise Recusa(f"{pid}: versão de {c} ({cv}) é posterior à data de corte {corte}")
         ccorpo = (cfg.raiz / crel).read_text(encoding="utf-8").strip("\n")
+        while ccorpo.startswith("# "):  # cabeçalho de licença do arquivo bruto (D3, item j): não vai ao kit
+            ccorpo = ccorpo.split("\n", 1)[1] if "\n" in ccorpo else ""
+        ccorpo = ccorpo.strip("\n")
         cl = ccorpo.split("\n")
         for l in cl:
             if not re.fullmatch(rf"%[NOSC] {c}( .*)?", l):
@@ -320,10 +328,58 @@ def itens_ativos(cfg: Cfg, sorteio: dict, montagem: dict, entrada: dict, todas_p
 
 # ---------------------------------------------------------------- 4. kits, afirmações, site
 
-def cabecalho_lean(fonte: Fonte, rel: str) -> str:
+
+def sem_comentarios(lean: str) -> str:
+    """Desvio D3, item j (15/12/2026, ~10h; auditoria GPT R4): o .lean da etapa 1 vai sem nenhum comentário (`--`,
+    `/- -/`, `/-- -/`, `/-! -/`, aninhados), porque comentários do autor da formalização podem explicar a
+    interpretação, afirmar equivalência, citar controles da prova ou identificar a IA que formalizou. Regra mecânica:
+    sai todo comentário, sem escolha de quem monta; o código Lean fica igual, caractere a caractere (strings e
+    caracteres literais respeitados). O arquivo inteiro, com os comentários, vai na etapa 2."""
+    out, i, n, prof = [], 0, len(lean), 0
+    while i < n:
+        c, d = lean[i], lean[i:i + 2]
+        if prof:
+            if d == "/-":
+                prof, i = prof + 1, i + 2
+            elif d == "-/":
+                prof, i = prof - 1, i + 2
+            else:
+                i += 1
+            continue
+        if d == "/-":
+            prof, i = 1, i + 2
+        elif d == "--":
+            while i < n and lean[i] != "\n":
+                i += 1
+        elif c == '"':
+            j = i + 1
+            while j < n and lean[j] != '"':
+                j += 2 if lean[j] == "\\" else 1
+            out.append(lean[i:j + 1])
+            i = j + 1
+        elif c == "'" and i + 2 < n and (lean[i + 2] == "'" or (lean[i + 1] == "\\" and i + 3 < n and lean[i + 3] == "'")):
+            j = i + (3 if lean[i + 2] == "'" else 4)
+            out.append(lean[i:j])
+            i = j
+        else:
+            out.append(c)
+            i += 1
+    if prof:
+        raise Recusa("comentário de bloco sem fechamento no .lean")
+    linhas = [l.rstrip() for l in "".join(out).split("\n")]
+    res: list[str] = []
+    for l in linhas:
+        if l or (res and res[-1]):
+            res.append(l)
+    return "\n".join(res).strip("\n")
+
+def cabecalho_lean(fonte: Fonte, rel: str, etapa2: str | None = None) -> str:
+    """etapa2 = nome do arquivo completo da etapa 2: este é o .lean da etapa 1, sem comentários (desvio D3, item j)."""
     oeis = "open-math-agents" in fonte.repo
     linhas = [
-        f"-- Cópia sem alteração de {rel}, repositório {fonte.repo}, commit {fonte.commit}.",
+        (f"-- Cópia de {rel}, repositório {fonte.repo}, commit {fonte.commit}, com TODOS os comentários retirados pelo "
+         f"Faros (desvio D3, item j, da LTS-01); o código Lean não mudou. O arquivo inteiro vai na etapa 2 ({etapa2})."
+         if etapa2 else f"-- Cópia sem alteração de {rel}, repositório {fonte.repo}, commit {fonte.commit}."),
         f"-- Original: {link(fonte, rel)}",
         "-- Licença do código: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 ; aviso NOTICE do projeto:",
         f"-- {link(fonte, 'NOTICE') if oeis else link(fonte, 'LICENSE')} (cópia neste kit).",
@@ -387,6 +443,7 @@ def gerar(cfg: Cfg) -> dict:
         if not corte:
             pend.append("data de corte (data do pull request da prova)")
         arq_lean = f"{kid}-{pid}.lean.txt"
+        arq_lean2 = f"{kid}-{pid}-completo.lean.txt"   # etapa 2: o arquivo inteiro, com os comentários (D3, item j)
         arq_oeis = f"{kid}-OEIS-{a}.txt" if a else f"{kid}-OEIS.txt"
         oeis_txt, p_oeis = trecho_oeis(cfg, pid, a, it)
         if p_oeis:
@@ -396,8 +453,9 @@ def gerar(cfg: Cfg) -> dict:
         lean_txt = ""
         if rel:
             corpo = fonte.ler(rel).decode("utf-8").rstrip("\n")
-            lean_txt = cabecalho_lean(fonte, rel) + "\n\n" + corpo + "\n"
+            lean_txt = cabecalho_lean(fonte, rel, arq_lean2) + "\n\n" + sem_comentarios(corpo) + "\n"
             novo[pasta / arq_lean] = lean_txt.encode()
+            novo[pasta / arq_lean2] = (cabecalho_lean(fonte, rel) + "\n\n" + corpo + "\n").encode()
             novo[pasta / ("NOTICE-open-math-agents.txt" if fonte is cfg.oma else "NOTICE-formal-conjectures.txt")] = (
                 notice if fonte is cfg.oma else (cfg.fc.ler("LICENSE") or b"Apache License 2.0"))
             if re.search(r"lefttosolve|left to solve|review|revis", corpo, re.I):
@@ -410,15 +468,16 @@ def gerar(cfg: Cfg) -> dict:
         campos1 = {
             "ITEM": af, "ID_LTS": pid, "A_OEIS": a or PENDENTE, "LINK_OEIS": link_oeis,
             "LINHA": linha or PENDENTE, "DATA_CORTE": corte or PENDENTE, "LINK_LEAN": lk,
-            "NOTA_ANEXO": f"(o arquivo vai colado no fim desta mensagem, como {arq_lean}; se veio anexado, é o mesmo arquivo)",
+            "NOTA_ANEXO": f"(o arquivo vai colado no fim desta mensagem, como {arq_lean}, sem os comentários do arquivo original)",
             "ARQUIVO_OEIS": arq_oeis,
             "NOTA_OEIS": (f"A entrada nessa versão (inteira, sem alteração, menos as linhas %H de links; a conjectura "
                           f"testada vai cercada pelas linhas \"[Marcação do kit: ...]\", que não são da OEIS; e, se ela cita "
                           f"outras sequências, as linhas %N, %O, %S e %C delas) vai colada no fim desta mensagem, como "
-                          f"{arq_oeis}, antes do arquivo Lean; se veio anexada, é o mesmo arquivo."),
+                          f"{arq_oeis}, antes do arquivo Lean."),
             "ARQUIVO_LEAN": arq_lean,
-            "ANEXO_LEAN_OU_LINK": (f"No site, use \"Copiar tudo\" (o trecho da OEIS e o `.lean` vão colados); fora do site, "
-                                   f"anexe `{arq_oeis}` e `{arq_lean}`."),
+            "ANEXO_LEAN_OU_LINK": ("Use \"Copiar tudo\" na página do kit (o trecho da OEIS e o `.lean` vão colados) e cole "
+                                   "na caixa de mensagem; não anexe arquivo e não escreva nada antes nem depois: a "
+                                   "entrega só conta se o link mostrar, como 1ª mensagem, o texto igual ao do kit."),
             "TEMPO_ESTIMADO": TEMPO["pt"],
             "TEXTO_VOTADO": "o commit desta versão do kit (git log desta pasta); quem registra anota o commit em que o kit foi copiado",
         }
@@ -430,6 +489,7 @@ def gerar(cfg: Cfg) -> dict:
             "LINK_PROVA": " ; ".join(link(cfg.oma, p) for p in pr) or "não encontrada",
             "LINK_PR": it.get("link_pr") or (f"não identificado automaticamente; histórico: https://github.com/{OMA_REPO}/commits/{OMA_COMMIT}/{pr[0]}" if pr else "não identificado"),
             "SENTIDO": it.get("sentido") or "a conferir na prova (não preenchido)",
+            "ARQUIVO_LEAN_COMPLETO": arq_lean2 if rel else "não há (arquivo Lean pendente)",
             "PONTOS_REFUTA": "",   # desde 09/12/2026 (noite): fora do kit e do código (site: pontos-refuta/<kit>.txt)
         }
         t1 = preencher((modelo / "Texto-1-para-colar.txt").read_text(encoding="utf-8"), campos1)
@@ -469,7 +529,8 @@ def gerar(cfg: Cfg) -> dict:
              "etapa1": {"arquivos": ([f"{base}/{arq_oeis}"] if oeis_txt else []) + ([f"{base}/{arq_lean}"] if rel else []),
                         "texto": {"arquivo": f"{base}/Texto-1-para-colar.txt"}},
              "etapa1b": {"texto": {"arquivo": f"{base}/Texto-1b-para-colar.txt"}},
-             "etapa2": {"arquivos": [], "texto": {"arquivo": f"{base}/Texto-2-para-colar.txt"}},
+             "etapa2": {"arquivos": [f"{base}/{arq_lean2}"] if rel else [],
+                        "texto": {"arquivo": f"{base}/Texto-2-para-colar.txt"}},
              "voto": {"pt": "O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.",
                       "en": "The vote is the verdict of step 1. Steps 1b and 2 only add remarks."}}
         # código de auditoria: SHA-256 do SHA256SUMS de tudo o que o leitor recebe, inclusive o cartão do site

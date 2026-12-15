@@ -57,11 +57,12 @@ GitHub Actions runs the same validation on every push and pull request. Heavy co
 2. Contributors pay for their own computation.
 3. Dead ends are knowledge.
 4. Everything is public after audit, with credit to contributors. AI agents are recorded as tools (model declared); authorship credit goes to the person who operated them.
-5. Third-party material is hosted only under an open license that allows it (CC BY 4.0, CC0, Apache-2.0 or MIT, with attribution). Everything else enters as a link, DOI and SHA-256.
+5. Third-party material is hosted only under an open license that allows it (CC BY 4.0, CC0, Apache-2.0 or MIT, with attribution; and, as a declared exception, CC BY-SA 4.0 for the OEIS excerpts in `analises/LTS-01/oeis-trechos/`, each file with an attribution and license header; see [NOTICE](NOTICE)). Everything else enters as a link, DOI and SHA-256: for example, the long transcriptions of classical works in PAP-01 stay out of the repository, with only the reference and the SHA-256.
+6. **AI use and conflicts:** the project uses Claude (Anthropic) for almost all technical work, a declared conflict: see [PROTOCOLO, "Uso de IA e conflitos"](PROTOCOLO.md#uso-de-ia-e-conflitos) (in Portuguese). Applying the source rule, replacing items and deviating from a preregistration only count after review by at least one model family other than Claude.
 
 ## Licenses
 
 - Text (`entries/`, catalogs, documentation and texts in `analises/`): [CC BY 4.0](LICENSE-docs).
 - Code and schema (`scripts/`, `schema/`, `.github/` and code in `analises/`): [Apache-2.0](LICENSE).
 - Brand (symbol, logo and images in `marca/`): CC BY 4.0, with no trademark license; see [marca/README.md](marca/README.md).
-- Exceptions: `analises/RAM-06/grafo.tsv` is derived from Mathlib (Apache-2.0, see `analises/RAM-06/LEIA-grafo.md`); code written by auditors is under whatever license each declares in the file, or, absent a declaration, published only as the audit record.
+- Exceptions: the OEIS excerpts in `analises/LTS-01/oeis-trechos/` (and the LTS-01 kits that paste them) are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not CC BY 4.0, with attribution in each file's header ([NOTICE](NOTICE)); `analises/RAM-06/grafo.tsv` is derived from Mathlib (Apache-2.0, see `analises/RAM-06/LEIA-grafo.md`); code written by auditors is under whatever license each declares in the file, or, absent a declaration, published only as the audit record.

@@ -30,8 +30,10 @@ ele fica registrada, mas não vota na A5 (PROTOCOLO, "Afirmações provadas em L
 
 ## Passos
 
-1. **Etapa 1:** anexe `TETO01-A5-1-Teto01.lean.txt` e `TETO01-A5-2-afirmacao-A5.txt` e cole o
-   conteúdo de `TETO01-A5-Texto-1-para-colar.txt`. Espere a resposta inteira. Se o agente
+1. **Etapa 1 (desde 15/12/2026):** na página do kit, use "Copiar tudo" e cole na caixa de mensagem de uma conversa nova;
+   **não anexe arquivo** e não escreva nada antes nem depois. A entrega só conta se o link da conversa compartilhada
+   mostrar, como primeira mensagem, o texto igual ao do kit (AUDITAR, "Integridade das entregas", item 3). [Antes de
+   15/12/2026: anexar `TETO01-A5-1-Teto01.lean.txt` e `TETO01-A5-2-afirmacao-A5.txt` e colar o Texto 1.] Espere a resposta inteira. Se o agente
    parar no meio, mande só "continue".
 2. **Etapa 2, na mesma conversa:** cole o conteúdo de `TETO01-A5-Texto-2-para-colar.txt`.
 3. **No fim:** use o botão de compartilhar da conversa, copie o link e preencha o **formulário da

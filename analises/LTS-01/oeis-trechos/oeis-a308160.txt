@@ -1,3 +1,9 @@
+# Trecho da entrada A308160 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A308160 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A308160 #9 Jun 18 2020 13:41:58
 %S A308160 0,0,1,0,2,2,5,3,7,7,12,9,15,15,22,18,26,26,35,30,40,40,51,45,57,57,
 %T A308160 70,63,77,77,92,84,100,100,117,108,126,126,145,135,155,155,176,165,

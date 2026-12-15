@@ -1,3 +1,9 @@
+# Trecho da entrada A221518 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A221518 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A221518 #8 Aug 06 2018 07:25:21
 %S A221518 0,8,248,2088,9940,33860,92934,219352,463208,898020,1626970,2789864,
 %T A221518 4570812,7206628,10995950,16309080,23598544,33410372,46396098,

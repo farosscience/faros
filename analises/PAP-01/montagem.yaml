@@ -48,36 +48,22 @@ itens:
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a3'
-    enunciado_classico: 'THÉORÈME. Soit G = (X, U) un 1-graphe fortement connexe à n sommets vérifiant la condition (1).
-
-      (1) pour deux sommets quelconques non adjacents x et y
-
-      d⁺(x) + d⁻(x) + d⁺(y) + d⁻(y) ⩾ 2n − 1.
-
-      G est hamiltonien.
-
-      [Définitions et notations, pp. 137–138:] [...] Rappelons qu''un 1-graphe G est un couplet (X, U) d''ensembles.
-
-      Les éléments de X sont appelés sommets de G. U est contenu dans X × X (produit cartésien de X par lui-même) et constitue l''ensemble des arcs.
-
-      Un arc noté (x, y); x est l''origine de l''arc, y est l''extrémité, G est fini si X est fini, sans boucles s''il ne contient pas d''arcs du type (x, x). Dans la suite, nous ne considérerons que des 1-graphes finis sans boucles.
-
-      On notera Γ_G⁻(x) l''ensemble des sommets y tels que (y, x) appartienne à U, Γ_G⁺(x) l''ensemble des sommets y tels que (x, y) appartienne à U, d⁺(x) = |Γ_G⁺(x)| cardinal de l''ensemble Γ_G⁺(x) et d⁻(x) = |Γ_G⁻(x)|.
-
-      [...]
-
-      Un chemin est un ensemble ordonné d''arcs tel que l''extrémité de chacun soit l''origine du suivant.
-
-      Un circuit est un chemin dont l''origine du premier arc et l''extrémité du dernier sont confondues.
-
-      Un chemin ou un circuit est élémentaire s''il contient une fois et une seule chacun de ses sommets comme origine ou extrémité d''arc.
-
-      Un chemin ou un circuit est hamiltonien s''il contient tous les sommets de G et s''il est élémentaire.
-
-      Deux sommets x, y sont adjacents si l''un des arc (x, y) ou (y, x) appartient à U. Un graphe est fortement connexe si pour tout couple x, y de sommets, il existe un chemin d''origine x, d''extrémité y.
-
-
-      [...]'
+    # 15/12/2026, ~10h (PAP-01, desvio D6, item j; auditorias GPT R6 e Sabiá R7): a transcrição (278 palavras pela
+    # contagem do gerador) saiu do repositório público; fica o SHA-256 dela (UTF-8, o texto do campo como estava no
+    # commit 7144be5). O kit longo não transcreve nada: o leitor lê na obra (PDF). As âncoras são as 3 do AUDITAR,
+    # "Integridade das entregas", item 4, definidas no PDF de SHA-256 registrado em identificacao-cega-2026-12-12.md.
+    enunciado_classico_sha256: 6b916ee812b077af36297b23ae678eb8964e49634d4639ae18a5417ff39b0a1c
+    palavras: 278
+    ancoras_pdf:
+    - pagina: '137'
+      inicio: "In this article we prove"
+      sha256_seguinte: e743314f8cba01890864aeba893a6f6925db360f8110f32dd2f8fe223d66b233
+    - pagina: '138'
+      inicio: "Un graphe est fortement connexe si"
+      sha256_seguinte: 742bdd51fc42e3f4bc620ab3448105f41b097224792e7f58927b5cc0eb49d4a8
+    - pagina: '138'
+      inicio: "circuit est hamiltonien s'il contient"
+      sha256_seguinte: ea098e5790c40cb13d06f19681bc7506714d389776fa97e757637f19b8c971c4
     referencia: 'M. Meyniel, Une Condition Suffisante d''Existence d''un Circuit Hamiltonien dans un Graphe Oriente (title as printed), Journal of Combinatorial Theory (B) 14 (1973), 137–147: Théorème (unnumbered), p. 138; definitions from ''Définitions et notations'', pp. 137–138'
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:
@@ -137,36 +123,22 @@ itens:
     passo: iii
     por_que_nao_passos_anteriores: (i) a nota da anotação do registro exactMatch não localiza número nem página na obra; (ii) nenhum enunciado numerado da obra traz o nome literalmente (busca no texto e leitura dos enunciados).
     identificacao_cega: 'Agente sem contexto que recebeu só o nome e a obra (sem Lean, docstring, anotação ou prova), 12/12/2026: identificou o enunciado transcrito. Registro: analises/PAP-01/montagem-registros/identificacao-cega-2026-12-12.md#a6'
-    enunciado_classico: |-
-      THEOREM. For any difference field 𝒥, the ring of difference polynomials in the unknowns y_1, ···, y_n is a difference ring with a basis theorem.
-
-      [§1, pp. 445–446:] Let ℜ denote a commutative ring possessing a unit element. Let us suppose that, for every element a of ℜ, ℜ contains a unique element a_1, called the transform of a, the correspondence between elements and their transforms being such that:
-
-      (α) the transform of unity is unity;
-
-      (β) for every a and b in ℜ, (a+b)_1 = a_1+b_1 and (ab)_1 = a_1b_1.
-
-      We shall, under these circumstances, call ℜ a difference ring. If ℜ, in addition to being a ring, is a field, we shall call ℜ a difference field. [...]
-
-      [§2, p. 446:] We denote (a_1)_1 by a_2 and, by induction, define a_n as (a_{n−1})_1 for every n > 1. We shall call a_n the transform of a of order n or the nth transform of a. The element a will be described as its own transform of order 0 and will be denoted, at times, by a_0. We shall refer to the a_n, n = 0, 1, ···, as transforms of a; the transform of a will continue to mean, as above, a_1.
-
-      [§3, p. 446:] An ideal π contained in ℜ will be called a difference ideal if, given any element a in ℜ, the presence in π of either of a and a_1, where a_1 is the transform of a, implies the presence in π of the other. [...]
-
-      [§4, p. 446:] A difference ideal π will be called perfect if, whenever a is such that some product of positive integral powers of transforms of a is contained in π, a is also contained in π. That is, if
-
-      a_p^i a_q^j ··· a_r^k,
-
-      where p, q, ···, r are distinct nonnegative integers and i, j, ···, k are positive integers, is in π, a is in π. [...] Henceforth, unless other indications are given, ideal will mean difference ideal.
-
-      [§5, p. 447:] Let σ be any set of elements in ℜ. There exist perfect ideals in ℜ, for instance ℜ itself, which contain σ. The intersection of all such perfect ideals is a perfect ideal which contains σ. We denote this intersection by {σ} and call it the perfect ideal generated by σ. [...]
-
-      [§7, p. 448:] Let σ be a system of elements in ℜ. A finite subset φ of σ will be called a basis of σ if {φ} contains σ. A finite system of elements is a basis for itself. If every infinite system of elements in ℜ has a basis, we shall call ℜ a difference ring with a basis theorem.
-
-      [§9, p. 449:] Let n be any positive integer. We consider n symbols y_1(x), ···, y_n(x). If j is any nonnegative integer, we shall call the symbol y_i(x+j) the jth transform of y_i(x).
-
-      Let 𝒥 be a given difference field. By a difference polynomial we shall mean a polynomial in a certain (eo ipso finite) number of the y_i(x+j), with coefficients in 𝒥. As a rule, we shall substitute the briefer term form for "difference polynomial." By the transform of a form A, we mean the form obtained when x is replaced by (x+1) in the y_i(x+j) appearing in A, and when the coefficients in A are replaced by their transforms. Transforms of higher order are defined similarly. [...]
-
-      The totality of forms with coefficients in 𝒥 is a difference ring, which we shall call the ring of forms in the unknowns y_1, ···, y_n. [...]
+    # 15/12/2026, ~10h (PAP-01, desvio D6, item j; auditorias GPT R6 e Sabiá R7): a transcrição (594 palavras pela
+    # contagem do gerador) saiu do repositório público; fica o SHA-256 dela (UTF-8, o texto do campo como estava no
+    # commit 7144be5). O kit longo não transcreve nada: o leitor lê na obra (PDF). As âncoras são as 3 do AUDITAR,
+    # "Integridade das entregas", item 4, definidas no PDF de SHA-256 registrado em identificacao-cega-2026-12-12.md.
+    enunciado_classico_sha256: ba05b853c9586569445de345856add5bc76e32b6a810b8668c46615fad0e6873
+    palavras: 594
+    ancoras_pdf:
+    - pagina: '446'
+      inicio: "The element a will be described"
+      sha256_seguinte: 4275f4143fb985f8f008efbdd10242faeff2f6dbd6198ccf2aab8de3ffa00f45
+    - pagina: '448'
+      inicio: "A finite system of elements is"
+      sha256_seguinte: 41ff8724230fbc3ac2cbaa6a336bff8d5e2a9bcbae7b39ad1887fca3cd6c5dcc
+    - pagina: '449'
+      inicio: "By a difference polynomial we shall"
+      sha256_seguinte: b97bd5cd4670456abbff092e5a4f9b4a68feab2184634184b0d34ef394688af6
     referencia: 'J. F. Ritt and H. W. Raudenbush, Jr., Ideal theory and algebraic difference equations, Transactions of the American Mathematical Society 46 (1939), 445–452: Theorem of §10 (unnumbered), p. 449; definitions in §§1–5, 7 and 9, pp. 445–449'
     axiomas: '[propext, Classical.choice, Quot.sound] (#print axioms at formal-papers commit 91adefe), log: https://github.com/farosscience/faros/actions/runs/48995253914 ; excerpt archived at analises/PAP-01/axiomas/execucao-48995253914.md'
     trechos_extra:

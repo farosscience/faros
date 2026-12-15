@@ -39,3 +39,5 @@ jobs:
           cd analises/LTS-01/sorteio-ferramentas && npm ci
       - name: Testes do gerador
         run: python3 -I analises/LTS-01/kits-ferramentas/teste/test_gerar_kits.py
+      - name: Teste do .lean sem comentários na etapa 1 (desvio D3, item j)
+        run: python3 -I analises/LTS-01/kits-ferramentas/teste/test_sem_comentarios.py

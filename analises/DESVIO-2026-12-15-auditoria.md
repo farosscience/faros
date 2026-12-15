@@ -6,6 +6,15 @@ Pedido fixo, escrito em 15/12/2026 antes de qualquer auditoria do desvio e antes
 
 Depois das auditorias do projeto inteiro (`analises/AUDITORIA-PROJETO-2026-12-15.md`), o desvio ganhou o item (i), de integridade, nos dois pré-registros (GPT B2, B3 e R7), e o AUDITAR ganhou o item 3a e a seção "Integridade das entregas". Este pedido passa a cobrir também esses pontos: o anexo 3 entra, o texto a colar ganha o ponto 8, e o commit auditado passa a ser o que traz o acréscimo (abaixo). A regra de quem audita e do que acontece com o veredito não muda.
 
+## Acréscimo de 15/12/2026, ~10h20 (antes de qualquer envio registrado: a tabela de resultados está vazia)
+
+O desvio ganhou o item (j) nos dois pré-registros (fluxo de entrega pela 1ª mensagem, âncoras do PDF da A3 e da A6,
+plano de análise da PAP-01 com os 10 originais, fonte ambígua, ambiguidade depois do resultado, identificações NENHUM,
+comentários do `.lean` fora da etapa 1 na LTS-01, licença e uso de IA), e o PROTOCOLO ganhou a seção "Uso de IA e
+conflitos", que o item (j) cita. Este pedido passa a cobrir também esses pontos: o anexo 4 entra, o texto a colar ganha o
+ponto 9, e o commit auditado passa a ser o que traz o item (j) (abaixo). A regra de quem audita e do que acontece com o
+veredito não muda.
+
 ## Regra fixada agora
 
 - **Quem audita:** três modelos de outra família, um de cada: GPT (ChatGPT), Gemini e Sabiá (Maritaca). Cada um numa conversa nova, sem memória ligada, sem instruções personalizadas, sem nenhuma conversa anterior sobre o Faros. Quem cola não acrescenta nada ao pedido.
@@ -20,6 +29,8 @@ Os arquivos do branch, no commit indicado em "Commit auditado" abaixo:
 1. `analises/PAP-01/PREREGISTRO.md` (o desvio é o D6, no fim, em "Desvios registrados");
 2. `analises/LTS-01/PREREGISTRO.md` (o desvio é o D3, no fim);
 3. `AUDITAR.md` (desde o acréscimo de 15/12/2026; só o item 3a e as seções "PAP-01 e LTS-01: registro por hash e publicação ao fechar" e "Integridade das entregas", que o item (i) do desvio cita).
+
+4. `PROTOCOLO.md` (desde o acréscimo de 15/12/2026, ~10h20; só a seção "Uso de IA e conflitos", que o item (j) cita).
 
 Não se anexam o código, os testes, a varredura nem a conversa que escreveu o desvio: o pedido é só sobre o texto do desvio. O auditor não sabe quem escreveu nem como.
 
@@ -42,10 +53,11 @@ Anexar o arquivo baixado (não o link), para o auditor não navegar pelo reposit
 
 ```
 Você vai auditar, como revisor independente e adversário, UMA mudança de regras ("desvio") feita
-em dois pré-registros de estudos que ainda não receberam nenhum voto. Três arquivos estão anexos.
+em dois pré-registros de estudos que ainda não receberam nenhum voto. Quatro arquivos estão anexos.
 Audite SÓ o desvio: o D6 no fim do primeiro arquivo (PAP-01) e o D3 no fim do segundo (LTS-01),
-inclusive o item (i) de cada um, e, no terceiro arquivo (AUDITAR.md), só o item 3a e as seções
-"PAP-01 e LTS-01: registro por hash e publicação ao fechar" e "Integridade das entregas".
+inclusive os itens (i) e (j) de cada um, e, no terceiro arquivo (AUDITAR.md), só o item 3a e as seções
+"PAP-01 e LTS-01: registro por hash e publicação ao fechar" e "Integridade das entregas"; no quarto
+(PROTOCOLO.md), só a seção "Uso de IA e conflitos".
 O resto dos arquivos serve só de contexto para entender o que o desvio muda; não audite o resto.
 
 Contexto mínimo: cada estudo sorteia itens (um enunciado matemático e a versão formal dele em Lean)
@@ -85,6 +97,14 @@ consiga mudar o resultado de um item, ou pelo qual a regra trate dois lados de f
    ou contas diferentes, esconder ou atrasar uma entrega, trocar o texto colado ou o PDF, misturar versões
    do kit, e um quórum só de modelos da mesma família? As limitações declaradas estão completas e certas?
    Alguma dessas regras cria um caminho novo de manipulação ou trata categorias de forma desigual?
+
+9. ITEM (j) (acréscimo): a primeira mensagem igual ao kit fecha mesmo a troca do texto colado e o acréscimo de
+   instruções? O plano de análise da PAP-01 (10 originais como amostra principal; desfechos "fonte sem enunciado
+   identificável", "fonte inacessível" e "fonte ambígua"; substitutos à parte) e a regra de fonte ambígua e de
+   ambiguidade depois do resultado tratam os lados de forma igual, ou abrem um caminho para tirar da taxa um item
+   incômodo? Na LTS-01, tirar todos os comentários do .lean na etapa 1 muda o que o leitor julga de um jeito que
+   favoreça alguma categoria? A regra "regra da fonte, substituições e desvios só valem com revisão de ao menos uma
+   família não Claude" (anexo 4) é aplicável e suficiente?
 
 Responda exatamente neste formato:
 

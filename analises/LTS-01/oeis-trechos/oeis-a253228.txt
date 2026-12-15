@@ -1,3 +1,9 @@
+# Trecho da entrada A253228 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A253228 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A253228 #7 Dec 10 2018 12:18:47
 %S A253228 907,1775,1709,2543,3936,6414,11022,19851,37083,71082,138576,273021,
 %T A253228 541329,1077324,2148654,4290615,8573799,17139390,34269756,68529633,

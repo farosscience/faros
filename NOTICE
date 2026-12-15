@@ -1,0 +1,25 @@
+Faros
+https://github.com/farosscience/faros
+
+Licenças do repositório: textos sob CC BY 4.0 (LICENSE-docs); código e esquema sob Apache-2.0 (LICENSE); ver README.md,
+"Licenças". Este arquivo lista o material de terceiros hospedado aqui e as exceções (acréscimo de 15/12/2026, depois das
+auditorias externas do GPT, R6, e do Sabiá, R7: analises/AUDITORIA-PROJETO-2026-12-15.md).
+
+1. OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc., https://oeis.org
+   Arquivos: analises/LTS-01/oeis-trechos/*.txt e, quando gerados, os trechos colados nos kits de analises/LTS-01/kits/.
+   Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (NÃO a CC BY 4.0 dos documentos do Faros).
+   Autores e versão de cada entrada: cabeçalho de cada arquivo e analises/LTS-01/montagem.yaml.
+   Modificações do Faros: linhas %H (links) retiradas; duas linhas "[Marcação do kit: ...]" em volta da conjectura testada;
+   cabeçalho de atribuição. Obras derivadas desses arquivos seguem a CC BY-SA 4.0.
+
+2. formal-papers / PaperLib (google-deepmind/formal-papers), open-math-agents (lefttosolve2/open-math-agents),
+   formal-conjectures e as dependências fixadas: Apache-2.0. Cada trecho copiado traz no cabeçalho a origem, o commit e a
+   licença; os NOTICE dos projetos vão copiados nos kits que os usam. Nos kits da LTS-01, o .lean da etapa 1 é uma cópia
+   modificada (comentários retirados; desvio D3, item j, do pré-registro), e o cabeçalho diz isso.
+
+3. Mathlib (leanprover-community/mathlib4): Apache-2.0; analises/RAM-06/grafo.tsv é derivado (analises/RAM-06/LEIA-grafo.md).
+
+4. Obras clássicas citadas na PAP-01: só citações curtas de enunciado (Lei 9.610/1998, art. 46, III; fair use nos EUA),
+   fora da CC BY 4.0. Enunciados acima de ~150 palavras não são hospedados: ficam a referência, a contagem e o SHA-256 da
+   transcrição (analises/PAP-01/montagem.yaml), e o leitor lê a obra na fonte aberta. O histórico do git anterior a
+   15/12/2026 ainda contém duas transcrições longas (A3 e A6), retiradas da versão atual.

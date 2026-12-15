@@ -82,7 +82,10 @@ MOTIVOS_MANUAIS = {
     "obra_nao_conferida": "(e) a auditoria cega do kit não consegue a obra escolhida para conferir a transcrição",
 }
 PERMITIDOS = {"obra", "obras_puladas", "passo", "por_que_nao_passos_anteriores", "identificacao_cega", "enunciado_classico", "referencia", "edicao",
-              "nota_notacao", "fonte_aberta", "original", "trechos_extra", "axiomas", "pontos_refuta", "auditoria_kit"}
+              "nota_notacao", "fonte_aberta", "original", "trechos_extra", "axiomas", "pontos_refuta", "auditoria_kit",
+              # 15/12/2026, ~10h (desvio D6, item j): kit longo sem a transcrição no repositório público (só o SHA-256 e a
+              # contagem) e as 3 âncoras do PDF (AUDITAR, "Integridade das entregas", item 4)
+              "enunciado_classico_sha256", "palavras", "ancoras_pdf"}
 TEMPO = {"pt": "não medido (os textos são em inglês)", "en": "not measured"}
 PENDENTE = "⟦PENDING⟧"
 REG_REL = "analises/PAP-01/substituicoes-registro.json"
@@ -118,6 +121,19 @@ class Item:
     candidatas: list[dict]   # obras da regra da fonte, na ordem (passo 1, depois o recurso do passo 4)
     obras: dict              # works.csv do campo
 
+
+
+def ancoras_pdf(it: dict, pid: str) -> list[dict]:
+    """3 âncoras do PDF (AUDITAR, "Integridade das entregas", item 4): página impressa, primeiras palavras (de 4 a 6,
+    as únicas palavras da obra que o kit mostra) e o SHA-256 das 8 palavras seguintes, normalizadas como
+    scripts/gerar_site.normalizar_ancora."""
+    a = it.get("ancoras_pdf")
+    if not (isinstance(a, list) and len(a) == 3 and all(
+            isinstance(x, dict) and set(x) == {"pagina", "inicio", "sha256_seguinte"} and str(x["pagina"]).strip()
+            and 4 <= len(str(x["inicio"]).split()) <= 6 and re.fullmatch(r"[0-9a-f]{64}", str(x["sha256_seguinte"]))
+            for x in a)):
+        raise Recusa(f"montagem.yaml: {pid}: ancoras_pdf = 3 itens {{pagina, inicio (4 a 6 palavras), sha256_seguinte}}")
+    return [{"pagina": str(x["pagina"]), "inicio": str(x["inicio"]), "sha256_seguinte": str(x["sha256_seguinte"])} for x in a]
 
 def ler_catalogo(checkout: Path, pids: list[str]) -> dict[str, Item]:
     quer = {}
@@ -503,6 +519,15 @@ def gerar(cfg: Cfg) -> dict:
             raise Recusa(f"montagem.yaml: {pid}: original precisa ser um link https (DOI ou página da obra)")
         enc = str(it.get("enunciado_classico") or "").strip()
         ref = str(it.get("referencia") or "").strip()
+        # 15/12/2026, ~10h (desvio D6, item j; auditorias GPT R6 e Sabiá R7): no kit longo a transcrição sai do
+        # repositório público; ficam o SHA-256 dela (UTF-8, como estava no campo) e a contagem de palavras do gerador.
+        sha_enc = str(it.get("enunciado_classico_sha256") or "").strip()
+        if sha_enc:
+            if enc or not re.fullmatch(r"[0-9a-f]{64}", sha_enc) or not isinstance(it.get("palavras"), int) \
+                    or it["palavras"] <= MAX_PALAVRAS:
+                raise Recusa(f"montagem.yaml: {pid}: enunciado_classico_sha256 só no lugar da transcrição, com palavras "
+                             f"(inteiro) acima de {MAX_PALAVRAS}")
+            enc = "x " * it["palavras"]  # só para a contagem: nada da obra vai ao kit longo
         passo = str(it.get("passo") or "")
         if not obra:
             pend.append("obra (regra da fonte): " + (f"a devida é {devida}" if devida else "candidatas esgotadas: falha (c)"))
@@ -550,7 +575,7 @@ def gerar(cfg: Cfg) -> dict:
         if not str(it.get("axiomas") or "").strip():
             pend.append("axiomas (resultado de #print axioms no commit 91adefe, com o link do log)")
         campos1 = {"ITEM": af, "DECLARACAO": item.decl, "ARQUIVO_LEAN_FP": rel_fp, "COMMIT_FP": FP_COMMIT[:7],
-                   "NOTA_ANEXO": f"The statement is pasted at the end of this message, as {arq_lean} (if attached instead, it is the same file).",
+                   "NOTA_ANEXO": f"The statement is pasted at the end of this message, as {arq_lean}.",
                    "NOME": nome, "REFERENCIA": ref or PENDENTE, "ARQUIVO_CLASSICO": arq_cl, "LINK_LEAN": lk,
                    "TEMPO_ESTIMADO": TEMPO["en"]}
         # 12/12/2026 (ressalva 1 da auditoria do A3): acima de ~150 palavras o enunciado não é transcrito; o Text-1, o
@@ -641,7 +666,8 @@ def gerar(cfg: Cfg) -> dict:
         sub = {"pt": nome[:80], "en": nome[:80]}
         k = {"id": kid, "entrada": "PAP-01", "afirmacao": af, "subtitulo": sub, "tempo": TEMPO, "python": False,
              "colar_tudo": True,
-             **({"fonte_pdf": {"link": str(it.get("fonte_aberta") or ""), "onde": onde, "falta": FALTA_PDF}} if longo else {}),
+             **({"fonte_pdf": {"link": str(it.get("fonte_aberta") or ""), "onde": onde, "falta": FALTA_PDF,
+                               **({"ancoras": ancoras_pdf(it, pid)} if it.get("ancoras_pdf") else {})}} if longo else {}),
              "requisito": ({"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e um enunciado clássico transcrito da obra e diz se dizem a mesma coisa. Os textos deste kit são em inglês (é o texto votado). Busca e execução de código desligadas até a etapa 1 terminar.",
                            "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and a classical statement transcribed from the work and says whether they say the same thing. Search and code execution off until step 1 ends."}
                            if not longo else

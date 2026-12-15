@@ -1,3 +1,9 @@
+# Trecho da entrada A217924 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A217924 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A217924 #67 Mar 13 2026 14:01:12
 %S A217924 1,1,3,9,35,153,755,4105,24323,155513,1064851,7760745,59895203,
 %T A217924 487397849,4166564147,37298443977,348667014723,3395240969785,

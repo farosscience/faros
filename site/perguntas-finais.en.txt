@@ -6,7 +6,7 @@ First finish the answer above, in full, in the requested format (including the c
 1. MODEL: what model name and mode appear on the screen? (for example GPT-6.2, Claude Opus 5.5 in Medium mode, Gemini)
 2. ACCOUNT AND ORDER: did you run this on your own account, in a new chat (not temporary), and did you paste this text only after the complete answer to the previous step? (Yes / No / Not sure)
 3. AUTHOR: do you know the author of the Faros project? (Yes / No)
-4. OTHER AUDITS: before this one, had you already done another Faros audit (or opened step 2 of any kit)? If so, which ones (for example RAM-06, RAM-11, RAM-07, TETO-01 A5, TETO-01 A6)?
+4. OTHER AUDITS AND ATTEMPTS: declare ALL your earlier attempts with this same kit (this item), including those that did not count (chats started and abandoned, in any assistant, account or language, and whether in any of them you got to see step 2). Before this one, had you also done another Faros audit (or opened step 2 of any kit)? If so, which ones (for example RAM-06, RAM-11, RAM-07, TETO-01 A5, TETO-01 A6)? If there were none, answer "none".
 5. EARLIER CHAT: before this audit, had this account already talked about Faros with this assistant? Any earlier Faros audit counts, as does having talked about the project or its author. (Yes / No)
 6. MEMORY: if you answered Yes to 5, were the assistant's memory and chat history turned off? (In Claude: "Generate memory from chat history" and "Search and reference chats". In ChatGPT: "Reference saved memories" and "Reference chat history".) (Not applicable / Yes, they were off / No, they were on)
 7. CREDIT: how do you want to be credited? (name, nickname or "anonymous")

@@ -412,6 +412,35 @@ def main() -> int:
                                     "falta": "SOURCE PDF MISSING"}, "item longo: cartão tem fonte_pdf (link, onde, falta)")
         ok(all("fonte_pdf" not in k for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if k["id"] != "PAP-01-A1"),
            "kits curtos: sem fonte_pdf (código igual ao de antes)")
+        # 15/12/2026, ~10h (desvio D6, item j): 3 âncoras do PDF no montagem.yaml vão para o cartão (sem elas o kit com PDF
+        # não abre no site); e o kit longo pode trocar a transcrição pelo SHA-256 dela e a contagem de palavras
+        anc = [{"pagina": str(10 + i), "inicio": f"palavras inventadas da obra {i}", "sha256_seguinte": "ab" * 32} for i in range(3)]
+        m3["itens"][ordem[0]]["ancoras_pdf"] = anc[:2]
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        try:
+            gk.gerar(cfg())
+            ok(False, "D6 (j): ancoras_pdf com 2 itens é recusado")
+        except gk.Recusa:
+            ok(True, "D6 (j): ancoras_pdf com 2 itens é recusado")
+        m3["itens"][ordem[0]]["ancoras_pdf"] = anc
+        enc0 = m3["itens"][ordem[0]].pop("enunciado_classico")
+        m3["itens"][ordem[0]]["enunciado_classico_sha256"] = "cd" * 32
+        m3["itens"][ordem[0]]["palavras"] = len(enc0.split())
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        gk.gerar(cfg())
+        kl1 = [k for k in yaml.safe_load((raiz / "site/kits-pap01.yaml").read_text())["kits"] if k["id"] == "PAP-01-A1"][0]
+        ok(kl1["fonte_pdf"].get("ancoras") == anc and not any(w == "w" for w in
+           (raiz / "analises/PAP-01/kits/PAP-01-A1/PAP-01-A1-classical-statement.txt").read_text().split()),
+           "D6 (j): âncoras no cartão; kit longo só com o SHA-256 da transcrição, sem nada da obra")
+        m3["itens"][ordem[0]]["palavras"] = 100
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
+        try:
+            gk.gerar(cfg())
+            ok(False, "D6 (j): SHA-256 no lugar da transcrição só acima de 150 palavras")
+        except gk.Recusa:
+            ok(True, "D6 (j): SHA-256 no lugar da transcrição só acima de 150 palavras")
+        m3["itens"][ordem[0]]["palavras"] = len(enc0.split())
+        mp.write_text(yaml.safe_dump(m3, allow_unicode=True))
         # página do kit: passo do PDF antes do "Copiar tudo", com link e página; aviso do colado diz que o PDF é anexo de verdade
         aud_antes = aud.read_text()
         aud.write_text(rel_aprovando(gk.gerar(cfg())))

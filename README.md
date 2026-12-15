@@ -57,11 +57,12 @@ O GitHub Actions roda a mesma validação em cada push e pull request. Contas pe
 2. Quem contribui paga a própria computação.
 3. Becos sem saída também são conhecimento.
 4. Tudo é público depois da auditoria, com crédito a quem contribuiu. Agentes são registrados como ferramenta (modelo declarado); o crédito de autoria é de quem os operou.
-5. Material de terceiros só é hospedado com licença aberta que permita (CC BY 4.0, CC0, Apache-2.0 ou MIT, com atribuição). O resto entra como link, DOI e SHA-256.
+5. Material de terceiros só é hospedado com licença aberta que permita (CC BY 4.0, CC0, Apache-2.0 ou MIT, com atribuição; e, como exceção declarada, CC BY-SA 4.0 para os trechos da OEIS em `analises/LTS-01/oeis-trechos/`, cada arquivo com o cabeçalho de atribuição e licença; ver [NOTICE](NOTICE)). O resto entra como link, DOI e SHA-256: por exemplo, as transcrições longas de obras clássicas da PAP-01 ficam fora do repositório, só com a referência e o SHA-256.
+6. **Uso de IA e conflitos:** o projeto usa o Claude (Anthropic) em quase todo o trabalho técnico, e isso é um conflito declarado: ver [PROTOCOLO, "Uso de IA e conflitos"](PROTOCOLO.md#uso-de-ia-e-conflitos). A aplicação da regra da fonte, as substituições de itens e os desvios de um pré-registro só valem com revisão de ao menos uma família de modelos que não seja Claude.
 
 ## Licenças
 
 - Texto (`entries/`, catálogos, documentação e textos em `analises/`): [CC BY 4.0](LICENSE-docs) ([texto oficial](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - Código e schema (`scripts/`, `schema/`, `.github/` e código em `analises/`): [Apache-2.0](LICENSE).
 - Marca (símbolo, logo e imagens em `marca/`): CC BY 4.0, sem licença de uso como marca; ver [marca/README.md](marca/README.md).
-- Exceções: `analises/RAM-06/grafo.tsv` é derivado do Mathlib (Apache-2.0, ver `analises/RAM-06/LEIA-grafo.md`); código escrito por auditores fica sob a licença que cada um declarar no próprio arquivo, ou, sem declaração, é publicado só como registro da auditoria.
+- Exceções: os trechos da OEIS em `analises/LTS-01/oeis-trechos/` (e os kits da LTS-01 que os colam) estão sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), não sob a CC BY 4.0, com atribuição no cabeçalho de cada arquivo ([NOTICE](NOTICE)); `analises/RAM-06/grafo.tsv` é derivado do Mathlib (Apache-2.0, ver `analises/RAM-06/LEIA-grafo.md`); código escrito por auditores fica sob a licença que cada um declarar no próprio arquivo, ou, sem declaração, é publicado só como registro da auditoria.

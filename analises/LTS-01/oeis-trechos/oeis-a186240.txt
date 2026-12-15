@@ -1,3 +1,9 @@
+# Trecho da entrada A186240 da OEIS (The On-Line Encyclopedia of Integer Sequences), The OEIS Foundation Inc.,
+# https://oeis.org/A186240 ; autores e versão: analises/LTS-01/montagem.yaml. Licença: CC BY-SA 4.0,
+# https://creativecommons.org/licenses/by-sa/4.0/ (não a CC BY 4.0 dos documentos do Faros; ver NOTICE).
+# Modificações do Faros: linhas %H retiradas e, na entrada sorteada, as duas linhas "[Marcação do kit: ...]"
+# em volta da conjectura testada (pré-registro da LTS-01, desvios D1 e D1a). Estas linhas "# " são do Faros,
+# não da OEIS, e não vão ao kit (o kit tem cabeçalho próprio).
 %I A186240 #16 Nov 05 2025 15:22:20
 %S A186240 1,1,2,7,21,66,228,799,2843,10357,38278,143012,539980,2056848,7892496,
 %T A186240 30483351,118416903,462348219,1813410078,7141608015,28229040165,
