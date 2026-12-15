@@ -110,12 +110,13 @@ def normalizar(obj):
 
 
 def votos_validos(afirmacao: dict, auds: dict) -> list[dict]:
-    """Votos que contam no protocolo: faros-v0.1, cegos, não operados pelo autor, com veredito decisivo."""
+    """Votos que contam no protocolo: faros-v0.1, cegos, não operados pelo autor, com veredito decisivo; não contam
+    os marcados 'nao_conta' (decisão datada que cita uma regra uniforme; desde 15/12/2026)."""
     votos = []
     for ref in afirmacao.get("auditorias", []):
         a = auds.get(ref)
         if (a and a["protocolo"] == "faros-v0.1" and a.get("cega") is True
-                and a.get("operada_pelo_autor") is False
+                and a.get("operada_pelo_autor") is False and not a.get("nao_conta")
                 and a["veredito"] in ("confirma", "com_ressalvas", "refuta")):
             votos.append(a)
     return votos
