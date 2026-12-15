@@ -177,7 +177,7 @@ só mostram a conversa com JavaScript); o autor copiou de novo os três textos d
 e as três cópias são **idênticas byte a byte** aos textos registrados abaixo (mesmo SHA-256). Limite: a cópia nova também
 foi feita pelo autor; ninguém de fora abriu os links ainda.
 
-**Conferência pelo navegador (15/12/2026, ~15h50; Claude, no navegador do app do autor, sem login nos três serviços).**
+**Conferência pelo navegador (15/12/2026, ~15h40; Claude, no navegador do app do autor, sem login nos três serviços).**
 Cada link foi aberto; do texto da página tirou-se a resposta do modelo (do primeiro "BLOQUEANTES" da resposta até
 "VEREDITO: reprovado") e comparou-se com o texto registrado abaixo depois da mesma normalização nos dois lados: só se
 tiram espaços e quebras de linha, `*`, crases, `#` de título e marcadores de lista no começo da linha (`-`, `•` e, no
