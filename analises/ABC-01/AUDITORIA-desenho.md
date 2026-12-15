@@ -100,7 +100,7 @@ Conferido pelo auditor:
 
 Não conferido: o pacote e os hashes.
 
-**Bloqueantes em aberto (nada aplicado ainda):**
+**Bloqueantes** (texto da rodada 3; o que foi feito está em "Correções da v0.4", abaixo):
 - **B1. A regra da referência foi reescrita depois da leitura do Lean e do post, e o texto não declara isso.** Os critérios do passo (i) (só ℤ ou ℚ, exclusões, "o primeiro") e o conteúdo do passo (ii) (a forma ε–κ_ε, e não uma forma forte ou efetiva) foram escritos na v0.2 e na v0.3, depois das 22h18 (leitura do Lean) e das 22h27 (texto do post). A escolha entre a forma clássica e uma forma forte pode decidir entre FIEL e MAIS FORTE. As salvaguardas não cobrem isso.
 
   Correção proposta:
@@ -116,7 +116,7 @@ Não conferido: o pacote e os hashes.
   2. Exigir uma testemunha específica e a direção que ela bloqueia.
   3. "Explícito contra existencial" só pode ser usado contra a direção existencial ⇒ explícito.
 
-**Ressalvas em aberto:**
+**Ressalvas:**
 - **R1.** As três auditorias do desenho foram feitas com Claude. Exigir uma auditoria do pré-registro por pessoa ou por outra família de modelo.
 - **R2.** Declarar como foram obtidos os fatos sobre os outros 40 arquivos.
   - *Nota de quem escreveu:* foram obtidos por varredura automática no ambiente de trabalho. A listagem do tar mostrou nomes e tamanhos; `grep` de padrões de licença, sem nenhuma ocorrência; contagem dos `import`, todos `import Mathlib`; `wc -l` do total; `grep` dos nomes das definições do item, que só aparecem no próprio arquivo dele; `head -5` de `AbcInequalityRationals.lean` e de `AbcInequalityFields.lean`, que mostrou as 5 primeiras linhas deste último (`import Mathlib` e três `set_option`).
@@ -141,3 +141,82 @@ Não conferido: o pacote e os hashes.
 - **R11.** Licença: Convenção de Berna, art. 10(1); o alcance do art. 8º, I; os requisitos do art. 6º, II.
 - **R12.** Estado final de uma ambiguidade descoberta depois do resultado.
 - **R13.** Fechar a página (1226 ou 1227) na página impressa.
+
+### Correções da v0.4 (14/12/2026, perto das 22h50 em Brasília)
+
+- **B1:** a seção 5 foi reorganizada.
+  - 5.1 cita literalmente a regra original do pedido de abertura (22h10, antes do download e de qualquer leitura).
+  - 5.2 declara quais critérios foram reescritos depois da leitura do Lean e do post, e por quem. Mostra que a regra original leva ao mesmo resultado: o anúncio não traz enunciado, e o exemplo da própria regra é Oesterlé e Masser num survey aberto. A exclusão do pacote é justificada sem olhar o conteúdo (seria circular).
+  - 5.3 registra a verificação do passo (i), feita em 14/12/2026 por Leonardo, autor do Faros, que declara não ter lido nenhum arquivo do pacote. Captura: `archive.ph/4ApEK`. Resultado: sem desigualdade escrita; vale o passo (ii).
+  - O requisito da v0.3 de que o verificador não tivesse lido o relatório foi retirado, com o motivo declarado.
+  - A correção 5 proposta pelo auditor (auditar a seção 5 com pessoa ou outra família de modelo) não foi aplicada; fica como ressalva R1.
+- **B2:**
+  - a diferença concreta exige uma testemunha e a direção que ela bloqueia;
+  - não vale a diferença que consista só numa reformulação FIEL;
+  - "explícito contra existencial" só vale contra a direção existencial ⇒ explícito;
+  - o voto cuja justificativa contradiz a categoria é anulado pelo registrador (o auditor cego de validade), por regra fixa, e publicado com o motivo.
+- **Ressalvas aplicadas:**
+  - R2: a varredura dos outros 40 arquivos está declarada na seção 0;
+  - R3: a origem do nome do item está declarada na seção 4;
+  - R4: "FIEL" ou "não FIEL (categoria)" em público, e MAIS FRACO e MAIS FORTE redefinidos por argumento curto;
+  - R5: votos de modelos com data de corte declarada depois de 07/12/2026 não contam;
+  - R6: voto sem assistente conta como de outra família; família autodeclarada; "ao menos 4";
+  - R7, em parte: post identificado pela URL; captura; fio e notas conferidos pela auditoria do kit; declaração de relação com o autor do anúncio;
+  - R8: registrador designado por lista, num desvio, antes dos votos;
+  - R12: estado "sem decisão por ambiguidade".
+- **Ressalvas não aplicadas** (ficam para a montagem do kit ou para um desvio): R1, R9, R10, R11 e R13.
+
+## Exceção ao máximo de 3 rodadas (declarada)
+
+O pedido de abertura fixou no máximo 3 rodadas. Depois da rodada 3, o autor do Faros autorizou **uma** 4ª rodada, com auditor novo, em 14/12/2026 às 22h41 em Brasília. O motivo declarado é que os bloqueantes caíram de 7 para 4 e depois para 2. Com isso, a v0.4 só vai para a `main` se a rodada 4 aprovar; se reprovar, fica no branch.
+
+## Rodada 4 (14/12/2026, perto das 22h55 em Brasília, sobre a v0.4, auditor novo sem contexto; exceção declarada acima): reprovado
+
+O auditor desta rodada também é um modelo Claude. **A v0.4 não está aprovada e não vale como pré-registro.** Ela fica no branch `proposta/abc01-v0.3`, fora da `main`.
+
+Conferido pelo auditor:
+- Granville e Tucker: o enunciado está na **p. 1227**; o texto extraído não traz aviso de copyright;
+- Oesterlé (1988) no Numdam;
+- Lei 9.610, art. 7º, § 1º, art. 8º, I, e art. 46, III ("passagens");
+- Lei 9.609, art. 6º, II (exige identificar o programa e o titular);
+- a cópia do alpo.ge;
+- as três reportagens;
+- a coerência dos horários.
+
+Não conseguiu abrir `archive.ph/4ApEK` nem o post: o resultado do passo (i) não foi conferido por ele.
+
+**Bloqueantes:**
+- **B1. O ramo "nota do autor" da regra original não foi verificado.** A verificação olhou só o post. O relatório público de 14/12 e as "provas oficiais" não têm autor nem URL identificados. Se algum for texto do autor do anúncio com um enunciado da abc, a regra literal manda usá-lo, e as restrições que excluiriam esse caso foram escritas depois da leitura do Lean.
+
+  Correção proposta (uma das duas):
+  - (a) um terceiro que não viu o Lean identifica autor, URL e data desses textos, fixa uma data de corte para "nota do autor", aplica a regra literal e transcreve qualquer enunciado da abc do autor (com especialização para ℚ fixada sem ver o Lean, se houver); tudo isso num desvio, antes do kit;
+  - (b) abandonar declaradamente o passo (i), perguntar só "diz a abc clássica?" e declarar o limite na seção 11.
+- **B2. A lista fechada de reformulações FIEL deixa valer testemunhas sem efeito matemático.** Exemplos: casos finitos absorvidos pela constante; ε restrito contra ε > 0; desigualdade estrita contra não estrita; ε real contra racional. Isso puxa para "refuta". Não há regra simétrica que anule um "refuta" cuja testemunha é atravessada por um argumento curto, e o item 4 da validade exige juízo matemático do registrador.
+
+  Correção proposta:
+  - ampliar a lista de reformulações e absorções padrão antes do kit, feita por um terceiro que não viu o Lean;
+  - uma regra simétrica (não vale a testemunha atravessada por argumento curto exibido por um voto publicado ou pelo registrador);
+  - dois registradores independentes para os itens 4 e 5, com regra fixa para a discordância;
+  - publicar a nota de correção ao lado do resultado.
+
+**Ressalvas:**
+- **R1.** MAIS FORTE conta como "refuta" e pode ser lido como juízo contra o anúncio, que fala em "strong form". Relatar fora do binário, ou dizer explicitamente que não indica erro.
+- **R2.** "Definição que o autor retirou": citar a fonte (o letsdatascience fala em definição central retirada), escrever "ausente do pacote" e mostrar que o item não depende dela.
+- **R3.** Identificar o relatório e as provas na montagem.
+- **R4.** A hora de modificação 01:15:00 com segundos exatos pode ser o Last-Modified do servidor. Registrar Last-Modified e ETag e o navegador usado; o hash fixa a versão.
+- **R5.** A sequência do quórum com a regra de família precisa ser escrita como algoritmo fechado, com exemplos.
+- **R6.** Contas falsas e família autodeclarada: exigir registro verificável para o voto que cumpre a regra de família; piso de tempo ou de número de votos antes de anunciar o resultado.
+- **R7.** Dizer quem opera o registrador, de que família é, e o que acontece se não houver registrador.
+- **R8.** "O terceiro do passo (i)" na seção 8 não existe mais; alinhar o texto.
+- **R9.** Declarar que a 4ª rodada também usou Claude; fixar um teto final (se reprovar, o estudo recomeça com pré-registro novo); exigir uma auditoria do desenho por pessoa ou por outra família antes dos votos.
+- **R10.** Kit: os 2 pilotos precisam completar; definir "leigo"; extrair os nomes da Mathlib por procedimento mecânico (instâncias, `Nat.cast`, `Real.rpow`).
+- **R11.** Alternativa de compilação fixada já (por exemplo, a última versão marcada da Mathlib até 07/12/2026).
+- **R12.** Licença: "passagens" é o ponto fraco; nomear o titular; acrescentar 17 U.S.C. §107 (*fair use*); não afirmar a titularidade da AMS.
+- **R13.** Data de corte dos modelos: "até 06/12/2026, inclusive".
+- **R14.** Fixar a página: 1227.
+
+## Declaração recebida depois da rodada 4
+
+Leonardo, autor do Faros, em 14/12/2026 às 22h46 em Brasília: "eu sou so usuario do plano Pro ok? nao tenho nenhuma relacao com a anthropic". Isso responde à parte "relação com a Anthropic" do passo 2 da seção 12. Ficam pendentes:
+- a relação pessoal ou profissional com o autor do anúncio;
+- quando ele viu o post e as discussões públicas pela primeira vez.
