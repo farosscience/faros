@@ -1,8 +1,13 @@
-# LTS-01: montagem dos kits (pré-registro, seção 6; desvio D1). Parte 1, 14/12/2026.
-# linha: identificada pelo comentário do statements/<id>.lean em b4fa886 (o data/statements.json no commit
-# só tem decl/module/lean/file). versao_oeis: data do %I da entrada em 14/12/2026; todas anteriores a
-# novembro de 2026, então valem para qualquer data de corte dos PRs (nov-dez/2026).
-# PENDENTE: data_corte, link_pr, sentido, link_pagina_lts (não preenchidos: o tempo da sessão acabou).
+# LTS-01: montagem dos kits (pré-registro, seção 6; desvios D1, D1a e D2). Parte 1 (14/12/2026) e parte 1b (14-15/12/2026).
+# linha: identificada pelo comentário do statements/<id>.lean em b4fa886 (desvio D2: o data/statements.json no commit
+# só tem decl/module/lean/file).
+# trecho_oeis (D1a): entrada inteira menos %H, com a conjectura marcada; baixada de https://oeis.org/search?q=id:A……&fmt=text
+# em 15/12/2026 pelo navegador e conferida linha a linha (SHA-256 das linhas na página = SHA-256 das linhas do arquivo, sem as
+# marcações). versao_oeis = data do %I (última revisão) nesse dia. Esse texto é a versão da data de corte só se
+# data_corte >= versao_oeis (o gerador recusa o contrário); todas as versões são anteriores a novembro de 2026.
+# citadas_oeis (D1a): sequências citadas no bloco marcado; só A217924 cita uma (A372205).
+# PENDENTE (parte 1b): data_corte, link_pr, link_pagina_lts e sentido de A1–A10 (o clone parcial do open-math-agents não
+# terminou nesta sessão: GitHub limitando as requisições, HTTP 429).
 itens:
   oeis-a253228:
     linha: '%F de Colin Barker, Dec 10 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e fórmula fechada)'
@@ -34,6 +39,8 @@ itens:
     trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a217924.txt
     autores_oeis: Peter Luschny (entrada, Oct 15 2012); Mikhail Kurkov (conjectura, Nov 21 2021), reescrita por Peter Luschny (Apr 22 2024)
     versao_oeis: "2026-03-13"
+    citadas_oeis:
+      A372205: {autores: "Peter Luschny (entrada, Apr 22 2024)", versao: "2024-04-22"}
   oeis-a225660:
     linha: '%C sem assinatura (entrada de Clark Kimberling, May 12 2013), que começa por "Conjecture: if n>9"'
     trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a225660.txt
