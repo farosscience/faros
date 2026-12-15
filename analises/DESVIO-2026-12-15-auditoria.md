@@ -164,14 +164,15 @@ passa por uma rodada nova com os três.
 
 | Auditor | Link da conversa | Veredito | SHA-256 do texto colado abaixo (arquivo como recebido) |
 |---|---|---|---|
-| GPT (OpenAI) | não informado | reprovado (B1–B16; R1–R9) | `5004a2b02eb2403d41b39abe8035853cf17a60282e53ad298529d4de99f08721` |
-| Gemini (Google) | não informado | reprovado (5 bloqueantes; 4 ressalvas) | `c7c0167098bd7e1a044fd36fc76ce1c6b8fca15325576cb0789afc0816620b45` |
-| Sabiá (Maritaca AI) | não informado | reprovado (2 bloqueantes; 5 ressalvas) | `2e2446068e364b21bcafcb2528cb88ecec3594c9aa0cfa8308c037904c77bfd7` |
+| GPT (OpenAI) | não guardado pelo autor | reprovado (B1–B16; R1–R9) | `5004a2b02eb2403d41b39abe8035853cf17a60282e53ad298529d4de99f08721` |
+| Gemini (Google) | não guardado pelo autor | reprovado (5 bloqueantes; 4 ressalvas) | `c7c0167098bd7e1a044fd36fc76ce1c6b8fca15325576cb0789afc0816620b45` |
+| Sabiá (Maritaca AI) | não guardado pelo autor | reprovado (2 bloqueantes; 5 ressalvas) | `2e2446068e364b21bcafcb2528cb88ecec3594c9aa0cfa8308c037904c77bfd7` |
 
-**Atribuição a confirmar.** Os três textos chegaram sem o nome do modelo no corpo. GPT é o texto com B1–B16. Entre os
-outros dois, a atribuição acima (Gemini = o texto com 5 bloqueantes e notação LaTeX; Sabiá = o texto com 2 bloqueantes)
-foi feita pelo estilo, não por evidência; o autor confirma ou corrige por acréscimo datado, junto com os links. Os
-links não foram informados; a conferência texto a texto contra eles fica pendente.
+**Atribuição confirmada pelo autor** (acréscimo de 15/12/2026, ~15h30): o texto com B1–B16 é do GPT; o de 5
+bloqueantes, que começa com "Regra de Ex Falso", é do Gemini; o de 2 bloqueantes, que começa com "Recepção sob controle
+de uma só pessoa", é do Sabiá. (Na primeira versão deste registro, ~15h00, a atribuição Gemini/Sabiá tinha sido feita
+pelo estilo e marcada "a confirmar"; coincide com a confirmação.) **Links: não guardados pelo autor**; a conferência
+texto a texto contra as conversas não é possível, e o hash vale para o texto como recebido.
 
 Os textos vão abaixo inteiros, sem alteração, entre as linhas `~~~~` (que não fazem parte deles). O hash é do arquivo
 como recebido.
