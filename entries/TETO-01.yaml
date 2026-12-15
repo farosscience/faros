@@ -30,6 +30,11 @@ nota_de_estado: Registrada no Faros em 30/11/2026 a partir do Projeto Celsius (R
   A pergunta continua aberta, porque a A5 é só a parte formal da A1, e o critério de resolução da
   pergunta não está cumprido por inteiro. Em 10/12/2026 a A6 recebeu a segunda leitura cega
   (AU7, GPT, kit em português, com ressalvas) e continua em V1, com 2 de 3 votos, ambos GPT.
+  Em 15/12/2026 (decisão do autor do Faros às 9h34, aplicada na main às ~15h35), depois da auditoria
+  externa do GPT (B1, analises/AUDITORIA-PROJETO-2026-12-15.md), a AU6 deixou de contar pela regra
+  uniforme do AUDITAR, item 3a (tentativa refeita depois de ver a etapa 2 de qualquer tentativa anterior
+  não conta), e a A5 voltou de V2 e confirmada para V1 e registrada, com 2 de 3 votos (AU3 e AU4); o
+  registro da AU6 fica inteiro.
 area: probabilidade aplicada
 tags:
 - previsão
@@ -255,9 +260,22 @@ afirmacoes:
     analises/TETO-01/AU6/CONFERENCIA.md). Ressalvas da AU6 iguais em substância às da AU3 e
     da AU4 (comentários do .lean; "modelo da independência" como interpretação), mais duas
     sobre o cabeçalho do .lean ("sai trocando e por e/Δ (ver lema_central_Δ)", que não é
-    o enunciado de lema_central_Δ) e o nome forma_geral (geral só na medida do erro).'
-  nivel: V2
-  estado: confirmada
+    o enunciado de lema_central_Δ) e o nome forma_geral (geral só na medida do erro). [SUPERADO em
+    15/12/2026: a AU6 não conta e a A5 voltou a V1; ver a nota seguinte.] Nota de 15/12/2026 (decisão do
+    autor do Faros às 9h34; aplicada na main por volta das 15h35): a auditoria externa do GPT (B1,
+    analises/AUDITORIA-PROJETO-2026-12-15.md) apontou que a AU6 foi aceita por uma decisão do próprio
+    projeto, tomada caso a caso, com o autor como única testemunha da primeira passagem, e que esse voto
+    fechou a primeira V2 do Faros. Fica valendo, para todas as entregas, a regra uniforme do AUDITAR, item
+    3a: uma tentativa refeita depois de a pessoa ter visto a etapa 2 de qualquer tentativa anterior do
+    mesmo kit (que tenha contado ou não, em qualquer assistente ou língua) não conta. A AU6 se enquadra
+    (a pessoa tinha passado pelas etapas 1 e 2 no Gemini antes) e deixa de contar (campo nao_conta da
+    AU6); o registro dela, o veredito, as ressalvas e a conferência ficam como estavam. Com AU3 e AU4, 2 de
+    3 votos cegos que confirmam, a A5 volta de V2 para V1 e de confirmada para registrada; falta 1 leitura
+    cega, de outra pessoa. Nada mudou na prova, no enunciado_formal nem no texto da A5: o que mudou foi a
+    contagem. Varredura feita no mesmo dia: nos registros do catálogo, a AU6 é o único voto que se
+    enquadra no item 3a.'
+  nivel: V1
+  estado: registrada
   auditorias:
   - AU2
   - AU3
@@ -646,6 +664,14 @@ auditorias:
     3 de 3 que confirmam, quórum; a A5 passa a V2. Sem transcrição (a autorização cobre nome e
     link); nota de conferência em analises/TETO-01/AU6/.'
   relatorio: https://github.com/farosscience/faros/tree/main/analises/TETO-01/AU6
+  nao_conta:
+    decidido_em: '2026-12-15T09:34:00-03:00'
+    regra: AUDITAR, item 3a (desde 15/12/2026), regra uniforme para todas as entregas - tentativa refeita
+      depois de ver a etapa 2 de qualquer tentativa anterior do mesmo kit não conta
+    nota: Decisão do autor do Faros, registrada em 15/12/2026 às 9h34 (mensagem do autor), depois da auditoria externa
+      do GPT (B1; analises/AUDITORIA-PROJETO-2026-12-15.md). Antes desta conversa, a mesma pessoa passou
+      pelas etapas 1 e 2 do kit da A5 no Gemini (fato informado pelo autor, ver o resumo). O voto fica
+      registrado, com tudo o que está acima, mas não conta para o quórum nem para o nível; a A5 volta a V1.
 - id: AU7
   data: '2026-12-10'
   texto_votado: fd9056a

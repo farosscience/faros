@@ -122,6 +122,35 @@ def main() -> int:
                for m in v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"})):
         falhas.append("voto com cega: false ainda conta para o quórum")
 
+    # nao_conta (15/12/2026, AUDITAR item 3a): o voto fica registrado, mas não conta para quórum nem nível.
+    # Caso real: a AU6 da TETO-01 A5. Com ela marcada, a A5 em V2/confirmada é recusada; sem a marca, aceita.
+    def teto_real() -> dict:
+        with (v.ENTRADAS / "TETO-01.yaml").open(encoding="utf-8") as f:
+            return v.normalizar(yaml.load(f, Loader=v.LoaderSemDuplicatas))
+    e = teto_real()
+    au6 = next(x for x in e["auditorias"] if x["id"] == "AU6")
+    a5 = next(x for x in e["afirmacoes"] if x["id"] == "A5")
+    if not au6.get("nao_conta") or a5["nivel"] != "V1" or a5["estado"] != "registrada":
+        falhas.append("TETO-01 real: AU6 com nao_conta e A5 em V1/registrada")
+    if [x["id"] for x in v.votos_validos(a5, {x["id"]: x for x in e["auditorias"]})] != ["AU3", "AU4"]:
+        falhas.append("nao_conta: votos_validos da A5 deveriam ser só AU3 e AU4")
+    if v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"}):
+        falhas.append(f"TETO-01 real deveria passar: {v.checar_entrada('TETO-01', e, {'TETO-01', 'FAR-01'})[:2]}")
+    a5.update(nivel="V2", estado="confirmada")
+    if not v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"}):
+        falhas.append("nao_conta: A5 em V2/confirmada com a AU6 fora do quórum deveria ser recusada")
+    del au6["nao_conta"]
+    if v.checar_entrada("TETO-01", e, {"TETO-01", "FAR-01"}):
+        falhas.append("sem nao_conta, a AU6 conta e a A5 em V2 passa (controle)")
+    esquema = Draft202012Validator(json.loads(v.SCHEMA.read_text(encoding="utf-8")), format_checker=FormatChecker())
+    for ruim, nome in (({"decidido_em": "2026-12-15T09:34:00-03:00", "regra": "AUDITAR, item 3a"}, "sem nota"),
+                       ({"decidido_em": "15/12/2026", "regra": "AUDITAR, item 3a", "nota": "decisão datada"}, "data sem formato"),
+                       ({"decidido_em": "2026-12-15T09:34:00-03:00", "regra": "x", "nota": "decisão datada"}, "regra curta")):
+        e2 = teto_real()
+        next(x for x in e2["auditorias"] if x["id"] == "AU6")["nao_conta"] = ruim
+        if not list(esquema.iter_errors(e2)):
+            falhas.append(f"schema deveria recusar nao_conta {nome}")
+
     falhas += testes_fidelidade()
 
     for f in falhas:

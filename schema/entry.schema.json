@@ -580,6 +580,17 @@
         "operada_pelo_autor": {
           "type": "boolean"
         },
+        "nao_conta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decidido_em", "regra", "nota"],
+          "description": "O voto fica registrado, com todo o histórico, mas não conta para quórum nem nível, por decisão datada que cita uma regra uniforme (desde 15/12/2026; AUDITAR, item 3a).",
+          "properties": {
+            "decidido_em": {"type": "string", "format": "date-time"},
+            "regra": {"type": "string", "minLength": 10},
+            "nota": {"type": "string", "minLength": 10}
+          }
+        },
         "tipo": {
           "enum": [
             "recomputacao",
