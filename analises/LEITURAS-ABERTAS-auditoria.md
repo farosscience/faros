@@ -77,7 +77,7 @@ VEREDITO: <aprovado | reprovado>
 Commit auditado: `7194cfa86af828c5c51e33bef41df66d2c13a5b4` (branch `proposta/leituras-abertas`). Anexo enviado aos
 auditores: um arquivo único com os 8 itens extraídos desse commit, SHA-256
 `6582637142142b00986cfdb04ad6abc156ea45557839ef8d5cba31775cd601fd`. Data das respostas: 15/12/2026. Registro feito em
-15/12/2026, ~21h00 em Brasília, com o texto de cada resposta como o autor o colou na conversa de execução. O SHA-256 é
+15/12/2026, 20h38 em Brasília, com o texto de cada resposta como o autor o colou na conversa de execução. O SHA-256 é
 o do texto (UTF-8, quebras LF, sem quebra final). Link da conversa compartilhada e modelo exato mostrado pela interface:
 não vieram junto com as respostas; ficam a preencher pelo autor, com a conferência pelo navegador, como nas rodadas
 anteriores.
