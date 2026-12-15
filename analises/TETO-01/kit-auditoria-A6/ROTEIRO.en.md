@@ -6,7 +6,7 @@ This file is for whoever runs the audit. **Do not attach this script to the agen
 
 What is audited: whether the Lean theorems that A6 cites state exactly what A6 says. The
 compilation is already proved by GitHub Actions (run 47034296473, commit 53971a4) and is not the
-auditor's task. It works with GPT, Gemini or Claude, without internet and without running Lean or code.
+auditor's task. Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked. It works without internet and without running Lean or code.
 
 This is the kit that **votes on A6** (Gaussian case). The A5 kit (`../kit-auditoria-A5/`) is for another
 claim (the general form) and so is the A1 kit (`../kit-auditoria-A1/`): readings done with them do not
@@ -26,7 +26,7 @@ counts: A5 does not show the text or the evidence of A6.
   case, do not run it inside an assistant Project or with custom instructions that mention
   Faros. This is asked (since 08/12/2026, in declarations 5 and 6 at the end of the chat; before that, in questions 9 and 10 of the form); if there had been earlier talk about Faros and memory or
   chat history was on, or there is no answer, the vote does not count as blind.
-- In this chat, do not mention the project before pasting Text 1. Turn off web search, tools and code
+- In this chat, do not mention the project before pasting Text 1. **Turn web search off before you paste.** Also turn off tools and code
   execution, if there are those options.
 - Do not open the repository or read results of other audits before you finish.
 - If you have already done this claim with the Portuguese version, do not do it again: it would be the same reader voting twice.

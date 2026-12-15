@@ -4,7 +4,7 @@ Este arquivo é para quem aplica a auditoria. **Não anexe este roteiro ao agent
 
 O que se audita: se os teoremas em Lean que a A6 cita enunciam exatamente o que a A6 diz. A
 compilação já está provada pelo GitHub Actions (execução 47034296473, commit 53971a4) e não é
-tarefa do auditor. Funciona com GPT, Gemini ou Claude, sem internet e sem rodar Lean nem código.
+tarefa do auditor. Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido. Funciona sem internet e sem rodar Lean nem código.
 
 Este é o kit que **vota na A6** (caso gaussiano). O kit da A5 (`../kit-auditoria-A5/`) é de outra
 afirmação (a forma geral) e o da A1 (`../kit-auditoria-A1/`) também: leitura feita com eles não
@@ -25,7 +25,7 @@ conta: a A5 não mostra o texto nem a evidência da A6.
   do Faros. O formulário pergunta isso (perguntas 9 e 10; leitura conjunta no item 5 de "Como uma
   entrega é registrada", no AUDITAR.md); se já havia conversa sobre o Faros e a memória ou o
   histórico estavam ligados, ou se não houver resposta, o voto não conta como cego.
-- Nesta conversa, não fale do projeto antes de colar o Texto 1. Desligue busca na web, ferramentas e execução de
+- Nesta conversa, não fale do projeto antes de colar o Texto 1. **Desligue a busca na web antes de colar.** Desligue também ferramentas e execução de
   código, se houver essas opções.
 - Não abra o repositório nem leia resultados de outras auditorias antes de terminar.
 

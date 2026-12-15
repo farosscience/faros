@@ -56,3 +56,8 @@ item)"), no sentido que o auditor deu como correto. As duas checagens são da fa
 773e0e37154631c1d6bad852ec5bbaf301e5236a3864bd38c58b40eb1aee0299  site/perguntas-finais.en.txt
 ```
 [SUPERADO nas listas acima: `0fdcfb9f…` (pt) e `10dfeca9…` (en), versões de antes de 15/12/2026.]
+
+## Acréscimo de 15/12/2026, ~10h40 (quais assistentes usar; busca desligada antes de colar)
+
+Mesma mudança e mesma checagem de tradução registradas em `../kit-auditoria-A5/TRADUCAO.md`, acréscimo de 15/12/2026,
+~10h40 (ROTEIRO.md e ROTEIRO.en.md desta pasta: a frase dos assistentes e o reforço da busca desligada antes de colar).

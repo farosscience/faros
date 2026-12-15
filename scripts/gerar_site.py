@@ -427,8 +427,8 @@ T = {
         "tempo": "Tempo estimado",
         "precisa_py": "Precisa de um assistente que execute código Python (ChatGPT, Claude ou Gemini; os limites de cada um variam).",
         "precisa_ler": "Não precisa programar nem executar código: o assistente só lê.",
-        "familia": "Os votos que já contam usaram {fams}. Modelos parecidos tendem a errar juntos, por isso um voto com {outras} é o mais útil. Qualquer um dos três vale.",
-        "familia_nenhuma": "Ainda não há voto que conte. Qualquer um dos três assistentes vale.",
+        "familia": "Os votos que já contam usaram {fams}. Modelos parecidos tendem a errar juntos, por isso um voto com {outras} é o mais útil. Qualquer um deles vale.",
+        "familia_nenhuma": "Ainda não há voto que conte. Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido.",
         "comecar": "Abrir",
         "outras": "Outras auditorias abertas",
         "leve": "Opção leve: sem rodar código",
@@ -505,8 +505,8 @@ T = {
         "tempo": "Estimated time",
         "precisa_py": "Needs an assistant that runs Python code (ChatGPT, Claude or Gemini; each has different limits).",
         "precisa_ler": "No programming or code execution: the assistant only reads.",
-        "familia": "The votes that already count used {fams}. Similar models tend to make the same mistakes, so a vote with {outras} is the most useful. Any of the three counts.",
-        "familia_nenhuma": "No vote counts yet. Any of the three assistants counts.",
+        "familia": "The votes that already count used {fams}. Similar models tend to make the same mistakes, so a vote with {outras} is the most useful. Any of them counts.",
+        "familia_nenhuma": "No vote counts yet. Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked.",
         "comecar": "Open",
         "outras": "Other open audits",
         "leve": "Light option: no code to run",
@@ -574,7 +574,7 @@ T["pt"].update({
     # para que serve -> como funciona -> onde entra o Lean, sem jargão ("afirmação", "passo decisivo", "kit").
     "um_min_blocos": [
         ("Para que serve", "Todo dia surgem provas e resultados científicos anunciados com ajuda de IA. O Faros junta pessoas para conferir alguns deles, com regras escritas antes, e qualquer pessoa pode ajudar, sem saber matemática."),
-        ("Como funciona", "Você copia um texto do site e cola na IA que já usa (ChatGPT, Claude, Gemini etc.). A sua IA confere sozinha a parte que decide o resultado (por exemplo: o que foi provado é mesmo o que foi anunciado?), sem ver a conclusão de quem anunciou. Quando várias pessoas, cada uma com a própria IA, chegam à mesma conclusão, o resultado ganha confiança. Quando não chegam, isso também fica registrado."),
+        ("Como funciona", "Você copia um texto do site e cola na IA que já usa (ChatGPT, Gemini, Sabiá ou Grok). A sua IA confere sozinha a parte que decide o resultado (por exemplo: o que foi provado é mesmo o que foi anunciado?), sem ver a conclusão de quem anunciou. Quando várias pessoas, cada uma com a própria IA, chegam à mesma conclusão, o resultado ganha confiança. Quando não chegam, isso também fica registrado."),
         ("E o Lean?", "Em matemática, um programa chamado Lean confere se uma prova não tem erro. Mas ele não sabe se a prova é do problema certo: alguém pode ter provado, sem erro, uma versão mais fácil do que foi anunciado. Nos textos de matemática, é isso que a sua IA confere."),
     ],
     "um_min_mais": "Cada pergunta do catálogo tem um critério, escrito antes, do que contaria como resposta.",
@@ -588,7 +588,7 @@ T["pt"].update({
     "lts_juizes_mais": "{n} juízes (até 5, por divergência)",
     "lts_prereg": "Pré-registro (pode abrir: foi escrito antes e não tem resultado)",
     "sem_baixar": "Participe agora, sem baixar nada",
-    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente (ChatGPT, Claude, Gemini ou o Sabiá, da Maritaca AI, em chat.maritaca.ai, testado em ensaio pelo autor só no kit da A5; nele o texto colado não aparece no link, e quem confere usa o bloco RECIBO que a IA escreve no começo da resposta), cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Não precisa saber programar nem Lean.",
+    "sem_baixar_txt": "Você copia um texto pronto, cola numa conversa nova do seu assistente, cola um segundo texto depois da resposta, responde a umas perguntas e manda o link da conversa. Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido. Não precisa saber programar nem Lean.",
     "avancada": "Opção avançada: rodar código com dados grandes",
     "avancada_txt": "Estes kits pedem baixar arquivos, anexá-los e um assistente que execute Python por bastante tempo.",
     "tudo_passo": "Etapa 1: copie tudo e cole numa conversa nova",
@@ -600,7 +600,7 @@ T["pt"].update({
     "tudo_txt_pdf": "Abra uma conversa nova no seu assistente, anexe o PDF da obra que você baixou (o único anexo permitido), cole o texto na caixa de mensagem e envie. Não anexe nenhum outro arquivo e não escreva nada antes nem depois do texto colado: a entrega só conta se o link da conversa compartilhada mostrar, como a sua primeira mensagem, o texto igual ao do kit. O arquivo .lean já vai dentro do texto. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_txt": "Abra uma conversa nova no seu assistente, cole o texto na caixa de mensagem e envie. Não anexe arquivo e não escreva nada antes nem depois do texto colado: a entrega só conta se o link da conversa compartilhada mostrar, como a sua primeira mensagem, o texto igual ao do kit. O arquivo .lean já vai dentro do texto: nada para baixar. Espere a resposta inteira; se ele parar no meio, mande só \"continue\".",
     "tudo_btn": "Copiar tudo",
-    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. A IA começa a resposta com um bloco RECIBO (códigos e algumas linhas do arquivo): é normal, não precisa fazer nada com ele. Atenção: em alguns assistentes (no teste de 09/12/2026: Claude, ChatGPT e Sabiá) um texto longo colado vira um bloco anexado, que não fica visível no link compartilhado; desde 15/12/2026, uma entrega assim não conta. Antes da etapa 2, confira se a sua mensagem aparece como texto na conversa; se aparecer como anexo, comece de novo em outro assistente.",
+    "tudo_tam": "{n} mil caracteres: o Texto 1 e, colados no fim, {arqs}. O Texto 2 vem depois, na etapa 2. A IA começa a resposta com um bloco RECIBO (códigos e algumas linhas do arquivo): é normal, não precisa fazer nada com ele. Atenção: Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido. Uma entrega com o texto oculto no link não conta. Antes da etapa 2, confira se a sua mensagem aparece como texto na conversa; se aparecer como anexo, comece de novo em outro assistente.",
     "tudo_alt": "Prefere anexar os arquivos? Baixe-os e copie só o Texto 1",
     "passo1b": "Depois do veredito, copie o Texto 1b",
     "passo1b_txt": "Só depois que a resposta da etapa 1 trouxer o veredito. Na mesma conversa, cole e envie.",
@@ -614,7 +614,7 @@ T["en"].update({
     "um_min": "Faros in 1 minute",
     "um_min_blocos": [
         ("What it is for", "Every day, proofs and scientific results are announced with the help of AI. Faros brings people together to check some of them, with rules written in advance, and anyone can help, no maths needed."),
-        ("How it works", "You copy a text from the site and paste it into the AI you already use (ChatGPT, Claude, Gemini, etc.). Your AI checks, on its own, the part that decides the result (for example: is what was proved really what was announced?), without seeing the conclusion of whoever announced it. When several people, each with their own AI, reach the same conclusion, the result gains confidence. When they don't, that is recorded too."),
+        ("How it works", "You copy a text from the site and paste it into the AI you already use (ChatGPT, Gemini, Sabiá or Grok). Your AI checks, on its own, the part that decides the result (for example: is what was proved really what was announced?), without seeing the conclusion of whoever announced it. When several people, each with their own AI, reach the same conclusion, the result gains confidence. When they don't, that is recorded too."),
         ("What about Lean?", "In mathematics, a program called Lean checks that a proof has no error. But it cannot tell whether the proof is of the right problem: someone may have proved, without error, an easier version of what was announced. In the maths texts, that is what your AI checks."),
     ],
     "um_min_mais": "Each question in the catalog has a criterion, written in advance, for what would count as an answer.",
@@ -628,7 +628,7 @@ T["en"].update({
     "lts_juizes_mais": "{n} judges (up to 5, after disagreement)",
     "lts_prereg": "Pre-registration (safe to open: written in advance, no results)",
     "sem_baixar": "Take part now, no downloads",
-    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant (ChatGPT, Claude, Gemini, or Sabiá by Maritaca AI at chat.maritaca.ai, tried in a rehearsal by the author only on the Portuguese version of the A5 kit; its shared chats do not show the pasted text, so whoever checks uses the RECEIPT block the AI writes at the start of its answer), paste a second text after the answer, answer a few questions and send the chat link. No programming or Lean needed.",
+    "sem_baixar_txt": "You copy a ready-made text, paste it into a new chat with your assistant, paste a second text after the answer, answer a few questions and send the chat link. Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked. No programming or Lean needed.",
     "avancada": "Advanced option: run code on large data",
     "avancada_txt": "These kits need you to download files, attach them, and an assistant that runs Python for a long time.",
     "tudo_passo": "Step 1: copy everything and paste it into a new chat",
@@ -640,7 +640,7 @@ T["en"].update({
     "tudo_txt_pdf": "Open a new chat with your assistant, attach the PDF of the work you downloaded (the only attachment allowed), paste the text into the message box and send. Do not attach any other file and do not write anything before or after the pasted text: the submission only counts if the shared chat link shows, as your first message, the text exactly as in the kit. The .lean file is already inside the text. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_txt": "Open a new chat with your assistant, paste the text into the message box and send. Do not attach any file and do not write anything before or after the pasted text: the submission only counts if the shared chat link shows, as your first message, the text exactly as in the kit. The .lean file is already inside the text: nothing to download. Wait for the full answer; if it stops halfway, just send \"continue\".",
     "tudo_btn": "Copy everything",
-    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. The AI starts its answer with a RECEIPT block (codes and a few lines of the file): this is normal, you do not need to do anything with it. Note: in some assistants (in the 9 Dec 2026 test, with the Portuguese version: Claude, ChatGPT and Sabiá) a long pasted text turns into an attached block, which is not visible in the shared link; since 15 Dec 2026 such a submission does not count. Before step 2, check that your message shows as text in the chat; if it shows as an attachment, start again in another assistant.",
+    "tudo_tam": "{n} thousand characters: Text 1 and, pasted at the end, {arqs}. Text 2 comes later, in step 2. The AI starts its answer with a RECEIPT block (codes and a few lines of the file): this is normal, you do not need to do anything with it. Note: Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked. A submission whose text is hidden in the link does not count. Before step 2, check that your message shows as text in the chat; if it shows as an attachment, start again in another assistant.",
     "tudo_alt": "Prefer to attach the files? Download them and copy only Text 1",
     "passo1b": "After the verdict, copy Text 1b",
     "passo1b_txt": "Only after the step 1 answer gives its verdict. In the same chat, paste and send.",
@@ -665,8 +665,8 @@ T["pt"].update({
     "part_tempo": "Tempo (kit A5): cerca de 10 minutos, segundo a primeira pessoa que testou pelo site (um único relato, declarado, não cronometrado, sem a etapa final de perguntas).",
     "part_tempo_outro": "Tempo: não medido com este texto. Com um texto parecido e mais curto (o da A5), a primeira pessoa que testou pelo site declarou cerca de 10 minutos (um único relato, não cronometrado, sem as perguntas do fim); este é mais longo.",
     "part_cego": "Use uma conversa nova e normal (não temporária), na sua própria conta. Já falou do Faros com essa IA antes? Então desligue a memória dela antes (a página do botão “Começar agora” explica).",
-    "link_avisos": "Antes de fechar a conversa, abra o link numa janela anônima para ver se abre. No Gemini, use a conta Google pessoal (com conta de universidade ou de empresa, o link pode não abrir para quem está fora). No Claude, o link precisa estar público (qualquer pessoa com o link).",
-    "link_tit": "Para o link abrir para quem confere (Gemini, Claude, janela anônima)",
+    "link_avisos": "Antes de fechar a conversa, abra o link numa janela anônima para ver se abre. No Gemini, use a conta Google pessoal (com conta de universidade ou de empresa, o link pode não abrir para quem está fora).",
+    "link_tit": "Para o link abrir para quem confere (Gemini, janela anônima)",
     "part_resto": "Para participar, basta este botão. O resto da página é para quem quiser saber mais.",
     "part_btn": "Começar agora",
     "aud_conhece": "Até agora, quem conferiu conhece o autor do Faros. Queremos gente de fora.",
@@ -685,11 +685,12 @@ T["pt"].update({
     "dentro": "Como funciona por dentro",
     "dentro_votos": "Cada conferência é um voto. Uma afirmação precisa de 3 votos cegos (dados sem ver a resposta do autor): três votos iguais decidem; se houver divergência, são precisos mais 2. Para o voto contar como cego, as condições estão na página de cada kit.",
     "antes_tit": "Antes de começar",
+    "antes_0": "Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido.",
     "antes_1": "Use uma conversa nova e normal (não temporária), na sua própria conta, fora de Projetos do assistente e sem instruções personalizadas que falem do Faros. Chat temporário costuma não gerar link, e sem o link a entrega não conta.",
     "antes_2": "Se esta conta já conversou com este assistente sobre o Faros (vale ter feito outra auditoria do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar (como fazer: em “Como funciona por dentro”, logo abaixo). Se é a primeira vez, pode deixar como está.",
-    "antes_3": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue para esta conversa. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; buscar na web ou abrir páginas é que não pode: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar que a IA não buscou.",
+    "antes_3": "<b>Desligue a busca na web antes de colar o texto.</b> Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue para esta conversa. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; buscar na web ou abrir páginas é que não pode: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar que a IA não buscou.",
     "antes_4": "Você não precisa entender a resposta da IA: só copie, cole e entregue.",
-    "antes_3_1b": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); a entrada da OEIS já vai colada no texto, e você não precisa abrir a OEIS. A busca pode ser ligada na etapa 1b, que pede isso. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; antes do veredito, a IA não pode buscar na web nem abrir páginas além das que o próprio texto do kit manda abrir: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar isso.",
+    "antes_3_1b": "<b>Desligue a busca na web antes de colar o texto.</b> Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); a entrada da OEIS já vai colada no texto, e você não precisa abrir a OEIS. A busca pode ser ligada na etapa 1b, que pede isso. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; antes do veredito, a IA não pode buscar na web nem abrir páginas além das que o próprio texto do kit manda abrir: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar isso.",
     "r_ler_1b": "Desligue a busca na web e a execução de código até a etapa 1 terminar (a resposta com o veredito), se houver essas opções. A busca pode ser ligada na etapa 1b.",
     "tudo_oeis": "A entrada da OEIS também já vai colada no texto: você não precisa abrir a OEIS. A busca na internet fica desligada até a etapa 1 terminar.",
 })
@@ -705,8 +706,8 @@ T["en"].update({
     "part_tempo": "Time (kit A5): about 10 minutes, according to the first person who tried it through the site, with the Portuguese version (a single report, self-reported, not timed, without the final questions step).",
     "part_tempo_outro": "Time: not measured with this text. With a similar, shorter one (A5), the first person who tried it through the site, with the Portuguese version, reported about 10 minutes (a single report, not timed, without the final questions); this one is longer.",
     "part_cego": "Use a new, normal chat (not temporary), in your own account. Talked about Faros with this AI before? Then turn its memory off first (the “Start now” page explains).",
-    "link_avisos": "Before closing the chat, open the link in a private/incognito window to see that it opens. On Gemini, use your personal Google account (with a university or company account, the link may not open for outsiders). On Claude, the link must be public (anyone with the link).",
-    "link_tit": "So the link opens for whoever checks it (Gemini, Claude, private window)",
+    "link_avisos": "Before closing the chat, open the link in a private/incognito window to see that it opens. On Gemini, use your personal Google account (with a university or company account, the link may not open for outsiders).",
+    "link_tit": "So the link opens for whoever checks it (Gemini, private window)",
     "part_resto": "To take part, this button is all you need. The rest of the page is for those who want to know more.",
     "part_btn": "Start now",
     "aud_conhece": "So far, everyone who checked knows the Faros author. We want outsiders.",
@@ -725,11 +726,12 @@ T["en"].update({
     "dentro": "How it works inside",
     "dentro_votos": "Each check is a vote. A claim needs 3 blind votes (cast without seeing the author's answer): three matching votes decide; if they disagree, 2 more are needed. The conditions for a vote to count as blind are on each kit page.",
     "antes_tit": "Before you start",
+    "antes_0": "Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked.",
     "antes_1": "Use a new, normal chat (not temporary), in your own account, outside assistant Projects and without custom instructions that mention Faros. A temporary chat usually cannot be shared as a link, and without the link the submission does not count.",
     "antes_2": "If this account has talked with this assistant about Faros before (doing another Faros audit counts, as does talking about the project or its author), turn memory off before you start (how: under “How it works inside”, just below). If this is the first time, you can leave it as it is.",
-    "antes_3": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off for this chat. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; searching the web or opening pages is what must not happen: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows the AI did not search.",
+    "antes_3": "<b>Turn web search off before you paste the text.</b> In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off for this chat. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; searching the web or opening pages is what must not happen: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows the AI did not search.",
     "antes_4": "You do not need to understand the AI's answer: just copy, paste and submit.",
-    "antes_3_1b": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); the OEIS entry is already pasted in the text, and you do not need to open the OEIS. Search can be turned on in step 1b, which asks for it. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; before the verdict, the AI must not search the web or open pages other than those the kit text itself says to open: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows this.",
+    "antes_3_1b": "<b>Turn web search off before you paste the text.</b> In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); the OEIS entry is already pasted in the text, and you do not need to open the OEIS. Search can be turned on in step 1b, which asks for it. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; before the verdict, the AI must not search the web or open pages other than those the kit text itself says to open: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows this.",
     "r_ler_1b": "Turn web search and code execution off until step 1 is done (the answer with the verdict), if there are those options. Search can be turned on in step 1b.",
     "tudo_oeis": "The OEIS entry is also already pasted in the text: you do not need to open the OEIS. Web search stays off until step 1 is done.",
 })
@@ -825,7 +827,7 @@ T["pt"].update({
     "item_oculto": "item não mostrado enquanto as leituras estão abertas",
     "fid_total": "Cada item precisa de 3 pessoas que concordem (até 5, se elas discordarem). Enquanto as leituras estão abertas, o site não mostra quantas pessoas já leram, para não influenciar quem vai ler.",
     "fid_falta": "Cada item precisa de 3 votos cegos iguais; se houver divergência, são precisos mais 2. Por item, o site não mostra quantos votos já há, para não influenciar quem vai ler.",
-    "familia_fid": "Qualquer um dos três assistentes vale. Modelos parecidos tendem a errar juntos, por isso é bom que leitores diferentes usem assistentes diferentes.",
+    "familia_fid": "Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido. Modelos parecidos tendem a errar juntos, por isso é bom que leitores diferentes usem assistentes diferentes.",
     "pap_rot": "PAP-01: o teorema provado é o teorema clássico?",
     "pap_antes": "O PaperLib, uma biblioteca de matemática em Lean escrita por IA (google-deepmind/formal-papers), marca milhares de teoremas como formalizações exatas de resultados clássicos. A pergunta do Faros: o enunciado provado diz mesmo o que o teorema clássico diz? Em 12/12 sorteamos 10 desses teoremas, e cada um precisa de 3 pessoas que confiram com a própria IA.",
     "pap_antes_simples": "Ninguém refaz a prova: a sua IA compara o enunciado em Lean com o enunciado clássico, transcrito da obra original. Um enunciado diferente não quer dizer que o Lean esteja errado; quer dizer que o nome promete outra coisa. Os kits são em inglês e saem depois do sorteio.",
@@ -838,7 +840,7 @@ T["en"].update({
     "item_oculto": "item not shown while readings are open",
     "fid_total": "Each item needs 3 people who agree (up to 5 if they disagree). While readings are open, the site does not show how many people have read it, so as not to influence the next reader.",
     "fid_falta": "Each item needs 3 matching blind votes; if they disagree, 2 more are needed. Per item, the site does not show how many votes there are, so as not to influence the next reader.",
-    "familia_fid": "Any of the three assistants counts. Similar models tend to make the same mistakes, so it helps when different readers use different assistants.",
+    "familia_fid": "Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked. Similar models tend to make the same mistakes, so it helps when different readers use different assistants.",
     "pap_rot": "PAP-01: is the proved theorem the classical theorem?",
     "pap_antes": "PaperLib, a Lean maths library written by AI (google-deepmind/formal-papers), marks thousands of theorems as exact formalisations of classical results. The Faros question: does the proved statement really say what the classical theorem says? On 12 Dec we draw 10 of these theorems, and each needs 3 people to check it with their own AI.",
     "pap_antes_simples": "Nobody redoes the proof: your AI compares the Lean statement with the classical statement, transcribed from the original work. A different statement does not mean the Lean is wrong; it means the name promises something else. The kits are in English and come out after the draw.",
@@ -953,7 +955,7 @@ def texto_familia(k: dict, lang: str) -> str:
         return t["familia_fid"]
     if not k["fams"]:
         return t["familia_nenhuma"]
-    outras = [f for f in ("ChatGPT", "Gemini", "Claude") if f not in k["fams"]]
+    outras = [f for f in ("ChatGPT", "Gemini", "Sabiá", "Grok") if f not in k["fams"]]  # 15/12/2026: no Claude o colado fica oculto no link
     sep = " ou " if lang == "pt" else " or "
     e_ = " e " if lang == "pt" else " and "
     return t["familia"].format(fams=e_.join(k["fams"]), outras=sep.join(outras))
@@ -1201,7 +1203,7 @@ def pag_kit(lang, k, cfg):
     kk = kl(k, lang)
     extra = f'<li>{E(k["cego_extra"][lang])}</li>' if k.get("cego_extra") else ''
     if k.get("colar_tudo"):
-        corpo += (f'<div class="card"><h2 style="margin-top:0">{t["antes_tit"]}</h2><ul class="lim"><li>{t["antes_1"]}</li>'
+        corpo += (f'<div class="card"><h2 style="margin-top:0">{t["antes_tit"]}</h2><ul class="lim"><li><b>{t["antes_0"]}</b></li><li>{t["antes_1"]}</li>'
                   f'<li>{t["antes_2"]}</li>{extra}' + (f'<li>{t["outra_lingua"]}</li>' if tem_en(k) else '') + f'<li>{t["antes_3_1b"] if k.get("etapa1b") else t["antes_3"]}</li><li>{t["antes_4"]}</li></ul></div>')
         corpo += f'<details class="dentro"><summary>{t["dentro"]}</summary>'
     else:

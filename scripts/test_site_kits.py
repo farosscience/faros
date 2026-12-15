@@ -258,6 +258,17 @@ kp5 = (saida / "kit" / kpart / "index.html").read_text(encoding="utf-8")
 checar(kp5.index("Antes de começar") < kp5.index('<details class="dentro">') < kp5.index("Para o voto contar como cego")
        < kp5.index('id="textotudo"'), "kit de leitura: essencial visível, regras completas recolhidas")
 checar("Fazer o mesmo" not in kp5 and "Use a sua própria conta" in kp5, "kit: regra de memória continua na página")
+# 15/12/2026 (ensaio do autor; PAP-01 D6 (k), LTS-01 D3 (k)): quais assistentes e busca desligada antes de colar
+_frase_pt = "Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido."
+checar(_frase_pt in kp5 and kp5.index(_frase_pt) < kp5.index('<details class="dentro">'),
+       "kit: frase dos assistentes no Antes de começar, visível")
+checar("Desligue a busca na web antes de colar o texto." in kp5, "kit: busca desligada antes de colar, em destaque")
+checar("No Claude, o link precisa estar público" not in kp5, "kit: não sugere entregar no Claude")
+_kp5_en_p = saida / "en" / "kit" / kpart / "index.html"
+if _kp5_en_p.exists():
+    _kp5_en = _kp5_en_p.read_text(encoding="utf-8")
+    checar("Use ChatGPT, Gemini, Sabiá or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked." in _kp5_en
+           and "Turn web search off before you paste the text." in _kp5_en, "kit em inglês: frase dos assistentes e busca antes de colar")
 checar("Faros in 1 minute" in (saida / "en" / "index.html").read_text(encoding="utf-8"), "início en")
 checar("não se conhecem" not in inicio and "don't know each other" not in inicio,
        "não afirma que os auditores não se conhecem")

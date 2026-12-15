@@ -3,8 +3,7 @@
 Este arquivo é para quem aplica a leitura. **Não anexe este roteiro ao assistente.**
 
 O que se lê: se o enunciado em Lean `{{LINK_LEAN}}` diz o que a conjectura da entrada
-{{A_OEIS}} da OEIS pede (a linha indicada abaixo). Não é preciso rodar Lean nem código. Funciona
-com GPT, Gemini ou Claude. Leva, pelo ensaio, cerca de {{TEMPO_ESTIMADO}}.
+{{A_OEIS}} da OEIS pede (a linha indicada abaixo). Não é preciso rodar Lean nem código. Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido. Leva, pelo ensaio, cerca de {{TEMPO_ESTIMADO}}.
 
 Tipo de auditoria: `leitura_fidelidade` (PROTOCOLO, "Leituras de fidelidade"). O voto é o
 veredito da etapa 1. Um voto sozinho não sobe nível: o item só é decidido com 3 de 3 votos cegos
@@ -30,7 +29,7 @@ concordantes (ou 4 de 5).
   `.lean`, nessa ordem. Você não precisa abrir a OEIS. Fora do site, anexe `{{ARQUIVO_OEIS}}` e a
   cópia do `.lean`. Só se a IA disser que falta uma definição, cole o que ela pedir da OEIS na versão
   da data de corte (o link e o histórico estão abaixo); quem registra anota isso.
-- **Busca na internet e execução de código: desligadas até a etapa 1 terminar** (a resposta com o
+- **Desligue a busca na web antes de colar.** **Busca na internet e execução de código: desligadas até a etapa 1 terminar** (a resposta com o
   veredito; desde 09/12/2026). A busca pode ser ligada na etapa 1b, que é a única com busca livre.
 
 ## Passos
@@ -45,8 +44,8 @@ concordantes (ou 4 de 5).
    Sem link que abra, a entrega não conta.
 
 Com o "Copiar tudo" do site, a IA começa a resposta da etapa 1 com um bloco RECIBO (códigos e
-algumas linhas do arquivo colado). Deixe como está: em alguns assistentes o texto colado não aparece
-no link, e é o recibo que mostra que ele chegou inteiro (AUDITAR, item 8).
+algumas linhas do arquivo colado). Deixe como está. O recibo não substitui o texto colado visível no link: desde 15/12/2026 a entrega só conta
+se o link mostrar, como 1ª mensagem, o texto igual ao do kit (AUDITAR, "Integridade das entregas", item 3).
 
 Quem aplica não ajuda no conteúdo: só no "onde clico".
 

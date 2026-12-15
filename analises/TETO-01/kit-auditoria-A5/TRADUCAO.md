@@ -56,3 +56,21 @@ item)"), no sentido que o auditor deu como correto. As duas checagens são da fa
 773e0e37154631c1d6bad852ec5bbaf301e5236a3864bd38c58b40eb1aee0299  site/perguntas-finais.en.txt
 ```
 [SUPERADO nas listas acima: `0fdcfb9f…` (pt) e `10dfeca9…` (en), versões de antes de 15/12/2026.]
+
+## Acréscimo de 15/12/2026, ~10h40 (quais assistentes usar; busca desligada antes de colar)
+
+Depois do ensaio do autor de 15/12/2026, ~10h25 (PAP-01, D6, item (k); LTS-01, D3, item (k)), o site, os ROTEIROs (A5 e
+A6, pt e en; LTS-01, kit-modelo) e o GUIDE da PAP-01 passaram a dizer "Use ChatGPT, Gemini, Sabiá ou Grok. No Claude, o
+texto colado vira um arquivo oculto no link compartilhado e o voto não pode ser conferido." / "Use ChatGPT, Gemini, Sabiá
+or Grok. In Claude, the pasted text becomes a hidden file in the shared link, and the vote cannot be checked.", e
+reforçam "Desligue a busca na web antes de colar (o texto)." / "Turn web search off before you paste (the text)." Também
+mudaram, nos mesmos textos: "Funciona sem internet e sem rodar Lean nem código." / "It works without internet and without
+running Lean or code."; "Desligue também ferramentas e execução de código, se houver essas opções." / "Also turn off tools
+and code execution, if there are those options."; "Uma entrega com o texto oculto no link não conta." / "A submission
+whose text is hidden in the link does not count."; "Qualquer um deles vale." / "Any of them counts.". Nada disso está no
+texto colado dos kits nem entra em código de kit. Checagem pelo mesmo método de 09/12/2026: (1) tradução de volta das 8
+frases inglesas por um agente sem contexto (Claude, sem ver o original): sem diferença de sentido; (2) comparação por um
+auditor cego (Claude): "aprovado com ressalvas", sem bloqueantes; duas ressalvas só de naturalidade ("if those options
+exist"; "Any of those models is fine"), não aplicadas: a primeira é texto antigo, a segunda tem no original a mesma
+leitura dupla ("deles"). As duas checagens são da família Claude (limitação). O GUIDE da PAP-01 só tem versão em inglês
+(texto votado); a frase dele é a mesma frase inglesa conferida acima.
