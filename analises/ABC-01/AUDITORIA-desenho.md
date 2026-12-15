@@ -220,3 +220,9 @@ Não conseguiu abrir `archive.ph/4ApEK` nem o post: o resultado do passo (i) nã
 Leonardo, autor do Faros, em 14/12/2026 às 22h46 em Brasília: "eu sou so usuario do plano Pro ok? nao tenho nenhuma relacao com a anthropic". Isso responde à parte "relação com a Anthropic" do passo 2 da seção 12. Ficam pendentes:
 - a relação pessoal ou profissional com o autor do anúncio;
 - quando ele viu o post e as discussões públicas pela primeira vez.
+
+Declarações de Leonardo em 14/12/2026 às 22h48 em Brasília, transcritas sem alteração:
+- sobre relação pessoal ou profissional com o autor do anúncio: "voce realmente acha que eu tenho acesso a essas pessoas? não tenho";
+- sobre quando viu o post e as discussões: "eu li quando saiu, nao lembrava de muita coisa, agora so peguei o link, copiei e colei. nao li nasa" ("nasa" = "nada", erro de digitação).
+
+Com isso, o passo 2 da seção 12 está respondido. A suposição conservadora da seção 0 continua valendo só para o relatório de 14/12, porque o pedido de abertura cita uma frase dele.
