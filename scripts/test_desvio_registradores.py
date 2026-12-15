@@ -34,6 +34,19 @@ VEREDITO = {"fiel": "confirma", "mais_fraco": "refuta", "mais_forte": "refuta", 
 SCHEMA = Draft202012Validator(json.loads(v.SCHEMA.read_text(encoding="utf-8")), format_checker=FormatChecker())
 
 
+def escrever_registro(linhas: list[tuple[str, str, str]]) -> None:
+    """Escreve analises/ENTREGAS.tsv (na raiz de teste) com as linhas (recebido_em, kit, sha256), em ordem de carimbo,
+    encadeadas por hash como o validador exige."""
+    f = v.RAIZ / v.REGISTRO_ENTREGAS
+    f.parent.mkdir(parents=True, exist_ok=True)
+    texto, ant = [v.CABECALHO_REGISTRO], "0" * 64
+    for i, (quando, kit, sha) in enumerate(sorted(linhas, key=lambda x: (v.instante(x[0]), x[2])), 1):
+        l = f"{i}\t{quando}\t{kit}\t{sha}\t{ant}"
+        texto.append(l)
+        ant = hashlib.sha256(l.encode("utf-8")).hexdigest()
+    f.write_text("\n".join(texto) + "\n", encoding="utf-8")
+
+
 class Caso:
     """Uma entrada (LTS-01 ou PAP-01 real, sem afirmações) com um item inventado A1 e entregas inventadas.
     Os textos das entregas ficam numa raiz temporária (v.RAIZ é trocado durante os testes)."""
@@ -49,6 +62,12 @@ class Caso:
             "fidelidade": {"formal": FORMAL, "original": "https://example.org/original",
                            "trecho": "linha inventada", "prazo": v.PRAZOS_PREREGISTRADOS[entrada]}}]
         self.n = 0
+        self.registro: list[tuple[str, str, str]] = []
+        escrever_registro(self.registro)
+
+    def registra(self, quando: str, sha: str):
+        self.registro.append((quando, f"{self.entrada}-A1", sha))
+        escrever_registro(self.registro)
 
     @property
     def a1(self):
@@ -74,12 +93,17 @@ class Caso:
                "justificativa": {"original_implica_formal": {"vale": ida, "texto": "argumento ou diferença"},
                                  "formal_implica_original": {"vale": volta, "texto": "argumento ou diferença"}},
                "trivial_vacuo": vacuo}
+        conf = {"link": f"https://exemplo.invalid/share/{self.n}", "codigo_kit": lei["codigo_kit"],
+                "sha256_entrega": s, "colado_conferido": True}
+        conf.update(troca.pop("conferencia", {}))
         lei.update(troca)
         aid = f"AU{self.n}"
         self.e["auditorias"].append({
             "id": aid, "data": "2026-12-14", "auditor": f"leitor {self.n}", "protocolo": "faros-v0.1",
+            "identificador": f"P{self.n:04d}", "agente": {"modelo": "GPT", "provedor": "OpenAI", "declarado": True},
             "tipo": "leitura_fidelidade", "texto_votado": "3f26439", "cega": True, "operada_pelo_autor": False,
-            "veredito": VEREDITO[cat], "resumo": "teste", "leitura": lei})
+            "veredito": VEREDITO[cat], "resumo": "teste", "leitura": lei, "conferencia": conf})
+        self.registra(quando, s)
         self.a1["auditorias"].append(aid)
         self.a1["recebimentos"].append({"sha256": s, "recebido_em": quando})
         return aid
@@ -90,6 +114,7 @@ class Caso:
         s = self._texto(f"entrega inválida {self.n} | link https://exemplo.invalid/share/{self.n}\n")
         self.a1["recebimentos"].append({"sha256": s, "recebido_em": quando})
         self.a1.setdefault("entregas_invalidas", []).append({"sha256": s, "motivo": motivo})
+        self.registra(quando, s)
         return s
 
     def fecha(self, estado: str, cat: str | None = None, nivel="V0"):

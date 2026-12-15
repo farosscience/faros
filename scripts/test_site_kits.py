@@ -77,7 +77,8 @@ perguntas = (RAIZ / "site" / "perguntas-finais.txt").read_text(encoding="utf-8")
 saida = gerar(copia())
 # Kit cuja afirmação já foi decidida pelo quórum sai do site (filtro em gerar_site.py, pela decisão dos votos;
 # aqui a conferência é pelo campo estado, que o validate.py exige coerente com o quórum). Desde 10/12/2026 a A5 da
-# TETO-01 está confirmada (V2): o kit TETO-01-A5 não tem mais página; os testes de página valem para os publicados.
+# TETO-01 esteve confirmada (V2) até 15/12/2026, quando a AU6 deixou de contar e a A5 voltou a V1: o kit TETO-01-A5
+# volta a ter página; os testes de página valem para os publicados.
 publicados = {d.name for d in (saida / "kit").iterdir()}
 _est = {(e["id"], a["id"]): a["estado"] for e in (yaml.safe_load(f.read_text(encoding="utf-8"))
         for f in (RAIZ / "entries").glob("*.yaml")) for a in e.get("afirmacoes") or []}

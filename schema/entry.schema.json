@@ -29,9 +29,21 @@
     "en": {
       "type": "object",
       "description": "Tradução para o inglês do título e da pergunta (o original em português é a referência).",
-      "required": ["titulo", "pergunta"],
+      "required": [
+        "titulo",
+        "pergunta"
+      ],
       "additionalProperties": false,
-      "properties": {"titulo": {"type": "string", "minLength": 3}, "pergunta": {"type": "string", "minLength": 3}}
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 3
+        },
+        "pergunta": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
     },
     "titulo": {
       "type": "string",
@@ -791,6 +803,74 @@
             "string",
             "null"
           ]
+        },
+        "identificador": {
+          "type": "string",
+          "pattern": "^P[0-9]{4}$",
+          "description": "Integridade (B3, 15/12/2026): identificador persistente da pessoa que vota, o mesmo em todo o catálogo; obrigatório em entregas novas (validate.py, VIGENCIA_INTEGRIDADE) e nas do desvio dos registradores."
+        },
+        "conferencia": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "link",
+            "codigo_kit",
+            "sha256_entrega",
+            "colado_conferido"
+          ],
+          "description": "Integridade (B2, 15/12/2026): conferência mecânica da entrega. Obrigatória em entregas novas.",
+          "properties": {
+            "link": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "codigo_kit": {
+              "type": "string",
+              "pattern": "^FAROS-[A-Z]+-[0-9]+-A[1-9][0-9]*(-EN)?-[0-9a-f]{8}$"
+            },
+            "sha256_entrega": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 do texto da entrega salvo ao receber, com a linha em analises/ENTREGAS.tsv."
+            },
+            "colado_conferido": {
+              "type": "boolean",
+              "description": "true = scripts/conferir_colado.py achou o texto do kit inteiro na transcrição da conversa."
+            },
+            "ancoras_pdf": {
+              "type": "boolean",
+              "description": "Kits com PDF da fonte: true = a resposta cita os 3 trechos-âncora do PDF (conferir_colado.py)."
+            }
+          }
+        },
+        "nao_conta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decidido_em",
+            "regra",
+            "nota"
+          ],
+          "description": "O voto fica registrado, com todo o histórico, mas não conta para quórum nem nível, por decisão datada que cita uma regra uniforme.",
+          "properties": {
+            "decidido_em": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "regra": {
+              "type": "string",
+              "minLength": 10
+            },
+            "nota": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        },
+        "codigo_kit": {
+          "type": "string",
+          "pattern": "^FAROS-[A-Z]+-[0-9]+-A[1-9][0-9]*(-EN)?-[0-9a-f]{8}$",
+          "description": "Código do conteúdo do kit votado (o do recibo, 'gerar_site.py --recibo <kit>' no commit do texto_votado). Em votos anteriores a 15/12/2026, acrescentado depois, calculado do texto_votado, para a regra do mesmo texto (B3); em entregas novas vai em 'conferencia'."
         }
       }
     }

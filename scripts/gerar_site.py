@@ -154,10 +154,11 @@ def checar_cfg(cfg: dict) -> None:
         if k.get("sem_kit"):
             continue
         fp = k.get("fonte_pdf")
-        if fp is not None and (not isinstance(fp, dict) or set(fp) != {"link", "onde", "falta"}
+        if fp is not None and (not isinstance(fp, dict) or set(fp) - {"ancoras"} != {"link", "onde", "falta"}
+                               or ("ancoras" in fp and not ancoras_pdf_ok(k))
                                or not str(fp["link"]).startswith("https://") or not str(fp["onde"]).strip()
                                or not k.get("colar_tudo")):
-            raise SystemExit(f"{k['id']}: fonte_pdf = {{link https, onde, falta}} e só em kit com colar_tudo")
+            raise SystemExit(f"{k['id']}: fonte_pdf = {{link https, onde, falta, ancoras (3)}} e só em kit com colar_tudo")
         if fidelidade_kit(k) and not auditoria_kit_ok(k):
             raise SystemExit(f"{k['id']}: kit da {k['entrada']} sem auditoria cega aprovada do conteúdo atual (kits-auditoria/)")
         for etapa in ("etapa1", "etapa2"):
@@ -224,6 +225,43 @@ MARCAS = {"pt": ("===== INÍCIO DO ARQUIVO {n} =====", "===== FIM DO ARQUIVO {n}
                  "===== FIM DO TEXTO COLADO (código de fim: {f}) ====="),
           "en": ("===== START OF FILE {n} =====", "===== END OF FILE {n} =====",
                  "===== END OF PASTED TEXT (end code: {f}) =====")}
+
+
+# Integridade (auditoria GPT de 15/12/2026, B2): num kit com o PDF da fonte, o kit define 3 trechos-âncora do PDF,
+# cada um pela página impressa e pelas primeiras palavras do trecho; a IA tem de copiar as 8 palavras seguintes.
+# O kit publica só o SHA-256 dessas 8 palavras (normalizadas por normalizar_ancora), não o texto da obra.
+# Sem as 3 âncoras, o kit não abre (fica "em preparação"); scripts/conferir_colado.py confere a resposta.
+ANCORA_PALAVRAS = 8
+
+
+def normalizar_ancora(texto: str) -> str:
+    return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", str(texto)).casefold())[:ANCORA_PALAVRAS])
+
+
+def ancoras_pdf_ok(k: dict) -> bool:
+    anc = (k.get("fonte_pdf") or {}).get("ancoras")
+    return (isinstance(anc, list) and len(anc) == 3 and all(
+        isinstance(a, dict) and set(a) == {"pagina", "inicio", "sha256_seguinte"} and str(a["pagina"]).strip()
+        and len(str(a["inicio"]).split()) >= 4 and re.fullmatch(r"[0-9a-f]{64}", str(a["sha256_seguinte"]))
+        for a in anc))
+
+
+def aviso_ancoras(k: dict, en: bool) -> str:
+    anc = (k.get("fonte_pdf") or {}).get("ancoras") or []
+    if not anc:
+        return ""
+    if en:
+        linhas = "\n".join(f"ANCHOR {i} = (printed page {a['pagina']}; the passage that starts with: {a['inicio']})"
+                           for i, a in enumerate(anc, 1))
+        return ("\nAlso in the RECEIPT block, one line per anchor below: find, in the attached PDF, on the printed page "
+                f"given, the passage that starts with the words given and copy, exactly, the {ANCORA_PALAVRAS} words that "
+                "come right after them, in the form 'ANCHOR n = <words>'. If you cannot read the PDF, write "
+                "'ANCHOR n = PDF NOT READ'.\n" + linhas)
+    linhas = "\n".join(f"ÂNCORA {i} = (página impressa {a['pagina']}; o trecho que começa com: {a['inicio']})"
+                       for i, a in enumerate(anc, 1))
+    return ("\nAinda no bloco RECIBO, uma linha por âncora abaixo: ache, no PDF anexado, na página impressa indicada, o "
+            f"trecho que começa com as palavras dadas e copie, exatas, as {ANCORA_PALAVRAS} palavras que vêm logo depois "
+            "delas, na forma 'ÂNCORA n = <palavras>'. Se não conseguir ler o PDF, escreva 'ÂNCORA n = PDF NÃO LIDO'.\n" + linhas)
 
 
 def tem_en(k: dict) -> bool:
@@ -353,7 +391,7 @@ def texto_tudo(k: dict, lang: str = "pt") -> str:
     aviso = AVISO_COLADO_EN if r["en"] else AVISO_COLADO
     if k.get("fonte_pdf"):  # 13/12/2026: o PDF da obra é o único anexo de verdade
         aviso += " " + (AVISO_PDF_EN if r["en"] else AVISO_PDF)
-    partes = [aviso + "\n\n" + aviso_recibo(r), ler_texto(kk["etapa1"]["texto"])]
+    partes = [aviso + "\n\n" + aviso_recibo(r) + aviso_ancoras(k, r["en"]), ler_texto(kk["etapa1"]["texto"])]
     for nome, conteudo in _arquivos_etapa1(kk):
         partes.append(f"{ini.format(n=nome)}\n{conteudo}\n{fim.format(n=nome)}")
     partes.append(fim_tudo.format(f=r["fim"]))
@@ -1246,6 +1284,8 @@ def carregar_cfg() -> dict:
         for k in extra:
             if not k.get("sem_kit") and not texto1_do_desvio(k):
                 k["sem_kit"] = True  # Texto 1 de antes do desvio dos registradores: fechado até refazer e auditar
+            if not k.get("sem_kit") and k.get("fonte_pdf") and not ancoras_pdf_ok(k):
+                k["sem_kit"] = True  # B2 (15/12/2026): kit com PDF sem as 3 âncoras do PDF não abre
         cfg["kits"] = list(cfg["kits"]) + extra
     return cfg
 

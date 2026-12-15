@@ -29,7 +29,7 @@ def base() -> dict:
     e = copy.deepcopy(e)
     e["enunciado_formal"] = LEAN  # Lean no nível da entrada
     e["auditorias"] = [
-        {"id": f"AU{i}", "data": "2026-11-30", "auditor": "teste", "protocolo": "faros-v0.1",
+        {"id": f"AU{i}", "data": "2026-11-30", "auditor": f"teste {i}", "protocolo": "faros-v0.1",
          "cega": True, "operada_pelo_autor": False, "veredito": "confirma", "resumo": "teste"}
         for i in (1, 2, 3, 4, 5, 6, 7)  # AU4 a AU7: a A5 e a A6 reais citam a AU4 a AU7 (09 e 10/12/2026)
     ]
@@ -185,7 +185,13 @@ def testes_fidelidade() -> list[str]:
            True, "quórum")
     espera("4 de 5 refutam: refutada, V0", base_fid(5, ["refuta"] * 4 + ["confirma"], estado="refutada"),
            False)
-    espera("3 de 5: contestada", base_fid(5, ["refuta"] * 3 + ["confirma"] * 2, estado="contestada"), False)
+    espera("3 de 5 alternados: contestada",
+           base_fid(5, ["refuta", "refuta", "confirma", "refuta", "confirma"], estado="contestada"), False)
+    # B3 (15/12/2026): decide no primeiro quórum; 3 refuta e depois 2 confirma = refutada, não contestada
+    espera("3 refuta primeiro, 2 confirma depois: refutada (sequencial)",
+           base_fid(5, ["refuta"] * 3 + ["confirma"] * 2, estado="refutada"), False)
+    espera("3 refuta primeiro, 2 confirma depois: não é contestada",
+           base_fid(5, ["refuta"] * 3 + ["confirma"] * 2, estado="contestada"), True, "quórum")
     espera("6 votos: máximo 5", base_fid(6, ["refuta"] * 4 + ["confirma"] * 2, estado="refutada"),
            True, "no máximo 5")
     espera("com_ressalvas conta como confirma",
@@ -229,7 +235,7 @@ def testes_fidelidade() -> list[str]:
     # R2: 5 votos sem 4 é contestada, não sem_quorum; pergunta só aberta ou resolvida
     espera("5 votos 3 a 2 como sem_quorum",
            base_fid(5, ["refuta"] * 3 + ["confirma"] * 2, estado="sem_quorum"), True, "sem_quorum")
-    e = base_fid(5, ["refuta"] * 3 + ["confirma"] * 2, estado="contestada"); e["estado"] = "contestada"
+    e = base_fid(5, ["refuta", "refuta", "confirma", "refuta", "confirma"], estado="contestada"); e["estado"] = "contestada"
     espera("pergunta contestada por um item", e, True, "só aberta ou resolvida")
 
     # tipos cruzados

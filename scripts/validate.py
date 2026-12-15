@@ -124,29 +124,46 @@ def normalizar(obj):
 
 
 def votos_validos(afirmacao: dict, auds: dict) -> list[dict]:
-    """Votos que contam no protocolo: faros-v0.1, cegos, não operados pelo autor, com veredito decisivo."""
+    """Votos que contam no protocolo: faros-v0.1, cegos, não operados pelo autor, com veredito decisivo; não contam
+    os marcados 'nao_conta' (decisão datada, com a regra) nem os do mantenedor. Em ordem de recebimento."""
     votos = []
     for ref in afirmacao.get("auditorias", []):
         a = auds.get(ref)
         if (a and a["protocolo"] == "faros-v0.1" and a.get("cega") is True
-                and a.get("operada_pelo_autor") is False
+                and a.get("operada_pelo_autor") is False and not a.get("nao_conta")
+                and not eh_mantenedor(a)
                 and a["veredito"] in ("confirma", "com_ressalvas", "refuta")):
             votos.append(a)
-    return votos
+    # ordem de recebimento: data, e na mesma data a ordem da lista (desvio: o carimbo; ver ordem_recebimento)
+    return sorted(votos, key=lambda v: str(v.get("data", "")))
+
+
+def decisao_sequencial(votos: list[dict], chave) -> tuple[str | None, str | None, list[dict]]:
+    """B3 e R7: os votos vêm em ordem de recebimento; o item decide no PRIMEIRO quórum válido (3 de 3 nos 3
+    primeiros; senão 4 de 5 nos 5 primeiros) e votos depois disso não mudam o resultado. Um quórum só vale com
+    ao menos um voto de família não Claude entre os votos decisivos (os da categoria vencedora na janela).
+    Devolve (decisão, categoria, votos decisivos); 5 votos sem 4 iguais = contestada."""
+    cats = [chave(v) for v in votos]
+    for k, minimo in ((3, 3), (5, 4)):
+        if len(cats) < k:
+            break
+        janela = cats[:k]
+        for c in dict.fromkeys(janela):
+            if janela.count(c) >= minimo:
+                decisivos = [v for v, cv in zip(votos[:k], janela) if cv == c]
+                if any(familia_nao_claude(v) for v in decisivos):
+                    return c, c, decisivos
+        if k == 5 and max(janela.count(c) for c in set(janela)) < 4:
+            return "contestada", None, []
+    return None, None, []
 
 
 def decisao(votos: list[dict]) -> str | None:
-    """Aplica a regra do PROTOCOLO: 3 de 3 iguais, ou 4 de 5; com 5 sem maioria de 4, contestada."""
-    n = len(votos)
-    c = sum(v["veredito"] in ("confirma", "com_ressalvas") for v in votos)  # ressalvas contam como confirma
-    r = n - c
-    if n >= 3 and (c == n or (n >= 5 and c >= 4)):
-        return "confirmada"
-    if n >= 3 and (r == n or (n >= 5 and r >= 4)):
-        return "refutada"
-    if n >= 5:
-        return "contestada"
-    return None
+    """Regra do PROTOCOLO (3 de 3 iguais, ou 4 de 5; com 5 sem maioria de 4, contestada), sequencial:
+    para no primeiro quórum válido; com_ressalvas conta como confirma; R7 (família não Claude) vale."""
+    d, _, _ = decisao_sequencial(votos, lambda v: "confirmada" if v["veredito"] in ("confirma", "com_ressalvas")
+                                 else "refutada")
+    return d
 
 
 def instante(texto: str) -> dt.datetime | None:
@@ -156,6 +173,171 @@ def instante(texto: str) -> dt.datetime | None:
     except ValueError:
         return None
     return d.astimezone(dt.timezone.utc) if d.tzinfo else None
+
+
+# ---- Integridade (auditoria GPT de 15/12/2026, itens B2 e B3, e R7; acréscimo de 15/12/2026, ~9h40) ----
+# Vale para entregas recebidas a partir de VIGENCIA_INTEGRIDADE em todas as entradas, e já nas do desvio dos
+# registradores (PAP-01, LTS-01), que não têm voto nenhum. Votos registrados antes ficam como estão (limitação
+# declarada em AUDITAR, "Integridade das entregas").
+VIGENCIA_INTEGRIDADE = "2026-12-16"
+REGISTRO_ENTREGAS = "analises/ENTREGAS.tsv"
+CABECALHO_REGISTRO = "n\trecebido_em\tkit\tsha256_entrega\tsha256_linha_anterior"
+ID_PESSOA = re.compile(r"^P[0-9]{4}$")
+# Mantenedor (autor do Faros): nunca conta como externo. Nomes públicos em claro; os outros nomes e apelidos só
+# pelo SHA-256 (32 primeiros dígitos) da forma canônica, para não publicar o nome civil (o hash de um nome é
+# adivinhável por quem já o conhece; isso não importa aqui: a lista serve para barrar, não para esconder de quem sabe).
+MANTENEDOR_PUBLICO = {"l z c", "lzc", "zuimleo", "farosscience", "faros science", "faros"}
+MANTENEDOR_TOKENS = {"zuim", "zuimleo", "farosscience"}
+MANTENEDOR_HASHES = {
+    '053794970aba07cf664b9793dace1962', '0a57772d471c1adbdb238c4caeaa036e', '0ea54091b63c710decc38242e187c102',
+    '20a95b08756d9d251a86af731db3483e', '2559e3090425093e9e59bd8bbf072a4b', '2564871b8efb525e047255f21c3bc127',
+    '2802242b7d0561af8687a64e9d0210c0', '2f163d322ec870dcdadcf20ea5493d17', '3a62ed403e7a0974ea1cd91cb274254e',
+    '3aab7a3dd95508c31cf6d6065d635850', '45a54fa7793f37edff2c1b5e75caf77b', '46514a723357e27e541191d5f2f7c2ba',
+    '481f34549191d06392a3ed57c018b41f', '5a6edf31af6c7b8fabce2e5e9cd96b2f', '7536f71a1611ce22813986379c922190',
+    '77879b0aaab30d4f15eb2b7ad99cb51a', '83b7bf1a7748d1760e6f3ff845892eb4', '852ad3420f5356f5bd0b11026eb9716a',
+    '8654e0e332ed156e9c844392fec51128', '96af2f9fd2f317d1317a6f59c562dc28', 'abb5da335442df99b19ef376fa7d31bc',
+    'c5005446b1e39a90ff29dba0f432e7ab', 'c6096afece89b42542e15fdfabdd875e', 'c708f4e15c69b3790927885bd045ed11',
+    'c99979d529e7e3a3aef2732048516da1', 'd15a902c0759a967f722b0c5691a396f', 'd877f572f372c979b7892ee2638b1bde',
+    'd9bcf6b6f24f537d3233da80aa6abdbd', 'db07ccdfaf3daac209e43628ef617f4a', 'f63d7e7e2d82be36144903becee201d8',
+    'f914a0fd50428b4cab8c66396788ba52', 'fa5520120e694f5494e10abae86edbaf',
+}
+
+
+def tokens_nome(nome) -> list[str]:
+    """Forma canônica de um nome: sem o parêntese final, sem acentos, minúsculas, só letras e dígitos."""
+    t = str(nome or "").split(" (")[0]
+    t = "".join(c for c in unicodedata.normalize("NFKD", t) if unicodedata.category(c) != "Mn").casefold()
+    return re.findall(r"[a-z0-9]+", t)
+
+
+def eh_mantenedor(aud: dict) -> bool:
+    """O nome declarado é do mantenedor (nome público, apelido, iniciais L. Z. C., ou nome civil pelo hash)."""
+    t = tokens_nome(aud.get("auditor"))
+    if not t:
+        return False
+    formas = {" ".join(t), " ".join(sorted(t)), "".join(t)}
+    if formas & MANTENEDOR_PUBLICO or set(t) & MANTENEDOR_TOKENS or "".join(w[0] for w in t) == "lzc":
+        return True
+    return any(hashlib.sha256(f.encode()).hexdigest()[:32] in MANTENEDOR_HASHES for f in formas)
+
+
+def chaves_identidade(aud: dict) -> set[str]:
+    """Chaves de identidade de quem votou: o identificador persistente e o nome canônico (em qualquer ordem)."""
+    ch = set()
+    if aud.get("identificador"):
+        ch.add("id:" + str(aud["identificador"]))
+    t = tokens_nome(aud.get("auditor"))
+    if t:
+        ch.add("nome:" + " ".join(sorted(t)))
+    return ch
+
+
+def familia_nao_claude(aud: dict) -> bool:
+    """R7: o voto não é de um modelo Claude (provedor Anthropic ou modelo com 'claude'). Sem agente = leitura humana."""
+    ag = aud.get("agente")
+    if not ag:
+        return True
+    return "anthropic" not in str(ag.get("provedor", "")).casefold() and "claude" not in str(ag.get("modelo", "")).casefold()
+
+
+def codigo_do_voto(aud: dict) -> str | None:
+    return ((aud.get("conferencia") or {}).get("codigo_kit")
+            or (aud.get("leitura") or {}).get("codigo_kit") or aud.get("codigo_kit"))
+
+
+def entrega_nova(aud: dict, entrada: str) -> bool:
+    """Entrega sujeita às regras de integridade: das entradas do desvio, ou recebida desde a vigência."""
+    return entrada in DESVIO_REGISTRADORES or str(aud.get("data", "")) >= VIGENCIA_INTEGRIDADE
+
+
+def kit_tem_pdf(entrada: str, afirmacao: str) -> bool:
+    c = RAIZ / "analises" / entrada / "kits" / f"{entrada}-{afirmacao}" / "CARTAO.json"
+    try:
+        return bool(json.loads(c.read_text(encoding="utf-8")).get("fonte_pdf"))
+    except (OSError, ValueError):
+        return False
+
+
+def ler_registro_entregas() -> tuple[list[dict], list[str]]:
+    """Registro público de todas as entregas (votos, inválidas e recusadas), só acréscimo, encadeado por hash:
+    cada linha leva o SHA-256 da linha anterior (a primeira, 64 zeros). Devolve (linhas, erros)."""
+    f = RAIZ / REGISTRO_ENTREGAS
+    if not f.is_file():
+        return [], [f"falta {REGISTRO_ENTREGAS}"]
+    texto = f.read_text(encoding="utf-8").split("\n")
+    if texto and texto[-1] == "":
+        texto = texto[:-1]
+    erros, linhas = [], []
+    if not texto or texto[0] != CABECALHO_REGISTRO:
+        return [], [f"{REGISTRO_ENTREGAS}: cabeçalho diferente de {CABECALHO_REGISTRO!r}"]
+    anterior, ultimo, vistos = "0" * 64, None, set()
+    for i, l in enumerate(texto[1:], 1):
+        c = l.split("\t")
+        if len(c) != 5:
+            erros.append(f"{REGISTRO_ENTREGAS}, linha {i}: 5 colunas separadas por tab")
+            break
+        n, quando, kit, sha, ant = c
+        t = instante(quando)
+        if n != str(i):
+            erros.append(f"{REGISTRO_ENTREGAS}, linha {i}: n = {i} (sem pular nem repetir)")
+        if t is None or (ultimo and t < ultimo):
+            erros.append(f"{REGISTRO_ENTREGAS}, linha {i}: carimbo com fuso e em ordem")
+        if not re.fullmatch(r"[A-Z]+-[0-9]+-A[1-9][0-9]*", kit):
+            erros.append(f"{REGISTRO_ENTREGAS}, linha {i}: kit no formato ENTRADA-NN-A<n>")
+        if not re.fullmatch(r"[0-9a-f]{64}", sha) or sha in vistos:
+            erros.append(f"{REGISTRO_ENTREGAS}, linha {i}: SHA-256 da entrega inválido ou repetido")
+        if ant != anterior:
+            erros.append(f"{REGISTRO_ENTREGAS}, linha {i}: a cadeia quebrou (sha256_linha_anterior não é o da "
+                         f"linha {i - 1}); o registro só aceita acréscimo")
+        vistos.add(sha)
+        ultimo = t or ultimo
+        anterior = hashlib.sha256(l.encode("utf-8")).hexdigest()
+        linhas.append({"n": i, "recebido_em": quando, "kit": kit, "sha256": sha})
+    return linhas, erros
+
+
+def checar_identidades(entradas: dict) -> list[str]:
+    """B3: o identificador persistente e o nome canônico apontam sempre para a mesma pessoa, no catálogo inteiro."""
+    por_id: dict[str, set] = {}
+    por_nome: dict[str, set] = {}
+    for nome, (_, e) in entradas.items():
+        for a in e["auditorias"]:
+            ident = a.get("identificador")
+            t = tokens_nome(a.get("auditor"))
+            chave_nome = " ".join(sorted(t)) if t else None
+            if ident and chave_nome:
+                por_id.setdefault(ident, set()).add(chave_nome)
+                por_nome.setdefault(chave_nome, set()).add(ident)
+    erros = [f"identificador {i} usado para nomes diferentes: {sorted(n)}" for i, n in sorted(por_id.items()) if len(n) > 1]
+    erros += [f"o nome '{n}' tem identificadores diferentes: {sorted(i)}" for n, i in sorted(por_nome.items()) if len(i) > 1]
+    return erros
+
+
+def problemas_integridade(aud: dict, entrada: str, afirmacao: str, registro: dict) -> list[str]:
+    """B2/B3: o que uma entrega nova precisa ter para votar. 'registro' = {sha256: linha do ENTREGAS.tsv}."""
+    p = []
+    if not ID_PESSOA.fullmatch(str(aud.get("identificador") or "")):
+        p.append("identificador persistente (P0000)")
+    conf = aud.get("conferencia") or {}
+    if not str(conf.get("link", "")).startswith("https://"):
+        p.append("conferencia.link (https) da conversa")
+    if conf.get("colado_conferido") is not True:
+        p.append("conferencia.colado_conferido: true (scripts/conferir_colado.py)")
+    if kit_tem_pdf(entrada, afirmacao) and conf.get("ancoras_pdf") is not True:
+        p.append("conferencia.ancoras_pdf: true (kit com PDF da fonte)")
+    kit = f"{entrada}-{afirmacao}"
+    cod = codigo_do_voto(aud)
+    if not (cod and (str(cod).startswith(f"FAROS-{kit}-"))):
+        p.append(f"conferencia.codigo_kit do kit {kit}")
+    linha = registro.get(conf.get("sha256_entrega"))
+    if not linha or linha["kit"] != kit:
+        p.append(f"conferencia.sha256_entrega registrado em {REGISTRO_ENTREGAS} com o kit {kit}")
+    lei = aud.get("leitura") or {}
+    if lei.get("sha256_entrega") and lei.get("sha256_entrega") != conf.get("sha256_entrega"):
+        p.append("leitura.sha256_entrega igual ao da conferencia")
+    if eh_mantenedor(aud):
+        p.append("o mantenedor nunca conta como externo")
+    return p
 
 
 def pasta_entregas(entrada: str, afirmacao: str) -> Path:
@@ -197,7 +379,12 @@ def problemas_mecanicos(aud: dict, entrada: str, afirmacao: str) -> list[str]:
             p.append(f"justificativa no formato: a categoria '{cat}' pede as direções {DIRECOES[cat]}, não {par}")
     if lei["trivial_vacuo"] is True and cat != "outro_problema":
         p.append("implicação por vácuo (trivial_vacuo) só com a categoria outro_problema")
+    p += problemas_integridade(aud, entrada, afirmacao, registro_atual())
     return p
+
+
+def registro_atual() -> dict:
+    return {l["sha256"]: l for l in ler_registro_entregas()[0]}
 
 
 def ordem_recebimento(aud: dict) -> tuple:
@@ -210,17 +397,12 @@ def ordem_recebimento(aud: dict) -> tuple:
 def decisao_mesma_categoria(votos: list[dict]) -> tuple[str | None, str | None]:
     """Desvio, itens c e d: sobre os votos VÁLIDOS em ordem de recebimento, decide-se com os 3 primeiros
     todos na mesma categoria; senão, com 4 dos 5 primeiros na mesma categoria; 5 sem 4 iguais = contestada.
-    Votos válidos além da janela usada não contam. Nunca se somam categorias diferentes."""
-    cats = [v["leitura"]["categoria"] for v in sorted(votos, key=ordem_recebimento)]
-    if len(cats) >= 3 and len(set(cats[:3])) == 1:
-        c = cats[0]
-    elif len(cats) >= 5:
-        cinco = cats[:5]
-        c = max(DIRECOES, key=cinco.count)
-        if cinco.count(c) < 4:
-            return "contestada", None
-    else:
-        return None, None
+    Votos válidos além da janela usada não contam. Nunca se somam categorias diferentes. Com R7: entre os
+    votos decisivos, ao menos um de família não Claude."""
+    vs = sorted(votos, key=ordem_recebimento)
+    d, c, _ = decisao_sequencial(vs, lambda v: v["leitura"]["categoria"])
+    if d in (None, "contestada"):
+        return d, None
     return ("confirmada" if c == "fiel" else "refutada"), c
 
 
@@ -239,6 +421,16 @@ def checar_desvio_registradores(nome: str, e: dict, auds: dict) -> list[str]:
             erros.append(f"{a['id']}: SHA-256 repetido em 'recebimentos'")
         if any(instante(r["recebido_em"]) is None for r in rec):
             erros.append(f"{a['id']}: 'recebido_em' de recebimento sem data, hora e fuso")
+        # B3: toda entrega, inclusive recusada, está no registro público encadeado, e vice-versa
+        kit = f"{nome}-{a['id']}"
+        reg = registro_atual()
+        for r in rec:
+            l = reg.get(r["sha256"])
+            if not l or l["kit"] != kit or instante(l["recebido_em"]) != instante(r["recebido_em"]):
+                erros.append(f"{a['id']}: recebimento {r['sha256'][:12]} sem linha igual (kit, carimbo) em {REGISTRO_ENTREGAS}")
+        faltam = sorted(sh for sh, l in reg.items() if l["kit"] == kit and sh not in set(shas))
+        if faltam:
+            erros.append(f"{a['id']}: entregas do registro público fora de 'recebimentos': {[x[:12] for x in faltam]}")
         if a["estado"] not in FECHADOS:
             # item e: durante a coleta, nada além do hash e do carimbo de cada entrega
             if refs or inval or a.get("categoria_decidida"):
@@ -317,6 +509,16 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
             if motivo:
                 erros.append(f"{a['id']}: {campo} {motivo}; campos de fora são texto puro")
 
+    agora = dt.datetime.now(dt.timezone.utc)
+    for a in e["auditorias"]:
+        if a.get("operada_pelo_autor") is False and eh_mantenedor(a):
+            erros.append(f"{a['id']}: o mantenedor nunca conta como externo (operada_pelo_autor: true)")
+        nc = a.get("nao_conta")
+        if nc and (instante(nc.get("decidido_em")) is None or instante(nc["decidido_em"]) > agora):
+            erros.append(f"{a['id']}: nao_conta.decidido_em com data, hora e fuso, e não no futuro")
+        if a.get("identificador") and not ID_PESSOA.fullmatch(str(a["identificador"])):
+            erros.append(f"{a['id']}: identificador no formato P0000")
+
     for a in e["auditorias"]:
         lei = a.get("leitura")
         if a.get("tipo") == "leitura_fidelidade":
@@ -364,6 +566,29 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
                              f"({ref} é {tipo_ref})")
 
         votos = votos_validos(a, auds)
+        # B3: uma pessoa vota uma vez por item (identificador persistente ou nome canônico, em qualquer ordem)
+        vistos: list[set] = []
+        for vt in votos:
+            ch = chaves_identidade(vt)
+            if any(ch & x for x in vistos):
+                erros.append(f"{a['id']}: o mesmo leitor votou mais de uma vez nesta afirmação ({vt['id']})")
+            vistos.append(ch)
+        # B2/B3: entregas novas só votam com identificador, conferência do colado e registro público
+        if nome not in DESVIO_REGISTRADORES:
+            for vt in votos:
+                if entrega_nova(vt, nome):
+                    pi = problemas_integridade(vt, nome, a["id"], registro_atual())
+                    if pi:
+                        erros.append(f"{a['id']}: {vt['id']} não vota sem: {'; '.join(pi)}")
+        # B3: todos os votos de um item sobre o mesmo texto (código do kit = hash do que foi colado; uma versão
+        # por língua, porque a tradução conferida vota no mesmo item); votos antigos só pelo commit, com aviso
+        if any(entrega_nova(vt, nome) for vt in votos):
+            cods = [codigo_do_voto(vt) for vt in votos]
+            pt = {c for c in cods if c and "-EN-" not in c}
+            en = {c for c in cods if c and "-EN-" in c}
+            if None in cods or len(pt) > 1 or len(en) > 1:
+                erros.append(f"{a['id']}: votos sobre textos diferentes (códigos de kit {sorted(pt | en)}; "
+                             f"sem código: {[vt['id'] for vt, c in zip(votos, cods) if not c]})")
         resultado = decisao(votos)
         estado = a["estado"]
         if fid and nome in DESVIO_REGISTRADORES:
@@ -393,9 +618,6 @@ def checar_entrada(nome: str, e: dict, todos_ids: set[str]) -> list[str]:
             for ref in refs:
                 if ref in auds and auds[ref]["data"] > fid["prazo"]:
                     erros.append(f"{a['id']}: auditoria {ref} depois do prazo ({fid['prazo']}); não vota")
-            quem = [(v.get("auditor") or "").strip() for v in votos]
-            if len(set(quem)) < len(quem):
-                erros.append(f"{a['id']}: o mesmo leitor votou mais de uma vez nesta afirmação")
             if len(votos) > 5:
                 erros.append(f"{a['id']}: no máximo 5 votos por afirmação de fidelidade ({len(votos)})")
             if estado == "sem_quorum" and (resultado is not None or HOJE <= fid["prazo"]):
@@ -494,6 +716,12 @@ def avisos_entrada(e: dict) -> list[str]:
             continue  # item de fidelidade refutado é achado registrado, não beco sem saída (PROTOCOLO)
         if a["estado"] in ("refutada", "questionada") and not (set(a.get("auditorias", [])) & becos_aud):
             avisos.append(f"{a['id']}: afirmação {a['estado']} sem beco sem saída correspondente")
+    auds = {a["id"]: a for a in e["auditorias"]}
+    for a in e["afirmacoes"]:
+        commits = sorted({str(x.get("texto_votado")) for x in votos_validos(a, auds)})
+        if len(commits) > 1:
+            avisos.append(f"{a['id']}: votos anteriores à regra do mesmo texto (B3) em commits diferentes "
+                          f"{commits}; identidade do texto não conferida pela máquina")
     for t in e["tentativas"]:
         if not t["artefatos"]["publicos"]:
             avisos.append(f"{t['id']}: artefatos não públicos (não dá para reproduzir)")
@@ -649,6 +877,9 @@ def main() -> int:
         return 1
 
     todos_ids = set(entradas)
+    for msg in ler_registro_entregas()[1] + checar_identidades(entradas):
+        print(f"ERRO  {msg}")
+        total_erros += 1
     for nome, (caminho, e) in entradas.items():
         erros = [
             f"schema: {'/'.join(map(str, err.absolute_path)) or '(raiz)'}: {err.message}"

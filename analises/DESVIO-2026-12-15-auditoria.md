@@ -2,6 +2,10 @@
 
 Pedido fixo, escrito em 15/12/2026 antes de qualquer auditoria do desvio e antes de qualquer voto na PAP-01 e na LTS-01. Não muda depois de enviado ao primeiro auditor; uma correção do desvio pede uma rodada nova, com este mesmo pedido e os anexos novos.
 
+## Acréscimo de 15/12/2026, ~9h40 (antes de qualquer envio registrado: a tabela de resultados está vazia)
+
+Depois das auditorias do projeto inteiro (`analises/AUDITORIA-PROJETO-2026-12-15.md`), o desvio ganhou o item (i), de integridade, nos dois pré-registros (GPT B2, B3 e R7), e o AUDITAR ganhou o item 3a e a seção "Integridade das entregas". Este pedido passa a cobrir também esses pontos: o anexo 3 entra, o texto a colar ganha o ponto 8, e o commit auditado passa a ser o que traz o acréscimo (abaixo). A regra de quem audita e do que acontece com o veredito não muda.
+
 ## Regra fixada agora
 
 - **Quem audita:** três modelos de outra família, um de cada: GPT (ChatGPT), Gemini e Sabiá (Maritaca). Cada um numa conversa nova, sem memória ligada, sem instruções personalizadas, sem nenhuma conversa anterior sobre o Faros. Quem cola não acrescenta nada ao pedido.
@@ -11,19 +15,26 @@ Pedido fixo, escrito em 15/12/2026 antes de qualquer auditoria do desvio e antes
 
 ## O que anexar (e nada mais)
 
-Os dois pré-registros do branch, no commit indicado em "Commit auditado" abaixo:
+Os arquivos do branch, no commit indicado em "Commit auditado" abaixo:
 
 1. `analises/PAP-01/PREREGISTRO.md` (o desvio é o D6, no fim, em "Desvios registrados");
-2. `analises/LTS-01/PREREGISTRO.md` (o desvio é o D3, no fim).
+2. `analises/LTS-01/PREREGISTRO.md` (o desvio é o D3, no fim);
+3. `AUDITAR.md` (desde o acréscimo de 15/12/2026; só o item 3a e as seções "PAP-01 e LTS-01: registro por hash e publicação ao fechar" e "Integridade das entregas", que o item (i) do desvio cita).
 
 Não se anexam o código, os testes, a varredura nem a conversa que escreveu o desvio: o pedido é só sobre o texto do desvio. O auditor não sabe quem escreveu nem como.
 
 ## Commit auditado
 
-`89b84177fd6dbc2e83317582ce69933bf5920f4b` (branch `proposta/desvio-registradores`). Os anexos são os dois arquivos nesse commit:
+COMMIT_NOVO (branch `proposta/desvio-registradores`), com o item (i) de 15/12/2026. [SUPERADO: `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
 
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/PAP-01/PREREGISTRO.md
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/LTS-01/PREREGISTRO.md
+
+Links no commit novo (valem estes):
+
+- https://github.com/farosscience/faros/blob/COMMIT_NOVO/analises/PAP-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/COMMIT_NOVO/analises/LTS-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/COMMIT_NOVO/AUDITAR.md
 
 Anexar o arquivo baixado (não o link), para o auditor não navegar pelo repositório.
 
@@ -31,8 +42,10 @@ Anexar o arquivo baixado (não o link), para o auditor não navegar pelo reposit
 
 ```
 Você vai auditar, como revisor independente e adversário, UMA mudança de regras ("desvio") feita
-em dois pré-registros de estudos que ainda não receberam nenhum voto. Os dois arquivos estão anexos.
-Audite SÓ o desvio: o D6 no fim do primeiro arquivo (PAP-01) e o D3 no fim do segundo (LTS-01).
+em dois pré-registros de estudos que ainda não receberam nenhum voto. Três arquivos estão anexos.
+Audite SÓ o desvio: o D6 no fim do primeiro arquivo (PAP-01) e o D3 no fim do segundo (LTS-01),
+inclusive o item (i) de cada um, e, no terceiro arquivo (AUDITAR.md), só o item 3a e as seções
+"PAP-01 e LTS-01: registro por hash e publicação ao fechar" e "Integridade das entregas".
 O resto dos arquivos serve só de contexto para entender o que o desvio muda; não audite o resto.
 
 Contexto mínimo: cada estudo sorteia itens (um enunciado matemático e a versão formal dele em Lean)
@@ -64,6 +77,14 @@ consiga mudar o resultado de um item, ou pelo qual a regra trate dois lados de f
 7. COERÊNCIA: os dois desvios dizem a mesma coisa, adaptada? O item "o que não muda" é verdadeiro
    (o desvio muda algo que diz não mudar)? Há contradição com o texto anterior que o desvio não
    resolve explicitamente? O desvio foi feito antes de qualquer voto, como declara?
+
+8. INTEGRIDADE (item (i) e AUDITAR): o registro público encadeado de todas as entregas, o identificador
+   persistente com o nome normalizado, o mantenedor nunca externo, o texto colado conferido no link por
+   script, as 3 âncoras do PDF, o mesmo código de kit entre os votos, a decisão no primeiro quórum e a
+   exigência de um voto de família não Claude entre os decisivos fecham mesmo: votar duas vezes com nomes
+   ou contas diferentes, esconder ou atrasar uma entrega, trocar o texto colado ou o PDF, misturar versões
+   do kit, e um quórum só de modelos da mesma família? As limitações declaradas estão completas e certas?
+   Alguma dessas regras cria um caminho novo de manipulação ou trata categorias de forma desigual?
 
 Responda exatamente neste formato:
 
