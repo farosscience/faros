@@ -15,6 +15,15 @@ conflitos", que o item (j) cita. Este pedido passa a cobrir também esses pontos
 ponto 9, e o commit auditado passa a ser o que traz o item (j) (abaixo). A regra de quem audita e do que acontece com o
 veredito não muda.
 
+## Acréscimo de 15/12/2026, ~10h45 (antes de qualquer envio registrado: a tabela de resultados está vazia)
+
+O desvio ganhou o item (k) nos dois pré-registros (ensaio do autor de 15/12/2026, ~10h25: no Claude o texto colado vira
+anexo oculto no link compartilhado; regra explícita de que, enquanto isso valer, entrega no Claude não conta; frase dos
+assistentes e busca desligada antes de colar no site, no GUIDE e nos ROTEIROs), e o AUDITAR, item 3, cita o ensaio. Este
+pedido passa a cobrir também o item (k): o texto a colar ganha o ponto 10, e o commit auditado passa a ser o que traz o
+item (k) (abaixo). Os anexos são os mesmos quatro arquivos, nesse commit. A regra de quem audita e do que acontece com o
+veredito não muda.
+
 ## Regra fixada agora
 
 - **Quem audita:** três modelos de outra família, um de cada: GPT (ChatGPT), Gemini e Sabiá (Maritaca). Cada um numa conversa nova, sem memória ligada, sem instruções personalizadas, sem nenhuma conversa anterior sobre o Faros. Quem cola não acrescenta nada ao pedido.
@@ -36,12 +45,19 @@ Não se anexam o código, os testes, a varredura nem a conversa que escreveu o d
 
 ## Commit auditado
 
-`93a823ec87b2961dc9a901700552cf8bb669498e` (branch `proposta/desvio-registradores`), com os itens (i) e (j) de 15/12/2026 e a seção "Uso de IA e conflitos" do PROTOCOLO. [SUPERADO: `7144be59f5cc42912d99c6024696714447776776`, com o item (i) e o ajuste da A6 em AUDITAR; `ac7dfd0f3b31f0e608a2aedee77c64babe309dd6`, primeira versão com o item (i); `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
+`4081e8b079f468418a95686c3cfc2f5c0a7d581b` (branch `proposta/desvio-registradores`), com os itens (i), (j) e (k) de 15/12/2026 e a seção "Uso de IA e conflitos" do PROTOCOLO. [SUPERADO: `93a823ec87b2961dc9a901700552cf8bb669498e`, com os itens (i) e (j); `7144be59f5cc42912d99c6024696714447776776`, com o item (i) e o ajuste da A6 em AUDITAR; `ac7dfd0f3b31f0e608a2aedee77c64babe309dd6`, primeira versão com o item (i); `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
 
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/PAP-01/PREREGISTRO.md
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/LTS-01/PREREGISTRO.md
 
 Links no commit novo (valem estes):
+
+- https://github.com/farosscience/faros/blob/4081e8b079f468418a95686c3cfc2f5c0a7d581b/analises/PAP-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/4081e8b079f468418a95686c3cfc2f5c0a7d581b/analises/LTS-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/4081e8b079f468418a95686c3cfc2f5c0a7d581b/AUDITAR.md
+- https://github.com/farosscience/faros/blob/4081e8b079f468418a95686c3cfc2f5c0a7d581b/PROTOCOLO.md
+
+[SUPERADOS: os mesmos arquivos em `93a823e`:]
 
 - https://github.com/farosscience/faros/blob/93a823ec87b2961dc9a901700552cf8bb669498e/analises/PAP-01/PREREGISTRO.md
 - https://github.com/farosscience/faros/blob/93a823ec87b2961dc9a901700552cf8bb669498e/analises/LTS-01/PREREGISTRO.md
@@ -58,7 +74,7 @@ Anexar o arquivo baixado (não o link), para o auditor não navegar pelo reposit
 Você vai auditar, como revisor independente e adversário, UMA mudança de regras ("desvio") feita
 em dois pré-registros de estudos que ainda não receberam nenhum voto. Quatro arquivos estão anexos.
 Audite SÓ o desvio: o D6 no fim do primeiro arquivo (PAP-01) e o D3 no fim do segundo (LTS-01),
-inclusive os itens (i) e (j) de cada um, e, no terceiro arquivo (AUDITAR.md), só o item 3a e as seções
+inclusive os itens (i), (j) e (k) de cada um, e, no terceiro arquivo (AUDITAR.md), só o item 3a e as seções
 "PAP-01 e LTS-01: registro por hash e publicação ao fechar" e "Integridade das entregas"; no quarto
 (PROTOCOLO.md), só a seção "Uso de IA e conflitos".
 O resto dos arquivos serve só de contexto para entender o que o desvio muda; não audite o resto.
@@ -108,6 +124,12 @@ consiga mudar o resultado de um item, ou pelo qual a regra trate dois lados de f
    incômodo? Na LTS-01, tirar todos os comentários do .lean na etapa 1 muda o que o leitor julga de um jeito que
    favoreça alguma categoria? A regra "regra da fonte, substituições e desvios só valem com revisão de ao menos uma
    família não Claude" (anexo 4) é aplicável e suficiente?
+
+10. ITEM (k) (acréscimo): a regra "enquanto o link compartilhado do Claude esconder o texto colado, entrega feita no
+   Claude não conta" decorre mesmo da regra do texto colado conferível, sem tratar famílias de modelo de forma desigual
+   além do que o link permite conferir? A condição para ela deixar de valer (novo ensaio registrado, com data) é
+   verificável e fecha o caminho de aceitar uma entrega no Claude sem esse ensaio? Restringir os assistentes a ChatGPT,
+   Gemini, Sabiá e Grok muda a composição de famílias dos votos de um jeito que favoreça alguma categoria?
 
 Responda exatamente neste formato:
 
