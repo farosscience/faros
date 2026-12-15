@@ -78,9 +78,10 @@ Commit auditado: `7194cfa86af828c5c51e33bef41df66d2c13a5b4` (branch `proposta/le
 auditores: um arquivo único com os 8 itens extraídos desse commit, SHA-256
 `6582637142142b00986cfdb04ad6abc156ea45557839ef8d5cba31775cd601fd`. Data das respostas: 15/12/2026. Registro feito em
 15/12/2026, 20h38 em Brasília, com o texto de cada resposta como o autor o colou na conversa de execução. O SHA-256 é
-o do texto (UTF-8, quebras LF, sem quebra final). Link da conversa compartilhada e modelo exato mostrado pela interface:
-não vieram junto com as respostas; ficam a preencher pelo autor, com a conferência pelo navegador, como nas rodadas
-anteriores.
+o do texto (UTF-8, quebras LF, sem quebra final). Links enviados pelo autor às 20h54. Conferência pelo navegador
+embutido do app: da página compartilhada, a resposta (de "TABELA DAS 12" até o VEREDITO) foi reduzida à sequência de
+palavras (letras e números, em minúsculas, sem a formatação de tabela e de markdown que a página não mostra) e comparada
+por SHA-256 com a mesma redução do texto registrado. As páginas compartilhadas não mostram o modelo.
 
 **Nota do autor, 15/12/2026, 20h02 em Brasília, antes de qualquer resposta chegar:** o autor decidiu mandar o mesmo
 pedido e o mesmo anexo também ao Grok, como opinião adicional, **sem efeito no desfecho** (o desfecho fixado acima usa só
@@ -95,7 +96,8 @@ palavra, volta aos três sobre a versão corrigida (rodada 2).
 
 ### GPT (ChatGPT)
 
-- Data: 15/12/2026. Modelo como a interface mostra: a preencher. Link: a preencher.
+- Data: 15/12/2026. Modelo: a página compartilhada não mostra. Link: <https://chatgpt.com/share/6b21d2f8-def4-83e8-8bce-d1d6f3cf0763>
+- Conferência pelo navegador (15/12/2026, ~21h em Brasília): conferido: o link abre e o texto bate (1.668 palavras, mesma sequência).
 - SHA-256 do texto: `e4ff374c6b5a1cef91d9c4955c22814704438e3a617224b2d896c063c98838a5` (37 linhas).
 - Veredito e contagem: reprovado. Tabela: 10 de 12 "Cumpre" (não cumpre: 3 e 5). Afirmações insustentáveis: 16 itens de lista.
 
@@ -141,7 +143,8 @@ VEREDITO: reprovado
 
 ### Gemini
 
-- Data: 15/12/2026. Modelo como a interface mostra: a preencher. Link: a preencher.
+- Data: 15/12/2026. Modelo: a página compartilhada não mostra. Link: <https://gemini.google.com/share/d/1NTEfQ5A5JV_JcGkKzeiAJIfPr9dZYYZp?usp=sharing>
+- Conferência pelo navegador (15/12/2026, ~21h em Brasília): **não conferido**: no navegador embutido, sem login no Google, a página respondeu "O link não existe" duas vezes; conferência pendente.
 - SHA-256 do texto: `9cdac63f1e20efc7907eecde4b2a3d17ecbbfa1ab18ebd7e54d19d63a3b2f88d` (31 linhas).
 - Veredito e contagem: reprovado. Tabela: 12 de 12 "Cumpre". Afirmações insustentáveis: 6 itens de lista.
 
@@ -181,7 +184,8 @@ VEREDITO: reprovado
 
 ### Sabiá (Maritaca)
 
-- Data: 15/12/2026. Modelo como a interface mostra: a preencher. Link: a preencher.
+- Data: 15/12/2026. Modelo: a página compartilhada não mostra. Link: <https://chat.maritaca.ai/shared/pzKM5YXbKtM5LHmw>
+- Conferência pelo navegador (15/12/2026, ~21h em Brasília): conferido: o link abre e o texto bate (1.134 palavras, mesma sequência).
 - SHA-256 do texto: `a54a445ff705c30440ee18eb68467a33cde9dc46acd479ee2d382768b723c038` (23 linhas).
 - Veredito e contagem: reprovado. Tabela: 12 de 12 "Cumpre". Afirmações insustentáveis: 2 itens de lista.
 
@@ -213,7 +217,8 @@ VEREDITO: reprovado
 
 ### Grok (opinião adicional, sem efeito no desfecho)
 
-- Data: 15/12/2026. Modelo como a interface mostra: a preencher. Link: a preencher.
+- Data: 15/12/2026. Modelo: a página compartilhada não mostra. Link: <https://grok.com/share/bGVnYWN5LWNvcHk_c12530ac-69ff-4c35-b21d-9b98980e15a3>
+- Conferência pelo navegador (15/12/2026, ~21h em Brasília): conferido: o link abre e o texto bate (1.137 palavras, mesma sequência).
 - SHA-256 do texto: `a2e89ba7f525430e1bfc361fa9bae3c3751354c287ed38b0b1802c68e79c2f61` (20 linhas).
 - Veredito e contagem: aprovado. Tabela: 12 de 12 "Cumpre". Afirmações insustentáveis: nenhuma.
 
