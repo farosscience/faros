@@ -36,16 +36,19 @@ Não se anexam o código, os testes, a varredura nem a conversa que escreveu o d
 
 ## Commit auditado
 
-`7144be59f5cc42912d99c6024696714447776776` (branch `proposta/desvio-registradores`), com o item (i) de 15/12/2026 e o ajuste da A6 em AUDITAR. [SUPERADO: `ac7dfd0f3b31f0e608a2aedee77c64babe309dd6`, primeira versão com o item (i); `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
+`93a823ec87b2961dc9a901700552cf8bb669498e` (branch `proposta/desvio-registradores`), com os itens (i) e (j) de 15/12/2026 e a seção "Uso de IA e conflitos" do PROTOCOLO. [SUPERADO: `7144be59f5cc42912d99c6024696714447776776`, com o item (i) e o ajuste da A6 em AUDITAR; `ac7dfd0f3b31f0e608a2aedee77c64babe309dd6`, primeira versão com o item (i); `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
 
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/PAP-01/PREREGISTRO.md
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/LTS-01/PREREGISTRO.md
 
 Links no commit novo (valem estes):
 
-- https://github.com/farosscience/faros/blob/7144be59f5cc42912d99c6024696714447776776/analises/PAP-01/PREREGISTRO.md
-- https://github.com/farosscience/faros/blob/7144be59f5cc42912d99c6024696714447776776/analises/LTS-01/PREREGISTRO.md
-- https://github.com/farosscience/faros/blob/7144be59f5cc42912d99c6024696714447776776/AUDITAR.md
+- https://github.com/farosscience/faros/blob/93a823ec87b2961dc9a901700552cf8bb669498e/analises/PAP-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/93a823ec87b2961dc9a901700552cf8bb669498e/analises/LTS-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/93a823ec87b2961dc9a901700552cf8bb669498e/AUDITAR.md
+- https://github.com/farosscience/faros/blob/93a823ec87b2961dc9a901700552cf8bb669498e/PROTOCOLO.md
+
+[SUPERADOS: os mesmos arquivos em `7144be5`.]
 
 Anexar o arquivo baixado (não o link), para o auditor não navegar pelo repositório.
 
