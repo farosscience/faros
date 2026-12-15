@@ -718,8 +718,9 @@ def avisos_entrada(e: dict) -> list[str]:
             avisos.append(f"{a['id']}: afirmação {a['estado']} sem beco sem saída correspondente")
     auds = {a["id"]: a for a in e["auditorias"]}
     for a in e["afirmacoes"]:
-        commits = sorted({str(x.get("texto_votado")) for x in votos_validos(a, auds)})
-        if len(commits) > 1:
+        vs = votos_validos(a, auds)
+        commits = sorted({str(x.get("texto_votado")) for x in vs})
+        if len(commits) > 1 and not all(codigo_do_voto(x) for x in vs):
             avisos.append(f"{a['id']}: votos anteriores à regra do mesmo texto (B3) em commits diferentes "
                           f"{commits}; identidade do texto não conferida pela máquina")
     for t in e["tentativas"]:

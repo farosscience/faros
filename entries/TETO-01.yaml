@@ -327,7 +327,10 @@ afirmacoes:
     de outra família de modelos. Observação da AU7, sem mudar a A6: a A6 não explicita a
     diferença entre as duas formas do Lean (a medida produto igual a ENNReal.ofReal (Pstar …)
     em acerto_gaussiano_faixa, e a medida convertida com toReal igual a Pstar em
-    acerto_gaussiano_faixa_real); "a medida produto … vale P*" fica implícito entre as duas.'
+    acerto_gaussiano_faixa_real); "a medida produto … vale P*" fica implícito entre as duas. Nota de 15/12/2026, ~9h50 (integridade, B3; AUDITAR, "Integridade das entregas", item 5): a AU5 e a AU7
+    ganharam o campo codigo_kit, o código que o recibo conferido de cada uma mostrou e que é o mesmo do kit
+    atual (FAROS-TETO-01-A6-EN-6c005faf na versão em inglês, FAROS-TETO-01-A6-c0e13760 na portuguesa); o
+    próximo voto só conta se for sobre um desses dois conteúdos.'
   nivel: V1
   estado: registrada
   auditorias:
@@ -527,6 +530,7 @@ auditorias:
 - id: AU5
   data: '2026-12-10'
   texto_votado: bc263ad
+  codigo_kit: FAROS-TETO-01-A6-EN-6c005faf
   protocolo: faros-v0.1
   cega: true
   operada_pelo_autor: false
@@ -681,6 +685,7 @@ auditorias:
 - id: AU7
   data: '2026-12-10'
   texto_votado: fd9056a
+  codigo_kit: FAROS-TETO-01-A6-c0e13760
   protocolo: faros-v0.1
   cega: true
   operada_pelo_autor: false
