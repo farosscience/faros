@@ -189,7 +189,10 @@ Sabiá, a numeração `1)`/`1.`, que a página mostra fora do texto). Nenhum out
 | Gemini | **não abre**: duas tentativas com o link exato; as duas redirecionam para `https://gemini.google.com/app` ("Olá, eu sou o Gemini. Por onde começamos?", botão "Fazer login"), sem a conversa. Não conferido. | — |
 | Sabiá | **abre e bate** (6.831 caracteres normalizados, idênticos) | `30084b3ea47338a37980bb1db42b5e91ec2697cb19d69afa34fe67ce61ba82cd` |
 
-O texto registrado não mudou. O do Gemini continua conferido só pela cópia que o autor tirou da conversa (acima).
+O texto registrado não mudou. O do Gemini continua conferido só pela cópia que o autor tirou da conversa (acima). Motivo, informado pelo autor às 15h42: a conversa do
+Gemini foi feita na conta institucional da UNIFESP (Google Workspace), e o link compartilhado dessas contas só abre para
+quem está logado no mesmo domínio. É o mesmo limite já visto na TETO-01 (entrega da manhã de 10/12/2026, conta
+institucional, link que não abre fora da instituição).
 
 Os textos vão abaixo inteiros, sem alteração, entre as linhas `~~~~` (que não fazem parte deles). O hash é do arquivo
 como recebido.
