@@ -20,7 +20,12 @@ Não se anexam o código, os testes, a varredura nem a conversa que escreveu o d
 
 ## Commit auditado
 
-Ver o commit seguinte ao que criou este arquivo, no mesmo branch (ele registra aqui o SHA do commit do desvio).
+`89b84177fd6dbc2e83317582ce69933bf5920f4b` (branch `proposta/desvio-registradores`). Os anexos são os dois arquivos nesse commit:
+
+- https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/PAP-01/PREREGISTRO.md
+- https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/LTS-01/PREREGISTRO.md
+
+Anexar o arquivo baixado (não o link), para o auditor não navegar pelo repositório.
 
 ## Texto a colar (igual para os três)
 
