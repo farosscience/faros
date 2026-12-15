@@ -1,6 +1,6 @@
-# ABC-01: pré-registro v0.4
+# ABC-01: pré-registro v0.5
 
-**Estado:** escrito em 14/12/2026, à noite (horário de Brasília), antes de montar qualquer kit e antes de qualquer voto. As versões v0.1, v0.2 e v0.3 foram reprovadas por auditorias cegas; esta v0.4 aplica as correções (seção 13 e `AUDITORIA-desenho.md`) e passa por uma 4ª rodada, exceção declarada ao máximo de 3.
+**Estado:** escrito em 14/12/2026, à noite (horário de Brasília), antes de montar qualquer kit e antes de qualquer voto. As versões v0.1 a v0.4 foram reprovadas por quatro auditorias cegas, todas feitas com o Claude. Esta v0.5 aplica as correções da rodada 4 (seção 13 e `AUDITORIA-desenho.md`). **Ainda não foi auditada.** A próxima auditoria é a última e é feita por modelos de outra família (seção 12).
 
 ## 0. Quem viu o quê, e quando
 
@@ -8,7 +8,11 @@
 - O pedido cita o prefixo do hash e uma frase do relatório público de 14/12/2026 sobre as provas. Então o autor do Faros teve contato com esse relatório, ou com uma descrição dele, antes de fixar a regra da fonte e o critério de viabilidade.
 - Ele baixou o pacote pelo link do post do anúncio às 22h15 (o site faz o download automático) e colou o texto do post na conversa às 22h27.
 - **Declaração escrita dele, de 14/12/2026, 22h41 em Brasília:** "Eu só baixei o pacote (o site fez o download automático) e não abri nem li nenhum arquivo dele".
-- Não há declaração dele sobre quando viu o post pela primeira vez nem sobre discussões públicas. Para esses pontos vale a **suposição conservadora** de que ele viu o post, o relatório e discussão pública antes das 22h10. Ela não alcança o conteúdo dos arquivos do pacote, que ele declara não ter lido. Por isso:
+- **Declarações escritas dele, de 14/12/2026:**
+  - às 22h46: "eu sou so usuario do plano Pro ok? nao tenho nenhuma relacao com a anthropic";
+  - às 22h48, sobre relação com o autor do anúncio: "voce realmente acha que eu tenho acesso a essas pessoas? não tenho";
+  - às 22h48, sobre o post e as discussões: "eu li quando saiu, nao lembrava de muita coisa, agora so peguei o link, copiei e colei. nao li nasa" ("nasa" = "nada").
+- Ele viu o post quando saiu, antes de escrever a regra. Como o pedido de abertura cita uma frase do relatório de 14/12, vale para esse relatório a **suposição conservadora** de que ele teve contato com ele antes das 22h10. Isso não alcança o conteúdo dos arquivos do pacote, que ele declara não ter lido. Por isso:
   - a nota de notação do kit é escrita ou conferida por um terceiro cego (seção 7);
   - ele não vota nem valida votos (seção 8).
 
@@ -30,9 +34,9 @@
 
 ## 1. Pergunta e escopo
 
-O enunciado `AbcInequalityRationals.Statement`, do pacote `statements_only.tar.gz` de Levent Alpöge, diz a conjectura abc **tal como está no texto de referência escolhido pela seção 5**? A resposta é uma das categorias da seção 6.
+**O enunciado `AbcInequalityRationals.Statement`, do pacote `statements_only.tar.gz` de Levent Alpöge, diz a abc clássica (Oesterlé–Masser, como em Granville–Tucker 2002)?** A resposta é uma das categorias da seção 6.
 
-A verificação do passo (i), em 14/12/2026 (seção 5.3), deu o passo (ii). A pergunta é, então: "o Lean diz a abc clássica, na formulação de Oesterlé e Masser?".
+A pergunta é sempre sobre a abc clássica. Ela **não** mede se o enunciado diz o que o autor do anúncio quis dizer (seções 5 e 11).
 
 O Lean garante que uma prova vale para o enunciado formal, não que o enunciado formal é o teorema que o nome promete. A ABC-01 faz só essa segunda pergunta, e só para um enunciado. **O Faros não julga a prova, não comenta a forma de divulgação e não comenta o autor.**
 
@@ -55,12 +59,12 @@ O Lean garante que uma prova vale para o enunciado formal, não que o enunciado 
   - `https://aiweekly.co/alerts/anthropics-alpge-claims-claude-aided-abc-vojta-proofs`: diz que o pacote tem 41 arquivos com `sorry` e não fala em "strong form".
 
   Nenhuma delas é fonte do texto de referência.
-- **Post do anúncio:** `https://x.com/__alpoge__/status/2130080183470411888`, identificado pela URL (a data é 07/12 ou 08/12, conforme o fuso). Captura arquivada `https://archive.ph/4ApEK`, salva em 15/12/2026 às 01:35:47 UTC por Leonardo, autor do Faros, na verificação do passo (i) (seção 5). O texto colado na conversa às 22h27 não é usado como fonte.
+- **Post do anúncio:** `https://x.com/__alpoge__/status/2130080183470411888`, identificado pela URL (a data é 07/12 ou 08/12, conforme o fuso). Captura arquivada `https://archive.ph/4ApEK`, salva em 15/12/2026 às 01:35:47 UTC por Leonardo, autor do Faros, na verificação do passo (i), que hoje fica só como registro (seção 5.1). O texto colado na conversa às 22h27 não é usado como fonte.
 - **Relatório público de 14/12/2026 e provas oficiais:** os endereços entram na montagem do kit, para a etapa 2. As provas não são baixadas e não vão à etapa 1. Este pré-registro não depende do conteúdo deles.
 
 ## 3. Viabilidade (critério fixado no pedido de abertura, 22h10, antes do download)
 
-**Critério:** é viável se o enunciado, mais o fecho das definições de que ele depende que não estão na Mathlib, couber em até 200 linhas de Lean coladas (o valor 200 conta como dentro), sem comentários longos, e se não depender de nenhuma definição que o autor retirou do pacote.
+**Critério:** é viável se o enunciado, mais o fecho das definições de que ele depende que não estão na Mathlib, couber em até 200 linhas de Lean coladas (o valor 200 conta como dentro), sem comentários longos, e se não depender de nenhuma definição ausente do pacote (uma reportagem citada na seção 2, a letsdatascience, diz que uma definição central não foi publicada; o arquivo do item não usa nenhum nome fora dele e da Mathlib).
 
 **Medida:**
 - O arquivo tem 51 linhas: 29 não vazias e 0 de comentário.
@@ -83,58 +87,31 @@ Dos outros dois arquivos com "Abc" no nome, `AbcInequalityFields` e `AbcInequali
 
 Não há amostra porque a pergunta é sobre uma única afirmação nomeada. Os 41 arquivos tratam de problemas diferentes, e uma taxa de fidelidade entre eles não teria interpretação comum.
 
-## 5. Texto de referência (o "original"): regra da fonte
+## 5. Texto de referência (o "original")
 
-### 5.1 A regra original, escrita antes de qualquer leitura
+### 5.1 A regra original e o abandono declarado do passo (i)
 
-A regra da referência foi escrita pelo autor do Faros no pedido de abertura do estudo, em 14/12/2026 às 22h10 em Brasília. Isso foi antes do download (22h15), antes de qualquer arquivo do pacote ser lido (22h18, por quem escreve este texto; o autor do Faros declara não ter lido nenhum) e antes de o texto do post ser visto por quem escreve (22h27). O texto literal é:
+A regra da referência foi escrita pelo autor do Faros no pedido de abertura do estudo, em 14/12/2026 às 22h10 em Brasília, antes do download (22h15) e antes de qualquer leitura de arquivo do pacote. O texto literal é:
 
 > "(i) o enunciado da abc no próprio anúncio/nota do autor, se ele der um; (ii) uma formulação clássica citável e de acesso aberto (ex.: Oesterlé/Masser 1985 citado num survey aberto de autor reconhecido)"
 
-Ressalva da seção 0: o autor do Faros pode ter visto o post e o relatório antes de escrever esta regra, mas declara não ter lido nenhum arquivo do pacote.
+**O passo (i) foi abandonado de forma declarada na v0.5** (decisão do autor do Faros, 14/12/2026, 22h49). Motivos:
+- aplicá-lo exigiria identificar e ler todo texto do autor que pudesse contar como "nota": o relatório de 14/12, as provas e outros. Os critérios para isso só poderiam ser escritos agora, depois de quem escreve ter lido o Lean (auditoria, rodada 4, B1);
+- a pergunta passa a ser só sobre a abc clássica (seção 1), e o limite fica na seção 11.
 
-### 5.2 O que foi reescrito depois, e por quê
+**Registro, sem efeito na regra:** as versões v0.2 a v0.4 tinham critérios detalhados para o passo (i). A verificação do post feita em 14/12/2026 por Leonardo, autor do Faros, que declara não ter lido nenhum arquivo do pacote, não achou desigualdade escrita com quantificadores (captura `https://archive.ph/4ApEK`, de `https://x.com/__alpoge__/status/2130080183470411888`, salva em 15/12/2026 às 01:35:47 UTC). Isso fica só como registro. A v0.5 não depende dessa verificação.
 
-Os critérios detalhados das seções 5.3 e 5.4 foram escritos por quem escreve este texto nas versões v0.1 a v0.4, **depois** de ler o arquivo do item (22h18). Os da v0.3 e v0.4 foram escritos também depois de ver o texto do post (22h27). São eles:
-- só vale enunciado explícito, com quantificadores, sobre ℤ ou ℚ;
-- o pacote fica excluído;
-- um nome de resultado não conta;
-- com vários enunciados, vale o primeiro;
-- no passo (ii), o conteúdo é a forma ε–κ_ε, e a fonte da citação é Granville e Tucker.
-
-**A regra original leva ao mesmo resultado, e por isso a escolha não depende da reescrita:**
-- **Passo (i) original** ("o enunciado da abc no próprio anúncio/nota do autor, se ele der um"):
-  - A verificação do anúncio (seção 5.3) achou só uma lista de nomes de resultados, sem nenhuma desigualdade escrita. Então o anúncio não "dá um enunciado" da abc, em nenhuma leitura da regra original, e as exclusões acrescentadas depois (ℤ ou ℚ, o primeiro, nomes de resultado) não chegam a ser usadas.
-  - A exclusão do pacote se justifica sem olhar o conteúdo do item: tomar como referência o próprio objeto que se compara seria circular, e então a pergunta não teria conteúdo.
-  - Como o anúncio não traz enunciado explícito, também não há enunciado do autor sobre corpos de números a especializar para ℚ como comparação secundária. Isso fica registrado.
-- **Passo (ii) original** ("uma formulação clássica citável e de acesso aberto (ex.: Oesterlé/Masser 1985 citado num survey aberto de autor reconhecido)"):
-  - O exemplo da própria regra já é a formulação de Oesterlé e Masser num survey aberto de autor reconhecido. A forma clássica de Oesterlé e Masser é a forma ε–κ_ε da seção 5.4.
-  - Granville e Tucker (2002) é um survey de leitura gratuita, de autores reconhecidos em teoria dos números, que a enuncia com esse nome. Qualquer survey que cumpra o exemplo da regra dá o mesmo conteúdo, a menos de notação. A escolha da obra só muda a fonte da citação, não a referência.
-  - A regra original não permite escolher uma forma "forte" ou efetiva, porque pede "formulação clássica".
-
-### 5.3 Passo (i): verificação feita
-
-- **O que vale:** um enunciado explícito da abc, isto é, uma desigualdade com quantificadores, sobre ℤ ou ℚ, no próprio texto do post ou em texto do autor que o post apresenta como anúncio ou nota.
-- **O que não vale:** o pacote e qualquer arquivo dele, ou qualquer arquivo Lean (seção 5.2); um nome de resultado; um enunciado só sobre corpos de números, que esta regra não especializa. Com vários enunciados que valem, vale o primeiro na ordem do texto.
-- **Verificação (14/12/2026, 22h41 em Brasília):**
-  - Feita por Leonardo, autor do Faros, que declara por escrito não ter aberto nem lido nenhum arquivo do pacote.
-  - Ele não é cego quanto ao relatório e a discussões (seção 0). A v0.3 exigia isso também; a v0.4 não exige, porque a decisão é só se o post contém uma desigualdade escrita, um fato que se confere na captura arquivada.
-  - Captura: `https://archive.ph/4ApEK` (de `https://x.com/__alpoge__/status/2130080183470411888`, salva em 15/12/2026 às 01:35:47 UTC).
-  - **Resultado: não há desigualdade escrita com quantificadores. Vale o passo (ii).**
-- **Conferências que ficam:**
-  - A auditoria cega do kit refaz a verificação pela captura, inclusive as respostas do autor no mesmo fio e as notas ligadas no post, se a captura as mostrar.
-  - Na montagem do kit, registra-se o SHA-256 de uma cópia salva da captura.
-  - O autor do Faros declara, antes do kit, não ter relação pessoal ou profissional com o autor do anúncio.
-
-### 5.4 Passo (ii): a referência
+### 5.2 A referência: o passo (ii) da regra original
 
 A referência é definida **pelo conteúdo**: a forma ε–κ_ε de Oesterlé e Masser. Para todo ε > 0 existe uma constante κ_ε tal que, para inteiros positivos coprimos a, b, c com a + b = c, vale c ≤ κ_ε · (∏_{p | abc} p)^{1+ε}.
 
-- A citação literal vem de **A. Granville e T. J. Tucker, "It's As Easy As abc", *Notices of the AMS* 49(10), nov. 2002, p. 1224–1231**, no enunciado rotulado "Oesterlé and Masser's abc-conjecture", na p. 1226 ou 1227. As auditorias divergiram sobre a página; ela é conferida na página impressa antes do kit.
-- O PDF é de leitura gratuita, com direitos da AMS: `https://www.ams.org/notices/200210/fea-granville.pdf`.
+- **Esta é a forma que o próprio exemplo da regra original dá** ("Oesterlé/Masser 1985 citado num survey aberto de autor reconhecido"). O conteúdo da referência, portanto, não foi escolhido depois da leitura do Lean.
+- **Só a obra da citação foi escolhida depois da leitura do Lean.** Uma forma "forte" ou efetiva não cabe, porque a regra pede "formulação clássica".
+- **Fonte da citação literal:** A. Granville e T. J. Tucker, "It's As Easy As abc", *Notices of the AMS* 49(10), nov. 2002, p. 1224–1231. O enunciado rotulado "Oesterlé and Masser's abc-conjecture" está na **p. 1227** (fixada pela rodada 4 da auditoria; conferida também na página impressa antes do kit).
+- O PDF é de leitura gratuita em `https://www.ams.org/notices/200210/fea-granville.pdf`. O kit dá a referência sem afirmar quem é o titular dos direitos.
 - O kit transcreve o enunciado literalmente, com o produto ∏_{p | abc} p como está na fonte (sem a palavra "radical"), e dá a página.
 
-**Salvaguardas do passo (ii):**
+**Salvaguardas da referência:**
 1. **A referência é o conteúdo, não a obra.** Qualquer fonte confiável que dê a forma ε–κ_ε dá o mesmo texto de referência, a menos de notação. Granville e Tucker é só a fonte da citação. Foi escolhida por ser em inglês (a língua do kit), de leitura gratuita, de autores com publicações em teoria dos números, e por dar o enunciado isolado.
 2. **Candidatas que não foram escolhidas como fonte da citação:**
    - Oesterlé (1988), Séminaire Bourbaki, exposé 694, *Astérisque* 161–162: tem leitura gratuita no Numdam, mas está em francês;
@@ -144,7 +121,7 @@ A referência é definida **pelo conteúdo**: a forma ε–κ_ε de Oesterlé e 
 
    A v0.2 dizia que Oesterlé não era de leitura gratuita, o que estava errado.
 3. **Conferência às cegas:** a auditoria cega do kit, **sem ver o Lean**, confere que a transcrição é a forma ε–κ_ε descrita acima.
-4. **Comparação secundária:** o kit traz também a forma "para todo ε > 0, só finitas triplas coprimas positivas com a + b = c e c > (∏_{p|abc} p)^{1+ε}". Pela seção 6, ela é equivalente à principal. Uma divergência entre as categorias dadas às duas **mede ruído dos leitores**, não sensibilidade à escolha da referência, e é relatada assim. O voto é o da referência principal.
+4. **Comparação secundária:** o kit traz também a forma "para todo ε > 0, só finitas triplas coprimas positivas com a + b = c e c > (∏_{p|abc} p)^{1+ε}". Ela é equivalente à principal por um argumento curto padrão (seção 6). Uma divergência entre as categorias dadas às duas **mede ruído dos leitores**, não sensibilidade à escolha da referência, e é relatada assim. O voto é o da referência principal.
 
 ## 6. Categorias, "trivial" e implicação
 
@@ -155,21 +132,22 @@ Estas definições prevalecem sobre qualquer outro documento do Faros, para a AB
   - fatos elementares: aritmética de inteiros e racionais, propriedades de primos e do mdc, desigualdades com potências reais e escolha de constantes.
 
   Não pode usar que algum dos enunciados é verdadeiro.
-- **Diferença concreta contra uma direção:** uma **testemunha específica**, nomeada no voto, que mostra por que um enunciado não se deduz do outro por argumento curto, **com a direção que ela bloqueia**. A testemunha pode ser:
-  - uma hipótese que um enunciado tem e o outro não;
-  - um valor de ε, ou uma tripla, coberto por um e não pelo outro;
-  - uma quantidade que um dá de forma explícita e o outro só afirma existir.
-
-  Duas restrições:
-  - **Não é diferença concreta** uma diferença que consista só numa das reformulações listadas logo abaixo como FIEL. Uma diferença assim, pelas definições desta seção, não leva a categoria nenhuma diferente de FIEL.
-  - "Explícito contra existencial" só pode ser usado contra a direção "existencial ⇒ explícito", nunca contra a direção contrária.
-- **Reformulações que contam como FIEL** quando a equivalência sai por argumento curto, mostrado no voto:
-  - inteiros contra racionais (mudança de denominador);
+- **"A implica B"** quer dizer que há um argumento curto que deduz B de A. **FIEL** quer dizer que o enunciado em Lean e a referência se implicam mutuamente, como na PAP-01 e na LTS-01. Não há lista fechada de reformulações permitidas.
+- **Diferenças que contam como FIEL** quando o voto mostra o argumento curto que as atravessa, nas duas direções. Os exemplos são **ilustrativos, não exaustivos**:
+  - inteiros contra racionais;
   - a + b = c contra a + b + c = 0;
-  - positivos contra não nulos (troca de sinal);
-  - "coprimos" contra "mdc = 1" contra "dois a dois coprimos" (quando um sai do outro pela equação);
+  - positivos contra não nulos;
+  - variantes de "coprimos";
   - "existe κ_ε" contra "só finitas exceções";
+  - ε restrito (por exemplo, a (0, 1] ou à forma 1/n) contra ε > 0;
+  - desigualdade estrita contra não estrita;
+  - finitos casos absorvidos pela constante;
   - o produto dos primos distintos escrito de outro jeito.
+- **Diferença concreta contra uma direção:** uma **testemunha específica**, nomeada no voto, que mostra por que um enunciado não se deduz do outro, **com a direção que ela bloqueia**. Pode ser uma hipótese que um enunciado tem e o outro não, um valor de ε ou uma tripla coberta por um e não pelo outro, ou uma quantidade que um dá de forma explícita e o outro só afirma existir.
+
+  Restrições:
+  - **Regra simétrica:** não vale a testemunha atravessada por um argumento curto. Ela cai se um argumento curto deduz, apesar dela, o enunciado na direção que ela diz bloquear, e esse argumento foi exibido por qualquer voto publicado ou por um dos registradores (seção 8). Do mesmo modo, não vale o argumento curto que uma testemunha válida mostra estar errado.
+  - "Explícito contra existencial" só pode ser usado contra a direção "existencial ⇒ explícito".
 
 **Categorias, com o que cada uma exige:**
 
@@ -189,6 +167,8 @@ Se o votante não consegue dar nem o argumento nem a diferença concreta para um
 - MAIS FRACO: a referência implica o Lean por argumento curto, e o Lean não implica a referência por argumento curto.
 - MAIS FORTE: o Lean implica a referência por argumento curto, e a referência não implica o Lean por argumento curto.
 - OUTRO PROBLEMA: nenhum dos dois se deduz do outro por argumento curto.
+
+MAIS FORTE, em particular, não indica erro e pode ser compatível com o que o anúncio diz.
 
 **Nenhuma categoria diz que o enunciado, a prova ou o anúncio está certo ou errado.** Um resultado decidido, em qualquer direção, quer dizer que os leitores cegos concordaram, não que um especialista concordaria.
 
@@ -235,15 +215,18 @@ Se o votante não consegue dar nem o argumento nem a diferença concreta para um
   1. cada elemento exigido pela tabela da seção 6 está presente para as duas direções;
   2. cada argumento curto tem no máximo 15 linhas;
   3. a categoria é uma das quatro;
-  4. cada diferença concreta nomeia uma testemunha e a direção que ela bloqueia, e respeita as duas restrições da seção 6. Em especial, **não vale a diferença que consista só numa das reformulações que a seção 6 lista como FIEL**: o voto só conta se a diferença apontada levar, pelas definições da seção 6, a uma categoria diferente de FIEL;
-  5. **a justificativa não contradiz a categoria marcada.** Por exemplo, um voto MAIS FORTE cuja única diferença é uma reformulação FIEL, ou um voto FIEL que aponta uma diferença concreta válida.
+  4. cada diferença concreta nomeia uma testemunha e a direção que ela bloqueia, e não cai pela regra simétrica nem pela restrição "explícito contra existencial" da seção 6;
+  5. **a justificativa não contradiz a categoria marcada.** Por exemplo, um voto MAIS FORTE cuja única diferença é atravessada por um argumento curto, ou um voto FIEL que aponta uma diferença concreta que não cai;
   6. valem as condições de leitura cega.
 
-  O voto que falha em qualquer item é **anulado pelo registrador**, que só aplica esta regra fixa, e é publicado com o motivo.
-
-  O registrador é um auditor cego designado para cada voto, que não é o autor do Faros nem agente operado por ele. A designação é feita antes da abertura dos votos, por uma lista registrada num desvio datado. O registrador não lê o relatório público nem discussões sobre a fidelidade do pacote antes de terminar a conferência.
-
-  **A correção matemática dos argumentos não decide a validade**, fora o que os itens 4 e 5 dizem. O registrador anota à parte, sem efeito no voto, se os argumentos lhe parecem corretos.
+  O voto que falha em qualquer item é **anulado** e publicado com o motivo.
+- **Registradores:**
+  - **Dois registradores independentes** conferem cada voto pela regra acima, sem ver a conferência um do outro.
+  - Eles não são o autor do Faros nem agentes operados por ele, e não leem o relatório público nem discussões sobre a fidelidade do pacote antes de terminar.
+  - Cada um registra a família do modelo que usou. Ao menos um dos dois é pessoa ou usa modelo de outra família que não Claude.
+  - São designados antes da abertura dos votos, por uma lista registrada num desvio datado. Se não houver dois registradores disponíveis, os votos ficam em espera, e o item fica sem quórum no prazo.
+  - Os itens 1, 2, 3 e 6 são de forma. Os itens 4 e 5 pedem juízo matemático: **se os dois registradores discordarem num desses itens, o voto não conta e não ocupa vaga**, e a discordância é publicada. Se isso ocorrer com um voto que decidiria o item, o item fica **"sem decisão por ambiguidade"** (seção 10).
+- **Nota de correção:** cada registrador escreve, para cada voto, uma nota de correção, com a sua opinião sobre se os argumentos e as testemunhas estão certos. **As notas são publicadas ao lado do resultado.** Fora dos itens 4 e 5, elas não mudam a validade.
 - **Publicação:** todos os votos, inclusive os invalidados (com o motivo) e os "não sei", são publicados.
 - **Ordem e sequência:**
   1. Os votos entram pela ordem do carimbo de hora do site do Faros no recebimento da entrega.
@@ -251,18 +234,18 @@ Se o votante não consegue dar nem o argumento nem a diferença concreta para um
   3. Se houver divergência, contam mais 2 (até 5 válidos). Com 5, ao menos 4 iguais decidem, com a mesma regra de família. Com 4 votos, nada se decide.
   4. Com 5 válidos sem decisão, o item fica **contestado** e conta como sem quórum.
   5. Votos válidos além do quinto são publicados e não contam.
-- **Família de modelo:** cada voto registra o assistente, o modelo e a data de corte declarada do modelo; a família é autodeclarada, e esse limite fica declarado. Um voto feito sem assistente conta como de outra família que não Claude. Votos de modelos com data de corte declarada depois de 07/12/2026 são publicados e relatados à parte, e não contam. Um conjunto que decidiria só decide se **ao menos um dos votos concordantes foi feito com um modelo de outra família que não Claude**. Se não houver, colhe-se o próximo voto válido até completar 5. Com 5 votos e nenhum concordante de outra família, o item fica **sem quórum**. O relatório dá os votos separados por família.
+- **Família de modelo:** cada voto registra o assistente, o modelo e a data de corte declarada do modelo; a família é autodeclarada, e esse limite fica declarado. Um voto feito sem assistente conta como de outra família que não Claude. Só contam votos de modelos com data de corte declarada **até 06/12/2026, inclusive**; os outros são publicados e relatados à parte. Um conjunto que decidiria só decide se **ao menos um dos votos concordantes foi feito com um modelo de outra família que não Claude**. Se não houver, colhe-se o próximo voto válido até completar 5. Com 5 votos e nenhum concordante de outra família, o item fica **sem quórum**. O relatório dá os votos separados por família.
 - **Categoria e manchete:** a concordância que decide é a do voto. Em tudo o que for público, o resultado é escrito "FIEL" ou "não FIEL (categoria)", nunca "refutado" sozinho. Num item não fiel, a manchete traz a direção:
   - se as categorias dos votos concordantes forem iguais, é essa categoria;
   - se divergirem, "não FIEL; direção não decidida", com a categoria de cada voto.
-- **Quem vota:** qualquer pessoa, pelo site do Faros, uma vez só, como nos outros kits (a verificação de identidade é a mesma deles, com o mesmo limite declarado de contas falsas). Não votam o autor do Faros, agentes operados por ele, o terceiro do passo (i), o autor do anúncio nem seus coautores.
+- **Quem vota:** qualquer pessoa, pelo site do Faros, uma vez só, como nos outros kits (a verificação de identidade é a mesma deles, com o mesmo limite declarado de contas falsas). Não votam o autor do Faros, agentes operados por ele, os registradores, o autor do anúncio nem seus coautores.
 - **Quem não conta como cego:** valem as condições do PROTOCOLO e do AUDITAR (itens 5, 6, 8 e 10, commit `b852da9`). Também não conta quem declara ter lido, antes de votar, o relatório público de 14/12/2026, comentários ou notas públicas sobre a fidelidade de qualquer enunciado do pacote, ou discussão pública sobre isso. Isso é perguntado no fim da conversa. Um voto não cego é publicado, não conta e não ocupa vaga.
 - **Prazo:** até **23h59 de 31/03/2027, horário de Brasília**, pelo carimbo de hora do site do Faros no recebimento da entrega. Uma entrega recebida às 23h59 conta; uma recebida às 00h00 de 01/04/2027 não conta. Sem decisão até lá, o item fica **sem quórum**.
 
 ## 9. Declaração de conflito
 
-- **Uso do Claude:** o Faros usa o Claude, da Anthropic, para montar e auditar seus estudos. Este pré-registro foi escrito com o Claude, e **as três auditorias cegas do desenho também foram feitas com o Claude**.
-- **Relação com a Anthropic:** a relação declarada do Faros com a Anthropic é só de usuário do Claude. O autor do Faros confirma isso por escrito antes do kit; se houver outra, ela é registrada aqui por desvio.
+- **Uso do Claude:** o Faros usa o Claude, da Anthropic, para montar e auditar seus estudos. Este pré-registro foi escrito com o Claude, e **as quatro primeiras auditorias cegas do desenho também foram feitas com o Claude**. A auditoria final do desenho é feita só por modelos de outra família (seção 12).
+- **Relação com a Anthropic:** o autor do Faros declara por escrito (seção 0) que é só usuário do plano Pro do Claude e não tem nenhuma relação com a Anthropic nem com o autor do anúncio.
 - **Afiliação do autor do anúncio:** pela página pessoal dele (seção 2), o autor do anúncio tem ligação com a Anthropic.
 
 Por isso:
@@ -286,15 +269,17 @@ Qualquer mudança entra numa seção "Desvios registrados", datada, sem apagar o
 - Nada sobre os outros 40 enunciados do pacote.
 - Nada sobre o autor, sobre o anúncio como um todo ou sobre a forma de divulgação.
 - Nenhuma categoria diz que o enunciado está errado como matemática (seção 6).
-- O resultado vale para o texto de referência da seção 5.
+- O resultado vale para a abc clássica da seção 5. **Não mede se o enunciado diz o que o autor do anúncio quis dizer.** O anúncio fala em resultados sobre corpos de números e em formas fortes, e o passo (i) da regra original foi abandonado (seção 5.1). Um enunciado pode diferir da abc clássica e ainda dizer exatamente o que o autor pretendia.
 - Mede leitores com assistente de IA, em geral sem especialização. Um resultado decidido, FIEL ou não fiel, quer dizer que os leitores cegos concordaram, não que um especialista concordaria.
 
 ## 12. Ordem
 
-1. Este pré-registro passa por auditoria cega antes de ir para a `main`.
-2. Declaração escrita e datada do autor do Faros: quando viu o post e as discussões, qual é a relação do Faros com a Anthropic e se ele tem relação com o autor do anúncio (seções 0, 5.3 e 9). A declaração sobre os arquivos do pacote já foi feita (seção 0).
-3. **Feito em 14/12/2026:** verificação do passo (i), com a captura (seção 5.3). Falta registrar o SHA-256 de uma cópia salva da captura.
-4. Compilação (seção 3) e conferência da página de Granville e Tucker (seção 5).
+1. **Auditoria final do desenho**, feita por modelos de outra família que não Claude (GPT, Gemini, Sabiá), conduzida pelo autor do Faros, cada um com só este arquivo e o pedido fixo de auditoria (`AUDITORIA-desenho.md`).
+   - Os relatórios são publicados, inclusive os que reprovarem.
+   - **Se ela reprovar, o estudo recomeça com um pré-registro novo**; não há outra rodada sobre este texto.
+   - Se aprovar, este pré-registro vai para a `main`.
+2. **Feito em 14/12/2026:** declarações do autor do Faros (seção 0).
+4. Compilação (seção 3) e conferência da p. 1227 de Granville e Tucker na página impressa (seção 5.2).
 5. Montagem do kit, com a nota de notação congelada num desvio, e auditoria cega do kit (seções 5 e 7).
 6. Teste-piloto (seção 7).
 7. Votos.
@@ -314,4 +299,11 @@ Qualquer mudança entra numa seção "Desvios registrados", datada, sem apagar o
   - B1: cita literalmente a regra original e declara o que foi reescrito depois, e por quem. Mostra que a regra original leva ao mesmo resultado (seção 5.2). Registra a verificação do passo (i) feita por Leonardo, que declara não ter lido o pacote.
   - B2: só vale a diferença que leve a uma categoria diferente de FIEL pelas definições da seção 6, com testemunha e direção. O voto cuja justificativa contradiz a categoria é anulado pelo registrador, por regra fixa (seção 8).
   - Aplica também as ressalvas R2, R4, R5, R6, R7 (em parte) e R12 da rodada 3.
-  - Passa por uma 4ª rodada, exceção declarada ao máximo de 3. O relatório está em `AUDITORIA-desenho.md`.
+  - Passou por uma 4ª rodada, exceção declarada ao máximo de 3, e foi reprovada com 2 bloqueantes:
+    - B1: o ramo "nota do autor" da regra original não foi verificado;
+    - B2: a lista fechada de reformulações FIEL deixava valer testemunhas sem efeito matemático.
+- **v0.5** (14/12/2026, decisões do autor do Faros às 22h49):
+  - B1: o passo (i) foi abandonado de forma declarada. A pergunta é só sobre a abc clássica (Oesterlé–Masser, como em Granville e Tucker 2002), com o limite na seção 11.
+  - B2: FIEL passou a ser implicação mútua por argumento curto, como na PAP-01 e na LTS-01, com exemplos ilustrativos e não exaustivos. Ficaram a regra simétrica, os dois registradores independentes e a nota de correção publicada ao lado do resultado.
+  - Ressalvas da rodada 4 aplicadas: R1, R2, R8, R9, R13 e R14 (a R7 em parte: família de um registrador, e o caso de não haver registrador).
+  - **Ainda não auditada.** A auditoria final é a da seção 12, item 1.

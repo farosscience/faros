@@ -226,3 +226,36 @@ Declarações de Leonardo em 14/12/2026 às 22h48 em Brasília, transcritas sem 
 - sobre quando viu o post e as discussões: "eu li quando saiu, nao lembrava de muita coisa, agora so peguei o link, copiei e colei. nao li nasa" ("nasa" = "nada", erro de digitação).
 
 Com isso, o passo 2 da seção 12 está respondido. A suposição conservadora da seção 0 continua valendo só para o relatório de 14/12, porque o pedido de abertura cita uma frase dele.
+
+## v0.5 (14/12/2026, perto das 23h) e a auditoria final
+
+Decisões do autor do Faros às 22h49, aplicadas na v0.5:
+- **B1, opção (b):** o passo (i) foi abandonado de forma declarada. A pergunta é "o Lean diz a abc clássica (Oesterlé–Masser, como em Granville e Tucker 2002)?", e o limite está na seção 11.
+- **B2:** FIEL é implicação mútua por argumento curto, sem lista fechada, com exemplos ilustrativos (ε restrito, desigualdade estrita, casos finitos absorvidos pela constante e outros). Ficaram a regra simétrica, os dois registradores independentes (com regra fixa para a discordância) e a nota de correção publicada ao lado do resultado.
+- **R9:** a rodada 4 foi a última com Claude. A auditoria final é feita por modelos de outra família (GPT, Gemini, Sabiá), conduzida pelo autor do Faros. Se ela reprovar, o estudo recomeça com um pré-registro novo.
+
+**A v0.5 não foi auditada por nenhum agente Claude**, por decisão do autor do Faros.
+
+### Pedido fixo para a auditoria final (o mesmo texto em cada modelo)
+
+Cada modelo recebe só o `PREREGISTRO.md` (v0.5, no commit do branch indicado no relatório), numa conversa nova, sem memória do Faros, e este texto:
+
+> Você é um auditor independente. Leia só o arquivo anexado (um pré-registro de um estudo de "fidelidade de enunciado" de um projeto de metaciência). Use a web apenas para conferir citações bibliográficas e fontes que o texto faz, não para procurar opiniões sobre o assunto.
+>
+> Tarefa: auditar o DESENHO do pré-registro, procurando falhas que deixariam o resultado enviesado, manipulável ou indefensável. Ataque, entre outras coisas:
+> (1) a escolha do texto de referência depois de quem escreveu ver o enunciado formal;
+> (2) o risco de o kit ser grande ou difícil demais para leitores leigos com um assistente de IA;
+> (3) licença e direito de citação;
+> (4) linguagem que pareça julgar a prova, a forma de divulgação ou o autor do anúncio, ou que antecipe opinião sobre a fidelidade;
+> (5) ambiguidades: categorias, bordas, quórum, validade dos votos, quem confere o quê, conflito de interesse;
+> (6) afirmações factuais sem sustentação.
+>
+> Só chame de BLOQUEANTE o que permite manipular o resultado ou o torna indefensável; o resto é RESSALVA.
+>
+> Formato fixo: BLOQUEANTES (problema, seção, correção); RESSALVAS; o que você conferiu e como. Penúltima linha "BLOQUEANTES: nenhum" ou a lista. Última linha exatamente "VEREDITO: aprovado" ou "VEREDITO: reprovado".
+
+**Regra de decisão, fixada antes de rodar:**
+- No mínimo 2 modelos de famílias diferentes (entre GPT, Gemini e Sabiá).
+- **A v0.5 é aprovada só se todos os que rodarem derem "VEREDITO: aprovado".**
+- Os relatórios (texto e link da conversa) são registrados aqui, inclusive os reprovados.
+- Se algum reprovar, o estudo recomeça com um pré-registro novo.
