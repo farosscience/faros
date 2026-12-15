@@ -30,7 +30,8 @@ REGISTRO = RAIZ / "analises" / "LEITURAS-ABERTAS" / "divergencias.yaml"
 
 # Estudos em leituras abertas e o desvio que as instituiu (pré-registro de cada um)
 ESTUDOS = {"PAP-01": "D8", "LTS-01": "D5"}
-JANELA = ("2027-01-19T15:00:00Z", "2027-02-09T15:00:00Z")  # desvios, item (2): início inclusivo, fim exclusivo, UTC
+JANELA = ("2027-01-19T15:00:00Z", "2027-02-09T15:00:00Z")  # desvios, item (2): início inclusivo, fim exclusivo, UTC.
+# Se as datas andarem por semanas inteiras (item (2)), muda aqui e no site/kits.yaml, num commit que cita o adiamento.
 
 ESTADOS = ("nao_investigada", "em_investigacao", "concluida")
 RESULTADOS = ("confirmada", "rejeitada", "inconclusiva")

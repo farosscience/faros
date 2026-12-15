@@ -219,8 +219,9 @@ este bloco e os itens acima divergirem, para a PAP-01 e a LTS-01 vale este bloco
    trechos citados e a frase do que muda são copiados do texto, sem correção. `NO DIVERGENCE FOUND` / `NENHUMA
    DIVERGÊNCIA ENCONTRADA` fica registrado na entrega e não é proposta. "Localizável" e "elegível" são recalculados por
    `python scripts/divergencias.py` contra os arquivos dos kits; quem registra não decide isso.
-5. **Ensaios do autor** (por exemplo o teste de colagem de "pronto") são publicados como ensaios, com
-   `operada_pelo_autor: true` se tiverem divergência, e não entram na fila.
+5. **Ensaios do autor** (por exemplo o teste de colagem de "pronto") são publicados como ensaios, à parte, e não
+   entram no registro de divergências nem na fila (o `scripts/divergencias.py` recusa a elegibilidade de proposta
+   marcada `operada_pelo_autor: true`, se alguma entrar por engano).
 6. **Investigação, agrupamento, fila, revisão adversarial e reabertura:** pelos itens (3) a (6) dos desvios. Toda
    conclusão traz a justificativa estruturada e as duas etapas da revisão adversarial por outro modelo, publicadas
    inteiras; o validador recusa a conclusão sem elas.
