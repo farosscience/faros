@@ -194,3 +194,17 @@ auditoria no protocolo Faros antes de a afirmação subir de nível.
   refletir as instruções, não a forma.
 - O extrator conhece a forma. O segundo extrator e a publicação da extração
   reduzem, mas não eliminam, esse viés.
+
+## Adendo de 15/12/2026, 19h50 em Brasília (22h50 UTC): métricas do piloto de leituras abertas (PAP-01 D8, LTS-01 D5)
+
+Registrado antes de qualquer leitura do piloto, no branch `proposta/leituras-abertas`; vale quando os desvios PAP-01 D8 e LTS-01 D5 entrarem na main. **Só acréscimo:** não muda o esquema de classificação, as unidades nem a análise acima. As métricas abaixo descrevem o próprio método do Faros (o primeiro objeto de estudo dele, como propôs o GPT no debate de 15/12/2026, `analises/DEBATE-2026-12-15-gpt.md`, resposta 2). São descritivas: com 3 itens e uma amostra de conveniência, não há teste de hipótese nem generalização, e nenhuma delas decide nada sobre os itens.
+
+| Métrica | Definição | Fonte do dado |
+|---|---|---|
+| Taxa de conclusão | Entregas cuja resposta da etapa 1 está completa (o link abre, o texto colado está visível e a resposta traz o bloco de divergências ou a linha de nenhuma divergência), dividido pelo total de entregas registradas na janela. Relatada também, à parte, para os convites diretos registrados: quantos viraram entrega. | Registro de recebimentos e evidências salvas (D8/D5, (2)); lista de canais ((8)) |
+| Tempo por leitura | Minutos declarados pelo leitor no formulário; quando o link mostrar horários, o intervalo entre a primeira mensagem e a resposta da etapa 1. Relatados a mediana, o mínimo e o máximo, por item. | Formulário; evidência salva |
+| Propostas localizáveis | Número de propostas e quantas cumprem o critério de "localizável" ((3)), por leitura, por item e no total. | Registro de divergências; conferência por script |
+| Custo de investigação | Horas de trabalho registradas e dias corridos por investigação, até a conclusão ou o fim do orçamento (4 h, 21 dias); número de conversas de revisão adversarial. | Registro de cada investigação ((4), (6)) |
+| Críticas convincentes que se revelam erradas | Entre os grupos investigados, os que terminaram **rejeitados** embora a etapa 1 da revisão adversarial (o outro modelo, sem ver a conclusão do Faros) tenha dado a divergência como real. Relatadas também as rejeitadas com força "formalmente demonstrada". | Registro de divergências; revisões publicadas ((6)) |
+
+Também relatados, sem métrica própria: o número de leituras por grupo de competência declarada e por plataforma; as marcas de (2), por tipo; o número de "Proposta — não investigada" no fim. Os achados do piloto podem entrar depois na classificação desta pergunta pelo procedimento acima, sem mudar o que aqui foi fixado.
