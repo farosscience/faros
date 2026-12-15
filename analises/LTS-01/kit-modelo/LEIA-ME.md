@@ -26,6 +26,7 @@ Campos a preencher por item:
 | `{{LINHA}}` | a linha identificada da entrada (como achá-la: autor, data, primeiras palavras), sem copiar o texto inteiro |
 | `{{DATA_CORTE}}` | data do pull request da prova; se a entrada mudou depois, vale a versão desta data (`https://oeis.org/A……/history`) |
 | `{{LINK_LEAN}}` | link para o `.lean` no commit fixado (`statements/<id>.lean` em b4fa886, ou o arquivo do formal-conjectures em 9097e2f para os `OeisA`) |
+| `{{ARQUIVO_OEIS}}`, `{{NOTA_OEIS}}` | desde 14/12/2026 (desvio D1 do pré-registro): nome do arquivo do kit com o trecho da entrada da OEIS (CC BY-SA 4.0, com atribuição no cabeçalho) e a frase do Texto 1 que diz que ele vai colado antes do `.lean` |
 | `{{ARQUIVO_LEAN}}` | nome da cópia anexada, se houver (Apache-2.0, com NOTICE; atribuição CC BY-SA 4.0 se o comentário citar a OEIS) |
 | `{{LINK_PAGINA_LTS}}`, `{{NOTA_REVISAO}}`, `{{ROUTINE}}`, `{{LINK_PROVA}}`, `{{LINK_PR}}`, `{{SENTIDO}}` | só no Texto 2 |
 | `{{PONTOS_REFUTA}}` | só no Texto 2, quando já houver um refuta válido no item: o ponto apontado, para resposta |
@@ -47,6 +48,14 @@ terminar. Os valores esperados do recibo: `python scripts/gerar_site.py --recibo
 A auditoria cega de cada kit confere também o texto que o "Copiar tudo" gera, inclusive que a cópia
 colada do `.lean` leva a atribuição e a licença exigidas nas seções 3 e 6 do pré-registro (Apache-2.0
 com NOTICE; CC BY-SA 4.0 se o comentário citar a OEIS), por exemplo num cabeçalho da própria cópia.
+
+## Trecho da OEIS colado (desde 14/12/2026, desvio D1)
+
+O kit traz `LTS-01-A<n>-OEIS-A……txt`: a linha `%N`, a linha da conjectura e só as linhas que ela cita para
+definir termos, sem alteração, na versão da data de corte, com cabeçalho de atribuição (The OEIS Foundation
+Inc., autores, número A, link, versão, CC BY-SA 4.0). No "Copiar tudo" ele vem depois do Texto 1 e antes do
+`.lean`. A pessoa não abre a OEIS; a busca fica desligada até o fim da etapa 1. Os textos em inglês do modelo
+ainda não têm essa mudança (precisam da checagem de tradução do PROTOCOLO antes de ir aos leitores).
 
 ## Versão em inglês (desde 09/12/2026)
 

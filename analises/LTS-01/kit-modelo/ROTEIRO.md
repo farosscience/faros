@@ -21,14 +21,16 @@ concordantes (ou 4 de 5).
   personalizadas sobre o Faros. O formulário pergunta isso (perguntas 9 e 10; AUDITAR, item 5).
 - Nesta conversa, não fale do projeto antes de colar o Texto 1.
 - **Não abra, antes de terminar a etapa 1, nem a página do problema no Left to Solve, nem a
-  prova, nem resultados de outras leituras.** A etapa 1 só usa a entrada da OEIS (e o histórico
-  dela) e o arquivo Lean.
-- **Busca na web e execução de código: desligue até a etapa 1 terminar** (a resposta com o veredito;
-  desde 09/12/2026). Sem busca, o assistente não abre a entrada da OEIS: logo depois de colar o texto,
-  abra você o link (na versão da data de corte) e cole na conversa **a entrada inteira**, mesmo que
-  ele não peça, não um trecho escolhido; quem registra anota que foi colada (AUDITAR, item 8,
-  condição 5). Use o "Copiar tudo" do site (o `.lean` vai colado) ou anexe a cópia do `.lean`. A busca pode ser ligada na etapa 1b, que é
-  a única com busca livre.
+  prova, nem resultados de outras leituras.** A etapa 1 só usa a entrada da OEIS (o trecho colado
+  no kit) e o arquivo Lean.
+- **A entrada da OEIS já vem colada** (desde 14/12/2026, desvio D1 do pré-registro): o "Copiar
+  tudo" do site leva o Texto 1, o trecho da entrada da OEIS na versão da data de corte (o nome da
+  sequência, a linha da conjectura e as linhas que ela cita, sem alteração) e o `.lean`, nessa
+  ordem. Você não precisa abrir a OEIS. Fora do site, anexe `{{ARQUIVO_OEIS}}` e a cópia do `.lean`.
+  Só se a IA disser que falta uma definição no trecho, cole a entrada da OEIS na versão da data de
+  corte (o link e o histórico estão abaixo); quem registra anota isso.
+- **Busca na internet e execução de código: desligadas até a etapa 1 terminar** (a resposta com o
+  veredito; desde 09/12/2026). A busca pode ser ligada na etapa 1b, que é a única com busca livre.
 
 ## Passos
 
@@ -62,7 +64,8 @@ registrado, mas o voto é o da etapa 1. "Não sei" ou veredito sem a justificaç
 | Texto votado | commit {{TEXTO_VOTADO}} |
 
 Licenças: o `.lean` é Apache-2.0 (open-math-agents ou formal-conjectures, com NOTICE e autoria);
-o texto da OEIS é CC BY-SA 4.0 e não é copiado neste kit.
+o trecho da OEIS (`{{ARQUIVO_OEIS}}`) é CC BY-SA 4.0, com a atribuição no cabeçalho dele (desvio D1);
+nenhum dos dois fica sob a CC BY 4.0 dos documentos do Faros.
 
 ## Registro (para quem registra)
 

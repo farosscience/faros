@@ -222,6 +222,15 @@ for _lg, _pg in ([] if _estado == "lista" else (("pt", inicio), ("en", (saida / 
 _h3 = [html.unescape(x) for x in _re.findall(r"<h3>(.*?)</h3>", inicio)]
 checar(not any("'s" in x or "exactMatch" in x for x in _h3), "cartões pt sem nome em inglês")
 checar(all(k["id"] in g.NOMES_PT for k in g.carregar_cfg()["kits"] if k["entrada"] == "PAP-01"), "todo kit da PAP-01 tem nome em português")
+# LTS-01 (14/12/2026): cartões com nome em português, sem nada da etapa 2 (sentido, revisão, prova)
+_lts = [k for k in g.carregar_cfg()["kits"] if k["entrada"] == "LTS-01"]
+checar(all(k["id"] in g.NOMES_PT for k in _lts), "todo kit da LTS-01 tem nome em português")
+for _k in _lts:
+    _n = g.NOMES_PT[_k["id"]].lower()
+    checar(not any(w in _n for w in ("prov", "refut", "revis", "conjectur", "left to solve", "routine", "fiel", "statement")),
+           f"nome do cartão {_k['id']} sem nada da etapa 2")
+    checar(html.escape(g.NOMES_PT[_k["id"]], quote=False) in inicio or g.NOMES_PT[_k["id"]] in html.unescape(inicio),
+           f"cartão {_k['id']} com o nome em português na página inicial")
 checar("Participe agora" not in inicio and "fase de teste" not in inicio and "conhecem o autor" not in inicio,
        "início: sem o bloco 'sem baixar nada' e sem a frase do piloto")
 aud_pg = (saida / "auditores" / "index.html").read_text(encoding="utf-8")

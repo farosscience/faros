@@ -623,8 +623,9 @@ T["pt"].update({
     "antes_2": "Se esta conta já conversou com este assistente sobre o Faros (vale ter feito outra auditoria do Faros, ou ter falado do projeto ou do autor), desligue a memória antes de começar (como fazer: em “Como funciona por dentro”, logo abaixo). Se é a primeira vez, pode deixar como está.",
     "antes_3": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue para esta conversa. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; buscar na web ou abrir páginas é que não pode: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar que a IA não buscou.",
     "antes_4": "Você não precisa entender a resposta da IA: só copie, cole e entregue.",
-    "antes_3_1b": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); logo depois de colar o texto, abra você o link da OEIS e cole a entrada inteira. A busca pode ser ligada na etapa 1b, que pede isso. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; antes do veredito, a IA não pode buscar na web nem abrir páginas além das que o próprio texto do kit manda abrir: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar isso.",
+    "antes_3_1b": "Nesta conversa, não fale do Faros antes de colar o texto. Não abra o repositório do Faros nem leia outras auditorias antes de terminar. Se o assistente tiver busca na web ou execução de código, desligue até a etapa 1 terminar (a resposta com o veredito); a entrada da OEIS já vai colada no texto, e você não precisa abrir a OEIS. A busca pode ser ligada na etapa 1b, que pede isso. Se o código não desligar, tudo bem ele rodar só para ler o texto colado ou os arquivos anexados; antes do veredito, a IA não pode buscar na web nem abrir páginas além das que o próprio texto do kit manda abrir: num assistente em que a busca não desliga, o voto só conta como cego se o link mostrar isso.",
     "r_ler_1b": "Desligue a busca na web e a execução de código até a etapa 1 terminar (a resposta com o veredito), se houver essas opções. A busca pode ser ligada na etapa 1b.",
+    "tudo_oeis": "A entrada da OEIS também já vai colada no texto: você não precisa abrir a OEIS. A busca na internet fica desligada até a etapa 1 terminar.",
 })
 T["en"].update({
     "part_tit": "How to take part (no maths needed)",
@@ -662,8 +663,9 @@ T["en"].update({
     "antes_2": "If this account has talked with this assistant about Faros before (doing another Faros audit counts, as does talking about the project or its author), turn memory off before you start (how: under “How it works inside”, just below). If this is the first time, you can leave it as it is.",
     "antes_3": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off for this chat. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; searching the web or opening pages is what must not happen: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows the AI did not search.",
     "antes_4": "You do not need to understand the AI's answer: just copy, paste and submit.",
-    "antes_3_1b": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); right after pasting the text, open the OEIS link yourself and paste the whole entry. Search can be turned on in step 1b, which asks for it. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; before the verdict, the AI must not search the web or open pages other than those the kit text itself says to open: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows this.",
+    "antes_3_1b": "In this chat, do not mention Faros before pasting the text. Do not open the Faros repository or read other audits before you finish. If the assistant has web search or code execution, turn them off until step 1 is done (the answer with the verdict); the OEIS entry is already pasted in the text, and you do not need to open the OEIS. Search can be turned on in step 1b, which asks for it. If code cannot be turned off, it is fine for it to run only to read the pasted text or the attached files; before the verdict, the AI must not search the web or open pages other than those the kit text itself says to open: in an assistant where search cannot be turned off, the vote only counts as blind if the link shows this.",
     "r_ler_1b": "Turn web search and code execution off until step 1 is done (the answer with the verdict), if there are those options. Search can be turned on in step 1b.",
+    "tudo_oeis": "The OEIS entry is also already pasted in the text: you do not need to open the OEIS. Web search stays off until step 1 is done.",
 })
 
 CSS = """
@@ -851,6 +853,17 @@ NOMES_PT = {
     "PAP-01-A13": "Teorema central do limite de Erdős–Kac, forma clássica",
     "PAP-01-A17": "Teorema da atualização, em teoria de modelos",
     "PAP-01-A18": "Teorema dos números normais de Émile Borel",
+    # LTS-01 (14/12/2026): só o nome da sequência, em português; nada da etapa 2 (sentido, revisão, prova)
+    "LTS-01-A1": "Matrizes binárias (n+1) × 6 com condições nos blocos 2 × 2 (OEIS A253228)",
+    "LTS-01-A2": "Diagonal do autômato celular “Regra 545” (OEIS A289097)",
+    "LTS-01-A3": "Listas de 10 números com uma condição a cada 5 termos seguidos (OEIS A254704)",
+    "LTS-01-A4": "Listas de 7 inteiros de soma zero, sem vizinhos de mesmo sinal (OEIS A199902)",
+    "LTS-01-A5": "Série A(x) = 1 + x·A + x²·A² + 3·x³·A³ (OEIS A186240)",
+    "LTS-01-A6": "Coeficientes de exp(2·eˣ − x − 2) (OEIS A217924)",
+    "LTS-01-A7": "Vetores que não se repetem num processo de contagem, em base 2 (OEIS A225660)",
+    "LTS-01-A8": "Matrizes n × 5 perto da distância do rei no xadrez (OEIS A252833)",
+    "LTS-01-A9": "Listas de 7 números em que cada um difere de um vizinho por 2 ou mais (OEIS A221518)",
+    "LTS-01-A10": "Soma dos lados do meio de triângulos isósceles de lados inteiros (OEIS A308160)",
 }
 
 
@@ -1140,7 +1153,10 @@ def pag_kit(lang, k, cfg):
                       f'<a class="btn" href="{E(fp["link"])}" target="_blank" rel="noopener noreferrer">{t["pdf_link"]}</a>'
                       f'<p class="mut">{E(fp["link"])}</p><p><b>{t["pdf_onde"]}:</b> {E(fp["onde"])}</p>'
                       f'<p class="aviso">{E(t["pdf_falta"].format(falta=fp["falta"]))}</p></li>')
+        # desvio D1 da LTS-01 (14/12/2026): o trecho da OEIS vai colado antes do .lean
+        oeis = any("-OEIS-" in Path(a).name for a in kk["etapa1"]["arquivos"])
         corpo += (f'<li><h2>{t["tudo_passo"]}</h2><p>{t["tudo_txt_pdf"] if fp else t["tudo_txt"]}</p>'
+                  + (f'<p>{t["tudo_oeis"]}</p>' if oeis else '') +
                   f'{caixa_texto("textotudo", tudo, t["tudo_btn"], lang, grande=True)}'
                   f'<p class="mut">{t["tudo_tam"].format(n=round(len(tudo) / 1000), arqs=E(arqs))}</p>'
                   f'<details><summary>{t["tudo_alt"]}</summary>{botoes(k, "etapa1", lang, t["baixar_tudo"])}'

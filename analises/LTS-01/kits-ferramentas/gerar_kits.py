@@ -131,7 +131,8 @@ def ordem_alem(cfg: Cfg, semente: str, ja: list[str]) -> list[str]:
 # ---------------------------------------------------------------- 2. o que o gerador acha sozinho
 
 def a_oeis(pid: str) -> str | None:
-    m = re.search(r"A(\d{6})", pid)
+    # 14/12/2026: os ids reais são oeis-a253228 (a minúsculo); OeisA… tem A maiúsculo
+    m = re.search(r"A(\d{6})", pid, re.I)
     return f"A{m.group(1)}" if m else None
 
 
@@ -172,16 +173,59 @@ def provas(cfg: Cfg, pid: str, todas: list[str]) -> list[str]:
 # ---------------------------------------------------------------- 3. itens ativos, sem escolha
 
 PERMITIDOS = {"linha", "data_corte", "lean_formal_conjectures", "link_pagina_lts", "link_pr", "sentido",
-              "pontos_refuta", "auditoria_kit"}
+              "pontos_refuta", "auditoria_kit", "trecho_oeis", "autores_oeis", "versao_oeis"}
+TRECHOS_REL = "analises/LTS-01/oeis-trechos"   # desvio D1 (14/12/2026): trecho da OEIS colado no kit
 REG_REL = "analises/LTS-01/substituicoes-registro.json"
 
 
 def ler_montagem(cfg: Cfg) -> dict:
     m = kc.ler_montagem(cfg.lts / "montagem.yaml", PERMITIDOS, MOTIVOS_MANUAIS)
     for pid, it in m["itens"].items():
-        if (it or {}).get("data_corte") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it["data_corte"])):
-            raise Recusa(f"montagem.yaml: data_corte de {pid} fora do formato AAAA-MM-DD")
+        for campo in ("data_corte", "versao_oeis"):
+            if (it or {}).get(campo) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it[campo])):
+                raise Recusa(f"montagem.yaml: {campo} de {pid} fora do formato AAAA-MM-DD")
     return m
+
+
+def trecho_oeis(cfg: Cfg, pid: str, a: str | None, it: dict) -> tuple[str | None, str | None]:
+    """Desvio D1 (pré-registro, 14/12/2026): (conteúdo do arquivo do kit, pendência). O trecho fica em
+    analises/LTS-01/oeis-trechos/<id>.txt, uma linha da OEIS por linha, no formato interno da OEIS
+    (%N A…… nome; %C A…… comentário; …), sem alteração; o gerador põe o cabeçalho de atribuição. Recusa
+    o que não for linha da própria entrada; sem trecho, autores ou versão, o kit fica em preparação."""
+    rel = str(it.get("trecho_oeis") or "").strip()
+    autores = str(it.get("autores_oeis") or "").strip()
+    versao = str(it.get("versao_oeis") or "").strip()
+    corte = str(it.get("data_corte") or "").strip()
+    if not (rel and autores and versao):
+        return None, "trecho da entrada da OEIS (desvio D1: trecho_oeis, autores_oeis e versao_oeis em montagem.yaml)"
+    if rel != f"{TRECHOS_REL}/{pid}.txt":
+        raise Recusa(f"montagem.yaml: trecho_oeis de {pid} tem de ser {TRECHOS_REL}/{pid}.txt")
+    p = cfg.raiz / rel
+    if not p.is_file():
+        raise Recusa(f"{rel}: não existe")
+    if not a:
+        raise Recusa(f"{pid}: trecho da OEIS sem número A")
+    if corte and versao > corte:
+        raise Recusa(f"{pid}: versao_oeis {versao} é posterior à data de corte {corte}")
+    corpo = p.read_text(encoding="utf-8").strip("\n")
+    linhas = corpo.split("\n")
+    for l in linhas:
+        if not re.fullmatch(rf"%[A-Z] {a}( .*)?", l):
+            raise Recusa(f"{rel}: linha fora do formato interno da entrada {a} da OEIS: {l[:60]!r}")
+    if sum(l.startswith(f"%N {a} ") for l in linhas) != 1:
+        raise Recusa(f"{rel}: o trecho precisa de exatamente uma linha %N {a}")
+    if re.search(r"lefttosolve|left\s*to\s*solve|open-math-agents", corpo, re.I):
+        raise Recusa(f"{rel}: o trecho menciona o Left to Solve (desvio D1: nada do Left to Solve)")
+    cab = [
+        f"Trecho da entrada {a} da OEIS (The On-Line Encyclopedia of Integer Sequences), sem alteração, no formato",
+        "interno da OEIS (%N = nome da sequência; as outras linhas como estão na entrada).",
+        f"Fonte: The OEIS Foundation Inc., https://oeis.org/{a} ; versão de {versao} (histórico: https://oeis.org/{a}/history).",
+        f"Autores da entrada, como aparecem na OEIS: {autores}.",
+        "Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Este arquivo não está sob a CC BY 4.0",
+        "dos documentos do Faros. Trecho = linha %N + linha da conjectura + só as linhas que ela cita para definir termos",
+        "(pré-registro da LTS-01, desvio D1). Estas linhas de cabeçalho são do Faros, não da OEIS.",
+    ]
+    return "\n".join(cab) + "\n\n" + corpo + "\n", None
 
 
 def registro_antes_da_primeira_leitura(cfg: Cfg) -> list:
@@ -279,6 +323,12 @@ def gerar(cfg: Cfg) -> dict:
         if not corte:
             pend.append("data de corte (data do pull request da prova)")
         arq_lean = f"{kid}-{pid}.lean.txt"
+        arq_oeis = f"{kid}-OEIS-{a}.txt" if a else f"{kid}-OEIS.txt"
+        oeis_txt, p_oeis = trecho_oeis(cfg, pid, a, it)
+        if p_oeis:
+            pend.append(p_oeis)
+        else:
+            novo[pasta / arq_oeis] = oeis_txt.encode()
         lean_txt = ""
         if rel:
             corpo = fonte.ler(rel).decode("utf-8").rstrip("\n")
@@ -297,8 +347,13 @@ def gerar(cfg: Cfg) -> dict:
             "ITEM": af, "ID_LTS": pid, "A_OEIS": a or PENDENTE, "LINK_OEIS": link_oeis,
             "LINHA": linha or PENDENTE, "DATA_CORTE": corte or PENDENTE, "LINK_LEAN": lk,
             "NOTA_ANEXO": f"(o arquivo vai colado no fim desta mensagem, como {arq_lean}; se veio anexado, é o mesmo arquivo)",
+            "ARQUIVO_OEIS": arq_oeis,
+            "NOTA_OEIS": (f"O trecho da entrada nessa versão (o nome da sequência, a linha da conjectura e as linhas que ela "
+                          f"cita para definir termos, sem alteração) vai colado no fim desta mensagem, como {arq_oeis}, antes "
+                          f"do arquivo Lean; se veio anexado, é o mesmo arquivo."),
             "ARQUIVO_LEAN": arq_lean,
-            "ANEXO_LEAN_OU_LINK": f"No site, use \"Copiar tudo\" (o `.lean` vai colado); fora do site, anexe `{arq_lean}`.",
+            "ANEXO_LEAN_OU_LINK": (f"No site, use \"Copiar tudo\" (o trecho da OEIS e o `.lean` vão colados); fora do site, "
+                                   f"anexe `{arq_oeis}` e `{arq_lean}`."),
             "TEMPO_ESTIMADO": TEMPO["pt"],
             "TEXTO_VOTADO": "o commit desta versão do kit (git log desta pasta); quem registra anota o commit em que o kit foi copiado",
         }
@@ -324,8 +379,9 @@ def gerar(cfg: Cfg) -> dict:
                    if x and len(str(x)) >= 12]
         sinais += [p for p in pr]
         genericos = ["lefttosolve.com", "open_review", "proofs/"]  # o .lean de terceiros só gera aviso (acima)
-        for nome, txt in (("Texto 1", t1), ("Texto 1b", t1b), ("ROTEIRO", rot), (".lean colado", lean_txt)):
-            for sinal in sinais + (genericos if nome in ("Texto 1", "ROTEIRO") else []):
+        for nome, txt in (("Texto 1", t1), ("Texto 1b", t1b), ("ROTEIRO", rot), (".lean colado", lean_txt),
+                          ("trecho da OEIS", oeis_txt or "")):
+            for sinal in sinais + (genericos if nome in ("Texto 1", "ROTEIRO", "trecho da OEIS") else []):
                 if sinal and sinal in txt:
                     raise Recusa(f"{kid}: {nome} contém material da etapa 2 ({sinal[:60]!r})")
         if str(it.get("pontos_refuta") or "").strip():
@@ -341,10 +397,12 @@ def gerar(cfg: Cfg) -> dict:
         k = {"id": kid, "entrada": "LTS-01", "afirmacao": af,
              "subtitulo": {"pt": f"OEIS {a or pid}", "en": f"OEIS {a or pid}"},
              "tempo": TEMPO, "python": False, "colar_tudo": True,
-             "requisito": {"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. Busca e execução de código desligadas até a etapa 1 terminar; logo depois de colar, cole na conversa a entrada inteira da OEIS (o link está no texto).",
-                           "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. Search and code execution off until step 1 ends; right after pasting, paste the whole OEIS entry into the chat (the link is in the text)."},
+             "requisito": {"pt": "qualquer assistente (ChatGPT, Claude ou Gemini). Não roda código: ele lê um enunciado em Lean e uma conjectura da OEIS e diz se dizem a mesma coisa. A entrada da OEIS já vai colada no \"Copiar tudo\": você não precisa abrir a OEIS. Busca na internet e execução de código desligadas até a etapa 1 terminar.",
+                           "en": "any assistant (ChatGPT, Claude or Gemini). No code to run: it reads a Lean statement and an OEIS conjecture and says whether they say the same thing. The OEIS entry is already pasted in \"Copy everything\": you do not need to open the OEIS. Web search and code execution off until step 1 ends."},
              "roteiro": f"{base}/ROTEIRO.md",
-             "etapa1": {"arquivos": [f"{base}/{arq_lean}"] if rel else [], "texto": {"arquivo": f"{base}/Texto-1-para-colar.txt"}},
+             # ordem do "Copiar tudo" (desvio D1): Texto 1, trecho da OEIS, .lean
+             "etapa1": {"arquivos": ([f"{base}/{arq_oeis}"] if oeis_txt else []) + ([f"{base}/{arq_lean}"] if rel else []),
+                        "texto": {"arquivo": f"{base}/Texto-1-para-colar.txt"}},
              "etapa1b": {"texto": {"arquivo": f"{base}/Texto-1b-para-colar.txt"}},
              "etapa2": {"arquivos": [], "texto": {"arquivo": f"{base}/Texto-2-para-colar.txt"}},
              "voto": {"pt": "O voto é o veredito da etapa 1. As etapas 1b e 2 só acrescentam observações.",

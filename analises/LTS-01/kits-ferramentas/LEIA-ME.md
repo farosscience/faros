@@ -73,12 +73,22 @@ itens:
     link_pr: "https://github.com/lefttosolve2/open-math-agents/pull/…"   # Texto 2
     # opcionais, só para o Texto 2: link_pagina_lts, pontos_refuta
     # só para OeisA, se o gerador não achar sozinho: lean_formal_conjectures: FormalConjectures/OEIS/<n>.lean
+    # desvio D1 (14/12/2026): trecho da OEIS colado no kit
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-A…….txt   # linhas no formato interno da OEIS, sem alteração
+    autores_oeis: "…"                 # autores da entrada, como aparecem na OEIS
+    versao_oeis: "AAAA-MM-DD"         # data da versão da entrada em vigor na data de corte (não depois dela)
 descartes:                            # na ordem em que foram decididos
   - id: oeis-A……
     motivo: conjectura_nao_unica      # ou oeis_nao_abre
     justificativa: "…"
     data: "AAAA-MM-DD"
 ```
+
+O trecho (`oeis-trechos/<id>.txt`) tem uma linha da OEIS por linha, todas da própria entrada (`%N A…… …`,
+`%C A…… …`), com exatamente uma `%N`; o gerador recusa linha de outra entrada, fora desse formato, ou qualquer
+menção ao Left to Solve, e escreve no kit `LTS-01-A<n>-OEIS-A…….txt` com o cabeçalho de atribuição. Esse arquivo
+entra no SHA256SUMS, no código de auditoria e no "Copiar tudo" (depois do Texto 1, antes do `.lean`). Sem
+trecho, autores e versão, o kit fica "em preparação".
 
 Sem `linha` e `data_corte`, o item aparece no destaque da LTS-01 como "kit em preparação" e não tem afirmação;
 com elas, a afirmação é criada (V0, prazo 31/03/2027). O kit só ganha "Começar" com `sentido`, `link_pr` e um

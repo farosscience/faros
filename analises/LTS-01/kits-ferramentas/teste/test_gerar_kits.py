@@ -237,6 +237,9 @@ def main() -> int:
         ok(ent["afirmacoes"] == [], "sem linha e data de corte: nenhuma afirmação criada")
         itens = (raiz / "analises/LTS-01/kits/ITENS.md").read_text()
         ok("lean_ausente" in itens and "sem_prova" in itens and "em preparação" in itens, "ITENS.md lista substituições e pendências")
+        ok("trecho da entrada da OEIS (desvio D1" in itens, "D1: sem trecho da OEIS, a pendência aparece no ITENS.md")
+        ok(gk.a_oeis("oeis-a253228") == "A253228" and gk.a_oeis("OeisA012345") == "A012345",
+           "número A sai do id com a minúsculo (ids reais oeis-a…) e com A maiúsculo")
         site = tmp / "site1"
         py_no_repo(raiz, f"import subprocess,sys; subprocess.run([sys.executable,'scripts/gerar_site.py',{str(site)!r}],check=True)")
         ini = (site / "index.html").read_text()
@@ -255,8 +258,20 @@ def main() -> int:
         itens_m = {pid: {"linha": f"comentário inventado de Fulano, 2020 ({pid})", "data_corte": "2026-11-20",
                          "link_pagina_lts": f"https://lefttosolve.com/p/CANARIO-PAGINA-{pid}",
                          "link_pr": f"https://github.com/x/pull/CANARIO-PR-{pid}", "sentido": "CANARIO-SENTIDO prova",
-                         "pontos_refuta": "CANARIO-REFUTA", "auditoria_kit": str(aud.relative_to(raiz))}
+                         "pontos_refuta": "CANARIO-REFUTA", "auditoria_kit": str(aud.relative_to(raiz)),
+                         # desvio D1 (14/12/2026): trecho da OEIS colado no kit
+                         "trecho_oeis": f"{gk.TRECHOS_REL}/{pid}.txt", "autores_oeis": "Fulano de Tal (inventado)",
+                         "versao_oeis": "2026-11-01"}
                    for pid in ordem}
+        (raiz / gk.TRECHOS_REL).mkdir(parents=True, exist_ok=True)
+
+        def trecho_ok(pid):
+            a = gk.a_oeis(pid)
+            return (f"%N {a} Sequência inventada {pid} para teste.\n"
+                    f"%C {a} Conjecture: TRECHO-OEIS-{pid} vale para todo n >= 1. - _Fulano de Tal_, Jan 01 2020\n")
+        for pid in ordem:
+            if gk.a_oeis(pid):
+                (raiz / gk.TRECHOS_REL / f"{pid}.txt").write_text(trecho_ok(pid))
         mont = {"descartes": [{"id": esperado[3], "motivo": "conjectura_nao_unica",
                                "justificativa": "a entrada tem duas conjecturas e o texto de fonte não decide entre elas",
                                "data": "2026-12-14"}], "itens": itens_m}
@@ -300,7 +315,21 @@ def main() -> int:
             ok(not vaz and "RECIBO" in txt and "{{" not in txt and gk.PENDENTE not in txt and "theorem falso_" in txt
                and "CC BY-SA 4.0" in txt and "Apache License 2.0" in txt,
                f"{kid}: Copiar tudo com RECIBO, .lean com atribuição, sem nada da etapa 2 {vaz}")
+            i_t1, i_oeis, i_lean = (txt.find("Preciso que você leia"), txt.find(f"===== INÍCIO DO ARQUIVO {kid}-OEIS-A"),
+                                    txt.find(f"===== INÍCIO DO ARQUIVO {kid}-oeis-"))
+            ok(0 <= i_t1 < i_oeis < i_lean and "TRECHO-OEIS-" in txt[i_oeis:i_lean] and "The OEIS Foundation Inc." in txt[i_oeis:i_lean]
+               and "Fulano de Tal (inventado)" in txt[i_oeis:i_lean] and "versão de 2026-11-01" in txt[i_oeis:i_lean]
+               and "não está sob a CC BY 4.0" in txt[i_oeis:i_lean],
+               f"{kid}: D1: trecho da OEIS com atribuição colado depois do Texto 1 e antes do .lean")
+            ok("vai colado no fim desta mensagem, como " + kid + "-OEIS-A" in txt and "Não precisa abrir os links" in txt,
+               f"{kid}: D1: o Texto 1 diz que o trecho da OEIS vai colado")
             pag = (site / "kit" / kid / "index.html").read_text()
+            ok("A entrada da OEIS também já vai colada no texto: você não precisa abrir a OEIS" in pag
+               and "busca na internet fica desligada até a etapa 1 terminar" in pag
+               and "a entrada da OEIS já vai colada no texto" in pag and "cole a entrada inteira" not in pag,
+               f"{kid}: D1: a página do kit diz que a entrada da OEIS vem colada e que a busca fica desligada")
+            som = (raiz / "analises/LTS-01/kits" / kid / "SHA256SUMS").read_text()
+            ok(f"{kid}-OEIS-A" in som, f"{kid}: D1: o trecho da OEIS está no SHA256SUMS (e por isso no código de auditoria)")
             ok(not [x for x in CANARIOS if x in pag], f"{kid}: página do kit sem nada da etapa 2")
             t2 = (site / "arquivos" / kid / "texto2.txt").read_text()
             ok("CANARIO-PR" in t2 and "CANARIO-PROVA" not in t2 and "proofs/" in t2 and "DECLARAÇÕES" in t2.upper(),
@@ -371,6 +400,37 @@ def main() -> int:
         r = subprocess.run([sys.executable, "scripts/gerar_site.py", str(tmp / "site5")], cwd=raiz, capture_output=True, text=True)
         ok(r.returncode != 0, "site: kit que entrou por substituição sem a substituição citada → recusa")
         aud.write_text(rel_ok)
+        # D1: trecho da OEIS
+        tr1 = raiz / gk.TRECHOS_REL / f"{at2[0]}.txt"
+        a1 = gk.a_oeis(at2[0])
+        for txt_ruim, trecho, nome in (
+            (trecho_ok(at2[0]) + "%C A999999 linha de outra entrada\n", "fora do formato interno", "D1: trecho com linha de outra entrada"),
+            (trecho_ok(at2[0]) + f"%C {a1} Proved by Left to Solve, 2026\n", "menciona o Left to Solve", "D1: trecho que menciona o Left to Solve"),
+            (trecho_ok(at2[0]) + "texto solto sem prefixo\n", "fora do formato interno", "D1: trecho com linha fora do formato da OEIS"),
+            (f"%C {a1} só o comentário, sem o nome\n", "exatamente uma linha %N", "D1: trecho sem a linha %N"),
+        ):
+            tr1.write_text(txt_ruim)
+            recusa(cfg(), trecho, nome)
+        tr1.write_text(trecho_ok(at2[0]))
+        for mud, trecho, nome in (({"versao_oeis": "2026-12-01"}, "posterior à data de corte", "D1: versão da OEIS depois da data de corte"),
+                                  ({"trecho_oeis": "analises/LTS-01/outro.txt"}, "tem de ser", "D1: trecho fora de oeis-trechos/<id>.txt")):
+            m9 = json.loads(json.dumps(mont))
+            m9["itens"][at2[0]].update(mud)
+            mp.write_text(yaml.safe_dump(m9, allow_unicode=True))
+            recusa(cfg(), trecho, nome)
+        m9 = json.loads(json.dumps(mont))
+        del m9["itens"][at2[0]]["trecho_oeis"]
+        mp.write_text(yaml.safe_dump(m9, allow_unicode=True))
+        gk.gerar(cfg())
+        ok("LTS-01-A1" not in prontos() and len(prontos()) == 9, "D1: kit sem trecho da OEIS fica em preparação")
+        mp.write_text(yaml.safe_dump(mont, allow_unicode=True))
+        tr1.write_text(trecho_ok(at2[0]).replace("para todo n >= 1", "para todo n >= 2"))
+        gk.gerar(cfg())
+        ok("LTS-01-A1" not in prontos(), "D1: mudar o trecho da OEIS depois da auditoria fecha o kit (muda o código)")
+        tr1.write_text(trecho_ok(at2[0]))
+        gk.gerar(cfg())
+        ok(len(prontos()) == 10, "D1: trecho de volta: os 10 kits abertos de novo")
+
         # descartes só de acréscimo
         m8 = json.loads(json.dumps(mont))
         m8["descartes"] = []
