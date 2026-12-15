@@ -1,0 +1,5 @@
+%N A254704 Number of length 6+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+%F A254704 Conjectures from _Colin Barker_, Dec 17 2018: (Start)
+%F A254704 G.f.: x*(212 + 2846*x + 6804*x^2 + 1163*x^3 - 472*x^4 - 48*x^5 + 8*x^6 - x^7) / (1 - x)^8.
+%F A254704 a(n) = 8*a(n-1) - 28*a(n-2) + 56*a(n-3) - 70*a(n-4) + 56*a(n-5) - 28*a(n-6) + 8*a(n-7) - a(n-8) for n>8.
+%F A254704 (End)

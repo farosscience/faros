@@ -1,0 +1,57 @@
+# LTS-01: montagem dos kits (pré-registro, seção 6; desvio D1). Parte 1, 14/12/2026.
+# linha: identificada pelo comentário do statements/<id>.lean em b4fa886 (o data/statements.json no commit
+# só tem decl/module/lean/file). versao_oeis: data do %I da entrada em 14/12/2026; todas anteriores a
+# novembro de 2026, então valem para qualquer data de corte dos PRs (nov-dez/2026).
+# PENDENTE: data_corte, link_pr, sentido, link_pagina_lts (não preenchidos: o tempo da sessão acabou).
+itens:
+  oeis-a253228:
+    linha: '%F de Colin Barker, Dec 10 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e fórmula fechada)'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a253228.txt
+    autores_oeis: R. H. Hardin (entrada, Dec 29 2014); Colin Barker (conjecturas, Dec 10 2018)
+    versao_oeis: "2018-12-10"
+  oeis-a289097:
+    linha: '%F de Chai Wah Wu, Nov 01 2018, bloco que começa por "From _Chai Wah Wu_" (Start ... End: recorrência e g.f., ambas "(conjectured)")'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a289097.txt
+    autores_oeis: Robert Price (entrada, Jun 23 2017); Chai Wah Wu (conjecturas, Nov 01 2018)
+    versao_oeis: "2025-11-05"
+  oeis-a254704:
+    linha: '%F de Colin Barker, Dec 17 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e recorrência)'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a254704.txt
+    autores_oeis: R. H. Hardin (entrada, Feb 05 2015); Colin Barker (conjecturas, Dec 17 2018)
+    versao_oeis: "2018-12-17"
+  oeis-a199902:
+    linha: '%F de Colin Barker, May 17 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e recorrência)'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a199902.txt
+    autores_oeis: R. H. Hardin (entrada, Nov 11 2011); Colin Barker (conjecturas, May 17 2018)
+    versao_oeis: "2018-05-17"
+  oeis-a186240:
+    linha: '%F de R. J. Mathar, Sep 27 2013, que começa por "Conjecture: 6*(2*n+3)*(n+1)*a(n)"'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a186240.txt
+    autores_oeis: Vladimir Kruchinin (entrada, Feb 15 2011); R. J. Mathar (conjectura, Sep 27 2013)
+    versao_oeis: "2025-11-05"
+  oeis-a217924:
+    linha: '%F de Mikhail Kurkov, Nov 21 2021 (reescrita por Peter Luschny, Apr 22 2024), que começa por "Conjecture: a(n) = Sum_{k=0..2^n-1} A372205(k)"'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a217924.txt
+    autores_oeis: Peter Luschny (entrada, Oct 15 2012); Mikhail Kurkov (conjectura, Nov 21 2021), reescrita por Peter Luschny (Apr 22 2024)
+    versao_oeis: "2026-03-13"
+  oeis-a225660:
+    linha: '%C sem assinatura (entrada de Clark Kimberling, May 12 2013), que começa por "Conjecture: if n>9"'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a225660.txt
+    autores_oeis: Clark Kimberling (entrada, May 12 2013)
+    versao_oeis: "2016-12-04"
+  oeis-a252833:
+    linha: '%F de Colin Barker, Dec 06 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e recorrência)'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a252833.txt
+    autores_oeis: R. H. Hardin (entrada, Dec 22 2014); Colin Barker (conjecturas, Dec 06 2018)
+    versao_oeis: "2018-12-06"
+  oeis-a221518:
+    linha: '%F de Colin Barker, Aug 06 2018, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e recorrência)'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a221518.txt
+    autores_oeis: R. H. Hardin (entrada, Jan 18 2013); Colin Barker (conjecturas, Aug 06 2018)
+    versao_oeis: "2018-08-06"
+  oeis-a308160:
+    linha: '%F de Colin Barker, May 15 2019, bloco que começa por "Conjectures from _Colin Barker_" (Start ... End: g.f. e recorrência)'
+    trecho_oeis: analises/LTS-01/oeis-trechos/oeis-a308160.txt
+    autores_oeis: Wesley Ivan Hurt (entrada, May 14 2019); Colin Barker (conjecturas, May 15 2019)
+    versao_oeis: "2020-06-18"
+descartes: []

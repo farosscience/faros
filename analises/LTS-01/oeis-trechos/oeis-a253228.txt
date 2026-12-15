@@ -1,0 +1,5 @@
+%N A253228 Number of (n+1) X (5+1) 0..1 arrays with every 2 X 2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+%F A253228 Conjectures from _Colin Barker_, Dec 10 2018: (Start)
+%F A253228 G.f.: x*(907 - 2760*x + 997*x^2 + 3624*x^3 - 4009*x^4 + 1208*x^5 - 7*x^6 + x^7) / ((1 - x)^3*(1 - 2*x)).
+%F A253228 a(n) = (3/32)*(5280 + 697*2^n + 1840*n + 208*n^2) for n>4.
+%F A253228 (End)

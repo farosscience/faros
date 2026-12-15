@@ -1,0 +1,5 @@
+%N A199902 Number of -n..n arrays x(0..6) of 7 elements with zero sum, and adjacent elements not both strictly positive and not both strictly negative.
+%F A199902 Conjectures from _Colin Barker_, May 17 2018: (Start)
+%F A199902 G.f.: x*(171 + 586*x - 67*x^2 - 104*x^3 + 25*x^4 - 8*x^5 + x^6) / (1 - x)^7.
+%F A199902 a(n) = 7*a(n-1) - 21*a(n-2) + 35*a(n-3) - 35*a(n-4) + 21*a(n-5) - 7*a(n-6) + a(n-7) for n>7.
+%F A199902 (End)

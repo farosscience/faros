@@ -1,0 +1,5 @@
+%N A308160 Take all the integer-sided isosceles triangles with perimeter n and sides a, b, and c such that a <= b <= c. a(n) is the sum of all the b's.
+%F A308160 Conjectures from _Colin Barker_, May 15 2019: (Start)
+%F A308160 G.f.: x^3*(1 - x + 2*x^2 + x^4) / ((1 - x)^3*(1 + x)^2*(1 + x^2)^2).
+%F A308160 a(n) = a(n-1) + 2*a(n-4) - 2*a(n-5) - a(n-8) + a(n-9) for n>9.
+%F A308160 (End)

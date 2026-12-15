@@ -1,0 +1,4 @@
+%N A289097 Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 545", based on the 5-celled von Neumann neighborhood.
+%F A289097 From _Chai Wah Wu_, Nov 01 2018: (Start)
+%F A289097 a(n) = a(n-1) + 100*a(n-2) - 100*a(n-3) for n > 5 (conjectured).
+%F A289097 G.f.: (1000*x^5 - 1000*x^4 + 10*x^2 + 1)/((x - 1)*(10*x - 1)*(10*x + 1)) (conjectured). (End)

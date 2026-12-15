@@ -1,0 +1,2 @@
+%N A225660 Number of nonrepeating vectors in a counting procedure that starts with the digits of (n base 2).
+%C A225660 Conjecture: if n>9, then a(n) is odd.
