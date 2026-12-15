@@ -259,3 +259,181 @@ Cada modelo recebe só o `PREREGISTRO.md` (v0.5, no commit do branch indicado no
 - **A v0.5 é aprovada só se todos os que rodarem derem "VEREDITO: aprovado".**
 - Os relatórios (texto e link da conversa) são registrados aqui, inclusive os reprovados.
 - Se algum reprovar, o estudo recomeça com um pré-registro novo.
+
+## Auditoria final da v0.5 (14/12/2026, registrada perto das 23h10 em Brasília): REPROVADA
+
+Feita pela regra fixada acima, antes de rodar. Cada modelo recebeu só o `PREREGISTRO.md` (v0.5, commit `914ac5f` do branch `proposta/abc01-v0.3`) e o pedido fixo, numa conversa nova, conduzida pelo autor do Faros. Os relatórios estão transcritos abaixo por inteiro, sem nenhuma alteração, como o autor do Faros os colou.
+
+| Modelo (família) | Link da conversa | BLOQUEANTES | Ressalvas | VEREDITO |
+|---|---|---|---|---|
+| Sabiá (Maritaca) | https://chat.maritaca.ai/shared/qiDRM_NZaGB1FTx9 | nenhum | 11 (R1 a R11) | aprovado |
+| Gemini (Google) | https://gemini.google.com/share/d/1-d0LwiVVSk2Llk5zjQgixYwBFb4SKwVJ | 5 (B1 a B5) | 11 (R1 a R11) | reprovado |
+
+Os 5 bloqueantes do Gemini, em uma linha cada:
+- **B1:** um registrador único manipula o resultado pela ordem da fila (o descarte por discordância só trava o item se o voto "decidiria");
+- **B2:** assimetria pró-FIEL na validade (o item 4 só confere diferenças concretas, não argumentos curtos), e publicação e anulação sem tempo definido;
+- **B3:** MAIS FORTE e MAIS FRACO somados como votos concordantes;
+- **B4:** registradores e auditoria do kit sem trava de data de corte e sem exclusão de conflito, e sem dizer quem os escolhe;
+- **B5:** a pergunta "Trivial" no kit da etapa 1 funciona como indução.
+
+**Aplicação da regra:**
+- Rodaram 2 modelos, de famílias diferentes (Maritaca e Google): o mínimo de 2 está cumprido.
+- A v0.5 só seria aprovada se todos dessem "VEREDITO: aprovado". O Gemini deu "VEREDITO: reprovado".
+- **Resultado: a v0.5 está REPROVADA.** Nenhum relatório de outro modelo mudaria isso.
+- Pela regra fixada antes, **o estudo recomeça com um pré-registro novo**: `PREREGISTRO-v1.md` (v1.0). O `PREREGISTRO.md` (v0.5) fica intacto, como histórico, e não vale como pré-registro.
+- O que a v1.0 faz com cada bloqueante e com cada ressalva aplicada está na seção 13 dela.
+
+### Relatório do Sabiá (Maritaca), transcrito sem alteração
+
+Link: https://chat.maritaca.ai/shared/qiDRM_NZaGB1FTx9
+
+```text
+# AUDITORIA DE DESENHO — ABC-01 (pré-registro v0.5)
+
+**BLOQUEANTES**
+
+Nenhum item atingiu o critério ("permite manipular o resultado ou torna indefensável"). Examinei a fundo os três candidatos que mais se aproximaram do limiar e explico por que ficaram como ressalva: (a) reescopo pós-exposição (§5.1/§11); (b) base de licenciamento da cópia quase integral (§7); (c) dinâmica temporal de reversão de testemunhas (§6/§8). Todos têm mitigação declarada no texto, válvula processual de segurança ("sem decisão por ambiguidade") ou direção de viés indeterminada — melhorá-los é obrigatório antes do kit, mas a ausência não abre vetor claro de manipulação nem inviabiliza a defesa pública do estudo.
+
+**RESSALVAS**
+
+R1 — **Escopo decidido após exposição (eixo 1).** O abandono declarado do passo (i), às 22h49, veio depois de ler o Lean (22h18) e o post (22h27), e reduz a pergunta à abc clássica — justamente onde um desencontro com o anúncio fica invisível. §0/§5.1/§11. *Correção:* caixa de escopo fixa em todo material público ("mede fidelidade à abc clássica; NÃO mede o que o autor quis dizer"); pré-registrar agora, em separado, o teste das versões "corpos de números/formas fortes" quando as provas saírem; nunca deixar manchete sugerir equivalência com o anúncio. Mitigador relevante que confirmei: o post realmente não contém formulação com quantificadores, então o abandono tem justificativa factual, não só conveniente.
+
+R2 — **Fonte única da referência escolhida após leitura (eixo 1).** O conteúdo ε–κ_ε estava ancorado desde antes do download (exemplo literal da regra original), mas obra-fonte, página e transcrição foram decisões posteriores. §5.2. *Correção:* anexar fac-símile da p. 1227 e a transcrição ao desvio datado; usar a formulação secundária também como controle de fronteiras (não só de ruído); declarar qualquer ajuste como desvio.
+
+R3 — **Kit grande/difícil demais para leigos com assistente (eixo 2).** Problemas: (a) o teto de 400 linhas deve estourar quando entrarem os docstrings de *todos* os nomes Mathlib usados; (b) o piloto é aprovado com apenas **1 de 2** leitores completando; (c) "leigo com assistente de IA" não está operacionalizado — pode consultar o assistente durante o voto? qual ferramenta? internet off, mas app local?; (d) n=3–5 votos dá poder estatístico mínimo. §3/§7. *Correção:* pré-registrar critério de sucesso do piloto (ideal 2/2) e quem reavalia; protocolo único de uso do assistente; glossário neutro de primeiro uso escrito pelo terceiro cego; rotular o produto como estudo exploratório de viabilidade, sem generalização populacional.
+
+R4 — **Licença e direito de citação (eixo 3).** O kit vai colar quase o arquivo inteiro (29/51 linhas) num material distribuído, dependendo de bases que o próprio texto reconhece como discutíveis (Lei 9.610 art. 46 III; Lei 9.609 art. 6º II); o remédio previsto ("só link e hashes sob pedido") **quebra a Etapa 1**, que precisa ser autossuficiente offline — na prática, equivale a abortar o item. §7. *Correção:* buscar autorização escrita do autor ANTES de montar o kit (ele é localizável via site/X); plano B melhorado = trechos mínimos + hashes em apêndice embargado enquanto tramita; parecer de advogado; nada disso sob CC BY. Risco jurídico real, porém atenuado por contexto não comercial, atribuição completa e declaração pública — tratável, não bloqueante.
+
+R5 — **Linguagem avaliativa (eixo 4).** Varredura achou pouco: o design já proíbe opinião no kit, regula manchete e repete limites nas §§6/7/11. Pontos finos: a repetição de "ele declara" sugere descrédito leve; resumir reportagens por seleção de frases pode transmitir juízo indireto. *Correção:* lista curta de termos vedados nos produtos finais ("correto", "frágil", "vaidoso", "prematura", etc.); revisão de §2 nessa chave; manter atribuição sempre explícita. Baixo risco.
+
+R6 — **Reversões temporais sem regime definido (eixo 5).** A regra simétrica permite que argumento/testemunha publicado depois invalide voto anterior; não há prazo nem regra sobre o que acontece com item **já decidido** quando surge objeção válida — a cláusula de ambiguidade converte em "sem decisão", mas o momento processual fica indeterminado; também não está claro se a colheita continua após a decisão (o texto prevê publicação de votos além do quinto, mas não define encerramento). §6/§8/§10. *Correção:* congelamento — nada reabre item decidido; disputas viram aditivo datado e capítulo de limitações; explicitar continuação/parada da coleta e do cronômetro.
+
+R7 — **Quem confere o quê / conflito (eixo 5).** "Lista registrada num desvio datado" não diz **quem** nomeia os registradores nem de que pool; dois registradores discordando dos itens 4–5 anulam voto e vaga, sem desempate nem calibração prévia. §8. *Correção:* nomeador público independente com critérios publicados; sessão de calibração com votos simulados antes da abertura; publicar taxas de discordância; opcionalmente prever terceiro revisor cego para empates (decidido e registrado agora).
+
+R8 — **Famílias e elegibilidade autodeclaradas (eixo 5).** Modelo, família e data-limite de conhecimento vêm de autodeclaração (limitação assumida); maioria só-Claude leva estruturalmente a "sem quórum"; corte ≤06/12 muda o eleitorado disponível. §8. *Correção:* estampar esses limites junto ao resultado final; relatar estratificado como já planejado; considerar evidência leve de versão do modelo quando houver.
+
+R9 — **Sequência, parada e poder (eixo 5).** Votos ordenados por carimbo de hora; decidir cedo vs. esperar 5 produz resultados estruturalmente diferentes; regras combinadas (quórum de família + paradas) podem frustrar o objetivo por razões exógenas. §8. *Correção:* aceitar todas as entregas dentro do prazo até o teto anunciado, sem fechar janela por conveniência; publicar fluxograma completo de decisão incluindo todos os cenários; limitar reivindicações de generalidade.
+
+R10 — **Dependência externa não anexada (eixo 5/6).** PROTOCOLO, AUDITAR, `entries/ABC-01.yaml` e AUDITORIA-desenho.md ficam fora deste arquivo; boa parte das salvaguardas de cegueira, identidade e recibos existe "em outro commit" e não pôde ser conferida nesta auditoria — fraqueza de auditabilidade documental, não necessariamente de desenho. §10/§12. *Correção:* anexar snapshots datados com SHA-256 e pin de commit dentro do próprio pacote do pré-registro; publicar histórico de commits antes de montar o kit; garantir aos últimos auditores os mesmos artefatos que esta auditoria teve.
+
+R11 — **Afirmações factuais (eixo 6).** Nenhuma afirmação verificada mostrou-se falsa; permanecem inconferíveis por projeto os SHAs, contagens internas (51/29; 41/7.424) e a recompilação contra a Mathlib master. Sugestões: rodar internamente a varredura de `sorry` nos 41 arquivos (hoje depende de imprensa) e anexar saída bruta (wc/sha/compilação) aos logs datados; reconferir as três reportagens imediatamente antes da publicação, pois páginas mudam.
+
+**O QUE CONFERI E COMO**
+
+- Granville–Tucker: abri o PDF no endereço citado ([1]) e no espelho [2]: vol. 49(10), pp. 1224–1231, com o rótulo "Oesterlé and Masser's abc-conjecture" exatamente na p. 1227 e a forma ε–κ_ε como descrito — inclusive a paginação que o texto fixa. Leitura gratuita confirmada.
+- Reportagens: li as três páginas — [3] (usa "strong form ... over number fields", dá o link do pacote e informa notas de leitura redigidas por Claude e auditadas por Codex/Gemini), [4] (define a definição central retida; datas 7→8/12) e [5] (41 arquivos, 7.424 linhas, tudo `sorry`; não usa "strong form"). As caracterizações da §2 conferem, incluindo a distinção fina entre elas.
+- Anúncio/arquivo: a captura [6] está no ar; o post contém só a lista temática (abc "over number fields, uniform, optimal to first order, Szpiro…"), sem desigualdade com quantificadores, e menciona "garbage" — corrobora independentemente o registro da §5.1 usado para abandonar o passo (i).
+- Autor/site: cabeçalho [7] ("pt&rl, anthropic, pbc... junior fellow, harvard sof") e [8] confirmam vínculo técnico com a Anthropic — sustenta a §9.
+- Leis: teor literal conferido nas páginas oficiais — [9] (arts. 46 III, 7º §1º, 8º I) e [10] (art. 6º II) — as paráfrases do pré-registro estão fiéis.
+- Bibliografia residual: Oesterlé 1988 está mesmo gratuito no Numdam ([11]), coerente com a autocorreção da v0.2; localizei citação compatível com "Lang 1990, Bull. AMS 23" ("Old and new conjectured diophantine inequalities", v.23, n.1); Masser 1985 e as notas de Waldschmidt não inspecionei — lacunas já declaradas no próprio texto. Nomes `Nat.primeFactors`/`Nat.Coprime` presentes na documentação atual da Mathlib; licença Apache-2.0 consistente com evidências públicas.
+- Inconferível nesta auditoria (limitação honesta): valores SHA-256, contagens de linhas do pacote e a compilação contra o commit fixado da Mathlib — exigem o ambiente/ferramenta do autor. Assumi-os de boa-fé conforme declarado.
+
+BLOQUEANTES: nenhum
+
+VEREDITO: aprovado
+
+## Referências
+
+[1] Notices - https://www.ams.org/notices/200210/fea-granville.pdf
+[2] dms.umontreal.ca - https://dms.umontreal.ca/~andrew/PDF/abc.pdf
+[3] ai-tldr.dev - https://ai-tldr.dev/releases/anthropic-alpoge-abc-vojta-claude-claim/
+[4] LetsDataScience - https://letsdatascience.com/news/anthropics-alpoge-claims-claude-assisted-proofs-of-abc-and-v-bac5842a
+[5] AI Weekly - https://aiweekly.co/alerts/anthropics-alpge-claims-claude-aided-abc-vojta-proofs
+[6] archive.ph/4ApEK - https://archive.ph/4ApEK
+[7] alpo.ge - https://alpo.ge/
+[8] Wikipédia - https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge
+[9] Lei 9.610 - https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+[10] Lei 9.609 - https://www.planalto.gov.br/ccivil_03/leis/l9609.htm
+[11] PDF - https://www.numdam.org/article/SB_1987-1988__30__165_0.pdf
+```
+
+### Relatório do Gemini (Google), transcrito sem alteração
+
+Link: https://gemini.google.com/share/d/1-d0LwiVVSk2Llk5zjQgixYwBFb4SKwVJ
+
+```text
+## BLOQUEANTES
+
+* **B1 — Um único registrador pode manipular o resultado explorando o descarte por discordância**
+* **Seção:** Seção 8 ("Registradores").
+* **Problema:** Nos itens 4 e 5 (juízo matemático), se os dois registradores discordam, *"o voto não conta e não ocupa vaga"*; o estudo só trava em *"sem decisão por ambiguidade"* se a discordância ocorrer em *"um voto que decidiria o item"*. Isso cria uma brecha de manipulação unilateral e dependência arbitrária da posição na fila. Um único registrador enviesado (ou sistematicamente falho) pode reprovar nos itens 4–5 todos os votos de um lado (por exemplo, `FIEL`) desde o primeiro: enquanto o placar de `FIEL` estiver em 0 ou 1, nenhum voto `FIEL` será "um voto que decidiria o item", sendo descartado sem ocupar vaga até que o lado oposto (`refuta`) acumule 3 aprovações seguidas e feche o estudo por aparente unanimidade (3×0).
+* **Correção:** Remover a distinção dependente da posição do voto na fila. Toda discordância entre registradores nos itens 4–5 deve passar por um terceiro registrador independente pré-designado (desempate por maioria 2×1, mantendo os mesmos requisitos de cegueira, família e data de corte) ou, caso não haja terceiro registrador, contar como voto que pode alterar/impedir o quórum e levar o item a *"sem decisão por ambiguidade"* sempre que sua inclusão como válido pudesse alterar o desfecho.
+
+
+* **B2 — Quebra da "regra simétrica" na validade (ônus assimétrico pró-`FIEL`) e indefinição temporal de publicação/anulação**
+* **Seção:** Seção 6 ("Regra simétrica") e Seção 8 ("Validade, por regra fixa", "Nota de correção" e "Publicação").
+* **Problema:** A Seção 6 promete simetria (*"não vale a testemunha atravessada por um argumento curto... Do mesmo modo, não vale o argumento curto que uma testemunha válida mostra estar errado"*). Contudo, a lista fechada de validade da Seção 8 aplica o crivo matemático no item 4 **apenas a "cada diferença concreta"** (exigida só em votos `refuta`), sem aplicar a checagem simétrica aos **argumentos curtos** (único requisito de votos `FIEL`). O item 5 só captura contradição interna com a categoria, e a seção de *Nota de correção* declara expressamente que a opinião dos registradores sobre se os argumentos estão certos *"fora dos itens 4 e 5, não mudam a validade"*. Assim, um voto `refuta` com testemunha falha é anulado, enquanto um voto `FIEL` com argumento curto matematicamente falso passa válido. Além disso, o texto **não define quando os votos são publicados** (se durante a coleta — o que quebraria o cegamento dos votantes seguintes — ou só ao final) nem se um argumento/testemunha trazido por um voto posterior (inclusive excedente ou após parada em 3 votos) reabre e anula retroativamente votos já validados.
+* **Correção:** (1) Incluir explicitamente no item 4 da Seção 8 a verificação simétrica dos argumentos curtos (um argumento curto também cai se uma testemunha válida o refutar, sob o mesmo critério dos registradores). (2) Fixar que **nenhum voto é publicado antes do encerramento da coleta** e definir de modo fechado o universo da regra simétrica (por exemplo, validação em lote após o fechamento dos 3 ou 5 primeiros votos elegíveis, sem reabertura por votos além do quinto, ou avaliação estrita apenas contra a conferência dos registradores).
+
+
+* **B3 — Categorias logicamente contraditórias (`MAIS FORTE` e `MAIS FRACO`) contam como "concordantes" para decidir o item**
+* **Seção:** Seção 8 ("Voto", "Ordem e sequência" e "Categoria e manchete").
+* **Problema:** O protocolo agrupa `MAIS FRACO`, `MAIS FORTE` e `OUTRO PROBLEMA` no mesmo voto `refuta` e declara o item **decidido** com 3 votos `refuta` mesmo que divirjam na categoria (publicando *"não FIEL; direção não decidida"*). Porém, `MAIS FORTE` (`Lean ⇒ referência` e `referência ⇏ Lean`) e `MAIS FRACO` (`referência ⇒ Lean` e `Lean ⇏ referência`) são afirmações matematicamente incompatíveis nas duas direções; pela própria regra simétrica da Seção 6, ao menos um dos dois votos contém erro lógico. Somar votos que se contradizem como "concordantes" para fechar a decisão em 3 votos torna o resultado indefensável e introduz viés estrutural pró-`refuta` (três hipóteses incompatíveis somam forças contra uma única categoria `FIEL`).
+* **Correção:** Exigir concordância **na categoria** para decidir o item (3 votos válidos da mesma categoria nos 3 primeiros, ou ao menos 4 da mesma categoria em 5). Divergência entre `MAIS FORTE`, `MAIS FRACO` e `OUTRO PROBLEMA` deve contar como desacordo, levando à coleta até 5 votos e, sem 4 iguais na mesma categoria, ao resultado **"contestado"** (sem quórum).
+
+
+* **B4 — Brecha de cegueira e de conflito de interesse nos registradores (e auditoria do kit)**
+* **Seção:** Seção 7 ("Montagem e publicação") e Seção 8 ("Registradores", "Família de modelo" e "Quem vota").
+* **Problema:** Embora o prazo do estudo vá até 31/03/2027 (quase quatro meses após o anúncio de 07–08/12 e o relatório de 14/12/2026), a trava de data de corte **até 06/12/2026** é exigida apenas para os modelos usados pelos *votantes*, não para os modelos usados pelos **registradores** (que têm poder de anular votos por juízo matemático) nem pela **auditoria cega do kit**. Um registrador operando em 2027 com modelo de corte posterior a 06/12/2026 pode estar contaminado pelo debate público e pelo relatório. Adicionalmente, a Seção 8 exclui *"o autor do anúncio nem seus coautores"* apenas da lista de votantes, omitindo essa exclusão para os registradores, e deixa na voz passiva quem designa os registradores (sendo que o autor do Faros já teve contato com o relatório de 14/12).
+* **Correção:** Estender explicitamente a trava de data de corte **≤ 06/12/2026** (conferida pela documentação oficial do provedor) a qualquer modelo de IA usado por registradores e pela auditoria cega do kit; estender a exclusão de conflito de interesse (autor do anúncio, coautores, vínculos com a Anthropic ou com o Faros) aos registradores; e declarar quem os seleciona e por qual critério impessoal/pré-definido.
+
+
+* **B5 — Risco de *priming* (indução de hipótese de falha) pela pergunta "Trivial" no kit da Etapa 1**
+* **Seção:** Seção 6 ("Trivial") e Seção 7 ("Kit", item 5).
+* **Problema:** O kit da Etapa 1 inclui *"as definições e a tabela da seção 6"*, o que apresenta ao leitor cego (e a seu assistente de IA), **antes ou durante o voto**, a pergunta específica *"Trivial: as hipóteses são vazias, ou a conclusão não tem conteúdo, de modo que o enunciado se decide pelas próprias definições"*. O pré-registro foi redigido depois de o autor do Faros ter contato com o relatório de 14/12 e depois de o assistente Claude ler o arquivo Lean por inteiro (Seção 0), e — ao contrário da definição de `FIEL` ou de campos do `PROTOCOLO` — o texto não comprova que a pergunta "Trivial" já existisse como campo fixo em estudos anteriores do Faros. Inserir no instrumento cego uma pergunta que descreve um defeito específico de formalização funciona como pista direcionada (*leading question*) para LLMs e leitores leigos buscarem vacuidade/trivialidade, contaminando a leitura cega.
+* **Correção:** Retirar a pergunta "Trivial" da Etapa 1 (deixando que eventuais alegações de vacuidade surjam espontaneamente nas justificativas dos votos ou só sejam perguntadas em tela posterior ao registro definitivo do voto principal), ou comprovar por citação literal de commit anterior a 07/12/2026 que se trata de campo idêntico e obrigatório em todos os kits do Faros — ainda assim apresentando-o preferencialmente após o travamento do voto.
+
+
+
+
+
+---
+
+## RESSALVAS
+
+* **R1 — Escolha da referência após leitura do Lean e abandono do passo (i) (Seções 1, 4, 5 e 11):** Não chega a ser bloqueante porque a forma $\varepsilon\text{–}\kappa_\varepsilon$ de Oesterlé–Masser já figurava como exemplo na regra original (antes do download), a regra de `FIEL` admite qualquer equivalente por argumento curto e o recorte da pergunta (abc clássica, não a intenção do autor) é declarado com clareza. Contudo, como o item foi escolhido após contato com o relatório de 14/12 e o passo (i) foi abandonado após a leitura do Lean, o estudo fica estritamente limitado à comparação com a abc clássica — o relatório final precisará manter esse aviso em destaque equivalente ao do veredito para evitar leitura enviesada contra o anúncio.
+* **R2 — Afirmação prematura de conferência na transcrição (Seções 0, 7 e 12):** A Seção 7 afirma *"menos de 50 palavras, conferido na transcrição"*, mas a Seção 0 diz que quem escreveu viu apenas um resumo sem fórmula de Granville–Tucker e a Seção 12 agenda a conferência da página impressa e a montagem do kit para etapas posteriores. Reescrever no futuro ("a ser conferido na transcrição").
+* **R3 — Dificuldade do kit, teto de linhas e fragilidade do teste-piloto (Seção 7):**
+* O teto de 400 linhas soma apenas Lean + Mathlib + forma elaborada, deixando fora referência, tabela da Seção 6 e nota de notação; além disso, `#print` com `set_option pp.coercions true` tende a gerar saídas verbosas em Lean 4, aumentando a carga cognitiva para leigos.
+* No teste-piloto (2 leitores leigos, máx. 2 h), não há definição de "leitor leigo", não se exige cegueira ao relatório de 14/12 nem data de corte dos modelos usados pelos pilotos, e o gatilho de revisão só dispara se **ambos** falharem (aceitando 50% de falha sem ajuste). Também não está definido quem decide a "reavaliação de viabilidade" nem que ela exija auditoria cega (como exige a Seção 3 em caso de falha de compilação).
+
+
+* **R4 — Supressão de linhas `set_option` no código colado (Seção 7):** Colar o arquivo *"sem as linhas de `set_option`"* pode omitir diretivas que afetam a elaboração/semântica em Lean 4 (como `autoImplicit` ou `relaxedAutoImplicit`), criando discrepância aparente entre o código fonte e a forma elaborada (`#print`). Recomenda-se manter todas as `set_option` ou só suprimir opções estritamente de linter/recursos após verificação pela auditoria cega do kit.
+* **R5 — Contradição interna sobre direitos autorais da AMS (Seções 5.2 e 7):** A Seção 5.2 afirma que *"O kit dá a referência sem afirmar quem é o titular dos direitos"*, enquanto a Seção 7 declara *"e direitos da AMS"*. Uniformizar os dois trechos.
+* **R6 — Inconsistência na contagem de linhas do arquivo e pontos de licença/retirada (Seções 3 e 7):**
+* A Seção 7 diz que o trecho colado representa *"29 das 51 linhas"*, mas a Seção 3 informa que o arquivo tem **29 linhas não vazias** (as outras 22 são linhas em branco) e apenas **9 linhas de código de definição**. Além de a conta (29 não vazias vs. 9 de definição vs. exclusão de `set_option`) não fechar — sem explicar o que são as outras ~20 linhas não vazias —, dizer "29 das 51 linhas" subestima que se trata de quase 100% do conteúdo efetivo daquele arquivo individual (ainda que fração mínima das 7.424 linhas do pacote).
+* A justificativa legal (Lei 9.610/1998 e Lei 9.609/1998) cobre apenas a jurisdição brasileira, sem considerar eventual jurisdição de hospedagem/EUA (ex.: *fair use* / DMCA). A cláusula de retirada a pedido do autor deve deixar explícito que também remove a **forma elaborada** (`#print`), por ser derivada do código do autor. Para os trechos da Mathlib sob Apache-2.0, convém especificar a inclusão de link/cópia da licença e preservação dos cabeçalhos de copyright/NOTICE originais (seção 4 da licença).
+
+
+* **R7 — Linguagem residual (`refuta` para `MAIS FORTE` e exemplo da nota de notação) (Seções 7 e 8):** O texto é, no geral, muito disciplinado quanto a não julgar a prova, o autor ou a divulgação. Ainda assim, classificar `MAIS FORTE` internamente sob o rótulo `refuta` nos votos e registros publicados pode gerar ruído interpretativo fora da manchete. Na Seção 7, o exemplo *"como se lê uma definição recursiva"* na descrição da nota de notação exige cuidado na auditoria cega do kit para não destacar indevidamente uma definição específica do arquivo.
+* **R8 — Regra de aprovação indefinida na auditoria final do desenho e erro de numeração (Seção 12):** O item 1 lista *"modelos de outra família que não Claude (GPT, Gemini, Sabiá)"* e afirma *"Se ela reprovar, o estudo recomeça"*, mas não define quantos modelos exatamente participam, quais versões/modelos exatos entram nem a regra de decisão (se 1 reprovação já reprova ou se vale maioria). Também há um salto na numeração dos passos (pula de 2 para 4).
+* **R9 — Bordas de quórum, elegibilidade de modelos e risco de captura por ordem de chegada (Seção 8):**
+* Se os 3 primeiros votos válidos forem `confirma` (todos Claude) e o 4º for `confirma` (outra família), a frase *"Com 4 votos, nada se decide"* bloqueia a decisão mesmo com o resultado matematicamente assegurado em 5 votos, podendo produzir "sem quórum" artificial até o prazo.
+* Falta explicitar que votos de modelos com data de corte > 06/12/2026 *não ocupam vaga*, ressalvar expressamente votos *sem assistente* da regra de data de corte de modelos e vincular "data de corte declarada" à documentação oficial do provedor (não à autodeclaração do modelo/usuário).
+* Um quórum de apenas 3 votos por ordem de chegada com cegueira, identidade e família autodeclaradas fica exposto a coordenação rápida (*brigading*) em tema de alta visibilidade; uma janela mínima de coleta com seleção/amostragem ou requisito de qualificação mínima dos registradores reduziria esse risco.
+
+
+* **R10 — Dependência de documentos externos não anexados (Seções 7, 8 e 10):** Critérios relevantes de cegueira, recibo e prevenção de contas múltiplas estão apenas remetidos ao `PROTOCOLO` e ao `AUDITAR` (commit `b852da9`), impedindo conferência completa apenas por este arquivo.
+* **R11 — Afirmação factual sem sustentação direta sobre o conteúdo do anúncio (Seção 11 vs. Seção 2):** A Seção 11 afirma categoricamente que *"O anúncio fala em resultados sobre corpos de números e em formas fortes"*, mas a Seção 2 declara que quem escreveu não abriu o post nem a captura arquivada, não usa o texto colado como fonte e leu apenas trechos de busca nos quais as reportagens divergem quanto a "strong form" (e a que cita fala no singular, *"a strong form"*).
+
+
+
+---
+
+## O que você conferiu e como
+
+* **Análise interna do pré-registro (`PREREGISTRO (1).md`):** Leitura integral de todas as seções (0 a 13), com verificação de coerência lógica das regras de validade e quórum (simulação de casos de borda com registradores e categorias divergentes), checagem aritmética da contagem de linhas (51 / 29 / 9), conferência de conversões de fuso horário BRT/UTC (22h15 BRT = 01h15 UTC; 22h35m47s BRT = 01h35m47s UTC; 21h48 UTC = 18h48 BRT — todos consistentes) e verificação matemática da equivalência por argumento curto entre a forma $\varepsilon\text{–}\kappa_\varepsilon$ e a forma secundária de finitas exceções (válida, tomando $\varepsilon/2$ numa direção e o máximo sobre o conjunto finito na outra).
+
+
+* **Conferência na web (restrita exclusivamente a citações bibliográficas, legislação e licenças, sem buscar opiniões, discussões ou páginas sobre o pacote de Alpöge):**
+* **Granville & Tucker (2002):** Conferido nos resultados indexados do PDF oficial/pré-print (*Notices of the AMS* 49(10), nov. 2002, p. 1224–1231; URL `ams.org/notices/200210/fea-granville.pdf`). Confirmado que o enunciado rotulado *"Oesterlé and Masser's abc-conjecture"* está na **p. 1227**, tem menos de 50 palavras e usa a forma $c \le \kappa_\varepsilon (\prod_{p\vert{}abc} p)^{1+\varepsilon}$ para inteiros positivos coprimos $a+b=c$, sem o termo "radical".
+* **Oesterlé (1988):** Conferido em referências indexadas (SMF/Numdam): J. Oesterlé, *"Nouvelles approches du 'théorème' de Fermat"*, Séminaire Bourbaki 1987/88, exposé n° 694, *Astérisque* 161–162 (1988), p. 165–186, em francês, disponível no Numdam. Confere.
+* **Lang (1990):** Conferido em referências indexadas: S. Lang, *"Old and New Conjectures in Diophantine Inequalities"*, *Bull. Amer. Math. Soc.* 23 (1990), p. 37–75 (disponível online na AMS). Confere.
+* **Legislação brasileira (Planalto):** Conferidos os dispositivos citados na Seção 7 — Lei 9.610/1998, art. 7º, § 1º (programas de computador em legislação específica), art. 8º, I (conceitos matemáticos como tais fora da proteção autoral) e art. 46, III (citação para estudo, crítica ou polêmica na medida justificada, com autor e origem); e Lei 9.609/1998, art. 6º, II (citação parcial de programa para fins didáticos, com identificação do programa e do titular). Todos correspondem ao texto legal vigente.
+* **Licença da Mathlib:** Conferida no repositório oficial `leanprover-community/mathlib4` no GitHub — confirmada licença **Apache-2.0**.
+
+
+
+BLOQUEANTES: B1 (veto unilateral por discordância entre registradores), B2 (assimetria na validade pró-FIEL e indefinição temporal de publicação/anulação), B3 (agregação de categorias contraditórias como votos concordantes), B4 (falta de trava de data de corte e de exclusão de conflito nos registradores/auditoria do kit), B5 (priming pela pergunta "Trivial" no kit da Etapa 1)
+VEREDITO: reprovado
+```
