@@ -25,7 +25,7 @@ Não se anexam o código, os testes, a varredura nem a conversa que escreveu o d
 
 ## Commit auditado
 
-ac7dfd0f3b31f0e608a2aedee77c64babe309dd6 (branch `proposta/desvio-registradores`), com o item (i) de 15/12/2026 e o ajuste da A6 em AUDITAR. [SUPERADO: `ac7dfd0f3b31f0e608a2aedee77c64babe309dd6`, primeira versão com o item (i); `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
+`7144be59f5cc42912d99c6024696714447776776` (branch `proposta/desvio-registradores`), com o item (i) de 15/12/2026 e o ajuste da A6 em AUDITAR. [SUPERADO: `ac7dfd0f3b31f0e608a2aedee77c64babe309dd6`, primeira versão com o item (i); `89b84177fd6dbc2e83317582ce69933bf5920f4b`, antes do item (i).] Os anexos são os dois arquivos nesse commit:
 
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/PAP-01/PREREGISTRO.md
 - https://github.com/farosscience/faros/blob/89b84177fd6dbc2e83317582ce69933bf5920f4b/analises/LTS-01/PREREGISTRO.md
