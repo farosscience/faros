@@ -177,6 +177,20 @@ só mostram a conversa com JavaScript); o autor copiou de novo os três textos d
 e as três cópias são **idênticas byte a byte** aos textos registrados abaixo (mesmo SHA-256). Limite: a cópia nova também
 foi feita pelo autor; ninguém de fora abriu os links ainda.
 
+**Conferência pelo navegador (15/12/2026, ~15h50; Claude, no navegador do app do autor, sem login nos três serviços).**
+Cada link foi aberto; do texto da página tirou-se a resposta do modelo (do primeiro "BLOQUEANTES" da resposta até
+"VEREDITO: reprovado") e comparou-se com o texto registrado abaixo depois da mesma normalização nos dois lados: só se
+tiram espaços e quebras de linha, `*`, crases, `#` de título e marcadores de lista no começo da linha (`-`, `•` e, no
+Sabiá, a numeração `1)`/`1.`, que a página mostra fora do texto). Nenhum outro caractere é tocado.
+
+| Auditor | Resultado | SHA-256 do texto normalizado (página = registro) |
+|---|---|---|
+| GPT | **abre e bate** (18.897 caracteres normalizados, idênticos) | `41c20b1b1748063286e3f2dc3567adf7e6157ac696e14b22602f0748ddfe3460` |
+| Gemini | **não abre**: duas tentativas com o link exato; as duas redirecionam para `https://gemini.google.com/app` ("Olá, eu sou o Gemini. Por onde começamos?", botão "Fazer login"), sem a conversa. Não conferido. | — |
+| Sabiá | **abre e bate** (6.831 caracteres normalizados, idênticos) | `30084b3ea47338a37980bb1db42b5e91ec2697cb19d69afa34fe67ce61ba82cd` |
+
+O texto registrado não mudou. O do Gemini continua conferido só pela cópia que o autor tirou da conversa (acima).
+
 Os textos vão abaixo inteiros, sem alteração, entre as linhas `~~~~` (que não fazem parte deles). O hash é do arquivo
 como recebido.
 
