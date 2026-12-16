@@ -7,6 +7,11 @@
 #   entrega: <número do registro de recebimentos>   leitor: <nome autorizado ou pseudônimo L-nnn>
 #   link: <link da conversa>            recebida_em: <AAAA-MM-DDTHH:MM:SSZ>     plataforma: <domínio do link>
 #   texto: <o item do bloco DIVERGENCES/DIVERGÊNCIAS, como enviado>     sha256_texto: <SHA-256 do texto>
+#   remocoes (só se houver dado pessoal removido): [{tipo: nome|email|telefone|terceiro, local: <onde, sem o conteúdo>}]
+#     então o texto publicado traz a marca do tipo no lugar do que saiu, sha256_texto continua o do texto como enviado
+#     e sha256_texto_publicado é o do texto publicado
+# Entrega sem consentimento de publicação não entra aqui (fica só a linha do registro de recebimentos). Divergência
+#   citada fora do bloco de divergências do kit fica só na leitura publicada: não entra aqui nem na fila.
 #   trecho_original: <copiado do texto>  trecho_lean: <copiado do texto>  sem_correspondente_formal: true|false
 #   o_que_muda: <copiado do texto>       marcas: [lista fixa]            operada_pelo_autor: false
 #   localizavel / elegivel: recalculados pelo script (se escritos, têm de bater)
@@ -18,7 +23,8 @@
 #   contestacoes: [{data, link, resumo}]
 #   historico: [{data, estado, resultado, nota}]   (nunca se apaga; o último é o estado atual)
 # Grupos da fila: mecânicos, recalculados pelo script (só se juntam propostas elegíveis do mesmo item com exatamente
-#   os mesmos trechos literais, normalizados); se escritos, têm de bater: {id: G-<estudo>-<item>-<nnn>, propostas: [...]}
+#   os mesmos trechos literais, normalizados); se escritos, têm de bater: {id: G-<SHA-256 de estudo, item e trechos
+#   normalizados, separados por quebra de linha>, propostas: [...]}. O id vem do conteúdo, não da ordem de chegada.
 # Agrupamentos descritivos (à parte, contestáveis, não mudam a fila): {id, propostas: [...], justificativa: ...}
 propostas: []
 grupos: []

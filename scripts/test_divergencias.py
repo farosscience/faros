@@ -115,21 +115,57 @@ def main() -> int:
     p2 = prop(id="D-PAP-01-A8-002", trecho_original="Further,  if Q\ncommutes with A,")
     p3 = prop(id="D-PAP-01-A8-003", trecho_lean="", sem_correspondente_formal=True)
     gs = dv.grupos_da_fila([prop(), p2, p3])
-    ok(gs == [{"id": "G-PAP-01-A8-001", "propostas": ["D-PAP-01-A8-001", "D-PAP-01-A8-002"]},
-              {"id": "G-PAP-01-A8-003", "propostas": ["D-PAP-01-A8-003"]}],
+    g12 = dv.id_grupo(("PAP-01", "A8", "Further, if Q commutes with A,", "(hxy : ⁅⁅x, y⁆, y⁆ = 0)"))
+    g3 = dv.id_grupo(("PAP-01", "A8", "Further, if Q commutes with A,", dv.SEM_FORMAL))
+    ok(sorted(gs, key=lambda g: g["id"]) == gs and
+       {g["id"]: g["propostas"] for g in gs} == {g12: ["D-PAP-01-A8-001", "D-PAP-01-A8-002"], g3: ["D-PAP-01-A8-003"]},
        "mesmos trechos (normalizados) juntam; trecho do Lean diferente fica sozinho")
-    ok(erros(prop(elegivel=True), p2, grupos=[{"id": "G-PAP-01-A8-001", "propostas": [prop()["id"], p2["id"]]}]) == [],
-       "grupos declarados iguais aos recalculados passam")
+    # id do grupo derivado do conteúdo (correção de 15/12/2026, auditoria única, rodada 2)
+    import hashlib
+    ok(g12 == "G-" + hashlib.sha256("PAP-01\nA8\nFurther, if Q commutes with A,\n(hxy : ⁅⁅x, y⁆, y⁆ = 0)"
+                                     .encode("utf-8")).hexdigest(),
+       "id do grupo = G- + SHA-256 de estudo, item e trechos normalizados (qualquer pessoa refaz)")
+    rand = "a" * 64
+    ordens = []
+    import itertools
+    for perm in itertools.permutations([prop(), p2, p3]):
+        # mesmo conjunto de propostas em outra ordem de registro, com os números trocados pela ordem de chegada
+        renum = [dict(q, id=f"D-PAP-01-A8-00{i + 1}") for i, q in enumerate(perm)]
+        fila = dv.ordem_da_fila(dv.grupos_da_fila(renum), rand)
+        ordens.append([(g["id"], len(g["propostas"])) for g in fila])
+    ok(all(o == ordens[0] for o in ordens),
+       "a mesma fila (ids e posições) para o mesmo conjunto de propostas em qualquer ordem de chegada")
+    ok(all(dv.grupos_da_fila(list(perm)) == gs for perm in itertools.permutations([prop(), p2, p3])),
+       "a mesma lista de grupos para as mesmas propostas em qualquer ordem do registro")
+    fila = dv.ordem_da_fila(gs, rand)
+    ok([g["id"] for g in fila] == sorted((g["id"] for g in gs),
+                                         key=lambda i: hashlib.sha256((rand + i).encode("utf-8")).hexdigest()),
+       "fila = ordem crescente de SHA-256(randomness + id do grupo)")
+    ok(erros(prop(elegivel=True), p2, grupos=[{"id": g12, "propostas": [p2["id"], prop()["id"]]}]) == [],
+       "grupos declarados iguais aos recalculados passam (ordem das propostas no grupo não importa)")
+    ok(any("agrupamento mecânico" in m for m in erros(prop(), p2, grupos=[{"id": "G-PAP-01-A8-001",
+                                                                          "propostas": [prop()["id"], p2["id"]]}])),
+       "id de grupo tirado da ordem do registro é recusado")
     ok(any("agrupamento mecânico" in m for m in erros(prop(), p3, grupos=[{"id": "G1", "propostas": [prop()["id"], p3["id"]]}])),
        "juntar propostas com trechos diferentes na fila é recusado")
     ok(any("agrupamento mecânico" in m for m in erros(prop(), prop(id="D-PAP-01-A8-002"),
-                                                      grupos=[{"id": "G-PAP-01-A8-001", "propostas": [prop()["id"]]},
-                                                              {"id": "G-PAP-01-A8-002", "propostas": ["D-PAP-01-A8-002"]}])),
+                                                      grupos=[{"id": g12, "propostas": [prop()["id"]]},
+                                                              {"id": g12 + "x", "propostas": ["D-PAP-01-A8-002"]}])),
        "separar na fila propostas com os mesmos trechos é recusado")
     fora = prop(id="D-PAP-01-A8-004", marcas=["sem_consentimento_de_publicacao"])
-    ok(any("agrupamento mecânico" in m for m in erros(prop(), fora,
-                                                      grupos=[{"id": "G-PAP-01-A8-001", "propostas": [prop()["id"], fora["id"]]}])),
-       "proposta sem consentimento não entra em grupo da fila")
+    ok(any("sem consentimento" in m for m in erros(fora)),
+       "entrega sem consentimento não entra no registro de divergências (só a linha do registro de recebimentos)")
+    # remoções de dados pessoais (exceção à preservação literal, correção da rodada 2)
+    enviado = "DIVERGENCE 1 (Ana Silva, fone 0000-0000)\nCLASSICAL EXCERPT: \"Further, if Q commutes with A,\""
+    publicado = "DIVERGENCE 1 ([nome removido], [telefone removido])\nCLASSICAL EXCERPT: \"Further, if Q commutes with A,\""
+    rm = prop(texto=publicado, sha256_texto=dv.sha256_texto(enviado), sha256_texto_publicado=dv.sha256_texto(publicado),
+              remocoes=[{"tipo": "nome", "local": "linha 1"}, {"tipo": "telefone", "local": "linha 1"}])
+    ok(erros(rm) == [], "proposta com dado pessoal removido, marcado e listado, passa")
+    ok(any("sha256_texto_publicado" in m for m in erros(dict(rm, sha256_texto_publicado="0" * 64))),
+       "com remoções, o SHA-256 do publicado tem de bater")
+    ok(any("sem a marca" in m for m in erros(dict(rm, remocoes=[{"tipo": "email", "local": "linha 1"}]))),
+       "remoção sem a marca do tipo no texto é recusada")
+    ok(any("local" in m for m in erros(dict(rm, remocoes=[{"tipo": "nome"}]))), "remoção sem local é recusada")
     ok(erros(prop(), p3, agrupamentos_descritivos=[{"id": "AD1", "propostas": [prop()["id"], p3["id"]], "justificativa": "j"}]) == [],
        "agrupamento descritivo com justificativa passa (não muda a fila)")
     ok(any("sem justificativa" in m for m in erros(prop(), agrupamentos_descritivos=[{"id": "AD1", "propostas": [prop()["id"]]}])),

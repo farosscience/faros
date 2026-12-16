@@ -12,6 +12,12 @@ O registro fica em analises/LEITURAS-ABERTAS/divergencias.yaml. Este módulo:
   elegível é um grupo de uma, e só se juntam as do mesmo item que citam exatamente os mesmos trechos literais do
   original e do Lean (ou o mesmo trecho do original e, as duas, "sem correspondente formal"), depois da mesma
   normalização; se o registro trouxer `grupos`, eles têm de ser iguais aos recalculados;
+- deriva o id de cada grupo do conteúdo (correção de 15/12/2026, auditoria única, rodada 2): SHA-256 do estudo, do item
+  e dos trechos literais normalizados que definem o grupo, de modo que a ordem de chegada (a ordem do registro) não
+  muda o id, e portanto não muda a posição do grupo na fila SHA-256(randomness + id); quem refizer obtém o mesmo id;
+- confere as remoções de dados pessoais de um texto (marcas do tipo no lugar do que saiu, lista por tipo e local, e o
+  SHA-256 do publicado), e recusa no registro proposta de entrega sem consentimento de publicação (dela fica só a linha
+  do registro de recebimentos);
 - confere os agrupamentos descritivos (publicados à parte, com justificativa; não mudam a fila).
 
 O script confere só a presença literal dos trechos e de uma frase do que muda. Ele não julga se a frase explica a
@@ -47,6 +53,9 @@ MARCAS = ("colado_nao_visivel", "texto_diferente_do_kit", "busca_web_visivel", "
           "memoria_ou_projeto", "link_nao_abre", "fora_da_janela", "entrega_repetida",
           "plataforma_nao_identificada", "sem_consentimento_de_publicacao")
 SEM_FORMAL = "sem correspondente formal"
+# Remoções de dados pessoais (desvios, item (2)): tipo -> marca que fica no lugar do que saiu
+REMOCOES = {"nome": "[nome removido]", "email": "[e-mail removido]", "telefone": "[telefone removido]",
+            "terceiro": "[dado de terceiro removido]"}
 JUSTIFICATIVA = ("afirmacao", "evidencias", "raciocinio", "premissas")
 REVISAO = ("modelo", "provedor", "data", "instrucoes", "etapa1", "etapa2")
 PROVEDORES_CLAUDE = {"anthropic", "claude"}
@@ -114,12 +123,27 @@ def chave_grupo(prop: dict) -> tuple:
     return (prop.get("estudo"), prop.get("item"), normalizar(prop.get("trecho_original")), lean)
 
 
+def id_grupo(chave: tuple) -> str:
+    """Id do grupo derivado só do conteúdo que o define: G- + SHA-256 de estudo, item, trecho do original e trecho do
+    Lean (ou "sem correspondente formal"), normalizados, separados por quebra de linha (que a normalização já tirou dos
+    trechos, então a separação é inequívoca). A ordem de chegada não entra; quem refizer obtém o mesmo id."""
+    return "G-" + sha256_texto("\n".join(str(c or "") for c in chave))
+
+
 def grupos_da_fila(props: list[dict]) -> list[dict]:
-    """Grupos da fila, na ordem do registro: o id vem da primeira proposta do grupo (D-... vira G-...)."""
+    """Grupos da fila, com id derivado do conteúdo; grupos em ordem de id e propostas em ordem de id, para que o mesmo
+    conjunto de propostas, em qualquer ordem de registro, dê exatamente a mesma lista."""
     por_chave: dict = {}
     for p in props:
         por_chave.setdefault(chave_grupo(p), []).append(p["id"])
-    return [{"id": "G-" + ids[0].removeprefix("D-"), "propostas": ids} for ids in por_chave.values()]
+    return sorted(({"id": id_grupo(k), "propostas": sorted(ids)} for k, ids in por_chave.items()),
+                  key=lambda g: g["id"])
+
+
+def ordem_da_fila(grupos: list[dict], randomness: str) -> list[dict]:
+    """Fila dos desvios, item (4): cada grupo recebe SHA-256(randomness + id do grupo) e a fila é a ordem crescente.
+    `randomness` é o campo da rodada do drand, em hexadecimal, como a API devolve."""
+    return sorted(grupos, key=lambda g: sha256_texto(str(randomness) + g["id"]))
 
 
 def _instante(x) -> str:
@@ -146,13 +170,32 @@ def checar(dados: dict, raiz: Path = RAIZ) -> list[str]:
         if p.get("estudo") not in ESTUDOS:
             e(f"estudo '{p.get('estudo')}' não está em leituras abertas")
             continue
+        remocoes = p.get("remocoes") or []
         if not str(p.get("texto") or "").strip():
             e("texto como enviado vazio (a proposta é preservada como enviada)")
-        elif p.get("sha256_texto") != sha256_texto(p["texto"]):
+        elif not remocoes and p.get("sha256_texto") != sha256_texto(p["texto"]):
             e("sha256_texto não confere com o texto: o texto como enviado não pode mudar")
+        elif remocoes:
+            # Exceção (b) da rodada 2: dado pessoal removido. `sha256_texto` fica sendo o do texto como enviado (o mesmo
+            # do recebimento); o texto publicado traz a marca do tipo no lugar de cada remoção, e tem o próprio SHA-256.
+            if p.get("sha256_texto_publicado") != sha256_texto(p["texto"]):
+                e("com remoções, sha256_texto_publicado tem de ser o SHA-256 do texto publicado")
+            if not p.get("sha256_texto") or p.get("sha256_texto") == p.get("sha256_texto_publicado"):
+                e("com remoções, sha256_texto é o do texto como enviado, diferente do publicado")
+            for r in remocoes:
+                tipo = (r or {}).get("tipo")
+                if tipo not in REMOCOES:
+                    e(f"remoção de tipo '{tipo}' fora da lista ({', '.join(REMOCOES)})")
+                elif REMOCOES[tipo] not in str(p["texto"]):
+                    e(f"remoção de tipo '{tipo}' sem a marca {REMOCOES[tipo]} no texto publicado")
+                if not str((r or {}).get("local") or "").strip():
+                    e("cada remoção diz o local (sem o conteúdo removido)")
         for m in p.get("marcas") or []:
             if m not in MARCAS:
                 e(f"marca '{m}' fora da lista fixa")
+        if "sem_consentimento_de_publicacao" in (p.get("marcas") or []):
+            e("entrega sem consentimento de publicação não entra no registro de divergências (fica só a linha do "
+              "registro de recebimentos)")
         if p.get("sem_correspondente_formal") and normalizar(p.get("trecho_lean")):
             e("'sem correspondente formal' e trecho do Lean ao mesmo tempo")
         chave = (p["estudo"], p.get("item"))
@@ -216,11 +259,11 @@ def checar(dados: dict, raiz: Path = RAIZ) -> list[str]:
             if hist[-1].get("estado") != est or hist[-1].get("resultado") != res:
                 e("o último registro do histórico não é o estado atual")
     if grupos:
-        calc = {g["id"]: list(g["propostas"]) for g in grupos_da_fila(elegiveis)}
-        decl = {g.get("id"): list(g.get("propostas") or []) for g in grupos}
+        calc = {g["id"]: sorted(g["propostas"]) for g in grupos_da_fila(elegiveis)}
+        decl = {g.get("id"): sorted(g.get("propostas") or []) for g in grupos}
         if decl != calc:
             erros.append("grupos da fila diferentes do agrupamento mecânico recalculado (só se juntam propostas "
-                         "elegíveis do mesmo item com exatamente os mesmos trechos)")
+                         "elegíveis do mesmo item com exatamente os mesmos trechos, id derivado do conteúdo)")
     for g in dados.get("agrupamentos_descritivos") or []:
         gid = g.get("id") or "?"
         if not str(g.get("justificativa") or "").strip():

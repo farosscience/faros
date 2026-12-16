@@ -152,6 +152,9 @@ SEGREDOS = re.compile(
     r"|AIza[0-9A-Za-z_-]{30,}|xox[abp]-|-----BEGIN [A-Z ]*PRIVATE KEY"
     r"|docs\.google\.com/spreadsheets|drive\.google\.com/(?:file|drive|open)"
     r"|[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com)(?<!forms-receipts-noreply@)[A-Za-z0-9-]+\.[A-Za-z.]{2,}")
+# Única exceção: o e-mail do próprio projeto, canal dos pedidos de remoção de dados pessoais das leituras abertas
+# (PAP-01 D8 / LTS-01 D5, item (2); auditoria única, rodada 2). Não é dado de quem responde o formulário.
+EMAIL_DO_PROJETO = "farosscience@gmail.com"
 rastreados = [x for x in subprocess.run(["git", "ls-files", "-z"], cwd=RAIZ, capture_output=True,
                                         text=True).stdout.split("\0") if x]
 achados = []
@@ -160,7 +163,7 @@ for rel in rastreados:
         texto = (RAIZ / rel).read_text(encoding="utf-8")
     except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
         continue
-    achados += [f"{rel}: {m.group(0)[:40]}" for m in SEGREDOS.finditer(texto)]
+    achados += [f"{rel}: {m.group(0)[:40]}" for m in SEGREDOS.finditer(texto) if m.group(0) != EMAIL_DO_PROJETO]
 checar(bool(rastreados) and not achados, f"nenhum token, chave, planilha ou e-mail pessoal em {len(rastreados)} arquivos {achados[:5]}")
 
 print(f"\n{len(falhas)} falha(s).")

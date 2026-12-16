@@ -216,17 +216,22 @@ este bloco e os itens acima divergirem, para a PAP-01 e a LTS-01 vale este bloco
 4. **Fechamento.** Em até 7 dias depois do fechamento da janela, publica-se tudo o que foi recebido, **exceto o
    conteúdo de quem retirou o consentimento de publicação antes do fechamento** (dessa entrega fica só a linha do
    registro de recebimentos, com a marca `sem_consentimento_de_publicacao`, e as propostas dela não entram na fila);
-   o nome só se autorizado; senão o pseudônimo `L-nnn`; o e-mail nunca. Antes de publicar, a checagem obrigatória de
+   o nome só se autorizado; senão o pseudônimo `L-nnn`; o e-mail do formulário não entra na publicação. Antes de
+   publicar, a checagem obrigatória de
    dados pessoais (desvios, item (2)) remove nome, e-mail, telefone e dados de terceiros de conversas, PDFs e prints;
    publica-se a lista do que foi removido, por tipo e local, e o SHA-256 do original e do publicado; o link da
-   conversa fica retido se a página dele tiver dado pessoal a remover. Cada item do bloco `DIVERGENCES` / `DIVERGÊNCIAS` de cada
-   entrega entra em `analises/LEITURAS-ABERTAS/divergencias.yaml` **como foi enviado**, com o SHA-256 do texto; os
+   conversa fica retido se a página dele tiver dado pessoal a remover. A checagem é manual e pode falhar: qualquer
+   pessoa pode pedir remoção a qualquer momento (`farosscience@gmail.com`, ou issue que diga só a entrega e o local, sem repetir o
+   dado), e o pedido é atendido na versão publicada e registrado na lista de remoções da entrega. Cada item do bloco `DIVERGENCES` / `DIVERGÊNCIAS` de cada
+   entrega entra em `analises/LEITURAS-ABERTAS/divergencias.yaml` **como foi enviado**, com o SHA-256 do texto (salvo
+   dado pessoal removido: marca do tipo no lugar, `remocoes` e o SHA-256 do publicado; e entrega sem consentimento
+   não entra); os
    trechos citados e a frase do que muda são copiados do texto, sem correção. `NO DIVERGENCE FOUND` / `NENHUMA
    DIVERGÊNCIA ENCONTRADA` fica registrado na entrega e não é proposta. "Localizável" e "elegível" são recalculados por
    `python scripts/divergencias.py` contra os arquivos dos kits. O script confere só a presença dos trechos
    literais (ou da marca "sem correspondente formal") e de uma frase do que muda; ele não julga se a frase explica
-   a mudança nem se a divergência é real, o que só acontece na investigação. Um apontamento livre só vira proposta
-   com esses campos copiados literalmente dele, publicados com o texto e contestáveis.
+   a mudança nem se a divergência é real, o que só acontece na investigação. Divergência citada fora do bloco do kit
+   fica só na leitura publicada: não vira item do registro nem entra na fila.
 5. **Ensaios do autor** (por exemplo o teste de colagem de "pronto") são publicados como ensaios, à parte, e não
    entram no registro de divergências nem na fila (o `scripts/divergencias.py` recusa a elegibilidade de proposta
    marcada `operada_pelo_autor: true`, se alguma entrar por engano).
