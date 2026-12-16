@@ -34,6 +34,7 @@ Commit enviado: `________` (preenchido no envio; os arquivos são os desse commi
 
 - Rodada 1: `7194cfa86af828c5c51e33bef41df66d2c13a5b4` (reprovada; ver "Respostas — rodada 1").
 - Rodada 2: `842214ba0d7b4f422dd7a6491509f0ad92a73ade` (versão corrigida; mesmo pedido, mesmos 8 arquivos; substitui `c5eda4e`, que tinha a hora do registro errada, ~21h em vez de 20h38).
+- Rodada 3: `7d46da503b37bccb5f124686029bab726421257a` (versão corrigida depois da rodada 2; mesmo pedido, mesmos 8 arquivos).
 
 ## Pedido (texto fixo)
 
