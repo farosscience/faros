@@ -17,6 +17,8 @@ auditor ver o texto. O pedido abaixo é o mesmo para os três auditores e não m
   afirmação apontada como insustentável por qualquer auditor é corrigida ou retirada antes da abertura, com a mudança
   registrada aqui (desvios, item (10)), mesmo que o veredito daquele auditor seja aprovado. Se algum reprovar, o texto
   é corrigido e o mesmo pedido é enviado de novo aos três, sobre a versão nova; cada rodada fica registrada inteira.
+- **Desfecho substituído da rodada 3 em diante** pela "Mudança de regra (15/12/2026, 21h45)", no fim deste arquivo.
+  O texto acima fica como foi escrito e valeu para as rodadas 1 e 2.
 
 ## Arquivos (commit a preencher no envio)
 
@@ -395,3 +397,53 @@ nenhuma
 
 VEREDITO: aprovado
 ~~~~
+
+## Mudança de regra (15/12/2026, 21h45 em Brasília, 00h45 UTC de 16/12)
+
+**É uma mudança do critério de desfecho feita depois de conhecer parte dos resultados da rodada 3**, e fica registrada
+como tal. O desfecho fixado em "Como rodar" não é apagado: valeu para as rodadas 1 e 2 e deixa de valer da rodada 3 em
+diante.
+
+**O que já se conhecia quando a regra mudou.** Nesta conversa de execução tinha sido colada só a resposta do GPT à
+rodada 3 (commit auditado `7d46da503b37bccb5f124686029bab726421257a`; anexo enviado com SHA-256
+`1b6888d5fe6f6a22bba78029da4d9f4113eb48b8894bbf49de564fc7b5a53b99`): 12 de 12 "Cumpre", 7 afirmações insustentáveis,
+VEREDITO reprovado; SHA-256 do texto colado `0e7ee25dc7074a5de90facf22aa8e10b5cf133fba5b3570ae141a4f7dbbf2181`
+(28 linhas; registro inteiro na seção da rodada 3). As respostas de Gemini e Sabiá (e a do Grok, se houver) não tinham
+sido coladas aqui; segundo o autor, ele não as tinha visto. Isto não se confere de fora: o que se confere é que esta seção
+está num commit anterior ao do registro delas.
+
+**Motivação.** Pela regra de "Como rodar", se algum auditor reprovar, o texto é corrigido e reenviado aos três. Nas
+rodada 2 só o GPT reprovou, e na rodada 3 o GPT reprovou de novo (das outras ainda não se sabia nada aqui); o que ele
+apontou foram, em boa parte, frases que diziam um pouco mais do que o procedimento (e uma falha de desenho na rodada 2, o
+id do grupo). Quando só restam ajustes de redação, sempre há uma
+frase melhor, e a regra não tem fim: não separa um protocolo cientificamente inadequado de um suficiente para começar.
+
+**Consulta ao GPT.** O critério foi levado ao GPT antes de ser fixado. A resposta (resposta 5 de
+`analises/DEBATE-2026-12-15-gpt.md`, inteira, SHA-256 `f41ea90ead1fb472fb108259f2996b1368aabdaa1efbd03a49725ec516c5cbac`)
+aceitou a direção com dois ajustes, ambos adotados abaixo: classificar pelo efeito, não pelo arquivo, e acrescentar a
+condição (c). Também pediu a publicação da justificativa de cada classificação e lembrou que encerrar as rodadas não
+encerra a obrigação de corrigir.
+
+**Regra nova, valendo da rodada 3 em diante:**
+
+1. **A rodada 4 é a última programada.**
+2. **Só bloqueia a abertura do piloto** uma ressalva em que algum auditor identifique, fundamentadamente:
+   - **(a)** "Não cumpre" em uma das 12 exigências;
+   - **(b)** afirmação que exceda as evidências ou altere uma promessa pública, uma conclusão ou uma alegação de
+     anterioridade;
+   - **(c)** ambiguidade operacional que permita executar o protocolo de duas maneiras razoáveis, com consequências
+     científicas materialmente diferentes.
+3. **Cada ressalva é classificada pelo efeito, não pelo arquivo** em que está a frase: (a), (b), (c) ou ajuste. A
+   justificativa de cada classificação é publicada neste arquivo, inclusive quando o Faros discordar do auditor.
+4. **O resto (ajuste) é corrigido e registrado sem nova rodada.**
+5. **Encerrar as rodadas não encerra a obrigação de corrigir** erros descobertos depois, por quem for.
+6. **Se a rodada 4 tiver bloqueante (a), (b) ou (c), o piloto não abre** e se decide de novo, com nova decisão
+   registrada aqui antes de qualquer outra rodada.
+
+**O que não muda.** O pedido fixo (texto entre as linhas `~~~~` acima) continua o mesmo, palavra por palavra, inclusive
+a linha que define o VEREDITO de cada auditor: o veredito do auditor é registrado como ele deu; o que muda é o que o
+Faros faz com ele. Cada rodada continua registrada inteira, com link, SHA-256 e conferência pelo navegador.
+
+**Limite declarado.** A classificação é feita pelo Faros (o autor, com Claude), que é parte interessada em abrir o piloto.
+Por isso a justificativa de cada classificação é publicada e pode ser contestada como qualquer decisão editorial; fixar a
+regra antes de ver as respostas restantes reduz o risco de oportunismo, mas não o elimina.

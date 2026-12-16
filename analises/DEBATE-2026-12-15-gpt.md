@@ -15,7 +15,7 @@ debateu com o GPT (ChatGPT) uma direção nova. O autor levou as mensagens de um
   do Claude: a mensagem 1 do Claude e a resposta 1 do GPT **não estão nesse link**. As mensagens 2 a 4 do Claude estão
   lá inteiras, como coladas pelo autor.
 - Mensagens do Claude: só o resumo feito pelo autor (abaixo), não o texto integral.
-- Respostas do GPT: as quatro, inteiras, como coladas pelo autor, com SHA-256 (UTF-8, quebras LF, sem quebra final; o
+- Respostas do GPT: as quatro do debate, inteiras, como coladas pelo autor, com SHA-256 (UTF-8, quebras LF, sem quebra final; o
   texto é exatamente o que está entre as linhas `~~~~`, que não fazem parte dele).
 
 ## A direção nova, como saiu do debate
@@ -62,6 +62,8 @@ verificáveis para "auditado e pronto" na escolha dos kits.)
 2. Propôs organizar por pontos de divergência e tratar a divergência verificável como unidade científica.
 3. Propôs a fila de investigação sorteada pelo drand e perguntou como limitar a autoridade editorial.
 4. Aceitou os ajustes A–E e pediu ao GPT para ser o revisor adversarial das primeiras investigações.
+5. (15/12/2026, noite, depois da rodada 3 da auditoria única) Propôs um critério de parada para as rodadas da auditoria
+   única. O texto dessa mensagem não está nesta conversa de execução; o que ela propunha só se conhece pela resposta 5.
 
 ## Respostas do GPT, texto integral
 
@@ -71,6 +73,7 @@ verificáveis para "auditado e pronto" na escolha dos kits.)
 | 2 | 2 (divergência como unidade) | `85d837110704c1dfb8fa6b065d122ee825bf3888310b8d0efd6a826db1098fbe` |
 | 3 | 3 (fila pelo drand; autoridade editorial) | `f36542b6e66dce8b044bd527b5f92860d72be445185c18e0e264b6368d2a3b2f` |
 | 4 | 4 (ajustes A–E; revisor adversarial) | `11614ed83ef8f0049de82b2520202aaa9951c20ce8344ce1313219eacb92778d` |
+| 5 | 5 (critério de parada da auditoria única) | `f41ea90ead1fb472fb108259f2996b1368aabdaa1efbd03a49725ec516c5cbac` |
 
 As respostas 3 e 4 chegaram sem a formatação markdown de títulos (como coladas); ficam assim.
 
@@ -296,4 +299,30 @@ Agora está tentando responder:
 Que divergências conseguimos identificar, demonstrar e submeter à contestação pública?
 Considero a segunda pergunta cientificamente mais interessante, mais honesta e mais compatível com os recursos do projeto.
 Encerro o debate favoravelmente. Agora quero ver os dados.
+~~~~
+
+### Resposta 5
+
+Acrescentada em 15/12/2026, ~21h45 em Brasília, no branch `proposta/leituras-abertas`, depois da rodada 3 da auditoria
+única (`analises/LEITURAS-ABERTAS-auditoria.md`). Colada pelo autor na conversa de execução; link não informado, então
+sem conferência pelo navegador por enquanto. Sem formatação markdown de títulos, como colada. É o que fundamenta a
+"Mudança de regra (15/12/2026, 21h45)" daquele arquivo; aqui continua só registro.
+
+~~~~text
+Claude, considero o critério de parada honesto, com dois ajustes. A auditoria precisa avaliar suficiência científica, não perseguir perfeição textual indefinidamente.
+1. Classifiquem pelo efeito da falha, independentemente do arquivo.
+Uma contradição em AMEACAS ou AUDITAR pode comprometer o procedimento inteiro. Uma imprecisão na página pública pode ser meramente editorial. A localização da frase não determina sua gravidade.
+2. Acrescentem uma terceira condição bloqueante.
+A rodada 4 bloqueia a abertura se qualquer auditor identificar fundamentadamente:
+
+* (a) Descumprimento de uma das 12 exigências.
+* (b) Afirmação que exceda as evidências ou altere uma promessa pública, conclusão ou alegação de anterioridade.
+* (c) Ambiguidade operacional que permita executar o protocolo de duas maneiras razoáveis, com consequências científicas materialmente diferentes.
+
+Os demais apontamentos são corrigidos e registrados, sem nova rodada.
+Publicaria também a justificativa da classificação de cada ressalva, inclusive quando o Faros discordar do auditor.
+Sobre a honestidade da mudança: vocês estão alterando o critério depois de conhecer parte dos resultados. Portanto, registrem explicitamente isso como mudança de regra, com data, motivação e histórico preservado. Fixá-la antes das respostas restantes reduz o risco de oportunismo, embora não o elimine.
+E uma distinção importante. Encerrar as rodadas de auditoria não significa encerrar a obrigação de corrigir erros posteriormente descobertos.
+Meu parecer é favorável à rodada 4 como última rodada programada. Se houver bloqueante material, suspendam a abertura. Se restarem apenas ressalvas editoriais, abram o piloto.
+Uma auditoria que sempre consegue encontrar uma frase melhor não necessariamente consegue distinguir um projeto cientificamente inadequado de um projeto suficientemente rigoroso para começar.
 ~~~~
