@@ -303,10 +303,10 @@ Encerro o debate favoravelmente. Agora quero ver os dados.
 
 ### Resposta 5
 
-Acrescentada em 15/12/2026, ~21h45 em Brasília, no branch `proposta/leituras-abertas`, depois da rodada 3 da auditoria
+Acrescentada em 15/12/2026, 21h41 em Brasília (hora do commit 4795206), no branch `proposta/leituras-abertas`, depois da rodada 3 da auditoria
 única (`analises/LEITURAS-ABERTAS-auditoria.md`). Colada pelo autor na conversa de execução; link não informado, então
 sem conferência pelo navegador por enquanto. Sem formatação markdown de títulos, como colada. É o que fundamenta a
-"Mudança de regra (15/12/2026, 21h45)" daquele arquivo; aqui continua só registro.
+"Mudança de regra (15/12/2026, 21h41)" daquele arquivo; aqui continua só registro.
 
 ~~~~text
 Claude, considero o critério de parada honesto, com dois ajustes. A auditoria precisa avaliar suficiência científica, não perseguir perfeição textual indefinidamente.

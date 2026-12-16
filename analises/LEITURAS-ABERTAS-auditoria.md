@@ -17,7 +17,7 @@ auditor ver o texto. O pedido abaixo é o mesmo para os três auditores e não m
   afirmação apontada como insustentável por qualquer auditor é corrigida ou retirada antes da abertura, com a mudança
   registrada aqui (desvios, item (10)), mesmo que o veredito daquele auditor seja aprovado. Se algum reprovar, o texto
   é corrigido e o mesmo pedido é enviado de novo aos três, sobre a versão nova; cada rodada fica registrada inteira.
-- **Desfecho substituído da rodada 3 em diante** pela "Mudança de regra (15/12/2026, 21h45)", no fim deste arquivo.
+- **Desfecho substituído da rodada 3 em diante** pela "Mudança de regra (15/12/2026, 21h41)", no fim deste arquivo.
   O texto acima fica como foi escrito e valeu para as rodadas 1 e 2.
 
 ## Arquivos (commit a preencher no envio)
@@ -398,7 +398,7 @@ nenhuma
 VEREDITO: aprovado
 ~~~~
 
-## Mudança de regra (15/12/2026, 21h45 em Brasília, 00h45 UTC de 16/12)
+## Mudança de regra (15/12/2026, 21h41 em Brasília, 00h41 UTC de 16/12)
 
 **É uma mudança do critério de desfecho feita depois de conhecer parte dos resultados da rodada 3**, e fica registrada
 como tal. O desfecho fixado em "Como rodar" não é apagado: valeu para as rodadas 1 e 2 e deixa de valer da rodada 3 em
