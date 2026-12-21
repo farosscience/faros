@@ -37,6 +37,7 @@ Commit enviado: `________` (preenchido no envio; os arquivos são os desse commi
 - Rodada 1: `7194cfa86af828c5c51e33bef41df66d2c13a5b4` (reprovada; ver "Respostas — rodada 1").
 - Rodada 2: `842214ba0d7b4f422dd7a6491509f0ad92a73ade` (versão corrigida; mesmo pedido, mesmos 8 arquivos; substitui `c5eda4e`, que tinha a hora do registro errada, ~21h em vez de 20h38).
 - Rodada 3: `7d46da503b37bccb5f124686029bab726421257a` (versão corrigida depois da rodada 2; mesmo pedido, mesmos 8 arquivos).
+- Rodada 4 (a última programada): `COMMIT_R4` (versão corrigida depois da rodada 3; mesmo pedido, mesmos 8 arquivos; Gemini, Sabiá e GPT). O modelo de cada auditor é registrado como a interface mostrar; o autor perdeu em 21/12/2026 o acesso pago ao modelo do GPT que vinha usando, então o GPT da rodada 4 roda na conta paga de outra pessoa (conversa nova, memória desligada, fora de Projetos e sem instruções personalizadas sobre o Faros, como em "Como rodar"), de preferência com o mesmo modelo; se o modelo for outro, isso fica dito aqui.
 
 ## Pedido (texto fixo)
 
@@ -447,3 +448,117 @@ Faros faz com ele. Cada rodada continua registrada inteira, com link, SHA-256 e 
 **Limite declarado.** A classificação é feita pelo Faros (o autor, com Claude), que é parte interessada em abrir o piloto.
 Por isso a justificativa de cada classificação é publicada e pode ser contestada como qualquer decisão editorial; fixar a
 regra antes de ver as respostas restantes reduz o risco de oportunismo, mas não o elimina.
+
+## Respostas — rodada 3 (registradas em 21/12/2026, em Brasília)
+
+Commit auditado: `7d46da503b37bccb5f124686029bab726421257a`; anexo enviado com SHA-256
+`1b6888d5fe6f6a22bba78029da4d9f4113eb48b8894bbf49de564fc7b5a53b99`.
+
+**Não há resposta de Gemini nem de Sabiá na rodada 3.** Nenhuma foi colada em conversa de execução, e o autor escreveu
+em 21/12/2026, até 11h51 em Brasília, na conversa com o arquiteto, depois de perguntado se tinha aberto conversa com eles
+para esta rodada (transcrito como veio): "ainda não, pelo menos eu nao lembro de ter feito neles". Isso não se confere
+de fora. A rodada 3 fica só com o GPT; pela "Mudança de regra" acima, a rodada 4 (a última programada) vai aos três. Se
+aparecer depois uma resposta de Gemini ou de Sabiá ao anexo da rodada 3, ela é registrada aqui inteira, com a data em que
+apareceu, e classificada pela mesma regra; ela não reabre a rodada 3 nem muda a rodada 4.
+
+**O que isso faz com a "Mudança de regra".** O commit `4795206` e o texto da mudança diziam que a regra era fixada antes
+das respostas de Gemini e Sabiá à rodada 3, e o "Limite declarado" contava com isso para reduzir o risco de oportunismo.
+Como essas respostas não existem, a regra acabou fixada depois de todas as respostas que a rodada 3 teve (só a do GPT):
+aquela proteção não existiu. A que resta é a regra ter sido fixada antes da rodada 4.
+
+### GPT (ChatGPT)
+
+- Data: 15/12/2026, noite (colada na conversa de execução antes das 21h41, hora da mudança de regra).
+- Link da conversa compartilhada (informado pelo autor em 21/12/2026, 12h06): https://chatgpt.com/share/6b29406a-30f0-83af-acbb-6385b21fe696
+- Conferência pelo navegador (21/12/2026, ~12h10 em Brasília): a página abre sem login; mostra uma única mensagem do
+  autor, de "terça-feira às 21:33", com o anexo `faros-anexos-7d46da5.md` e o pedido fixo, e uma única resposta. Do
+  último "TABELA DAS 12 EXIG" até "VEREDITO: reprovado", a sequência de palavras (minúsculas, só `[\p{L}\p{N}\p{M}]+`,
+  separadas por espaço) dá 1.251 palavras e SHA-256 `73a38281d5cce68dc575a77f1e93d0a359d9eb8ab70f4bb497b099c55baa9605`,
+  o mesmo do texto registrado abaixo. A página não mostra o nome do modelo. O outro link que o autor mandou junto
+  (`6b21d3fc…`) é da rodada 2 (anexo `faros-anexos-842214b.md`), já registrada.
+- SHA-256 do texto (UTF-8, LF, sem quebra final): `0e7ee25dc7074a5de90facf22aa8e10b5cf133fba5b3570ae141a4f7dbbf2181` (28 linhas). Resultado: 12 de 12 "Cumpre", 7 afirmações
+  insustentáveis, VEREDITO reprovado.
+
+~~~~text
+TABELA DAS 12 EXIGÊNCIAS
+
+| # | Exigência | Cumpre / Não cumpre | Trecho (copiado) ou o que falta |
+|---|---|---|---|
+| 1 | Objetivo científico explicitamente exploratório | Cumpre | Arquivos 2 e 3, §1: “A PAP-01 passa a ser um estudo exploratório” e “A LTS-01 passa a ser um estudo exploratório”. |
+| 2 | Ausência de veredito coletivo e de inferência de fidelidade por silêncio | Cumpre | Arquivos 2 e 3, §1: “Nenhum número de leituras, de propostas ou de concordâncias decide nada sobre um item.” “A ausência de divergência nunca autoriza declarar fidelidade.” |
+| 3 | Publicação das entregas, respeitando consentimento e privacidade | Cumpre | Arquivos 2 e 3, §2: “Em até 7 dias depois do fechamento da janela, publica-se tudo o que foi recebido (links, evidências salvas, PDFs e prints), **exceto o conteúdo de quem retirou o consentimento de publicação antes do fechamento**”. “Cada conversa, PDF e print passa por uma checagem que remove nome, e-mail, telefone e dados de terceiros (inclusive o nome do próprio leitor, quando ele não autorizou)”. |
+| 4 | Registro de recebimentos e limites de completude declarados | Cumpre | Arquivos 2 e 3, §2: “Cada entrega recebe uma linha pública em até 72 h: número sequencial, data e hora do recebimento (UTC) e o SHA-256 da evidência salva no recebimento (a página da conversa e o anexo, se houver).” “O registro de recebimentos reduz, mas não elimina, a possibilidade de quem registra omitir uma entrega”. “Conversas que o leitor gerou e não entregou não são observáveis.” |
+| 5 | Critérios públicos de localização, agrupamento e elegibilidade | Cumpre | Arquivos 2 e 3, §3: “Os trechos são conferidos por comparação de texto (espaços e quebras de linha normalizados; símbolos preservados) contra os arquivos do kit no manifesto.” “Duas ou mais propostas do mesmo item só se juntam num grupo da fila se citarem **exatamente os mesmos trechos literais** do original e do Lean (ou o mesmo trecho do original e, as duas, "sem correspondente formal")”. “**Elegível para a fila** = localizável, entregue dentro da janela e com consentimento de publicação.” |
+| 6 | Fila congelada antes da aleatoriedade | Cumpre | Arquivos 2 e 3, §4: “Em até 7 dias depois do fim da janela (até 16/02/2027, 15h00 UTC), o Faros publica a fila: a lista de grupos elegíveis (com as propostas de cada um), com o SHA-256 da lista, num commit na main com execução do Actions.” “Se a fila não estiver publicada até 48 h antes da rodada, troca-se a rodada pela da mesma hora 7 dias depois, registrada antes de ela sair.” |
+| 7 | Capacidade e orçamento de investigação predefinidos | Cumpre | Arquivos 2 e 3, §4: “investigam-se **exatamente os 5 primeiros grupos da fila, ou todos, se forem menos de 5**. Orçamento por investigação, fixado agora: **4 horas de trabalho registradas e 21 dias corridos** a partir do início, que é no máximo 7 dias depois da rodada.” |
+| 8 | Preservação das propostas rejeitadas, inconclusivas e não investigadas | Cumpre | Arquivos 2 e 3, §§4–5: “Rejeitadas são publicadas com a fundamentação, do mesmo jeito que as confirmadas.” “Esgotado o orçamento sem conclusão, o resultado é **inconclusiva**, que é resultado legítimo e publicado como os outros.” “**Não investigadas ficam públicas** como **"Proposta — não investigada"**, com o texto como enviado.” |
+| 9 | Premissas interpretativas explícitas nas demonstrações formais | Cumpre | Arquivos 2 e 3, §5: “"formalmente demonstrada" exige prova reproduzível (Lean, com o commit e a versão), **com as premissas interpretativas declaradas**”. |
+| 10 | Justificativas editoriais, contestação e histórico permanente | Cumpre | Arquivos 2 e 3, §6: “**Justificativa estruturada obrigatória** para toda conclusão: afirmação examinada, evidências (com links), raciocínio, premissas interpretativas.” “Qualquer objeção fundamentada (com afirmação, evidência e raciocínio) reabre uma divergência concluída, a qualquer tempo, com o mesmo orçamento de (4); o histórico de estados, com datas e justificativas, nunca é apagado.” |
+| 11 | Recrutamento e limitações da amostra documentados | Cumpre | Arquivos 2 e 3, §8: “**Amostra de conveniência, autosselecionada, declarada.** Os leitores não representam nenhuma população.” “**Canais registrados:** cada lugar onde o convite foi postado ou enviado (rede, grupo, lista, pessoa convidada diretamente, sem dado pessoal de quem não autorizou), com a data, fica numa lista pública”. |
+| 12 | Métricas do piloto registradas previamente no FAR-01 | Cumpre | Arquivo 4: “Adendo de 15/12/2026, 19h50 em Brasília (22h50 UTC): métricas do piloto de leituras abertas (PAP-01 D8, LTS-01 D5)”. Arquivos 2 e 3, §9: “taxa de conclusão, tempo por leitura, propostas localizáveis, custo de investigação e propostas que a revisão adversarial deu como reais e o editor rejeitou (discordância entre avaliações, não prova de erro)”. O adendo contém as definições e fontes das cinco métricas, com registro anterior à janela prevista. |
+
+AFIRMAÇÕES INSUSTENTÁVEIS
+
+- “antes de qualquer leitura registrada ou conhecida pelo projeto” (arquivos 2 e 3) e “Registrado antes de qualquer leitura do piloto registrada ou conhecida pelo projeto” (arquivo 4) — A conferência do repositório ocorreu por volta das 19h45, mas a última confirmação da planilha ocorreu por volta das 9h30. A ausência de divulgação de novos kits não demonstra ausência de recebimentos nesse intervalo. A anterioridade à janela programada está documentada, mas a anterioridade a qualquer leitura já registrada em todos os canais não está demonstrada.
+- “Cada entrega recebe uma linha pública em até 72 h: número sequencial, data e hora do recebimento (UTC) e o SHA-256 da evidência salva no recebimento (a página da conversa e o anexo, se houver).” (arquivos 2 e 3, §2) — O próprio procedimento admite `link_nao_abre` e torna o anexo opcional. Quando o link não abre e não existe anexo, não há evidência da conversa disponível para produzir o hash prometido. O procedimento não especifica o que será registrado nesse caso.
+- “Em até 7 dias depois do fechamento, o Faros publica as leituras recebidas na janela” (arquivos 2 e 3, §10, e arquivo 8, linha 1409) e “Within 7 days after closing, Faros publishes the readings received in the window” (arquivo 8, linha 1420) — A promessa, mesmo considerada a exceção expressa de consentimento, abrange entregas cujo conteúdo pode estar inacessível. Um link que não abre, sem PDF ou print, permite publicar o registro do recebimento, mas não a leitura propriamente dita.
+- “Nada do item é publicado durante a janela” (arquivo 5, S4) — O procedimento assegura que o registro de recebimentos não identifica o item e posterga a publicação das entregas. Os próprios kits e suas páginas são públicos. A afirmação é mais abrangente que a restrição efetivamente descrita.
+- “uma proposta deixada de fora do registro ou uma revisão adversarial feita e não publicada não é detectável de fora” (arquivo 5, S2) — Uma proposta omitida do registro pode ser detectada comparando o bloco de divergências da leitura publicada com o registro. A impossibilidade de detecção não vale para todas as omissões mencionadas.
+- “então não há cópia de campos feita por quem registra” (arquivo 5, ED04) — O arquivo 6 declara expressamente que “os trechos citados e a frase do que muda são copiados do texto, sem correção”. O próprio arquivo 5, ED03, afirma que “Os trechos de cada proposta são copiados do texto por quem registra”. A exclusão dos apontamentos livres não elimina a cópia dos campos das propostas formatadas.
+- “Nenhuma divergência registrada: as leituras são publicadas só no fechamento da janela.” (arquivo 8, linha 1406) e “No divergence recorded: readings are published only when the window closes.” (arquivo 8, linha 1417) — O procedimento admite publicação até sete dias depois do fechamento. Além disso, um registro vazio pode persistir depois da publicação das leituras, inclusive quando nenhuma delas apresenta proposta no formato exigido. O estado vazio, por si só, não sustenta a explicação apresentada.
+
+VEREDITO: reprovado
+~~~~
+
+## Classificação das ressalvas da rodada 3 (pela regra nova; 21/12/2026)
+
+Classificação pelo efeito, não pelo arquivo: (a) "Não cumpre"; (b) afirmação que excede as evidências ou altera promessa
+pública, conclusão ou anterioridade; (c) ambiguidade operacional com consequências científicas materialmente diferentes;
+ajuste. Na rodada 3, sob a regra nova, as ressalvas (b) e (c) foram corrigidas antes da rodada 4 (desvios PAP-01 D8 /
+LTS-01 D5, item (10), "Correções da auditoria única, rodada 3"); é a rodada 4 que decide a abertura, e nela (a), (b) ou
+(c) bloqueiam.
+
+| # | Ressalva do GPT (resumo) | Classe | Justificativa | Correção (resumo; o texto está nos arquivos citados) |
+|---|---|---|---|---|
+| 1 | Anterioridade: "antes de qualquer leitura registrada ou conhecida pelo projeto" (D8/D5, FAR-01) | (b) | É uma alegação de anterioridade, e a conferência de 15/12 não cobria a planilha entre ~9h30 e ~19h50. | Reescrita para "antes da janela do piloto e sem nenhuma leitura de que o projeto tivesse conhecimento na hora do registro"; nova conferência dos formulários pelo autor em 21/12 (nenhuma resposta da PAP-01 nem da LTS-01; a mensagem das 11h51, "vazio", foi corrigida por ele às 12h22, e os 6 links existentes foram conferidos), com a condição de que nenhuma resposta tenha sido apagada e o que as conferências não alcançam (cabeçalho de D8/D5; nota de 21/12 na FAR-01). |
+| 2 | Linha do registro em 72 h com SHA-256 da evidência quando o link não abre e não há anexo | (c) | Dava para executar de dois jeitos razoáveis (não registrar a entrega, ou registrar sem hash), e o primeiro tira uma entrega do registro de recebimentos. | A evidência só vale se salva no recebimento; critério de "não abre" (navegador comum, com JavaScript e sem login; duas tentativas, uma hora entre elas, dentro das 72 h, registradas); marca `link_nao_abre` com o SHA-256 do link; dessa entrega fica só a linha, sem proposta no registro salvo as tiradas do anexo (`scripts/divergencias.py`, com teste); a contestação do leitor fica registrada e não publica conteúdo (D8/D5 (2) e (3), AUDITAR, AMEACAS LA01). |
+| 3 | Promessa de publicar as leituras recebidas (D8/D5 (10), site pt/en) | (b) | Promessa pública que não se cumpre quando não há evidência acessível. | Terceira exceção explícita, a mesma no item (2), no convite de (8), no item (10), no site e no AUDITAR: de uma entrega cujo link não abriu no recebimento e sem PDF nem print, só a linha do registro. |
+| 4 | Nada do item é publicado durante a janela (AMEACAS LC04, S4) | (b) | Os kits e as páginas dos kits são públicos; a frase garantia mais do que o procedimento. | LC04 e S4 passaram a falar das entregas: durante a janela, nada delas é publicado além da linha do registro, que não diz o item; os kits são públicos por desenho. |
+| 5 | Proposta omitida ou revisão adversarial não publicada não é detectável de fora (AMEACAS S2) | ajuste | A frase subestimava o que é detectável; não prometia nada a mais nem mudava procedimento. Corrigida mesmo assim. | Separado: revisão adversarial não publicada não é detectável; proposta omitida é detectável depois da publicação, comparando a leitura com o registro; a omissão da entrega inteira, só por quem guardou o comprovante. |
+| 6 | Não há cópia de campos feita por quem registra (AMEACAS ED04) | (b) | Contradiz ED03 e o AUDITAR (os campos são copiados por quem registra); declarava inexistente um canal de manipulação que existe. | ED04 diz que os campos são copiados por quem registra e que o script confere a presença deles nos arquivos do kit, não no texto entregue; uma cópia errada só aparece comparando à mão o registro com a leitura publicada (conferido contra `scripts/divergencias.py`). |
+| 7 | Registro vazio: as leituras são publicadas só no fechamento (site pt/en) | (b) | Texto público com prazo diferente do prometido (em até 7 dias depois) e explicação que não vale para o registro vazio depois da publicação. | O site diz que as leituras são publicadas em até 7 dias depois do fechamento e que, depois disso, pela regra, um registro vazio quer dizer que nenhuma leitura publicada trouxe proposta no formato do kit. |
+
+**Conferência interna antes de publicar (21/12/2026).** As correções passaram por auditores cegos internos (agentes novos,
+sem contexto além do pedido, dos arquivos e da lista de bloqueantes anteriores, que não sabiam quem as fez), cada um sobre
+a versão que recebeu:
+
+- Primeiro: reprovou, com 3 bloqueantes que as próprias correções tinham criado: a ED04 dizia que o script confere os
+  campos contra o texto entregue, quando confere contra os arquivos do kit (demonstrado com um teste); a promessa de
+  publicação ficou contraditória entre o item (2), o item (10), o convite, o AUDITAR, o AMEACAS e o site; não estava dito
+  quando se avalia `link_nao_abre`.
+- Segundo (agente novo, sobre a versão corrigida): reprovou, com 2 bloqueantes: a correção do primeiro tinha criado um
+  novo teste do link na publicação, que deixava entrar na fila um conteúdo salvo semanas depois do recebimento, e a
+  exceção da promessa tinha condição diferente da do item (2). A solução adotada foi a mais simples: a evidência só vale
+  se salva no recebimento, com critério fixo de "não abre"; o resto das ressalvas dele também foi aplicado (prazo em S2,
+  linha LA01, LEIA-ME, métrica da FAR-01, transcrição da mensagem do autor, aspas só em citações).
+- Terceiro (agente novo, sobre a versão seguinte): reprovou, com 3 bloqueantes: o texto dizia que as propostas de uma
+  contestação aceita ficavam fora da fila, mas `scripts/divergencias.py` as tornava elegíveis (ele demonstrou com um
+  teste); a conferência da planilha de 21/12 dizia "nenhuma resposta", e o repositório registra respostas do mesmo
+  formulário para a TETO-01 (09/12); a promessa dizia "só a linha" e a contestação aceita publicava conteúdo, sem prazo.
+  Correções: a contestação passou a ficar só registrada, sem publicar conteúdo nem mudar a marca; o script recusa
+  proposta de entrega `link_nao_abre` que não venha do anexo (campo `de_anexo`, com teste); a definição de elegível
+  cita isso; a frase da planilha foi refeita com o que o autor esclareceu (cabeçalho de D8/D5); critério de navegador
+  (com JavaScript), prazo da primeira tentativa e atraso registrado como incidente.
+- Quarto (agente novo, sobre a versão seguinte): 1 bloqueante, uma frase que sobrou da versão anterior na checagem de
+  dados pessoais ("numa evidência salva depois de contestação, o da hora em que foi salva"), que supunha publicar
+  conteúdo salvo depois da contestação; disse que, apagada a frase e preenchido este parágrafo, a versão ficaria aprovada.
+  A frase foi apagada nos dois desvios. Ressalvas dele aplicadas: o que vale com atraso de quem registra (a evidência
+  salva assim vale; a marca só depois de duas tentativas que falharam); o caso `link_nao_abre` com anexo; o que o script
+  realmente confere (o campo declarado, sem cruzar com o registro de recebimentos), documentado no cabeçalho do
+  `divergencias.yaml`; a ED04 sobre onde aparece uma cópia errada; esta frase e a dos agentes. Ressalvas não aplicadas:
+  as crases de `link_nao_abre` aparecem literais no site (o texto tem de ser idêntico ao item (10)); a conferência dos 6
+  links do formulário depende de capturas de tela do autor e de um link privado, o que já está declarado.
+- O ajuste final (só as mudanças acima) voltou ao quarto auditor antes do commit: bloqueantes nenhum; VEREDITO aprovado.
+  Ressalvas dele aplicadas: a condição "sem instruções personalizadas" na linha da rodada 4 e o item 2 do `AUDITAR.md`
+  com o atraso e o caso com anexo. Ressalva não aplicada: com anexo e link que não abre, o link não é publicado, como
+  já acontece com o link retido por dado pessoal.

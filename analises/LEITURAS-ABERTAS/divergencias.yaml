@@ -14,6 +14,7 @@
 #   citada fora do bloco de divergências do kit fica só na leitura publicada: não entra aqui nem na fila.
 #   trecho_original: <copiado do texto>  trecho_lean: <copiado do texto>  sem_correspondente_formal: true|false
 #   o_que_muda: <copiado do texto>       marcas: [lista fixa]            operada_pelo_autor: false
+#   de_anexo: true só quando a proposta vem do PDF ou print (obrigatório em entrega marcada link_nao_abre)
 #   localizavel / elegivel: recalculados pelo script (se escritos, têm de bater)
 #   estado: nao_investigada | em_investigacao | concluida
 #   resultado (só concluída): confirmada | rejeitada | inconclusiva

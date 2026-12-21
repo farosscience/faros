@@ -6,9 +6,9 @@ entrada dos desvios na main. Regras: `analises/PAP-01/PREREGISTRO.md` (D8) e `an
 | Arquivo | O que é | Quando aparece |
 |---|---|---|
 | `divergencias.yaml` | Registro de divergências: cada proposta como enviada, com estado, resultado, força e contestação; grupos da fila mecânicos (mesmos trechos literais) e agrupamentos descritivos à parte, sem efeito na fila | Vazio até o fechamento da janela |
-| `remocoes.tsv` | Checagem de dados pessoais: por entrega, o que foi removido (tipo e local, sem o conteúdo), SHA-256 do original e do publicado, e se o link ficou retido | No fechamento, com a publicação |
+| `remocoes.tsv` | Checagem de dados pessoais: por entrega, o que foi removido (tipo e local, sem o conteúdo), SHA-256 do original e do publicado, e se o link ficou retido | Em até 7 dias depois do fechamento, com a publicação |
 | `manifesto.txt` | SHA-256 do material congelado (kits, páginas, convite, exportação do formulário) | Ao menos 72 h antes da janela |
-| `recebimentos.tsv` | Registro de recebimentos: número, hora UTC, SHA-256 da evidência; sem item nem conteúdo | Durante a janela, em até 72 h de cada entrega |
+| `recebimentos.tsv` | Registro de recebimentos: número, hora UTC, SHA-256 da evidência salva no recebimento (ou, com `link_nao_abre` e sem anexo, o do link e as tentativas); sem item nem conteúdo | Durante a janela, em até 72 h de cada entrega |
 | `recrutamento.md` | Canais onde o convite foi publicado ou enviado, com data | Antes e durante a janela |
 | `fila.txt` | Fila congelada de grupos elegíveis, com SHA-256, antes da rodada do drand | Até 7 dias depois do fechamento |
 | `investigacoes/` | Uma pasta por investigação: justificativa estruturada e as duas etapas da revisão adversarial | Depois da rodada |

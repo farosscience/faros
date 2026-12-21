@@ -196,6 +196,11 @@ def checar(dados: dict, raiz: Path = RAIZ) -> list[str]:
         if "sem_consentimento_de_publicacao" in (p.get("marcas") or []):
             e("entrega sem consentimento de publicação não entra no registro de divergências (fica só a linha do "
               "registro de recebimentos)")
+        if "link_nao_abre" in (p.get("marcas") or []) and not p.get("de_anexo"):
+            # Correção da rodada 3: a evidência só vale se salva no recebimento. Uma entrega cujo link não abriu no
+            # recebimento só tem proposta no registro se ela vier do PDF ou print entregue (de_anexo: true).
+            e("entrega 'link_nao_abre' só tem proposta no registro se ela vier do PDF ou print entregue (de_anexo: true); "
+              "sem anexo, fica só a linha do registro de recebimentos")
         if p.get("sem_correspondente_formal") and normalizar(p.get("trecho_lean")):
             e("'sem correspondente formal' e trecho do Lean ao mesmo tempo")
         chave = (p["estudo"], p.get("item"))

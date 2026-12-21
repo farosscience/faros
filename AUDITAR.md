@@ -208,12 +208,22 @@ este bloco e os itens acima divergirem, para a PAP-01 e a LTS-01 vale este bloco
    "voto cego", "não conta", "inválida" ou "leitor substituto" não se aplicam: **nada é descartado**.
 2. **Recebimento.** Cada entrega da janela ganha, em até 72 h, uma linha em `analises/LEITURAS-ABERTAS/recebimentos.tsv`:
    número sequencial, hora do recebimento (UTC) e SHA-256 da evidência salva (a página da conversa e o anexo, se houver).
+   A evidência só vale se for salva no recebimento. Se o link não abre no recebimento (navegador comum, com JavaScript
+   e sem login; primeira tentativa em até 24 h, segunda pelo menos uma hora depois, ambas dentro das 72 h, cada uma
+   registrada com data, hora e o que a página mostrou) e não há anexo, a linha leva `link_nao_abre`, diz "sem evidência
+   da conversa" e traz, no lugar, o SHA-256 do link como recebido (o texto do endereço, UTF-8, sem espaços nas pontas);
+   dessa entrega fica só essa linha, sem o link e sem proposta no registro de divergências (com anexo, as propostas vêm
+   do PDF ou print, campo `de_anexo`; o script recusa as outras). Com anexo, a linha leva o SHA-256 do anexo, que é
+   publicado depois da checagem; o link que não abre não é publicado. Atraso de quem registra: fica na linha como
+   incidente, e as tentativas atrasadas contam como as do recebimento. Contestação do leitor: registrada na linha, com
+   a data; não muda a marca nem publica conteúdo.
    A linha não diz o item, a plataforma, o leitor nem o conteúdo.
 3. **Marcas, da lista fixa dos desvios** (item (2)): `colado_nao_visivel`, `texto_diferente_do_kit`, `busca_web_visivel`,
    `viu_texto2_antes`, `memoria_ou_projeto`, `link_nao_abre`, `fora_da_janela`, `entrega_repetida`,
    `plataforma_nao_identificada`, `sem_consentimento_de_publicacao`. As conferências dos itens 2, 5, 7 e 8 acima (texto
    colado, memória, recibo) continuam sendo feitas, mas o resultado delas vira marca, não exclusão.
-4. **Fechamento.** Em até 7 dias depois do fechamento da janela, publica-se tudo o que foi recebido, **exceto o
+4. **Fechamento.** Em até 7 dias depois do fechamento da janela, publica-se tudo o que foi recebido (de uma entrega
+   cujo link não abriu no recebimento e sem PDF nem print, só a linha do registro, sem conteúdo de leitura), **exceto o
    conteúdo de quem retirou o consentimento de publicação antes do fechamento** (dessa entrega fica só a linha do
    registro de recebimentos, com a marca `sem_consentimento_de_publicacao`, e as propostas dela não entram na fila);
    o nome só se autorizado; senão o pseudônimo `L-nnn`; o e-mail do formulário não entra na publicação. Antes de

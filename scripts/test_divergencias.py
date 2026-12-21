@@ -155,6 +155,12 @@ def main() -> int:
     fora = prop(id="D-PAP-01-A8-004", marcas=["sem_consentimento_de_publicacao"])
     ok(any("sem consentimento" in m for m in erros(fora)),
        "entrega sem consentimento não entra no registro de divergências (só a linha do registro de recebimentos)")
+    # link que não abriu no recebimento (correção da rodada 3): só vale proposta tirada do anexo
+    sem_link = prop(id="D-PAP-01-A8-005", marcas=["link_nao_abre"])
+    ok(any("link_nao_abre" in m for m in erros(sem_link)),
+       "entrega link_nao_abre sem anexo não tem proposta no registro")
+    ok(erros(dict(sem_link, de_anexo=True)) == [],
+       "entrega link_nao_abre com proposta tirada do PDF ou print passa, e segue as regras das outras")
     # remoções de dados pessoais (exceção à preservação literal, correção da rodada 2)
     enviado = "DIVERGENCE 1 (Ana Silva, fone 0000-0000)\nCLASSICAL EXCERPT: \"Further, if Q commutes with A,\""
     publicado = "DIVERGENCE 1 ([nome removido], [telefone removido])\nCLASSICAL EXCERPT: \"Further, if Q commutes with A,\""
