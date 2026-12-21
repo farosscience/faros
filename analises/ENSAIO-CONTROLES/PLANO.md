@@ -1,6 +1,7 @@
 # Ensaio com controles: a leitura acha um erro que já se sabe que existe?
 
-Plano v0.3, 21/12/2026 (auditorias na seção 9). Escrito antes de qualquer conversa do ensaio. É um ensaio do autor: não é leitura do piloto, não
+Plano v0.3, 21/12/2026 (auditorias na seção 9), com o resultado da triagem e as mudanças da seção 10, também antes de
+qualquer conversa. Escrito antes de qualquer conversa do ensaio. É um ensaio do autor: não é leitura do piloto, não
 entra no registro de recebimentos nem na fila (PAP-01 D8 e LTS-01 D5, propostos, item (2)) e não diz nada sobre os itens
 da PAP-01 ou da LTS-01.
 
@@ -151,3 +152,40 @@ de teoria.
   bloqueante; sete ajustes, todos aplicados na v0.3 (o que marca uma resposta, mínimo de respostas não marcadas, o que se
   publica antes do sorteio, resposta completa, regra do trecho da OEIS, o que é fonte de fora, uma frase desta seção). A
   v0.3 não voltou ao auditor.
+
+## 10. Triagem e mudanças, 21/12/2026, antes de qualquer conversa
+
+Outro auditor cego (agente sem contexto, só com o material) aprovou o material, sem bloqueante, e fez a triagem. **Passaram
+exatamente três: A038552, A055487 e A103662. Pela seção 3, item 3, são eles os casos do ensaio, sem sorteio.** Ele fez três
+ajustes, aplicados: o sentido de cada diferença no gabarito, as divergências que existem nas duas versões (não contam) e
+os nomes dos arquivos.
+
+| Caso | Triagem | SHA-256 do texto com defeito | SHA-256 do texto corrigido |
+|---|---|---|---|
+| A038552 | passa | `85e8eb06c6438dbd0b754e46df7ffd7ce3826dde90f385f33811cf62c3797e34` | `83fbaca3a20d061eeb1d0a6972c90b0e00db22510f7fd4728e01518bb9851fae` |
+| A046969 | não passa | `dde2248382edf96e1f5a5a3dab87ff00a8ebad99da191f52c9b7c3a5dfe99103` | `9fb7e91ff6f90ad2d4847d068ce83d77a5e10f5a84bf6c54042d2bd3575d6ea2` |
+| A055487 | passa | `9a4737149d0602d9eeea226851b19104f97961c676460cddeadda737163813ce` | `3075e5dce772cb3e35c15677b5c6d5cf4b3355033592d2be115c7804e9273b53` |
+| A087455 | não passa | `8297ae230b7e89c9bf94532a99a4056ceb2b32a30c2ffc05b9423de735effe26` | `120d191d798455cedd3ef1d2f7285c95f43045e3fd9495573137b7c463fd06d5` |
+| A100434 | não passa | `0bfcf632fe6721ce19607e9b414cbf75bd1c9a92088c29e789dde6aacbe8e19f` | `44c8d25d13f81e534d8e21d7db6a08c694f6b3131d8fdec7c1935ff5fb9dc83a` |
+| A103662 | passa | `b7c722572be58107cf9bd25dc595f6ebcb34e659f95f4692732afcf107c7902e` | `95e0da29cbc314223f63339193d064acc752ad055d540234c7f7ddb1794ccec3` |
+| A111291 | não passa | `719f12da920d3a68898b0fdb569400f8006c487aade909c2dd06a775e0c0fec2` | `1b74ac43024588d59709baa793b9944010b9067ab0717a14fe32342940bb3851` |
+| A113213 | não passa | `edb3d16290334e0ca4bcdd0556e4b7bd03e18934ae55ca9bae6f4e3f07ad079d` | `1b861413c1f0e36f3b1ea66424c40a1f3dea684660abd0e2c98c1b58ace9931a` |
+| A382590 | não passa | `3fb6869d6d9556c45f63cba8b77283c5a82a1d24283208fef07b3e8dc1adbeb8` | `10e73067a891ffc13defba14a4416870683ea823c5988f1a336c868d92e2ba88` |
+
+- Gabarito (com valor secreto): `0ebb889ba8c70c27bd911452831b7a5411e8e1f77152cbf4dec54e72578bc614`
+- Parecer, resumido por caso (com valor secreto): `6656fb680240cb358e83826dc21be9156caf319c2b2e9b7d085f5a90808508ca`
+
+Mudanças no plano, com o motivo:
+
+1. **Rodada.** Com os casos já definidos, o drand só decide a ordem dos textos em cada IA (seção 5). Troca-se a rodada
+   6762206 (26/12) pela **6750686**, que sai em 22/12/2026, 15h00 UTC (12h00 em Brasília), para não esperar sem motivo. Este
+   texto é publicado antes dela. Se não for, vale a 6762206.
+2. **Nomes.** O operador recebe os textos numerados por IA na ordem da seção 5, sem "defeito" nem "corrigida" no nome, e cola
+   o texto em vez de anexar o arquivo.
+3. **Texto 1.** O SHA-256 da seção 4 é o da versão do branch `proposta/leituras-abertas` (commit `2fe213b`), ainda fora da
+   main. A main tem uma versão anterior, com voto.
+4. **OEIS.** A página de uma versão antiga pede login. Nas três entradas que mudaram depois da correção (A046969, A087455 e
+   A111291), o trecho foi refeito tirando da versão atual as linhas que o histórico público mostra como acrescentadas depois.
+   Nenhuma das três passou na triagem. Os três casos do ensaio não mudaram na OEIS desde a correção.
+
+Os dois agentes da seção 6 e o operador não são cegos do mesmo jeito: o operador é o autor, que pode ler este plano.
