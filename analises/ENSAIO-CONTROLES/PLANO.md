@@ -189,3 +189,32 @@ Mudanças no plano, com o motivo:
    Nenhuma das três passou na triagem. Os três casos do ensaio não mudaram na OEIS desde a correção.
 
 Os dois agentes da seção 6 e o operador não são cegos do mesmo jeito: o operador é o autor, que pode ler este plano.
+
+## 11. Mudanças de 22/12/2026, ~20h55, antes de qualquer conversa
+
+Feitas **depois** de a rodada 6750686 sair (12h00) e antes da primeira conversa. A rodada só dá a ordem dos textos, que estas
+mudanças não alteram. Não passaram por auditor. Onde diferem das seções 5 e 7, valem estas.
+
+**Sorteio conferido:** `randomness` = `36658bfface50dbfaa280a24e87fa6bdbbff4575e579d488b8fb252ea1fbafff`, igual em
+api.drand.sh e drand.cloudflare.com; assinatura BLS válida pelo cliente oficial (`verificar_oficial.mjs`), e o SHA-256 da
+assinatura é o `randomness`.
+
+1. **Duas IAs, 12 conversas:** Gemini e Sabiá. O motivo é falta de acesso a um ChatGPT da versão mais forte. Se alguém fizer as seis do
+   ChatGPT depois, elas são publicadas à parte e **não mudam a decisão**.
+2. **Ordem e prazo:** primeiro as seis do Gemini, depois as seis do Sabiá, até **03/01/2027, 23h59 em Brasília**. Contam as IAs
+   com as seis conversas completas até lá. As conversas de uma IA que ficar pela metade são publicadas e não contam. Se
+   nenhuma tiver seis, publica-se o que houver, sem decisão.
+3. **Cortes:** as mesmas proporções da seção 7, com o total de cada versão no lugar de 9:
+
+| Conversas por versão | Segue se achar | e repetir no máximo |
+|---|---|---|
+| 6 (duas IAs) | 5 ou 6 | 1 |
+| 3 (uma IA) | 3 | 0 |
+
+   Achados suficientes com repetições acima do limite: o Texto 1 é revisto antes do piloto. Achados insuficientes: o piloto da
+   LTS-01 não abre com este Texto 1. Onde a seção 7 pede ao menos 6 de 9 respostas não marcadas, passa a ser ao menos dois terços
+   (4 de 6, ou 2 de 3).
+4. **Incerteza maior.** Com 6 por versão, 5 achados seriam compatíveis com uma taxa real entre 36% e 99,6% (Clopper-Pearson, 95%, se as
+   conversas fossem independentes, e não são). O resultado mostra se o método acha **estes** erros, e pouco além disso.
+5. **Publicação em 05/01/2027,** qualquer que seja o resultado, com o que estiver pronto. Se faltar algo, a página diz o quê, por
+   quê e o que isso impede de afirmar.
