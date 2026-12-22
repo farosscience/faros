@@ -218,3 +218,8 @@ assinatura é o `randomness`.
    conversas fossem independentes, e não são). O resultado mostra se o método acha **estes** erros, e pouco além disso.
 5. **Publicação em 05/01/2027,** qualquer que seja o resultado, com o que estiver pronto. Se faltar algo, a página diz o quê, por
    quê e o que isso impede de afirmar.
+
+## 12. Modelos, registrados antes da primeira conversa de cada IA
+
+- **Gemini** (22/12/2026, ~21h00 em Brasília): modelo "Neon", nível de raciocínio "muito detalhado", como o autor escreveu; o nome
+  exato da tela será conferido por captura e, se for diferente, anotado aqui sem apagar esta linha.
