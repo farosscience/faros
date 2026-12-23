@@ -231,3 +231,7 @@ assinatura é o `randomness`.
 - **22/12/2026, 21h14: ordem trocada no Gemini.** A terceira resposta recebida é a do texto 6, não a do texto 3 (o Lean que ela cita só está no
   texto 6). Foi registrada como a do texto 6 e conta. O texto 6 não será refeito; faltam os textos 3, 4 e 5. A ordem sorteada servia para o
   operador não escolher a sequência; aqui a troca foi por engano, e quem montou o ensaio só a viu ao conferir o recebimento.
+  - **Correção (22/12/2026, 21h17):** o operador explicou que rodou os seis textos ao mesmo tempo, em seis conversas novas e separadas, e
+    copiou as respostas conforme ficaram prontas. A ordem sorteada não foi usada no Gemini. Como nenhuma conversa viu a outra e as seis foram
+    enviadas antes de qualquer resposta ser lida por quem montou o ensaio, a ordem não influi no conteúdo. O número de cada
+    resposta é dado pelo Lean que ela cita, conferido no recebimento.
