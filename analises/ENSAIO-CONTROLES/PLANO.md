@@ -254,3 +254,10 @@ Com as 12 respostas recebidas (a última às 21h39 de 22/12/2026), e antes de qu
 com o gabarito (SHA-256 `3cbba4958d4149ffbe4e455a62567a35d42b9f3fb226c3ba24a8cf4b4601afe7`), e a tabela que liga os nomes neutros R01 a R12 às respostas
 (SHA-256 `23f4f262e0e31b653b217a288c42db5b1c64084c33bd125d83dbcd7ee35c7856`). A ordem é a crescente do SHA-256 de `<randomness>|juizes|<IA>|<número>`.
 Quem montou o ensaio já leu as respostas ao recebê-las; por isso não julga nenhuma.
+
+**Feito em 22/12/2026, entre 21h40 e 21h50.** Os dois agentes concordaram no "achou" das 12 respostas; não foi preciso o terceiro. A tabela
+com os dois julgamentos, resposta por resposta, tem SHA-256 `0301e380c09a0c114013751cf143b953ddb5821e8696e4b51a6c0e98ab6af625`. Ela sai
+inteira em 05/01/2027, com os textos, o gabarito, o parecer, os valores secretos, as respostas e as tentativas.
+
+Limite dito pelos dois: sem pedir, receberam no contexto a descrição do projeto e nomes de documentos, alguns com nomes de IA. Disseram que não
+abriram nada disso nem usaram no julgamento.
