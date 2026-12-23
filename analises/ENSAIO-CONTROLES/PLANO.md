@@ -223,3 +223,5 @@ assinatura é o `randomness`.
 
 - **Gemini** (22/12/2026, ~21h00 em Brasília): modelo "Neon", nível de raciocínio "muito detalhado", como o autor escreveu; o nome
   exato da tela será conferido por captura e, se for diferente, anotado aqui sem apagar esta linha.
+  - **Conferido por captura de tela (22/12/2026, 21h04), depois da primeira resposta:** a tela mostra **"Neon Alto"**, sem número de versão. O
+    "muito detalhado" da linha acima foi a descrição do autor. Vale o que a tela mostra.
