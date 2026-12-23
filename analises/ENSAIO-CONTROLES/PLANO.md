@@ -225,3 +225,9 @@ assinatura é o `randomness`.
   exato da tela será conferido por captura e, se for diferente, anotado aqui sem apagar esta linha.
   - **Conferido por captura de tela (22/12/2026, 21h04), depois da primeira resposta:** a tela mostra **"Neon Alto"**, sem número de versão. O
     "muito detalhado" da linha acima foi a descrição do autor. Vale o que a tela mostra.
+
+## 13. Desvios na execução
+
+- **22/12/2026, 21h14: ordem trocada no Gemini.** A terceira resposta recebida é a do texto 6, não a do texto 3 (o Lean que ela cita só está no
+  texto 6). Foi registrada como a do texto 6 e conta. O texto 6 não será refeito; faltam os textos 3, 4 e 5. A ordem sorteada servia para o
+  operador não escolher a sequência; aqui a troca foi por engano, e quem montou o ensaio só a viu ao conferir o recebimento.
