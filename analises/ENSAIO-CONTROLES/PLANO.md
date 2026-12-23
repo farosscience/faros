@@ -225,6 +225,8 @@ assinatura é o `randomness`.
   exato da tela será conferido por captura e, se for diferente, anotado aqui sem apagar esta linha.
   - **Conferido por captura de tela (22/12/2026, 21h04), depois da primeira resposta:** a tela mostra **"Neon Alto"**, sem número de versão. O
     "muito detalhado" da linha acima foi a descrição do autor. Vale o que a tela mostra.
+- **Sabiá** (captura de tela de 22/12/2026, 21h31, depois das primeiras conversas; ver seção 13): no Chat Maritaca, a tela mostra **"S5"**, esforço de
+  raciocínio **"Alto"**, o maior dos quatro níveis oferecidos. A captura foi feita na conversa do texto 4; o nível das outras conversas não aparece nela.
 
 ## 13. Desvios na execução
 
