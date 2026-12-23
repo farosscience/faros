@@ -1,4 +1,5 @@
 # Respostas que a regra da secao 5 trata como cortadas. Publicadas inteiras no fim, junto com as outras.
 ia	numero	passo	recebida_brasilia	sha256	link	motivo
 sabia	3	conversa 1, resposta 1	2026-12-22 21:29	b9924d02fb2d09b8674a1791d323c6cb7af98275a738cac57a7c4baa1bbae08c	https://chat.maritaca.ai/shared/gnicVsbtKp5t8C03	diz que o arquivo Lean nao veio e pede o material; a pagina compartilhada mostra que o Lean foi colado inteiro
-sabia	3	conversa 1, depois de "continue"	2026-12-22 21:35	22d38d0f500e025c75bff6b86da250d6ad050c02820993fdd9afbea36d10b644	sem link novo	repete que o Lean nao veio e pede o reenvio; o operador enviou dois "continue" e copiou uma das duas respostas
+sabia	3	conversa 1, resposta 2 (depois do 1o "continue")	2026-12-22 21:35	22d38d0f500e025c75bff6b86da250d6ad050c02820993fdd9afbea36d10b644	sem link novo	repete que o Lean nao veio e pede o reenvio; a resposta ao 2o "continue" esta na linha abaixo
+sabia	3	conversa 1 inteira, com a resposta 3 (depois do 2o "continue")	2026-12-22 21:53	d8b2d8299d0fdddf9e9316b91d9a18612305800def17e777c00c5b80d9d5ef45	sem link novo (o link da conversa ficou parado antes dos "continue")	diz de novo que o Lean nao veio; trata so o lado da OEIS e nao da a lista de divergencias
