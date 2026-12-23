@@ -247,6 +247,10 @@ assinatura é o `randomness`.
   conversa nova com o mesmo texto, e a resposta veio completa; é ela que conta. O texto enviado foi conferido na página compartilhada, igual ao
   texto 3. A página mostra também, entre o texto e a resposta, a frase "Agora nao — responder direto, sem o Panorama", que parece ser a escolha de uma opção
   oferecida pelo Chat Maritaca; o operador será perguntado sobre isso e sobre quantos "continue" enviou.
+  - **Resposta do operador (22/12/2026, 21h51):** foram dois "continue", como a seção 5 pede, e o Sabiá seguiu dizendo que não tinha o arquivo; só
+    depois veio a conversa nova. O "Panorama" (jurídico) é uma opção que o Chat Maritaca às vezes oferece sozinho; ele clicou em responder normalmente.
+    Nas outras cinco conversas do Sabiá que contam, essa frase não aparece na página compartilhada.
+- **DeepSeek:** cogitado como terceira opinião à parte, não foi usado. Decidido em 22/12/2026, depois do julgamento, porque não mudaria a decisão.
 
 ## 14. Julgamento
 
