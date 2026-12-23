@@ -227,6 +227,7 @@ assinatura é o `randomness`.
     "muito detalhado" da linha acima foi a descrição do autor. Vale o que a tela mostra.
 - **Sabiá** (captura de tela de 22/12/2026, 21h31, depois das primeiras conversas; ver seção 13): no Chat Maritaca, a tela mostra **"S5"**, esforço de
   raciocínio **"Alto"**, o maior dos quatro níveis oferecidos. A captura foi feita na conversa do texto 4; o nível das outras conversas não aparece nela.
+  - O operador informou (22/12/2026, 21h32) que todas as conversas do Sabiá foram feitas no nível "Alto".
 
 ## 13. Desvios na execução
 
