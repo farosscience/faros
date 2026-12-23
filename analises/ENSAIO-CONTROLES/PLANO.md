@@ -235,3 +235,8 @@ assinatura é o `randomness`.
     copiou as respostas conforme ficaram prontas. A ordem sorteada não foi usada no Gemini. Como nenhuma conversa viu a outra e as seis foram
     enviadas antes de qualquer resposta ser lida por quem montou o ensaio, a ordem não influi no conteúdo. O número de cada
     resposta é dado pelo Lean que ela cita, conferido no recebimento.
+- **22/12/2026, 21h29: o Sabiá não leu o Lean no texto 3.** A resposta diz que o arquivo não veio e pede o material. Na página compartilhada, o
+  texto enviado está inteiro, com o Lean, igual palavra por palavra ao texto 3. Pela seção 5, resposta que só pede material conta como cortada: o
+  operador escreve "continue" na mesma conversa, no máximo duas vezes; se não resolver, refaz numa conversa nova, no máximo duas vezes. Registro em
+  `TENTATIVAS.tsv`.
+- **Modelo do Sabiá:** as primeiras conversas começaram antes de o modelo ser registrado na seção 12, ao contrário do que a seção 5 pede.
