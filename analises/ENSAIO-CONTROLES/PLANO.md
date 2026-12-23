@@ -243,3 +243,14 @@ assinatura é o `randomness`.
   operador escreve "continue" na mesma conversa, no máximo duas vezes; se não resolver, refaz numa conversa nova, no máximo duas vezes. Registro em
   `TENTATIVAS.tsv`.
 - **Modelo do Sabiá:** as primeiras conversas começaram antes de o modelo ser registrado na seção 12, ao contrário do que a seção 5 pede.
+- **22/12/2026, 21h35 a 21h39: texto 3 do Sabiá refeito.** Depois de "continue", ele repetiu que o Lean não tinha vindo. O operador abriu uma
+  conversa nova com o mesmo texto, e a resposta veio completa; é ela que conta. O texto enviado foi conferido na página compartilhada, igual ao
+  texto 3. A página mostra também, entre o texto e a resposta, a frase "Agora nao — responder direto, sem o Panorama", que parece ser a escolha de uma opção
+  oferecida pelo Chat Maritaca; o operador será perguntado sobre isso e sobre quantos "continue" enviou.
+
+## 14. Julgamento
+
+Com as 12 respostas recebidas (a última às 21h39 de 22/12/2026), e antes de qualquer julgamento, ficam registrados: as instruções dos dois agentes,
+com o gabarito (SHA-256 `3cbba4958d4149ffbe4e455a62567a35d42b9f3fb226c3ba24a8cf4b4601afe7`), e a tabela que liga os nomes neutros R01 a R12 às respostas
+(SHA-256 `23f4f262e0e31b653b217a288c42db5b1c64084c33bd125d83dbcd7ee35c7856`). A ordem é a crescente do SHA-256 de `<randomness>|juizes|<IA>|<número>`.
+Quem montou o ensaio já leu as respostas ao recebê-las; por isso não julga nenhuma.
